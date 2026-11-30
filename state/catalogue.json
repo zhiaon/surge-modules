@@ -20538,5 +20538,18 @@
   "version": "v2.1.0",
   "category": "adblock",
   "updatedAt": "2026-11-28T02:56:32Z"
+ },
+ "sub-sync": {
+  "slug": "sub-sync",
+  "repo": "Rabbit-Spec/Surge",
+  "branch": "Master",
+  "path": "Module/Panel/Sub-Sync/Moore/Sub-Sync.sgmodule",
+  "sha": "3f719bcc81f98964d60c78dd0a2445bd3cc15632",
+  "name": "Sub-Sync 订阅同步",
+  "description": "填入机场 Surge 托管链接 (/nodes.list) 与 DoH/Host 模块 (/module.sgmodule)",
+  "author": "Rabbit-Spec",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-11-30T03:00:43Z"
  }
 }
