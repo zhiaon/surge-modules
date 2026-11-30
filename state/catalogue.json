@@ -20284,13 +20284,13 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "baidu-tieba-checkin.sgmodule",
-  "sha": "da85fd6633bfa46eb9d2dff7e9e1598705fd38f9",
+  "sha": "2cefd0f6f2a9be1064074171dbeed9f05bf7f837",
   "name": "百度贴吧签到",
-  "description": "百度贴吧每日签到：自动捕获登录 Cookie，按设定时间调度签到，账号信息仅保存在本机。",
+  "description": "百度贴吧每日签到：自动捕获登录 Cookie，按设定时间调度签到，关闭自动签到后仍可手动运行；账号信息仅保存在本机。",
   "author": "Minis",
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T06:20:27Z"
+  "updatedAt": "2026-11-30T13:49:27Z"
  },
  "multi-platform-checkin": {
   "slug": "multi-platform-checkin",
