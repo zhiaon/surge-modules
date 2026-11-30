@@ -18997,13 +18997,13 @@
   "repo": "mickeu/surge",
   "branch": "main",
   "path": "IP-Quality.sgmodule",
-  "sha": "648d41c543ae932250b0b798e318eefc57eadaef",
+  "sha": "2713394148e4259e44caf74939bd7223eb69ed2f",
   "name": "IP纯净度，AI流媒体解锁",
   "description": "检测指定策略组节点的出口 IP 纯净度（Scamalytics 真实评分+黑名单/代理检测，无 key 降级 ip-api 估算），并检测流媒体与 AI 服务该节点是否能解锁。规则法：模块 RULE-SET 把全部检测域名导向所选策略组。",
   "author": "mickeu",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-30T06:00:55Z"
+  "updatedAt": "2026-11-30T08:01:00Z"
  },
  "localdeviceloopback": {
   "slug": "localdeviceloopback",
