@@ -20544,12 +20544,12 @@
   "repo": "Rabbit-Spec/Surge",
   "branch": "Master",
   "path": "Module/Panel/Sub-Sync/Moore/Sub-Sync.sgmodule",
-  "sha": "8cf34d1cec35b8e4dd95218c5e91af68529c6bd9",
+  "sha": "1d47d130377227a90a2e15ab2a27d084e6ebf05e",
   "name": "Sub-Sync 订阅同步",
   "description": "填入机场 Surge 托管链接 (/nodes.list) 与 DoH/Host 模块 (/module.sgmodule)",
   "author": "Rabbit-Spec",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-30T05:01:01Z"
+  "updatedAt": "2026-11-30T12:00:49Z"
  }
 }
