@@ -16085,13 +16085,13 @@
   "repo": "elnfnoosm/iOS_network",
   "branch": "main",
   "path": "Surge/Module/Adblock4limbo.sgmodule",
-  "sha": "a185aa2458082ce377885003a94751746266933a",
-  "name": "毒奶特供(2026年11月14日更新)",
+  "sha": "e58e6f7a70f9621c4048c79e5a93500f43c82f6b",
+  "name": "毒奶特供(2026年12月01日更新)",
   "description": "毒奶去网页广告计划用户脚本 For Quantumult X & Surge & Shadowrocket & Loon & Stash & 油猴 ；1.新增页面右下角导航；2.通过 JavaScript 移除特定网站网页广告 —— 搜索引擎（Bing/Google）广告及内容农场结果清除/低端影视/欧乐影院/iyf爱壹帆/哔滴影视/Pornhub/Javbus/Supjav/Jable(支持抓取M3U8链接)/MissAv/91porn(支持视频下载)/hitomi/紳士漫畫/禁漫天堂/等视频&ACG&小说&漫画网站上的弹窗广告&视频广告&Gif图片广告等，保持网页清爽干净无打扰！ P.S. 欢迎提交issue",
   "author": "elnfnoosm",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-15T01:32:22Z"
+  "updatedAt": "2026-12-01T11:00:58Z"
  },
  "google-2": {
   "slug": "google-2",
