@@ -20551,5 +20551,18 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2026-11-30T12:00:49Z"
+ },
+ "reloc-antisnapback": {
+  "slug": "reloc-antisnapback",
+  "repo": "mickeu/surge",
+  "branch": "main",
+  "path": "Reloc_AntiSnapback.sgmodule",
+  "sha": "44ac7aa127825f403bd92f4c566ea618d9be4236",
+  "name": "Reloc Anti-Snapback",
+  "description": "Block Apple Wi-Fi/Cell location verification domains (gs-loc) to stabilize long-distance virtual GPS without breaking Apple Maps.",
+  "author": "mickeu",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-01T19:01:08Z"
  }
 }

@@ -1579,5 +1579,6 @@
 "youtube-adblock": "adblock",
 "memorytraffic-nx": "tools",
 "memory-traffic": "tools",
-"sub-sync": "tools"
+"sub-sync": "tools",
+"reloc-antisnapback": "adblock"
 }
