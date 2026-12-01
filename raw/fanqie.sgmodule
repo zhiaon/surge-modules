@@ -1,7 +1,7 @@
 #!name=番茄小说去广告
 #!desc=番茄小说去广告：拦截广告素材、广告 SDK 与统计回传域名，保留正文、书架与抖音商城等共享电商链路。番茄存在证书固定，模块以域名与规则集为主，不依赖脚本改写接口。
 #!author=许舟
-#!version=v1.27.0
+#!version=v1.27.2
 #!category=去广告
 
 [Rule]
@@ -55,6 +55,9 @@ DOMAIN-KEYWORD,webcast-cdn-tos,REJECT,extended-matching
 # 仅拦实测命中的具体主机，不整族拦 bytegecko，避免正文/封面资源被一起打掉
 DOMAIN,lf26-cdn-tos.bytegecko.com,REJECT,extended-matching
 DOMAIN-SUFFIX,sjxydc.com,REJECT,extended-matching
+# ===== V1.27.2 章间视频广告素材（2026-11-30 09:18 实测）=====
+# 广告出现时该域单次下载 1.7 MB；正文图片走 fqnovelpic，不依赖此域
+DOMAIN-SUFFIX,fqnovelvod.com,REJECT,extended-matching
 # ByteGecko 是资源/热更新 CDN，硬拦截会触发番茄反复重试，改为直连降噪
 DOMAIN-SUFFIX,bytegecko.com,DIRECT,extended-matching
 DOMAIN,p6-ad-sign.byteimg.com,REJECT-DROP,extended-matching
@@ -148,4 +151,4 @@ USER-AGENT,ttplayer*,REJECT
 # 番茄视频 CDN 不在此处硬拒绝，避免黑框广告位反复重试
 
 [MITM]
-hostname = %APPEND% api3-normal-lf.fqnovel.com, api3-normal-sinfonlinec.fqnovel.com, api5-normal-lf.fqnovel.com, api5-normal-hl.fqnovel.com, api5-normal-lq.fqnovel.com, api5-normal-sinfonlinec.fqnovel.com, frontier100-toutiao-lf.fqnovel.com, reading.snssdk.com, ichannel.snssdk.com, *.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao.com, *.pglstatp-toutiao.com, *.pstatp.com
+hostname = %APPEND% reading.snssdk.com, ichannel.snssdk.com, *.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao.com, *.pglstatp-toutiao.com, *.pstatp.com

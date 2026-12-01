@@ -15422,13 +15422,13 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "fanqie.sgmodule",
-  "sha": "cf6636ae0b3298eec7b61145f19b1867dcce9cdb",
+  "sha": "84bd06ac5c17f3dec3de49332f9d27a235eef0b4",
   "name": "番茄小说去广告",
   "description": "番茄小说去广告：拦截广告素材、广告 SDK 与统计回传域名，保留正文、书架与抖音商城等共享电商链路。番茄存在证书固定，模块以域名与规则集为主，不依赖脚本改写接口。",
   "author": "许舟",
-  "version": "v1.27.0",
+  "version": "v1.27.2",
   "category": "adblock",
-  "updatedAt": "2026-11-29T06:57:58Z"
+  "updatedAt": "2026-12-01T00:56:09Z"
  },
  "ikuuu": {
   "slug": "ikuuu",
