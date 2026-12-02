@@ -367,7 +367,20 @@ function ChangeLine({
 }) {
   const { t } = useI18n();
   const kind = changeKind(change);
+  const note = change?.note?.trim();
 
+  const body = renderBody();
+  if (!note) return body;
+  return (
+    <div className="min-w-0">
+      <p className={cn('leading-relaxed text-fg/90', inline ? 'text-[11.5px]' : 'text-[12.5px]')}>
+        {note}
+      </p>
+      <div className={cn(inline ? 'mt-0.5' : 'mt-1')}>{body}</div>
+    </div>
+  );
+
+  function renderBody() {
   if (kind === 'added') {
     return <span className="text-[12.5px] text-muted">{t('首次收录')}</span>;
   }
@@ -420,6 +433,7 @@ function ChangeLine({
       ))}
     </span>
   );
+  }
 }
 
 /** Groups rows into day buckets, preserving the incoming (newest-first) order. */

@@ -32,6 +32,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from module_diff import change_record, diff_sections
+import commit_note
 import script_refs
 from repo_removal import confirmed_missing_repo, missing_public_module
 
@@ -200,12 +201,13 @@ def raw_file(owner, repo, branch, path):
 
 
 def latest_commit_pair(repo, branch='main'):
-    """(head_sha, parent_sha) of the repository's default branch."""
+    """(head_sha, parent_sha, message) of the repository's default branch."""
     try:
         data = gh(f'https://api.github.com/repos/{repo}/commits?sha={branch}&per_page=1')
         first = data[0]
         parents = first.get('parents') or []
-        return (first.get('sha'), parents[0]['sha'] if parents else None)
+        message = (first.get('commit') or {}).get('message') or ''
+        return (first.get('sha'), parents[0]['sha'] if parents else None, message)
     except Exception:
         return None
 
@@ -255,31 +257,34 @@ def main():
     commit_cache = {}
 
     def with_scripts(change, text, repo):
-        """A version bump that only changed the JS still has to say so.
-
-        The module body is a [Script] block; the real edit often lands in the
-        referenced .js. Compare that file between the commit and its parent so
-        the changelog can show the lines, not just "version changed".
-        """
-        if not change or change.get('kind') not in ('version-only', 'no-visible-change'):
+        """Attach the publisher's own summary and, for a body-only bump, the
+        lines that moved inside the referenced script."""
+        if not change:
             return change
-        diffs = []
+        pair = None
         try:
             if repo not in commit_cache:
                 commit_cache[repo] = latest_commit_pair(repo)
             pair = commit_cache[repo]
+        except Exception:
+            pair = None
+        if pair:
+            summary = commit_note.note_from_message(pair[2])
+            if summary:
+                change['note'] = summary
+        if change.get('kind') not in ('version-only', 'no-visible-change'):
+            return change
+        diffs = []
+        try:
             if pair and pair[1]:
                 diffs = script_refs.diff_between(text, repo, pair[1], pair[0])
         except Exception:
             diffs = []
         if not diffs:
-            # Scripts hosted elsewhere cannot be read at a revision here; the
-            # hash cache still notices that they moved.
             try:
-                touched = script_refs.changed(text, script_cache)
+                diffs = script_refs.changed(text, script_cache)
             except Exception:
-                touched = []
-            diffs = touched
+                diffs = []
         if diffs:
             change['scripts'] = diffs
             change['kind'] = 'script-updated'

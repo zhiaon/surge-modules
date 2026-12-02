@@ -4,6 +4,8 @@ import type { SectionDelta } from '@/types';
 export interface ChangeLike {
   kind?: string;
   type?: string;
+  /** one human sentence: publisher's commit message or an owner note */
+  note?: string;
   sections?: Record<string, SectionDelta>;
   scripts?: Array<{
     name: string;

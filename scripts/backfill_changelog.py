@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from urllib.parse import quote  # noqa: E402
 
 from module_diff import change_record, parse_version  # noqa: E402
+import commit_note  # noqa: E402
 import script_refs  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -60,7 +61,8 @@ def commit_history(repo, path, branch):
         sha = row.get('sha')
         date = ((row.get('commit') or {}).get('committer') or {}).get('date')
         if sha and date:
-            out.append({'sha': sha, 'date': date})
+            out.append({'sha': sha, 'date': date,
+                        'message': (row.get('commit') or {}).get('message') or ''})
     return out
 
 
@@ -114,8 +116,10 @@ def rebuild(repo, path, branch, slug, current_version, current_date):
             if scripts:
                 change['scripts'] = scripts
                 change['kind'] = 'script-updated'
+        note = commit_note.note_from_message(c.get('message'))
         events.append({'at': c['date'], 'type': 'content',
-                       'version': parse_version(text), 'change': change})
+                       'version': parse_version(text), 'change': change,
+                       **({'note': note} if note else {})})
     events = [e for e in events if e.get('at')]
     if not events:
         return None, 'no-events'

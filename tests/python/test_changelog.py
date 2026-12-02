@@ -12,6 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 
 from module_diff import change_record, diff_sections, parse_sections, parse_version  # noqa: E402
+import commit_note  # noqa: E402
 import script_refs  # noqa: E402
 import build_data  # noqa: E402
 
@@ -199,6 +200,25 @@ c = type=generic,script-path=relative/local.js
 
         self.assertEqual(script_refs.changed(self.MODULE, cache, boom), [])
         self.assertEqual(cache, {'https://raw.example.com/a.js': 'h1'})
+
+
+class CommitNoteTest(unittest.TestCase):
+    def test_descriptive_message_is_kept(self):
+        self.assertEqual(
+            commit_note.note_from_message('fanqie v1.27.2: 移除正文接口多余解密'),
+            'fanqie v1.27.2: 移除正文接口多余解密')
+
+    def test_generic_bump_is_dropped(self):
+        self.assertEqual(commit_note.note_from_message('Update Tieba check-in to v1.0.5'), '')
+        self.assertEqual(commit_note.note_from_message('更新模块 2026.12.02'), '')
+
+    def test_tooling_noise_is_dropped(self):
+        for msg in ('sync: 2026-12-02T00:10Z', 'docs: tidy', 'chore: bump', 'Merge pull request #1'):
+            self.assertEqual(commit_note.note_from_message(msg), '', msg)
+
+    def test_first_line_wins_and_is_trimmed(self):
+        message = chr(10) * 2 + '- 修复签到失败' + chr(10) * 2 + '更多细节'
+        self.assertEqual(commit_note.note_from_message(message), '修复签到失败')
 
 
 if __name__ == '__main__':

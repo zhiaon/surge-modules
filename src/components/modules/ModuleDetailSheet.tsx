@@ -404,6 +404,9 @@ export function ModuleDetailSheet({ slug, onClose }: { slug: string; onClose: ()
                           </time>
                         </div>
                         {/* what that release changed, e.g. 脚本 +2 −0 */}
+                        {v.note && (
+                          <p className="mt-0.5 leading-relaxed text-fg/90">{v.note}</p>
+                        )}
                         <p className="mt-0.5 leading-relaxed text-muted">
                           {describeChange(v, t)}
                         </p>

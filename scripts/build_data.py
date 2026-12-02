@@ -98,7 +98,7 @@ KIND_RANK = {'': 0, 'no-visible-change': 1, 'version-only': 2,
              'script-updated': 3, 'content': 4}
 
 
-def version_rows(slug, rec, history):
+def version_rows(slug, rec, history, notes=None):
     """History events -> the version list the changelog page renders.
 
     Only facts we actually recorded: when the change happened, the version the
@@ -121,6 +121,10 @@ def version_rows(slug, rec, history):
             'removed': change.get('removed', 0),
             'sections': change.get('sections') or {},
             'scripts': change.get('scripts') or [],
+            # A human sentence: the publisher's commit message, or a note the
+            # site owner wrote for this exact version.
+            'note': ((notes or {}).get(slug, {}).get(event.get('version') or '')
+                     or event.get('note') or ''),
             'changelog': '',
         })
     # A row with neither a version nor a diff only carries a timestamp; the
@@ -149,6 +153,8 @@ def version_rows(slug, rec, history):
                     prev[key] = row[key]
             if not prev.get('scripts') and row.get('scripts'):
                 prev['scripts'] = row['scripts']
+            if not prev.get('note') and row.get('note'):
+                prev['note'] = row['note']
             # Both copies describe the same release; keep the more specific
             # label ("version changed, body identical" beats "nothing seen").
             if KIND_RANK.get(row.get('kind'), 0) > KIND_RANK.get(prev.get('kind'), 0):
@@ -168,7 +174,8 @@ def version_rows(slug, rec, history):
         rows = [{
             'version': rec['version'], 'releasedAt': rec['updatedAt'],
             'type': 'content', 'fromVersion': '', 'kind': '',
-            'added': 0, 'removed': 0, 'sections': {}, 'scripts': [], 'changelog': '',
+            'added': 0, 'removed': 0, 'sections': {}, 'scripts': [],
+            'note': '', 'changelog': '',
         }]
     elif not rows[0]['version']:
         rows[0]['version'] = rec['version']
@@ -189,6 +196,11 @@ def main():
     enrich_path = os.path.join(os.path.dirname(STATE), 'enrich.json')
     if os.path.exists(enrich_path):
         enrich = json.load(open(enrich_path))
+
+    notes = {}
+    notes_path = os.path.join(os.path.dirname(STATE), 'notes.json')
+    if os.path.exists(notes_path):
+        notes = json.load(open(notes_path))
 
     history = {}
     history_path = os.path.join(os.path.dirname(STATE), 'history.json')
@@ -263,7 +275,7 @@ def main():
         if rec['slug'] in set(missing_raw) or rec['slug'] in hidden:
             continue
         cslug = category_for(rec, auto_cat)
-        vers = version_rows(rec['slug'], rec, history)
+        vers = version_rows(rec['slug'], rec, history, notes)
         versions_by_slug[rec['slug']] = vers
         cat = cat_by_slug[cslug]
         counts[cslug] = counts.get(cslug, 0) + 1

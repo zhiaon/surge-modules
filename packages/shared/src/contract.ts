@@ -64,6 +64,8 @@ export interface ReleaseChange {
   fromVersion?: string;
   /** content | version-only | no-visible-change | added */
   kind?: string;
+  /** one human sentence describing the change */
+  note?: string;
   type?: string;
   added: number;
   removed: number;

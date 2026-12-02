@@ -71,6 +71,8 @@ export interface ModuleVersion {
   added?: number;
   removed?: number;
   sections?: Record<string, SectionDelta>;
+  /** one human sentence: publisher's commit message or an owner note */
+  note?: string;
   scripts?: Array<{
     name: string;
     url: string;
