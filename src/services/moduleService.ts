@@ -96,6 +96,7 @@ function toModuleWithMeta(
     dupe: m.dupe,
     py: m.py,
     hasPanel: m.hasPanel,
+    lastChange: m.lastChange ?? null,
     source: 'api',
   } as ModuleWithMeta;
 }
@@ -160,6 +161,12 @@ export const moduleService = {
         version: v.version,
         changelog: v.changelog,
         releasedAt: v.releasedAt,
+        kind: v.kind,
+        type: v.type,
+        fromVersion: v.fromVersion,
+        added: v.added,
+        removed: v.removed,
+        sections: v.sections,
       }));
       return toModuleWithMeta(detail, categories, versions);
     } catch (err) {
@@ -178,6 +185,12 @@ export const moduleService = {
       version: v.version,
       changelog: v.changelog,
       releasedAt: v.releasedAt,
+      kind: v.kind,
+      type: v.type,
+      fromVersion: v.fromVersion,
+      added: v.added,
+      removed: v.removed,
+      sections: v.sections,
     }));
   },
 

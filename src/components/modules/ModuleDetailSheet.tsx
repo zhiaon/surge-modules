@@ -21,6 +21,7 @@ import { moduleService } from '@/services/moduleService';
 import { rankGroup, type CompareTech } from '@/lib/sameName';
 import { analyticsService } from '@/services/analyticsService';
 import { copyText, formatDate, formatRelative, toIsoDate } from '@/lib/format';
+import { describeChange, versionLabel } from '@/lib/releaseChange';
 import { resolveCategoryIcon } from '@/lib/icons';
 import { useI18n } from '@/i18n';
 
@@ -122,8 +123,6 @@ export function ModuleDetailSheet({ slug, onClose }: { slug: string; onClose: ()
   useEffect(() => {
     if (module) analyticsService.trackModuleView(module.slug);
   }, [module]);
-
-  const latest = versions?.[0];
 
   const Icon = module ? resolveCategoryIcon(module.category.icon) : null;
 
@@ -403,24 +402,29 @@ export function ModuleDetailSheet({ slug, onClose }: { slug: string; onClose: ()
               {/* version history, last three */}
               {versions && versions.length > 0 && (
                 <div className="mt-4 border-t border-line pt-3.5">
-                  <p className="mb-2 text-[11px] text-faint">{t('版本记录（{n}）', { n: versions.length })}</p>
-                  <ol className="space-y-1.5">
-                    {versions.slice(0, 3).map((v, i) => (
-                      <li key={v.version} className="flex items-baseline gap-2 text-[11px]">
-                        <span className="font-mono tabular-nums text-fg">v{v.version}</span>
-                        {i === 0 && <span className="text-[9.5px] text-ok">{t('当前')}</span>}
-                        <time
-                          dateTime={toIsoDate(v.releasedAt)}
-                          className="ml-auto shrink-0 font-mono tabular-nums text-faint"
-                        >
-                          {formatDate(v.releasedAt)}
-                        </time>
+                  <p className="mb-2 text-[11px] text-faint">{t('版本记录（{n}）', { n: Math.min(4, versions.length) })}</p>
+                  <ol className="space-y-2">
+                    {versions.slice(0, 4).map((v, i) => (
+                      <li key={`${v.version}-${i}`} className="text-[11px]">
+                        <div className="flex items-baseline gap-2">
+                          <span className="font-mono tabular-nums text-fg">
+                            {versionLabel(v.version)}
+                          </span>
+                          {i === 0 && <span className="text-[9.5px] text-ok">{t('当前')}</span>}
+                          <time
+                            dateTime={toIsoDate(v.releasedAt)}
+                            className="ml-auto shrink-0 font-mono tabular-nums text-faint"
+                          >
+                            {formatDate(v.releasedAt)}
+                          </time>
+                        </div>
+                        {/* what that release changed, e.g. 脚本 +2 −0 */}
+                        <p className="mt-0.5 leading-relaxed text-muted">
+                          {describeChange(v, t)}
+                        </p>
                       </li>
                     ))}
                   </ol>
-                  {latest?.changelog && (
-                    <p className="mt-2 text-[11px] leading-relaxed text-muted">{latest.changelog}</p>
-                  )}
                 </div>
               )}
 

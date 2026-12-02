@@ -406,4 +406,21 @@ export const EN: Record<string, DictValue> = {
   '阻断设备指纹、追踪像素与遥测上报。': 'Block device fingerprinting, tracking pixels and telemetry.',
   'IP 信息、流媒体解锁与网络诊断类模块。': 'IP lookups, streaming unlock checks and network diagnostics.',
 
+  // Release diffs (更新日志)
+  '首次收录': 'First listed',
+  '仅版本号变化': 'Version bump only',
+  '仅说明信息变化': 'Description updated',
+  '加载更多': 'Load more',
+  '{n} / {total} 条': '{n} / {total} entries',
+  '无差异记录': 'No recorded diff',
+  '查看以往版本': 'Show earlier releases',
+  '版本记录加载失败，点击重试': 'Could not load version history. Tap to retry.',
+  'URL 重写': 'URL rewrite',
+  'MITM 主机': 'MITM hosts',
+  'DNS 映射': 'DNS mapping',
+  '本地映射': 'Local mapping',
+  '请求头改写': 'Header rewrite',
+  '响应体改写': 'Body rewrite',
+  '通用': 'General',
+
 };

@@ -91,6 +91,51 @@ def category_for(rec, auto=None):
     return cat if cat in valid else 'adblock'
 
 
+MAX_VERSIONS = 8
+
+
+def version_rows(slug, rec, history):
+    """History events -> the version list the changelog page renders.
+
+    Only facts we actually recorded: when the change happened, the version the
+    file declared, and the per-section line diff computed against the previous
+    file. Older events predate that tracking, so they are emitted without a
+    diff rather than with an invented summary.
+    """
+    events = [e for e in (history.get(slug) or [])
+              if e.get('at') and e.get('type') != 'removed']
+    rows = []
+    for event in reversed(events[-MAX_VERSIONS:]):
+        change = event.get('change') or {}
+        rows.append({
+            'version': event.get('version') or '',
+            'releasedAt': event['at'],
+            'type': event.get('type', 'content'),
+            'fromVersion': change.get('fromVersion') or '',
+            'kind': change.get('kind') or ('added' if event.get('type') == 'added' else ''),
+            'added': change.get('added', 0),
+            'removed': change.get('removed', 0),
+            'sections': change.get('sections') or {},
+            'changelog': '',
+        })
+    # The catalogue row is the authority for the current version and its date:
+    # history can lag when a module was touched outside the sync run. A module
+    # with no #!version= header parses as the same default both sides, so an
+    # empty recorded version is filled in rather than becoming a second row.
+    if not rows:
+        rows = [{
+            'version': rec['version'], 'releasedAt': rec['updatedAt'],
+            'type': 'content', 'fromVersion': '', 'kind': '',
+            'added': 0, 'removed': 0, 'sections': {}, 'changelog': '',
+        }]
+    elif not rows[0]['version']:
+        rows[0]['version'] = rec['version']
+        rows[0]['releasedAt'] = rec['updatedAt']
+    elif rows[0]['version'] == rec['version']:
+        rows[0]['releasedAt'] = rec['updatedAt']
+    return rows[:MAX_VERSIONS]
+
+
 def main():
     if not os.path.exists(STATE):
         print(f'! 缺少 {STATE}', file=sys.stderr)
@@ -171,10 +216,13 @@ def main():
     hidden = {slug for slug, rec in health.items()
               if rec.get('status') == 'broken'
               and (rec.get('streak') if rec.get('streak') is not None else HIDE_AFTER_RUNS) >= HIDE_AFTER_RUNS}
+    versions_by_slug = {}
     for rec in catalogue.values():
         if rec['slug'] in set(missing_raw) or rec['slug'] in hidden:
             continue
         cslug = category_for(rec, auto_cat)
+        vers = version_rows(rec['slug'], rec, history)
+        versions_by_slug[rec['slug']] = vers
         cat = cat_by_slug[cslug]
         counts[cslug] = counts.get(cslug, 0) + 1
         modules.append({
@@ -191,6 +239,9 @@ def main():
             'tags': (enrich.get(rec['slug']) or {}).get('tags', []),
             'version': rec['version'],
             'updatedAt': rec['updatedAt'],
+            # What the latest release changed, so the changelog list can show it
+            # without fetching one detail file per row.
+            'lastChange': vers[0] if vers else None,
             'rawUrl': f"{PROXY_BASE}/{rec['slug']}.sgmodule",
             'repositoryUrl': f"https://github.com/{rec['repo']}",
             'isFeatured': False,
@@ -241,13 +292,10 @@ def main():
     for mod in modules:
         rec = catalogue[mod['slug']]
         detail = dict(mod)
-        detail['versions'] = [{
-            'version': rec['version'],
-            'changelog': '',
-            'releasedAt': rec['updatedAt'],
-            'commitSha': None,
-            'commitUrl': None,
-        }]
+        # Every recorded revision with its own diff, newest first. The list used
+        # to hold a single row with an empty changelog, which is why the update
+        # feed could only repeat the module description.
+        detail['versions'] = versions_by_slug.get(mod['slug']) or []
         detail['createdAt'] = rec['updatedAt']
         info = enrich.get(mod['slug']) or {}
         detail['tech'] = info.get('tech') or None

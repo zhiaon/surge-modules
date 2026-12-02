@@ -31,12 +31,37 @@ export interface Module {
   isPublished: boolean;
 }
 
+export interface SectionDelta {
+  added: number;
+  removed: number;
+}
+
+/** What one release changed, computed from the module file itself. */
+export interface ReleaseChange {
+  version: string;
+  fromVersion?: string;
+  /** content | version-only | no-visible-change | added (first listing) */
+  kind?: string;
+  type?: string;
+  added: number;
+  removed: number;
+  /** upstream section name -> line delta, e.g. { Rule: { added: 2, removed: 0 } } */
+  sections: Record<string, SectionDelta>;
+}
+
 export interface ModuleVersion {
   id: string;
   moduleId: string;
   version: string;
   changelog: string;
   releasedAt: string;
+  /** release diff, present for versions recorded after the changelog feature */
+  kind?: string;
+  type?: string;
+  fromVersion?: string;
+  added?: number;
+  removed?: number;
+  sections?: Record<string, SectionDelta>;
 }
 
 /** A module joined with the display data its card / detail view needs. */
@@ -58,6 +83,8 @@ export interface ModuleWithMeta extends Module {
   dupe?: number;
   /** true when the module file declares a [Panel] section */
   hasPanel?: boolean;
+  /** what the latest release changed (from the build-time diff) */
+  lastChange?: ReleaseChange | null;
 }
 
 export interface ModuleStats {

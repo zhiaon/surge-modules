@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Megaphone, Pin, RotateCw } from 'lucide-react';
+import { ChevronDown, Megaphone, Pin, RotateCw } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 import { Badge, VersionBadge } from '@/components/common/Badge';
 import { Button } from '@/components/common/Button';
@@ -13,17 +14,24 @@ import { siteConfig } from '@/config/site';
 import { useI18n } from '@/i18n';
 import { ErrorState } from '@/components/feedback/ErrorState';
 import { cn } from '@/lib/cn';
+import { changeKind, parts, type ChangeLike } from '@/lib/releaseChange';
+import type { ModuleVersion, ModuleWithMeta, ReleaseChange } from '@/types';
 
 /**
  * Updates page: two timelines.
  *
- * Left — module versions, newest first, grouped by day so a busy week reads as
- * a few blocks instead of a wall of identical rows.
+ * Left — module releases, newest first, grouped by day. Each row says what the
+ * release actually changed (+2 rules, -1 MITM host, a new script) and expands
+ * into the module's earlier releases, so a reader never has to open the module
+ * to find out whether an update matters.
  * Right — platform announcements.
  *
  * A failure in either block is isolated: the other one still renders, and the
  * retry button calls the real loader.
  */
+
+const PAGE_STEP = 80;
+
 export function UpdatesPage() {
   const { t } = useI18n();
   usePageMeta({
@@ -33,32 +41,16 @@ export function UpdatesPage() {
   });
 
   const announcements = useAsync(() => moduleService.getAnnouncements(), []);
-  const versions = useAsync(async () => {
-    const all = await moduleService.getModules();
-    // getVersions() resolves by slug, not by the internal id. Using the id made
-    // every lookup 404, and because they ran under Promise.all the first failure
-    // blanked the whole page.
-    //
-    // Failures are also isolated per module now: one broken module must not hide
-    // the changelog of the other seven.
-    const rows = await Promise.all(
-      all.items.map(async (m) => {
-        try {
-          return { module: m, versions: await moduleService.getVersions(m.slug) };
-        } catch {
-          return {
-            module: m,
-            versions: [] as Awaited<ReturnType<typeof moduleService.getVersions>>,
-          };
-        }
-      }),
-    );
-    return rows
-      .flatMap((r) => r.versions.map((v) => ({ ...v, module: r.module })))
-      .sort((a, b) => Date.parse(b.releasedAt) - Date.parse(a.releasedAt));
-  }, []);
+  // Growing window instead of one fixed slice: the catalogue has 1500+ modules,
+  // rendering all of them at once makes the page hundreds of screens long.
+  const [limit, setLimit] = useState(PAGE_STEP);
+  const releases = useAsync(
+    () => moduleService.getModules({ perPage: limit, sort: 'updated' }),
+    [limit],
+  );
 
-  const groups = groupByDay(versions.data ?? []);
+  const items = releases.data?.items ?? [];
+  const groups = groupByDay(items);
 
   return (
     <Container size="wide" className="py-8 sm:py-12">
@@ -78,21 +70,23 @@ export function UpdatesPage() {
             <h2 id="module-versions" className="text-[13px] font-semibold uppercase tracking-[0.08em] text-faint">
               {t('模块更新')}
             </h2>
-            {versions.data && (
+            {releases.data && (
               <span className="font-mono text-[11px] tabular-nums text-faint">
-                {t('{n} 条', { n: versions.data.length })}
+                {items.length < releases.data.total
+                  ? t('{n} / {total} 条', { n: items.length, total: releases.data.total })
+                  : t('{n} 条', { n: items.length })}
               </span>
             )}
           </div>
 
-          {versions.status === 'error' ? (
+          {releases.status === 'error' ? (
             <ErrorState
               title={t('更新记录加载失败')}
-              error={versions.error}
-              onRetry={versions.reload}
+              error={releases.error}
+              onRetry={releases.reload}
               compact
             />
-          ) : versions.status === 'loading' && !versions.data ? (
+          ) : releases.status === 'loading' && !releases.data ? (
             <ul className="space-y-3">
               {Array.from({ length: 5 }).map((_, i) => (
                 <li
@@ -113,7 +107,7 @@ export function UpdatesPage() {
               title={t('暂无模块更新')}
               description={t('模块同步并发布新版本后，记录会出现在这里。')}
               action={
-                <Button size="sm" onClick={versions.reload}>
+                <Button size="sm" onClick={releases.reload}>
                   <RotateCw className="size-3.5" strokeWidth={2} aria-hidden="true" />
                   {t('重新加载')}
                 </Button>
@@ -132,46 +126,26 @@ export function UpdatesPage() {
                     </span>
                   </div>
                   <ol className="space-y-2.5">
-                    {group.items.map((v) => (
-                      <li
-                        key={v.id}
-                        className="group relative rounded-[var(--radius-lg)] border border-line bg-raised card-spotlight p-4
-                                   transition-colors duration-200 hover:border-line-strong hover:bg-raised-hover"
-                      >
-                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-                          <Link
-                            to={`/modules/${v.module.slug}`}
-                            className="tap-target text-[14px] font-medium text-fg transition-colors hover:text-accent-soft"
-                          >
-                            {v.module.name}
-                          </Link>
-                          <VersionBadge version={v.version} />
-                          <span className="rounded-full border border-line bg-inset px-2 py-0.5 text-[10.5px] text-faint">
-                            {t(v.module.category.name)}
-                          </span>
-                          {groups[0]?.items[0]?.id === v.id && (
-                            <Badge tone="success">
-                              <span className="size-1 rounded-full bg-ok" aria-hidden="true" />
-                              {t('最新')}
-                            </Badge>
-                          )}
-                          <time
-                            dateTime={toIsoDate(v.releasedAt)}
-                            className="ml-auto shrink-0 font-mono text-[10.5px] tabular-nums text-faint"
-                          >
-                            {formatRelative(v.releasedAt)}
-                          </time>
-                        </div>
-                        {(v.changelog || v.module.description) && (
-                          <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
-                            {v.changelog || v.module.description}
-                          </p>
-                        )}
+                    {group.items.map((m) => (
+                      <li key={m.slug}>
+                        <ReleaseRow module={m} isLatest={items[0]?.slug === m.slug} />
                       </li>
                     ))}
                   </ol>
                 </div>
               ))}
+            </div>
+          )}
+
+          {releases.data && items.length < releases.data.total && (
+            <div className="mt-6 flex justify-center">
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => setLimit((n) => n + PAGE_STEP)}
+              >
+                {t('加载更多')}
+              </Button>
             </div>
           )}
         </section>
@@ -242,16 +216,199 @@ export function UpdatesPage() {
   );
 }
 
-/** Groups version rows into day buckets, preserving the incoming (newest-first) order. */
-function groupByDay<T extends { releasedAt: string }>(items: T[]) {
+/**
+ * One release. The collapsed state answers "what changed"; opening it fetches
+ * the module's earlier releases and shows each with its own change set.
+ */
+function ReleaseRow({ module, isLatest }: { module: ModuleWithMeta; isLatest: boolean }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const [versions, setVersions] = useState<ModuleVersion[] | null>(null);
+  const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle');
+
+  const change: ReleaseChange | null = module.lastChange ?? null;
+
+  const load = () => {
+    if (versions || state === 'loading') return;
+    setState('loading');
+    moduleService
+      .getVersions(module.slug)
+      .then((rows) => {
+        setVersions(rows);
+        setState('idle');
+      })
+      .catch(() => setState('error'));
+  };
+
+  const toggle = () => {
+    setOpen((v) => !v);
+    if (!open) load();
+  };
+
+  return (
+    <article
+      className={cn(
+        'rounded-[var(--radius-lg)] border border-line bg-raised card-spotlight transition-colors duration-200',
+        'hover:border-line-strong hover:bg-raised-hover',
+        open && 'border-line-strong',
+      )}
+    >
+      <div className="flex items-start gap-3 p-4">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+            <Link
+              to={`/modules/${module.slug}`}
+              className="tap-target text-[14px] font-medium text-fg transition-colors hover:text-accent-soft"
+            >
+              {module.name}
+            </Link>
+            {module.version ? <VersionBadge version={module.version} /> : null}
+            <span className="rounded-full border border-line bg-inset px-2 py-0.5 text-[10.5px] text-faint">
+              {t(module.category.name)}
+            </span>
+            {isLatest && (
+              <Badge tone="success">
+                <span className="size-1 rounded-full bg-ok" aria-hidden="true" />
+                {t('最新')}
+              </Badge>
+            )}
+            <time
+              dateTime={toIsoDate(module.updatedAt)}
+              className="ml-auto shrink-0 font-mono text-[10.5px] tabular-nums text-faint"
+            >
+              {formatRelative(module.updatedAt)}
+            </time>
+          </div>
+
+          <div className="mt-2">
+            <ChangeLine change={change} fallback={module.description} />
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={toggle}
+          aria-expanded={open}
+          aria-controls={`release-${module.slug}`}
+          aria-label={open ? t('收起') : t('查看以往版本')}
+          className="-m-1 inline-flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] text-faint transition-colors hover:bg-inset hover:text-fg"
+        >
+          <ChevronDown
+            className={cn('size-4 transition-transform duration-200', open && 'rotate-180')}
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+        </button>
+      </div>
+
+      {open && (
+        <div id={`release-${module.slug}`} className="border-t border-line px-4 pb-4 pt-3">
+          {state === 'loading' && (
+            <div className="space-y-2">
+              <Skeleton className="h-3 w-1/3" />
+              <Skeleton className="h-3 w-3/4" />
+            </div>
+          )}
+          {state === 'error' && (
+            <button
+              type="button"
+              onClick={() => {
+                setState('idle');
+                load();
+              }}
+              className="text-[12.5px] text-muted underline-offset-2 hover:underline"
+            >
+              {t('版本记录加载失败，点击重试')}
+            </button>
+          )}
+          {state === 'idle' && versions && versions.length === 0 && (
+            <p className="text-[12.5px] text-faint">{t('暂无版本记录')}</p>
+          )}
+          {state === 'idle' && versions && versions.length > 0 && (
+            <ol className="space-y-2">
+              {versions.map((v) => (
+                <li
+                  key={v.id}
+                  className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[12.5px]"
+                >
+                  <time
+                    dateTime={toIsoDate(v.releasedAt)}
+                    className="font-mono text-[11px] tabular-nums text-faint"
+                  >
+                    {formatDate(v.releasedAt)}
+                  </time>
+                  {v.version ? <VersionBadge version={v.version} /> : null}
+                  <span className="min-w-0 flex-1 text-muted">
+                    <ChangeLine change={v} fallback="" inline />
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+      )}
+    </article>
+  );
+}
+
+/** "+2 rules · -1 MITM host", or an explicit note when there was nothing to diff. */
+function ChangeLine({
+  change,
+  fallback,
+  inline,
+}: {
+  change: ChangeLike | null;
+  fallback: string;
+  inline?: boolean;
+}) {
+  const { t } = useI18n();
+  const kind = changeKind(change);
+
+  if (kind === 'added') {
+    return <span className="text-[12.5px] text-muted">{t('首次收录')}</span>;
+  }
+  if (kind === 'version-only') {
+    return <span className="text-[12.5px] text-muted">{t('仅版本号变化')}</span>;
+  }
+  if (kind === 'meta-only') {
+    return <span className="text-[12.5px] text-muted">{t('仅说明信息变化')}</span>;
+  }
+  if (kind === 'none') {
+    // No diff on record: the module description is the only honest thing to
+    // show in the collapsed row, and a version row says so explicitly.
+    return inline ? (
+      <span className="text-faint">{t('无差异记录')}</span>
+    ) : (
+      <p className="line-clamp-2 text-[12.5px] leading-relaxed text-muted">{fallback}</p>
+    );
+  }
+
+  return (
+    <span className="flex flex-wrap items-center gap-1.5">
+      {parts(change).map((p) => (
+        <span
+          key={p.name}
+          className="inline-flex items-center gap-1 rounded-full border border-line bg-inset px-2 py-0.5 text-[11px]"
+        >
+          <span className="text-muted">{t(p.label)}</span>
+          <span className="font-mono tabular-nums text-ok">+{p.added}</span>
+          <span className="font-mono tabular-nums text-faint">−{p.removed}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Groups rows into day buckets, preserving the incoming (newest-first) order. */
+function groupByDay<T extends { updatedAt: string }>(items: T[]) {
   const out: Array<{ key: string; label: string; items: T[] }> = [];
   for (const item of items) {
     // toIsoDate returns undefined for an unparseable date; fall back to the raw
     // string so such a row still lands in a bucket instead of crashing the page.
-    const key = toIsoDate(item.releasedAt) ?? item.releasedAt;
+    const key = toIsoDate(item.updatedAt) ?? item.updatedAt;
     const last = out[out.length - 1];
     if (last && last.key === key) last.items.push(item);
-    else out.push({ key, label: formatDate(item.releasedAt), items: [item] });
+    else out.push({ key, label: formatDate(item.updatedAt), items: [item] });
   }
   return out;
 }

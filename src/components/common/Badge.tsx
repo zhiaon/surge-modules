@@ -1,4 +1,5 @@
 import { cn } from '@/lib/cn';
+import { versionLabel } from '@/lib/releaseChange';
 
 type Tone = 'neutral' | 'accent' | 'outline' | 'success' | 'warn' | 'danger';
 
@@ -44,9 +45,12 @@ export function Badge({
 
 /** Version pill: monospace, tabular, quiet. */
 export function VersionBadge({ version, className }: { version: string; className?: string }) {
+  // Upstream files are inconsistent: some declare 1.2.0, others v1.2.0. The
+  // badge owns the prefix so the site never renders "vv1.2.0".
+  const label = versionLabel(version);
   return (
     <Badge mono tone="outline" className={cn('tabular-nums', className)}>
-      v{version}
+      {label}
     </Badge>
   );
 }

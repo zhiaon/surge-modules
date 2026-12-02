@@ -30,6 +30,7 @@ const suites = [
   { name: 'scroll-jumps', entry: 'tests/scroll-jumps.test.ts' },
   { name: 'detail-dialog', entry: 'tests/detail-dialog.test.ts' },
   { name: 'favorites', entry: 'tests/favorites.test.ts' },
+  { name: 'release-change', entry: 'tests/release-change.test.ts' },
 ];
 
 let failed = 0;

@@ -67,6 +67,15 @@ jobs:
       # replace the user's own MITM hostname list. Repair them on the way in so
       # a bad push never reaches the CDN. Runs after sync (raw/ is fresh) and
       # before the build (dist/m is generated from raw/).
+      # Versions synced before diffs were recorded only have a timestamp. Fill a
+      # slice of them in per run so the changelog can say what changed instead of
+      # repeating the module description. Bounded: a full catalogue would be
+      # thousands of GitHub requests.
+      - name: Backfill changelog diffs
+        env:
+          GITHUB_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: python3 scripts/backfill_changelog.py --missing --limit 60 || true
+
       - name: Repair module format
         run: sh scripts/repair_touched.sh
 

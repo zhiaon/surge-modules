@@ -52,6 +52,24 @@ export const ERROR_STATUS = {
 
 export type ApiErrorCode = keyof typeof ERROR_STATUS;
 
+/** Per-section line delta of one release (see scripts/module_diff.py). */
+export interface ReleaseSectionDelta {
+  added: number;
+  removed: number;
+}
+
+/** What the newest release changed; built from the module files, not guessed. */
+export interface ReleaseChange {
+  version: string;
+  fromVersion?: string;
+  /** content | version-only | no-visible-change | added */
+  kind?: string;
+  type?: string;
+  added: number;
+  removed: number;
+  sections: Record<string, ReleaseSectionDelta>;
+}
+
 /** Public module shape. Deliberately excludes every backend-only column. */
 export interface PublicModule {
   id: string;
@@ -77,6 +95,8 @@ export interface PublicModule {
   dupe?: number;
   /** true when the module file declares a [Panel] section */
   hasPanel?: boolean;
+  /** what the latest release changed */
+  lastChange?: ReleaseChange | null;
 }
 
 export interface PublicModuleDetail extends PublicModule {
@@ -104,6 +124,13 @@ export interface PublicModuleVersion {
   releasedAt: string;
   commitSha: string | null;
   commitUrl: string | null;
+  /** release diff (see ReleaseChange); absent on entries recorded before it */
+  kind?: string;
+  type?: string;
+  fromVersion?: string;
+  added?: number;
+  removed?: number;
+  sections?: Record<string, ReleaseSectionDelta>;
 }
 
 export interface PublicCategory {

@@ -1,0 +1,119 @@
+"""Release diffs and the version list the changelog renders.
+
+Both halves have to stay honest: a diff is only emitted when two real revisions
+were compared, and a version row without a recorded diff must not borrow the
+module description or invent sections.
+"""
+import os
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+
+from module_diff import change_record, diff_sections, parse_sections, parse_version  # noqa: E402
+import build_data  # noqa: E402
+
+OLD = """#!name=示例
+#!version=1.0.0
+[Rule]
+DOMAIN-SUFFIX,a.com,REJECT
+DOMAIN-SUFFIX,b.com,REJECT
+[Script]
+http-response ^https://x script-path=https://e.com/a.js
+[MITM]
+hostname = x.com
+"""
+
+NEW = """#!name=示例
+#!version=1.0.1
+[Rule]
+DOMAIN-SUFFIX,b.com,REJECT
+DOMAIN-SUFFIX,c.com,REJECT
+[Script]
+http-response ^https://x script-path=https://e.com/b.js
+[MITM]
+hostname = x.com, y.com
+"""
+
+
+class SectionDiffTest(unittest.TestCase):
+    def test_parse_ignores_blank_and_comment_lines(self):
+        sections = parse_sections(OLD)
+        self.assertEqual(sections['Rule'], {'DOMAIN-SUFFIX,a.com,REJECT', 'DOMAIN-SUFFIX,b.com,REJECT'})
+        self.assertEqual(sections['MITM'], {'hostname = x.com'})
+
+    def test_diff_counts_per_section(self):
+        diff = diff_sections(OLD, NEW)
+        self.assertEqual(diff['sections']['Rule'], {'added': 1, 'removed': 1})
+        self.assertEqual(diff['sections']['Script'], {'added': 1, 'removed': 1})
+        self.assertEqual(diff['sections']['MITM'], {'added': 1, 'removed': 1})
+        self.assertEqual(diff['added'], 3)
+        self.assertEqual(diff['removed'], 3)
+
+    def test_comment_only_edit_is_not_a_content_change(self):
+        rec = change_record(OLD, OLD + '\n# 只加了注释\n', '1.0.0', '1.0.0')
+        self.assertEqual(rec['kind'], 'no-visible-change')
+        self.assertEqual(rec['sections'], {})
+
+    def test_version_bump_without_body_change_is_labelled(self):
+        bumped = OLD.replace('#!version=1.0.0', '#!version=1.0.1')
+        rec = change_record(OLD, bumped, '1.0.0', '1.0.1')
+        self.assertEqual(rec['kind'], 'version-only')
+
+    def test_content_change_carries_both_versions(self):
+        rec = change_record(OLD, NEW, '1.0.0', '1.0.1')
+        self.assertEqual(rec['kind'], 'content')
+        self.assertEqual(rec['fromVersion'], '1.0.0')
+        self.assertEqual(rec['version'], '1.0.1')
+        self.assertEqual(parse_version(NEW), '1.0.1')
+
+
+class VersionRowsTest(unittest.TestCase):
+    REC = {'slug': 'demo', 'version': '1.2.0', 'updatedAt': '2026-12-02T00:00:00Z'}
+
+    def rows(self, history):
+        return build_data.version_rows('demo', self.REC, history)
+
+    def test_no_history_yields_one_row_without_a_diff(self):
+        rows = self.rows({})
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['version'], '1.2.0')
+        self.assertEqual(rows[0]['sections'], {})
+
+    def test_recorded_change_is_preserved_newest_first(self):
+        history = {'demo': [
+            {'at': '2026-11-01T00:00:00Z', 'type': 'content', 'version': '1.1.0',
+             'change': {'version': '1.1.0', 'fromVersion': '1.0.0',
+                        'added': 2, 'removed': 0, 'sections': {'Rule': {'added': 2, 'removed': 0}},
+                        'kind': 'content'}},
+            {'at': '2026-11-02T00:00:00Z', 'type': 'content', 'version': '1.2.0',
+             'change': {'version': '1.2.0', 'fromVersion': '1.1.0',
+                        'added': 0, 'removed': 1, 'sections': {'MITM': {'added': 0, 'removed': 1}},
+                        'kind': 'content'}},
+        ]}
+        rows = self.rows(history)
+        self.assertEqual([r['version'] for r in rows], ['1.2.0', '1.1.0'])
+        self.assertEqual(rows[0]['sections'], {'MITM': {'added': 0, 'removed': 1}})
+        # The catalogue date wins for the row it describes.
+        self.assertEqual(rows[0]['releasedAt'], '2026-12-02T00:00:00Z')
+
+    def test_head_without_version_adopts_catalogue_version(self):
+        history = {'demo': [{'at': '2026-11-30T00:00:00Z', 'type': 'content', 'version': '',
+                             'change': {'added': 1, 'removed': 0,
+                                        'sections': {'Script': {'added': 1, 'removed': 0}},
+                                        'kind': 'content'}}]}
+        rows = self.rows(history)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['version'], '1.2.0')
+        self.assertEqual(rows[0]['sections'], {'Script': {'added': 1, 'removed': 0}})
+
+    def test_removed_events_are_not_versions(self):
+        history = {'demo': [{'at': '2026-11-30T00:00:00Z', 'type': 'removed'}]}
+        rows = self.rows(history)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['version'], '1.2.0')
+
+
+if __name__ == '__main__':
+    unittest.main()
