@@ -46,7 +46,10 @@ export function ScriptDiffList({
           </div>
           {s.samples && s.samples.length > 0 && (
             <div className="mt-1 space-y-0.5 overflow-hidden rounded-[var(--radius-xs)] border border-line bg-inset px-2 py-1.5">
-              {s.samples.slice(0, maxSamples).map((line, i) => (
+              {s.samples
+                .filter((line) => typeof line.text === 'string')
+                .slice(0, maxSamples)
+                .map((line, i) => (
                 <div
                   key={i}
                   className={cn(
