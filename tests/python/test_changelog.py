@@ -178,6 +178,19 @@ c = type=generic,script-path=relative/local.js
         rows = script_refs.changed(self.MODULE, cache, lambda u: 'h2')
         self.assertEqual(rows, [{'name': 'a.js', 'url': 'https://raw.example.com/a.js'}])
 
+    def test_line_diff_keeps_the_changed_lines(self):
+        old = "a\nsubtitle = '签到成功';\nb\n"
+        new = "a\nsubtitle = '';\nb\n"
+        d = script_refs.line_diff(old, new)
+        self.assertEqual((d['added'], d['removed']), (1, 1))
+        self.assertEqual(d['samples'][0]['old'], "subtitle = '签到成功';")
+        self.assertEqual(d['samples'][0]['new'], "subtitle = '';")
+
+    def test_line_diff_ignores_identical_files(self):
+        text = 'x\ny\n'
+        self.assertEqual(script_refs.line_diff(text, text)['added'], 0)
+        self.assertEqual(script_refs.line_diff(text, text)['samples'], [])
+
     def test_unreadable_script_is_unknown_not_unchanged(self):
         cache = {'https://raw.example.com/a.js': 'h1'}
 

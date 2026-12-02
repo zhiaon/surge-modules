@@ -199,6 +199,17 @@ def raw_file(owner, repo, branch, path):
         return r.read()
 
 
+def latest_commit_pair(repo, branch='main'):
+    """(head_sha, parent_sha) of the repository's default branch."""
+    try:
+        data = gh(f'https://api.github.com/repos/{repo}/commits?sha={branch}&per_page=1')
+        first = data[0]
+        parents = first.get('parents') or []
+        return (first.get('sha'), parents[0]['sha'] if parents else None)
+    except Exception:
+        return None
+
+
 def parse_meta(text, fallback_name):
     def field(*names):
         for n in names:
@@ -241,16 +252,36 @@ def main():
     script_cache = json.load(open(SCRIPT_CACHE)) if os.path.exists(SCRIPT_CACHE) else {}
 
 
-    def with_scripts(change, text):
-        """A version bump that only changed the JS still has to say so."""
+    commit_cache = {}
+
+    def with_scripts(change, text, repo):
+        """A version bump that only changed the JS still has to say so.
+
+        The module body is a [Script] block; the real edit often lands in the
+        referenced .js. Compare that file between the commit and its parent so
+        the changelog can show the lines, not just "version changed".
+        """
         if not change or change.get('kind') not in ('version-only', 'no-visible-change'):
             return change
+        diffs = []
         try:
-            touched = script_refs.changed(text, script_cache)
+            if repo not in commit_cache:
+                commit_cache[repo] = latest_commit_pair(repo)
+            pair = commit_cache[repo]
+            if pair and pair[1]:
+                diffs = script_refs.diff_between(text, repo, pair[1], pair[0])
         except Exception:
-            return change
-        if touched:
-            change['scripts'] = touched
+            diffs = []
+        if not diffs:
+            # Scripts hosted elsewhere cannot be read at a revision here; the
+            # hash cache still notices that they moved.
+            try:
+                touched = script_refs.changed(text, script_cache)
+            except Exception:
+                touched = []
+            diffs = touched
+        if diffs:
+            change['scripts'] = diffs
             change['kind'] = 'script-updated'
         return change
 
@@ -410,7 +441,8 @@ def main():
                     try:
                         old_text = open(old_path, encoding='utf-8', errors='replace').read()
                         change = with_scripts(
-                            change_record(old_text, text, prev_version, record['version']), text)
+                            change_record(old_text, text, prev_version, record['version']),
+                            text, record['repo'])
                     except Exception:
                         change = None
             catalogue[slug] = record
@@ -504,7 +536,8 @@ def main():
                         try:
                             old_text = open(old_path, encoding='utf-8', errors='replace').read()
                             change = with_scripts(
-                                change_record(old_text, text, prev_version, record['version']), text)
+                                change_record(old_text, text, prev_version, record['version']),
+                                text, record['repo'])
                         except Exception:
                             change = None
                 catalogue[slug] = record

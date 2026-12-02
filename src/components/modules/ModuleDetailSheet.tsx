@@ -22,6 +22,7 @@ import { rankGroup, type CompareTech } from '@/lib/sameName';
 import { analyticsService } from '@/services/analyticsService';
 import { copyText, formatDate, formatRelative, toIsoDate } from '@/lib/format';
 import { describeChange, versionLabel } from '@/lib/releaseChange';
+import { ScriptDiffList } from '@/components/modules/ScriptDiffList';
 import { resolveCategoryIcon } from '@/lib/icons';
 import { useI18n } from '@/i18n';
 
@@ -196,7 +197,7 @@ export function ModuleDetailSheet({ slug, onClose }: { slug: string; onClose: ()
                     {t('版本')}
                   </dt>
                   <dd className="mt-0.5 truncate font-mono text-[11.5px] tabular-nums text-fg">
-                    v{module.version}
+                    {versionLabel(module.version)}
                   </dd>
                 </div>
                 <div className="min-w-0 rounded-[var(--radius-md)] border border-line bg-inset px-2.5 py-2">
@@ -378,22 +379,6 @@ export function ModuleDetailSheet({ slug, onClose }: { slug: string; onClose: ()
                 {t('分享链接')}
               </button>
 
-              {/* Change events recorded by the sync job. */}
-              {detail?.history && detail.history.length > 0 && (
-                <div className="mt-3.5">
-                  <p className="mb-1.5 text-[11px] text-faint">{t('变更记录')}</p>
-                  <ul className="space-y-1">
-                    {detail.history.slice(0, 4).map((h, i) => (
-                      <li key={`${h.at}-${i}`} className="flex items-center gap-2 text-[11px] text-faint">
-                        <span className="tabular-nums">{formatDate(h.at)}</span>
-                        <span className="text-muted">
-                          {h.type === 'added' ? t('收录') : h.type === 'removed' ? t('下架') : t('内容变更')}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
             </div>
 
             {/* The raw .sgmodule text is deliberately not shown: the owner does
@@ -422,6 +407,9 @@ export function ModuleDetailSheet({ slug, onClose }: { slug: string; onClose: ()
                         <p className="mt-0.5 leading-relaxed text-muted">
                           {describeChange(v, t)}
                         </p>
+                        {v.scripts && v.scripts.length > 0 && (
+                          <ScriptDiffList scripts={v.scripts} maxSamples={2} className="mt-1.5" />
+                        )}
                       </li>
                     ))}
                   </ol>

@@ -15,6 +15,7 @@ import { useI18n } from '@/i18n';
 import { ErrorState } from '@/components/feedback/ErrorState';
 import { cn } from '@/lib/cn';
 import { changeKind, parts, type ChangeLike } from '@/lib/releaseChange';
+import { ScriptDiffList } from '@/components/modules/ScriptDiffList';
 import type { ModuleVersion, ModuleWithMeta, ReleaseChange } from '@/types';
 
 /**
@@ -340,6 +341,9 @@ function ReleaseRow({ module, isLatest }: { module: ModuleWithMeta; isLatest: bo
                   {v.version ? <VersionBadge version={v.version} /> : null}
                   <span className="min-w-0 flex-1 text-muted">
                     <ChangeLine change={v} fallback="" inline />
+                    {v.scripts && v.scripts.length > 0 && (
+                      <ScriptDiffList scripts={v.scripts} maxSamples={2} className="mt-1.5" />
+                    )}
                   </span>
                 </li>
               ))}
@@ -374,15 +378,19 @@ function ChangeLine({
     return <span className="text-[12.5px] text-muted">{t('仅说明信息变化')}</span>;
   }
   if (kind === 'script-updated') {
-    const names = (change?.scripts ?? []).map((s) => s.name);
     return (
       <span className="inline-flex flex-wrap items-center gap-1.5 text-[12.5px] text-muted">
         <span className="rounded-full border border-line bg-inset px-2 py-0.5 text-[11px]">
           {t('脚本更新')}
         </span>
-        {names.map((n) => (
-          <span key={n} className="font-mono text-[11px] text-faint">
-            {n}
+        {(change?.scripts ?? []).map((s) => (
+          <span key={s.url ?? s.name} className="font-mono text-[11px] text-faint">
+            {s.name}
+            {typeof s.added === 'number' && (s.added > 0 || (s.removed ?? 0) > 0) && (
+              <span className="ml-1 tabular-nums">
+                <span className="text-ok">+{s.added}</span> <span>−{s.removed ?? 0}</span>
+              </span>
+            )}
           </span>
         ))}
       </span>

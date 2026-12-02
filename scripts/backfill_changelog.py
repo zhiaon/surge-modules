@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from urllib.parse import quote  # noqa: E402
 
 from module_diff import change_record, parse_version  # noqa: E402
+import script_refs  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, 'state')
@@ -101,10 +102,20 @@ def rebuild(repo, path, branch, slug, current_version, current_date):
             events.append({'at': c['date'], 'type': 'content',
                            'version': parse_version(text), 'change': None})
             continue
+        change = change_record(older, text, parse_version(older), parse_version(text))
+        if not change.get('sections'):
+            # The body did not move: the real work happened in a referenced
+            # script. Compare that file at the same two revisions.
+            try:
+                scripts = script_refs.diff_between(
+                    text, repo, texts[i + 1][0]['sha'], c['sha'])
+            except Exception:
+                scripts = []
+            if scripts:
+                change['scripts'] = scripts
+                change['kind'] = 'script-updated'
         events.append({'at': c['date'], 'type': 'content',
-                       'version': parse_version(text),
-                       'change': change_record(older, text,
-                                               parse_version(older), parse_version(text))})
+                       'version': parse_version(text), 'change': change})
     events = [e for e in events if e.get('at')]
     if not events:
         return None, 'no-events'

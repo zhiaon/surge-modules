@@ -5,7 +5,13 @@ export interface ChangeLike {
   kind?: string;
   type?: string;
   sections?: Record<string, SectionDelta>;
-  scripts?: Array<{ name: string; url: string }>;
+  scripts?: Array<{
+    name: string;
+    url: string;
+    added?: number;
+    removed?: number;
+    samples?: Array<{ old: string; new: string }>;
+  }>;
 }
 
 /**
