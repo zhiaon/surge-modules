@@ -12,6 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 
 from module_diff import change_record, diff_sections, parse_sections, parse_version  # noqa: E402
+import script_refs  # noqa: E402
 import build_data  # noqa: E402
 
 OLD = """#!name=示例
@@ -108,11 +109,56 @@ class VersionRowsTest(unittest.TestCase):
         self.assertEqual(rows[0]['version'], '1.2.0')
         self.assertEqual(rows[0]['sections'], {'Script': {'added': 1, 'removed': 0}})
 
+    def test_one_release_seen_twice_collapses_into_one_row(self):
+        # The sync run records the blob, the backfill reads the same commit; the
+        # newer copy carries no diff but the older one is labelled version-only.
+        history = {'demo': [
+            {'at': '2026-11-29T00:00:00Z', 'type': 'content', 'version': '1.2.0',
+             'change': {'version': '1.2.0', 'fromVersion': '1.1.0', 'added': 0,
+                        'removed': 0, 'sections': {}, 'kind': 'version-only'}},
+            {'at': '2026-11-30T00:00:00Z', 'type': 'content'},
+        ]}
+        rows = self.rows(history)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['version'], '1.2.0')
+        self.assertEqual(rows[0]['kind'], 'version-only')
+        self.assertEqual(rows[0]['releasedAt'], '2026-12-02T00:00:00Z')
+
     def test_removed_events_are_not_versions(self):
         history = {'demo': [{'at': '2026-11-30T00:00:00Z', 'type': 'removed'}]}
         rows = self.rows(history)
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]['version'], '1.2.0')
+
+
+class ScriptRefsTest(unittest.TestCase):
+    MODULE = """[Script]
+a = type=generic,script-path=https://raw.example.com/a.js
+b = type=generic,script-path=https://raw.example.com/a.js
+c = type=generic,script-path=relative/local.js
+"""
+
+    def test_only_absolute_unique_urls(self):
+        self.assertEqual(script_refs.urls(self.MODULE), ['https://raw.example.com/a.js'])
+
+    def test_first_sighting_records_without_claiming_a_change(self):
+        cache = {}
+        self.assertEqual(script_refs.changed(self.MODULE, cache, lambda u: 'h1'), [])
+        self.assertEqual(cache, {'https://raw.example.com/a.js': 'h1'})
+
+    def test_hash_move_is_reported(self):
+        cache = {'https://raw.example.com/a.js': 'h1'}
+        rows = script_refs.changed(self.MODULE, cache, lambda u: 'h2')
+        self.assertEqual(rows, [{'name': 'a.js', 'url': 'https://raw.example.com/a.js'}])
+
+    def test_unreadable_script_is_unknown_not_unchanged(self):
+        cache = {'https://raw.example.com/a.js': 'h1'}
+
+        def boom(_url):
+            raise OSError('network down')
+
+        self.assertEqual(script_refs.changed(self.MODULE, cache, boom), [])
+        self.assertEqual(cache, {'https://raw.example.com/a.js': 'h1'})
 
 
 if __name__ == '__main__':

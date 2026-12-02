@@ -32,6 +32,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from module_diff import change_record, diff_sections
+import script_refs
 from repo_removal import confirmed_missing_repo, missing_public_module
 
 # Repo root: works both in the sandbox and on a GitHub runner.
@@ -236,6 +237,22 @@ def main():
 
     catalogue = json.load(open(CATALOGUE)) if os.path.exists(CATALOGUE) else {}
     history = json.load(open(HISTORY)) if os.path.exists(HISTORY) else {}
+    SCRIPT_CACHE = os.path.join(STATE, 'scripts.json')
+    script_cache = json.load(open(SCRIPT_CACHE)) if os.path.exists(SCRIPT_CACHE) else {}
+
+
+    def with_scripts(change, text):
+        """A version bump that only changed the JS still has to say so."""
+        if not change or change.get('kind') not in ('version-only', 'no-visible-change'):
+            return change
+        try:
+            touched = script_refs.changed(text, script_cache)
+        except Exception:
+            return change
+        if touched:
+            change['scripts'] = touched
+            change['kind'] = 'script-updated'
+        return change
 
     def note(slug, kind, **extra):
         """Append one change event, keeping the last 20 per module.
@@ -392,7 +409,8 @@ def main():
                 if os.path.exists(old_path):
                     try:
                         old_text = open(old_path, encoding='utf-8', errors='replace').read()
-                        change = change_record(old_text, text, prev_version, record['version'])
+                        change = with_scripts(
+                            change_record(old_text, text, prev_version, record['version']), text)
                     except Exception:
                         change = None
             catalogue[slug] = record
@@ -485,7 +503,8 @@ def main():
                     if os.path.exists(old_path):
                         try:
                             old_text = open(old_path, encoding='utf-8', errors='replace').read()
-                            change = change_record(old_text, text, prev_version, record['version'])
+                            change = with_scripts(
+                                change_record(old_text, text, prev_version, record['version']), text)
                         except Exception:
                             change = None
                 catalogue[slug] = record
@@ -576,6 +595,8 @@ def main():
 
     os.makedirs(STATE, exist_ok=True)
     json.dump(catalogue, open(CATALOGUE, 'w'), ensure_ascii=False, indent=1)
+    if not args.dry_run:
+        json.dump(script_cache, open(SCRIPT_CACHE, 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump(history, open(HISTORY, 'w'), ensure_ascii=False, separators=(',', ':'))
     # Repair runs only over these files downstream; touching an untouched
     # module would be pointless churn and a chance to break something.

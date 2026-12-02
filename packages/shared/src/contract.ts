@@ -68,6 +68,8 @@ export interface ReleaseChange {
   added: number;
   removed: number;
   sections: Record<string, ReleaseSectionDelta>;
+  /** referenced script files whose bytes changed in this release */
+  scripts?: Array<{ name: string; url: string }>;
 }
 
 /** Public module shape. Deliberately excludes every backend-only column. */
@@ -131,6 +133,7 @@ export interface PublicModuleVersion {
   added?: number;
   removed?: number;
   sections?: Record<string, ReleaseSectionDelta>;
+  scripts?: Array<{ name: string; url: string }>;
 }
 
 export interface PublicCategory {

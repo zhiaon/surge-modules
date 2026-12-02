@@ -47,6 +47,8 @@ export interface ReleaseChange {
   removed: number;
   /** upstream section name -> line delta, e.g. { Rule: { added: 2, removed: 0 } } */
   sections: Record<string, SectionDelta>;
+  /** referenced scripts whose bytes changed (module file stayed the same) */
+  scripts?: Array<{ name: string; url: string }>;
 }
 
 export interface ModuleVersion {
@@ -62,6 +64,7 @@ export interface ModuleVersion {
   added?: number;
   removed?: number;
   sections?: Record<string, SectionDelta>;
+  scripts?: Array<{ name: string; url: string }>;
 }
 
 /** A module joined with the display data its card / detail view needs. */

@@ -89,6 +89,14 @@ test('one-line summaries cover every kind', () => {
     describeChange({ sections: { Rule: { added: 2, removed: 1 } } }, t),
     '规则 +2 −1',
   );
+  assert.equal(
+    describeChange(
+      { kind: 'script-updated', scripts: [{ name: 'tieba-daily.js', url: 'u' }] },
+      t,
+    ),
+    '脚本更新：tieba-daily.js',
+  );
+  assert.equal(changeKind({ kind: 'script-updated', sections: {} }), 'script-updated');
 });
 
 console.log(`release-change: ${passed}/${passed} passed`);

@@ -167,6 +167,7 @@ export const moduleService = {
         added: v.added,
         removed: v.removed,
         sections: v.sections,
+        scripts: v.scripts,
       }));
       return toModuleWithMeta(detail, categories, versions);
     } catch (err) {
@@ -191,6 +192,7 @@ export const moduleService = {
       added: v.added,
       removed: v.removed,
       sections: v.sections,
+      scripts: v.scripts,
     }));
   },
 

@@ -411,6 +411,7 @@ export const EN: Record<string, DictValue> = {
   '仅版本号变化': 'Version bump only',
   '仅说明信息变化': 'Description updated',
   '加载更多': 'Load more',
+  '脚本更新': 'Scripts updated',
   '{n} / {total} 条': '{n} / {total} entries',
   '无差异记录': 'No recorded diff',
   '查看以往版本': 'Show earlier releases',

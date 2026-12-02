@@ -5,6 +5,7 @@ export interface ChangeLike {
   kind?: string;
   type?: string;
   sections?: Record<string, SectionDelta>;
+  scripts?: Array<{ name: string; url: string }>;
 }
 
 /**
@@ -35,13 +36,20 @@ export function versionLabel(version: string): string {
   return /^v/i.test(version) ? `v${version.slice(1)}` : `v${version}`;
 }
 
-export type ChangeKind = 'added' | 'version-only' | 'meta-only' | 'content' | 'none';
+export type ChangeKind =
+  | 'added'
+  | 'version-only'
+  | 'meta-only'
+  | 'script-updated'
+  | 'content'
+  | 'none';
 
 /** What a release row should say, independent of how it is styled. */
 export function changeKind(change: ChangeLike | null | undefined): ChangeKind {
   if (!change) return 'none';
   if (change.kind === 'added' || change.type === 'added') return 'added';
   if (change.kind === 'version-only') return 'version-only';
+  if (change.kind === 'script-updated') return 'script-updated';
   if (parts(change).length === 0) {
     return change.kind === 'no-visible-change' ? 'meta-only' : 'none';
   }
@@ -81,6 +89,10 @@ export function describeChange(
   if (kind === 'added') return t('首次收录');
   if (kind === 'version-only') return t('仅版本号变化');
   if (kind === 'meta-only') return t('仅说明信息变化');
+  if (kind === 'script-updated') {
+    const names = (change?.scripts ?? []).map((s) => s.name);
+    return names.length > 0 ? `${t('脚本更新')}：${names.join('、')}` : t('脚本更新');
+  }
   if (kind === 'none') return t('无差异记录');
   return parts(change)
     .map((p) => `${t(p.label)} +${p.added} −${p.removed}`)

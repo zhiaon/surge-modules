@@ -373,6 +373,21 @@ function ChangeLine({
   if (kind === 'meta-only') {
     return <span className="text-[12.5px] text-muted">{t('仅说明信息变化')}</span>;
   }
+  if (kind === 'script-updated') {
+    const names = (change?.scripts ?? []).map((s) => s.name);
+    return (
+      <span className="inline-flex flex-wrap items-center gap-1.5 text-[12.5px] text-muted">
+        <span className="rounded-full border border-line bg-inset px-2 py-0.5 text-[11px]">
+          {t('脚本更新')}
+        </span>
+        {names.map((n) => (
+          <span key={n} className="font-mono text-[11px] text-faint">
+            {n}
+          </span>
+        ))}
+      </span>
+    );
+  }
   if (kind === 'none') {
     // No diff on record: the module description is the only honest thing to
     // show in the collapsed row, and a version row says so explicitly.

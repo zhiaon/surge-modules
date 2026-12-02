@@ -116,8 +116,37 @@ def version_rows(slug, rec, history):
             'added': change.get('added', 0),
             'removed': change.get('removed', 0),
             'sections': change.get('sections') or {},
+            'scripts': change.get('scripts') or [],
             'changelog': '',
         })
+    # The same release can be recorded twice: once by the sync run that saw the
+    # new blob and once by a backfill that read the same commit upstream. Keep
+    # the newer timestamp, but never lose the only diff we have.
+    collapsed = []
+    for row in rows:
+        prev = collapsed[-1] if collapsed else None
+        # An event without a parsed version is the same release as the next row
+        # whenever that row carries the catalogue version (the sync copy and the
+        # backfilled copy of one commit).
+        same = bool(prev) and (
+            (row['version'] and row['version'] == prev['version'])
+            or (not prev['version'] and row['version'] == rec['version'])
+        )
+        if same:
+            if not prev['sections'] and row['sections']:
+                for key in ('sections', 'added', 'removed'):
+                    prev[key] = row[key]
+            if not prev.get('scripts') and row.get('scripts'):
+                prev['scripts'] = row['scripts']
+            if not prev.get('kind') and row.get('kind'):
+                prev['kind'] = row['kind']
+                prev['fromVersion'] = prev['fromVersion'] or row.get('fromVersion', '')
+            if not prev['version']:
+                prev['version'] = row['version']
+            continue
+        collapsed.append(row)
+    rows = collapsed
+
     # The catalogue row is the authority for the current version and its date:
     # history can lag when a module was touched outside the sync run. A module
     # with no #!version= header parses as the same default both sides, so an
@@ -126,7 +155,7 @@ def version_rows(slug, rec, history):
         rows = [{
             'version': rec['version'], 'releasedAt': rec['updatedAt'],
             'type': 'content', 'fromVersion': '', 'kind': '',
-            'added': 0, 'removed': 0, 'sections': {}, 'changelog': '',
+            'added': 0, 'removed': 0, 'sections': {}, 'scripts': [], 'changelog': '',
         }]
     elif not rows[0]['version']:
         rows[0]['version'] = rec['version']
