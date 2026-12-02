@@ -200,10 +200,19 @@ def raw_file(owner, repo, branch, path):
         return r.read()
 
 
-def latest_commit_pair(repo, branch='main'):
-    """(head_sha, parent_sha, message) of the repository's default branch."""
+def latest_commit_pair(repo, path='', branch='main'):
+    """(head_sha, parent_sha, message) of the commit that last touched `path`.
+
+    Asking for the file, not the branch head: a repository can push an unrelated
+    commit right after a module update, and its message would be attributed to
+    the wrong release.
+    """
     try:
-        data = gh(f'https://api.github.com/repos/{repo}/commits?sha={branch}&per_page=1')
+        q = f'sha={branch or "main"}&per_page=1'
+        if path:
+            import urllib.parse as _up
+            q = f'{q}&path={_up.quote(path)}'
+        data = gh(f'https://api.github.com/repos/{repo}/commits?{q}')
         first = data[0]
         parents = first.get('parents') or []
         message = (first.get('commit') or {}).get('message') or ''
@@ -256,16 +265,17 @@ def main():
 
     commit_cache = {}
 
-    def with_scripts(change, text, repo):
+    def with_scripts(change, text, repo, rec_path='', rec_branch='main'):
         """Attach the publisher's own summary and, for a body-only bump, the
         lines that moved inside the referenced script."""
         if not change:
             return change
         pair = None
         try:
-            if repo not in commit_cache:
-                commit_cache[repo] = latest_commit_pair(repo)
-            pair = commit_cache[repo]
+            key = (repo, rec_path)
+            if key not in commit_cache:
+                commit_cache[key] = latest_commit_pair(repo, rec_path, rec_branch)
+            pair = commit_cache[key]
         except Exception:
             pair = None
         if pair:
@@ -447,7 +457,7 @@ def main():
                         old_text = open(old_path, encoding='utf-8', errors='replace').read()
                         change = with_scripts(
                             change_record(old_text, text, prev_version, record['version']),
-                            text, record['repo'])
+                            text, record['repo'], record['path'], record['branch'])
                     except Exception:
                         change = None
             catalogue[slug] = record
@@ -542,7 +552,7 @@ def main():
                             old_text = open(old_path, encoding='utf-8', errors='replace').read()
                             change = with_scripts(
                                 change_record(old_text, text, prev_version, record['version']),
-                                text, record['repo'])
+                                text, record['repo'], record['path'], record['branch'])
                         except Exception:
                             change = None
                 catalogue[slug] = record
