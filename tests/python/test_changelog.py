@@ -124,6 +124,33 @@ class VersionRowsTest(unittest.TestCase):
         self.assertEqual(rows[0]['kind'], 'version-only')
         self.assertEqual(rows[0]['releasedAt'], '2026-12-02T00:00:00Z')
 
+    def test_empty_rows_do_not_pad_the_timeline(self):
+        history = {'demo': [
+            {'at': '2026-11-29T00:00:00Z', 'type': 'content', 'version': '1.2.0',
+             'change': {'version': '1.2.0', 'fromVersion': '1.1.0', 'added': 1,
+                        'removed': 0, 'sections': {'Rule': {'added': 1, 'removed': 0}},
+                        'kind': 'content'}},
+            {'at': '2026-11-30T00:00:00Z', 'type': 'content'},
+        ]}
+        rows = self.rows(history)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['version'], '1.2.0')
+
+    def test_same_version_split_by_an_empty_event_still_collapses(self):
+        history = {'demo': [
+            {'at': '2026-11-28T00:00:00Z', 'type': 'content', 'version': '1.2.0',
+             'change': {'version': '1.2.0', 'fromVersion': '1.1.0', 'added': 0,
+                        'removed': 0, 'sections': {}, 'kind': 'version-only'}},
+            {'at': '2026-11-29T00:00:00Z', 'type': 'content'},
+            {'at': '2026-11-30T00:00:00Z', 'type': 'content', 'version': '1.2.0',
+             'change': {'version': '1.2.0', 'fromVersion': '1.1.0', 'added': 0,
+                        'removed': 0, 'sections': {}, 'kind': 'no-visible-change'}},
+        ]}
+        rows = self.rows(history)
+        self.assertEqual(len(rows), 1)
+        # the specific label wins over "nothing observed"
+        self.assertEqual(rows[0]['kind'], 'version-only')
+
     def test_removed_events_are_not_versions(self):
         history = {'demo': [{'at': '2026-11-30T00:00:00Z', 'type': 'removed'}]}
         rows = self.rows(history)

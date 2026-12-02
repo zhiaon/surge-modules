@@ -93,6 +93,10 @@ def category_for(rec, auto=None):
 
 MAX_VERSIONS = 8
 
+# How much a recorded change actually tells the reader.
+KIND_RANK = {'': 0, 'no-visible-change': 1, 'version-only': 2,
+             'script-updated': 3, 'content': 4}
+
 
 def version_rows(slug, rec, history):
     """History events -> the version list the changelog page renders.
@@ -119,6 +123,13 @@ def version_rows(slug, rec, history):
             'scripts': change.get('scripts') or [],
             'changelog': '',
         })
+    # A row with neither a version nor a diff only carries a timestamp; the
+    # same release is already represented by the row beside it.
+    informative = [r for r in rows
+                   if r['version'] or r['kind'] or r['sections'] or r.get('scripts')]
+    if informative:
+        rows = informative
+
     # The same release can be recorded twice: once by the sync run that saw the
     # new blob and once by a backfill that read the same commit upstream. Keep
     # the newer timestamp, but never lose the only diff we have.
@@ -138,7 +149,9 @@ def version_rows(slug, rec, history):
                     prev[key] = row[key]
             if not prev.get('scripts') and row.get('scripts'):
                 prev['scripts'] = row['scripts']
-            if not prev.get('kind') and row.get('kind'):
+            # Both copies describe the same release; keep the more specific
+            # label ("version changed, body identical" beats "nothing seen").
+            if KIND_RANK.get(row.get('kind'), 0) > KIND_RANK.get(prev.get('kind'), 0):
                 prev['kind'] = row['kind']
                 prev['fromVersion'] = prev['fromVersion'] or row.get('fromVersion', '')
             if not prev['version']:
