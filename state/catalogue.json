@@ -18906,13 +18906,13 @@
   "repo": "Siriusrry/Surge",
   "branch": "master",
   "path": "Module/Routing-Rules/Routing-Rules.sgmodule",
-  "sha": "7671452899c5be627612a18e847fb6959e494adf",
+  "sha": "0ecacfb5ab57711bebe2bd2acc7aadbbe2c7511c",
   "name": "Traffic Routing Rules",
   "description": "Personal routing rules",
   "author": "Siriusrry",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-02T18:01:01Z"
+  "updatedAt": "2026-12-02T19:00:50Z"
  },
  "tiktok-us": {
   "slug": "tiktok-us",
