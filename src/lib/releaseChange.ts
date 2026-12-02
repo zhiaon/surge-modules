@@ -9,7 +9,7 @@ export interface ChangeLike {
   sections?: Record<string, SectionDelta>;
   scripts?: Array<{
     name: string;
-    url: string;
+    url?: string;
     added?: number;
     removed?: number;
     samples?: Array<{ op: '+' | '-'; text: string }>;

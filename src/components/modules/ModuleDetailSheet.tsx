@@ -64,7 +64,18 @@ export function ModuleDetailSheet({ slug, onClose }: { slug: string; onClose: ()
           panels?: number;
         } | null;
         sameAs?: string[];
-        history?: Array<{ at: string; type: 'added' | 'content' | 'removed' }>;
+        history?: Array<{
+          at: string;
+          type: 'added' | 'content' | 'removed';
+          note?: string;
+          version?: string;
+          change?: {
+            kind?: string;
+            type?: string;
+            sections?: Record<string, { added: number; removed: number }>;
+            scripts?: Array<{ name: string; url?: string; added?: number; removed?: number }>;
+          } | null;
+        }>;
       };
     } catch {
       return null;
@@ -380,6 +391,34 @@ export function ModuleDetailSheet({ slug, onClose }: { slug: string; onClose: ()
               </button>
 
             </div>
+
+            {/* Every recorded change event, newest first. The label is the same
+                summary the changelog uses, so history is readable rather than a
+                row of identical "内容变更". */}
+            {detail?.history && detail.history.length > 0 && (
+              <div className="px-5 pb-1 pt-3">
+                <p className="mb-1.5 text-[11px] text-faint">{t('变更记录')}</p>
+                <ul className="space-y-1.5">
+                  {detail.history.slice(0, 6).map((h, i) => (
+                    <li key={`${h.at}-${i}`} className="text-[11px]">
+                      <div className="flex items-baseline gap-2">
+                        <span className="tabular-nums text-faint">{formatDate(h.at)}</span>
+                        {h.type === 'removed' ? (
+                          <span className="text-muted">{t('下架')}</span>
+                        ) : h.type === 'added' ? (
+                          <span className="text-muted">{t('收录')}</span>
+                        ) : (
+                          <span className="min-w-0 flex-1 leading-relaxed text-muted">
+                            {h.note
+                              || (h.change ? describeChange(h.change, t) : t('内容变更'))}
+                          </span>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {/* The raw .sgmodule text is deliberately not shown: the owner does
                 not want the module body displayed. Version history below stays. */}
