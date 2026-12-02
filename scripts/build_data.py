@@ -98,6 +98,27 @@ KIND_RANK = {'': 0, 'no-visible-change': 1, 'version-only': 2,
              'script-updated': 3, 'content': 4}
 
 
+
+def recent_events(events, limit=8):
+    """Newest-first history rows, without repeats of the same day+kind.
+
+    A module imported twice or synced twice records two identical events; the
+    detail sheet would then show the same line twice, which reads like two
+    separate updates.
+    """
+    out = []
+    for event in reversed(events):
+        change = event.get('change') or {}
+        key = (str(event.get('at') or '')[:10],
+               event.get('note') or change.get('kind') or event.get('type'))
+        if out and key == out[-1][0]:
+            continue
+        out.append((key, event))
+        if len(out) >= limit:
+            break
+    return [e for _, e in out]
+
+
 def version_rows(slug, rec, history, notes=None):
     """History events -> the version list the changelog page renders.
 
@@ -354,7 +375,7 @@ def main():
         info = enrich.get(mod['slug']) or {}
         detail['tech'] = info.get('tech') or None
         detail['sameAs'] = [x for x in groups.get(name_key(mod['name']), []) if x != mod['slug']]
-        detail['history'] = (history.get(mod['slug']) or [])[-8:][::-1]
+        detail['history'] = recent_events(history.get(mod['slug']) or [])
         json.dump(detail, open(f'{OUT}/details/{mod["slug"]}.json', 'w'),
                   ensure_ascii=False, separators=(',', ':'))
 
