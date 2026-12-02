@@ -10,7 +10,7 @@ export interface ChangeLike {
     url: string;
     added?: number;
     removed?: number;
-    samples?: Array<{ old: string; new: string }>;
+    samples?: Array<{ op: '+' | '-'; text: string }>;
   }>;
 }
 

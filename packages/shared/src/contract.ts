@@ -69,7 +69,7 @@ export interface ReleaseChange {
   removed: number;
   sections: Record<string, ReleaseSectionDelta>;
   /** referenced script files whose bytes changed in this release */
-  scripts?: Array<{ name: string; url: string; added?: number; removed?: number; samples?: Array<{ old: string; new: string }> }>;
+  scripts?: Array<{ name: string; url: string; added?: number; removed?: number; samples?: Array<{ op: '+' | '-'; text: string }> }>;
 }
 
 /** Public module shape. Deliberately excludes every backend-only column. */

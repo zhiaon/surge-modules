@@ -71,33 +71,45 @@ def _raw_at(repo, sha, path):
     return f'https://raw.githubusercontent.com/{repo}/{sha}/{quote(path, safe="/")}'
 
 
-def line_diff(old, new, max_samples=3, width=160):
+def _norm(text):
+    return re.sub(r'\s+', ' ', re.sub(r'[0-9]+', '#', text)).strip()
+
+
+def line_diff(old, new, max_samples=4, width=160):
     """What one script revision changed: counts plus a few changed lines.
 
     A hash says "something moved"; the lines are what a reader can actually use
-    ("subtitle: '签到成功' -> ''").
+    ("subtitle = ''"). Removals and additions stay separate: pairing them inside
+    a rewritten block would invent relationships the diff does not know about.
+    A line that only differs by its version number is dropped — "V1.0.4" turning
+    into "V1.0.5" tells nobody anything.
     """
     a = (old or '').splitlines()
     b = (new or '').splitlines()
     added = removed = 0
-    samples = []
-    pending = []
+    entries = []
     for line in difflib.unified_diff(a, b, n=0, lineterm=''):
         if line.startswith('---') or line.startswith('+++') or line.startswith('@@'):
             continue
         if line.startswith('-'):
-            pending.append(line[1:].strip()[:width])
             removed += 1
+            entries.append({'op': '-', 'text': line[1:].strip()[:width]})
         elif line.startswith('+'):
             added += 1
-            if len(samples) < max_samples:
-                samples.append({
-                    'old': pending.pop(0) if pending else '',
-                    'new': line[1:].strip()[:width],
-                })
-        if len(pending) > 3:
-            pending = pending[1:]
-    return {'added': added, 'removed': removed, 'samples': samples}
+            entries.append({'op': '+', 'text': line[1:].strip()[:width]})
+    minus = {_norm(e['text']) for e in entries if e['op'] == '-'}
+    plus = {_norm(e['text']) for e in entries if e['op'] == '+'}
+    picked = [e for e in entries
+              if _norm(e['text']) not in (plus if e['op'] == '-' else minus)]
+    if not picked:
+        picked = entries
+    # Show both sides: a list of removals alone reads like the file was gutted.
+    half = max(1, max_samples // 2)
+    gone = [e for e in picked if e['op'] == '-'][:half]
+    came = [e for e in picked if e['op'] == '+'][:max_samples - len(gone)]
+    if not came:
+        came = [e for e in picked if e['op'] == '+'][:half]
+    return {'added': added, 'removed': removed, 'samples': gone + came}
 
 
 def diff_between(text, repo, older_sha, newer_sha, read=_read):

@@ -13,7 +13,7 @@ export interface ScriptChange {
   url?: string;
   added?: number;
   removed?: number;
-  samples?: Array<{ old: string; new: string }>;
+  samples?: Array<{ op: '+' | '-'; text: string }>;
 }
 
 export function ScriptDiffList({
@@ -47,17 +47,15 @@ export function ScriptDiffList({
           {s.samples && s.samples.length > 0 && (
             <div className="mt-1 space-y-0.5 overflow-hidden rounded-[var(--radius-xs)] border border-line bg-inset px-2 py-1.5">
               {s.samples.slice(0, maxSamples).map((line, i) => (
-                <div key={i} className="font-mono text-[10.5px] leading-relaxed">
-                  {line.old ? (
-                    <div className="truncate text-danger/80">
-                      <span className="select-none opacity-60">− </span>
-                      {line.old}
-                    </div>
-                  ) : null}
-                  <div className="truncate text-ok/90">
-                    <span className="select-none opacity-60">+ </span>
-                    {line.new}
-                  </div>
+                <div
+                  key={i}
+                  className={cn(
+                    'truncate font-mono text-[10.5px] leading-relaxed',
+                    line.op === '-' ? 'text-danger/80' : 'text-ok/90',
+                  )}
+                >
+                  <span className="select-none opacity-60">{line.op === '-' ? '− ' : '+ '}</span>
+                  {line.text}
                 </div>
               ))}
             </div>

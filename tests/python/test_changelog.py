@@ -183,8 +183,8 @@ c = type=generic,script-path=relative/local.js
         new = "a\nsubtitle = '';\nb\n"
         d = script_refs.line_diff(old, new)
         self.assertEqual((d['added'], d['removed']), (1, 1))
-        self.assertEqual(d['samples'][0]['old'], "subtitle = '签到成功';")
-        self.assertEqual(d['samples'][0]['new'], "subtitle = '';")
+        self.assertEqual(d['samples'][0], {'op': '-', 'text': "subtitle = '签到成功';"})
+        self.assertEqual(d['samples'][1], {'op': '+', 'text': "subtitle = '';"})
 
     def test_line_diff_ignores_identical_files(self):
         text = 'x\ny\n'

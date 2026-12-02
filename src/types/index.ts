@@ -54,7 +54,7 @@ export interface ReleaseChange {
     added?: number;
     removed?: number;
     /** a few changed lines, old -> new */
-    samples?: Array<{ old: string; new: string }>;
+    samples?: Array<{ op: '+' | '-'; text: string }>;
   }>;
 }
 
@@ -76,7 +76,7 @@ export interface ModuleVersion {
     url: string;
     added?: number;
     removed?: number;
-    samples?: Array<{ old: string; new: string }>;
+    samples?: Array<{ op: '+' | '-'; text: string }>;
   }>;
 }
 
