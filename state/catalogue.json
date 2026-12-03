@@ -18958,13 +18958,13 @@
   "repo": "mickeu/surge",
   "branch": "main",
   "path": "95598整合.sgmodule",
-  "sha": "77ff9786df501a411340daed2d18d001289e2159",
+  "sha": "d1b2f67e5fe7fa3486a32201fc2c469972fbcf79",
   "name": "网上国网账单",
-  "description": "⚡ 网上国网（95598）自动签到，查询电费账单，支持手动面板签到测试",
+  "description": "⚡ 网上国网（95598）自动签到，查询电费账单，支持手动面板签到测试；已内置国网 App 官方网关直连规则",
   "author": "mickeu",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-17T12:36:04Z"
+  "updatedAt": "2026-12-03T13:01:06Z"
  },
  "dns-3": {
   "slug": "dns-3",
