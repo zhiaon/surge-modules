@@ -315,6 +315,10 @@ export const EN: Record<string, DictValue> = {
     'The data did not load. Try once more; if it still fails, come back later.',
   '未知错误': 'Unknown error',
 
+  // ---- 爱发电 -----------------------------------------------------------
+  '爱发电': 'Support',
+  '在爱发电支持本站': 'Support this site on Afdian',
+
   // ---- footer ----------------------------------------------------------
   '独立维护的 Surge 模块索引，非 Surge 官方产品。': 'An independently maintained Surge module index. Not an official Surge product.',
   '本站与 Surge 官方无隶属关系；模块由各作者独立提供与维护，本站仅做索引与格式规范化，不对模块内容主张权利。使用前请自行确认模块内容与来源。':

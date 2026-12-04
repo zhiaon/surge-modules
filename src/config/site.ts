@@ -35,6 +35,8 @@ export interface SiteConfig {
   /** empty until the repository is actually public */
   githubUrl: string;
   issuesUrl: string;
+  /** Support page (爱发电). Empty hides the button entirely. */
+  donateUrl: string;
   footer: {
     tagline: string;
     /** Affiliation disclaimer. Copyright notices live in the two fields below
@@ -70,6 +72,8 @@ export const siteConfig: SiteConfig = {
   // 未配置：仓库尚未公开，留空而不是编造地址
   githubUrl: '',
   issuesUrl: '',
+  // 追踪参数（utm_*）去掉了：页面里只保留干净的主页地址。
+  donateUrl: 'https://afdian.com/a/Son_777',
   footer: {
     tagline: '独立维护的 Surge 模块索引，非 Surge 官方产品。',
     // 三段式：关系澄清 → 模块内容归属 → 使用提示。用分号连成两句，

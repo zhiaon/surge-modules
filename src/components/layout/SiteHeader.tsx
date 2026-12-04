@@ -7,6 +7,7 @@ import { ThemeToggle } from '@/components/common/ThemeToggle';
 import { LanguageToggle } from '@/components/common/LanguageToggle';
 import { cn } from '@/lib/cn';
 import { SurgeGlassLogo } from '@/components/layout/SurgeGlassLogo';
+import { DonateButton } from '@/components/navigation/DonateButton';
 import { useI18n } from '@/i18n';
 
 /**
@@ -89,6 +90,7 @@ export function SiteHeader() {
             </nav>
 
             <div className="ml-auto flex items-center gap-1">
+              <DonateButton />
               <LanguageToggle />
               <ThemeToggle />
 

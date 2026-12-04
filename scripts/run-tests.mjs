@@ -31,6 +31,7 @@ const suites = [
   { name: 'detail-dialog', entry: 'tests/detail-dialog.test.ts' },
   { name: 'favorites', entry: 'tests/favorites.test.ts' },
   { name: 'release-change', entry: 'tests/release-change.test.ts' },
+  { name: 'donate-link', entry: 'tests/donate-link.test.ts' },
 ];
 
 let failed = 0;

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { siteConfig } from '@/config/site';
 import { Container } from '@/components/common/Container';
 import { Logo } from '@/components/navigation/Logo';
+import { DonateButton } from '@/components/navigation/DonateButton';
 import { Divider } from '@/components/common/Divider';
 import { useI18n } from '@/i18n';
 
@@ -31,6 +32,9 @@ export function SiteFooter() {
             <p className="mt-3 text-[11.5px] leading-relaxed text-faint/80">
               {t(siteConfig.footer.tagline)}
             </p>
+            <div className="mt-3.5">
+              <DonateButton variant="footer" />
+            </div>
           </div>
 
           <nav aria-label={t('页脚导航')}>
