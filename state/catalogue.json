@@ -20577,5 +20577,18 @@
   "version": "v1.0.2",
   "category": "adblock",
   "updatedAt": "2026-12-03T10:38:16Z"
+ },
+ "soulcheckin": {
+  "slug": "soulcheckin",
+  "repo": "mickeu/surge",
+  "branch": "main",
+  "path": "SoulCheckin.sgmodule",
+  "sha": "4493ba21fc56db24984152dfb6a36f48174f3566",
+  "name": "Soul 自动签到",
+  "description": "捕获一次真实签到请求后每日自动重放；含面板手动执行",
+  "author": "mickeu",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-04T07:00:52Z"
  }
 }
