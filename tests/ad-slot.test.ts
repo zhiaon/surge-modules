@@ -81,4 +81,9 @@ test('the slot is labelled as an ad', () => {
   assert.match(slot, /\{t\('广告'\)\}/);
 });
 
+test('ads.txt authorises exactly this publisher', () => {
+  const ads = readFileSync(join(root, 'public/ads.txt'), 'utf8').trim();
+  assert.equal(ads, 'google.com, pub-3976664645768761, DIRECT, f08c47fec0942fa0');
+});
+
 console.log(`ad-slot: ${passed}/${passed} passed`);
