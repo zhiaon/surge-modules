@@ -56,7 +56,7 @@ export function DonateButton({
         )}
       >
         <Heart className="size-4 text-[#ff5a7a]" strokeWidth={2.2} aria-hidden="true" />
-        {t('在爱发电支持')}
+        {t('赞助作者爱发电')}
       </a>
     );
   }
