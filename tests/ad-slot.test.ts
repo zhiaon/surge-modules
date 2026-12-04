@@ -33,18 +33,33 @@ test('ads are off by default', () => {
   assert.match(site, /ads:\s*null/, 'siteConfig.ads must start as null');
 });
 
-test('no ad script ships in the HTML shell', () => {
-  for (const host of ['googlesyndication', 'doubleclick', 'carbonads', 'adservice']) {
-    assert.equal(html.includes(host), false, host);
-  }
+test('the HTML shell carries only the verification snippet', () => {
+  // Exactly one ad-network script: the AdSense site-ownership snippet. Adding a
+  // second one (or a different network) would mean ads are being requested
+  // before the operator configured them.
+  const srcs = [...html.matchAll(/src="(https:\/\/[^"]+)"/g)].map((m) => m[1]);
+  const adSrcs = srcs.filter((u) => /googlesyndication|doubleclick|carbonads|adservice/.test(u));
+  assert.deepEqual(adSrcs, [
+    'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3976664645768761',
+  ]);
+});
+
+test('the verification id and the client id agree', () => {
+  const meta = html.match(/name="google-adsense-account" content="(ca-pub-\d+)"/);
+  const script = html.match(/adsbygoogle\.js\?client=(ca-pub-\d+)/);
+  assert.ok(meta && script, 'both tags must be present');
+  assert.equal(meta[1], script[1]);
 });
 
 test('the slot renders nothing when unconfigured', () => {
   assert.match(slot, /if \(!enabled\) return null;/);
 });
 
-test('the script is loaded once, not per slot', () => {
-  assert.match(slot, /let scriptPromise: Promise<void> \| null = null;/);
+test('the loader reuses the snippet already in the page', () => {
+  // index.html loads adsbygoogle for verification, so the slot must not inject
+  // a second copy of the same script.
+  assert.match(slot, /function alreadyLoaded\(\): boolean/);
+  assert.match(slot, /if \(alreadyLoaded\(\)\) return Promise\.resolve\(\);/);
   assert.match(slot, /if \(scriptPromise\) return scriptPromise;/);
 });
 

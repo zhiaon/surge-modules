@@ -41,7 +41,16 @@ const HEIGHTS: Record<AdPlacement, string> = {
 
 let scriptPromise: Promise<void> | null = null;
 
+/** The verification snippet in index.html already loads the same script. */
+function alreadyLoaded(): boolean {
+  return Boolean(
+    (window as unknown as { adsbygoogle?: unknown }).adsbygoogle ||
+      document.querySelector('script[src*="adsbygoogle.js"]'),
+  );
+}
+
 function loadScript(src: string): Promise<void> {
+  if (alreadyLoaded()) return Promise.resolve();
   if (scriptPromise) return scriptPromise;
   scriptPromise = new Promise<void>((resolve, reject) => {
     const el = document.createElement('script');
