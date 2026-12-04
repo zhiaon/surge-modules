@@ -95,8 +95,6 @@ export const siteConfig: SiteConfig = {
     { label: '合集', to: '/collection', primary: true },
     { label: '收藏', to: '/favorites', primary: true },
     { label: '更新日志', to: '/updates', primary: true },
-    // 页脚可见，底栏不占位：统计是给站点主人和好奇的访客看的，不是主流程。
-    { label: '访问与导入', to: '/usage', inMenu: false },
   ],
   usesSampleData: false,
 };

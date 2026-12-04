@@ -98,12 +98,8 @@ export const EN: Record<string, DictValue> = {
 
   // ---- home: sections --------------------------------------------------
   '精选': 'Featured',
-  '本期推荐': 'This week’s picks',
   '由维护者手动标记的模块，按最近更新时间排序。': 'Hand-picked by the maintainer, newest first.',
   '全部模块': 'All modules',
-  '精选模块加载失败': 'Could not load featured modules',
-  '暂无精选模块': 'No featured modules yet',
-  '精选由维护者标记，标记后会自动出现在这里。': 'Featured modules are marked by the maintainer and appear here automatically.',
   '浏览全部模块': 'Browse all modules',
   '按用途浏览': 'Browse by purpose',
   '从拦截规则到脚本增强，按实际用途归类的模块目录。': 'From blocking rules to script enhancements, grouped by what they actually do.',
@@ -429,6 +425,7 @@ export const EN: Record<string, DictValue> = {
   '访问': 'Visits',
   '导入': 'Installs',
   '导入最多的模块': 'Most installed modules',
+  '还没有记录': 'No data yet',
   '{n} / {total} 条': '{n} / {total} entries',
   '无差异记录': 'No recorded diff',
   '查看以往版本': 'Show earlier releases',

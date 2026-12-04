@@ -7,7 +7,6 @@ import { DiscoverPage } from '@/pages/Discover/DiscoverPage';
 import { FavoritesPage } from '@/pages/Favorites/FavoritesPage';
 import { UpdatesPage } from '@/pages/Updates/UpdatesPage';
 import { CollectionPage } from '@/pages/Collection/CollectionPage';
-import { UsagePage } from '@/pages/Usage/UsagePage';
 import { NotFoundPage } from '@/pages/NotFound';
 import { ErrorPage } from '@/pages/ErrorPage';
 
@@ -36,7 +35,6 @@ export const router = createBrowserRouter([
       { path: 'favorites', element: <FavoritesPage /> },
       { path: 'updates', element: <UpdatesPage /> },
       { path: 'collection', element: <CollectionPage /> },
-      { path: 'usage', element: <UsagePage /> },
       // The About page is gone; keep the URL working by sending people home.
       { path: 'about', element: <Navigate to="/" replace /> },
       // The full detail page is gone: modules open in the detail sheet. Old

@@ -5,7 +5,7 @@ import { moduleService } from '@/services/moduleService';
 import { snapshots } from '@/lib/publicSnapshots';
 import { Hero } from './Hero';
 import { CategorySection } from './CategorySection';
-import { FeaturedSection } from './FeaturedSection';
+import { UsageSection } from './UsageSection';
 import { RecentUpdates } from './RecentUpdates';
 import { LibraryPreview, PlatformIntro } from './LibraryPreview';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -30,11 +30,6 @@ export function HomePage() {
   });
 
   const stats = useAsync(() => moduleService.getModuleStats(), [], snapshots.stats());
-  const featured = useAsync(
-    () => moduleService.getFeaturedModules(6),
-    [],
-    snapshots.featured(6),
-  );
   const recent = useAsync(
     () => moduleService.getRecentlyUpdated(5),
     [],
@@ -67,12 +62,7 @@ export function HomePage() {
       <Hero stats={stats.data} topCategory={topCategory} />
 
       {/* each block owns its own failure: one dead section must not blank the page */}
-      <FeaturedSection
-        modules={featured.data}
-        loading={featured.status === 'loading' || featured.status === 'idle'}
-        error={featured.error}
-        onRetry={featured.reload}
-      />
+      <UsageSection />
       <CategorySection
         categories={categories.data}
         loading={categories.status === 'loading' || categories.status === 'idle'}
