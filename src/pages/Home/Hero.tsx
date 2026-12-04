@@ -5,6 +5,7 @@ import { formatDate } from '@/lib/format';
 import { useEnter } from '@/hooks/useEnter';
 import { cn } from '@/lib/cn';
 import { openStatSheet, type StatSheetKind } from '@/stores/statSheet';
+import { DonateButton } from '@/components/navigation/DonateButton';
 import type { ModuleStats } from '@/types';
 import { useI18n } from '@/i18n';
 
@@ -118,7 +119,7 @@ export function Hero({ stats, topCategory }: HeroProps) {
             <div
               className={cn(
                 enter.cls(0.18),
-                'mt-8 flex w-full flex-col items-stretch gap-2.5 sm:w-auto sm:flex-row sm:items-center lg:mt-9',
+                'mt-8 flex w-full flex-col items-stretch gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center lg:mt-9 lg:justify-start',
               )}
               style={enter.style(0.18)}
             >
@@ -129,6 +130,9 @@ export function Hero({ stats, topCategory }: HeroProps) {
               <ButtonLink to="/discover#categories" variant="secondary" size="lg" fullWidth className="sm:w-auto">
                 {t('浏览分类')}
               </ButtonLink>
+              {/* Support sits in the first screen: after this row the visitor is
+                  already scrolling into the catalogue. */}
+              <DonateButton variant="hero" />
             </div>
           </div>
 
