@@ -32,3 +32,10 @@ routes = [
 SITE_ORIGIN = "https://son.zhiaon.top"
 UA_BLOCKING = "1"
 CACHE_TTL_SECONDS = "3600"
+
+# 访问/导入计数：与主站共用同一个 D1（只写 proxy_stats 表）
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "surge-modules"
+database_id = "70355f3d-47ce-42c2-a56c-16e53cbf1b8a"
+migrations_dir = "../../database/migrations"

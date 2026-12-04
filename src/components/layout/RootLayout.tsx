@@ -6,6 +6,7 @@ import { MobileTabBar } from './MobileTabBar';
 import { ModuleDetailSheet } from '@/components/modules/ModuleDetailSheet';
 import { closeModuleSheet, useModuleSheet } from '@/stores/moduleSheet';
 import { analyticsService } from '@/services/analyticsService';
+import { trackVisit } from '@/services/counterService';
 import { ScrollToTop } from './ScrollToTop';
 import { ScrollJumps } from './ScrollJumps';
 import { useI18n } from '@/i18n';
@@ -23,6 +24,9 @@ export function RootLayout() {
 
   useEffect(() => {
     analyticsService.trackPageView();
+    // Counters live on the Worker; the static bundle cannot log anything by
+    // itself. Deduped per tab per day, so a reload is not a new visitor.
+    trackVisit();
   }, [pathname]);
 
   return (

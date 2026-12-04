@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  Download,
   Layers3,
   Share2,
   Calendar,
@@ -20,6 +21,8 @@ import { useAsync } from '@/hooks/useAsync';
 import { moduleService } from '@/services/moduleService';
 import { rankGroup, type CompareTech } from '@/lib/sameName';
 import { analyticsService } from '@/services/analyticsService';
+import { trackInstall } from '@/services/counterService';
+import { installDeepLink } from '@/lib/credential';
 import { copyText, formatDate, formatRelative, toIsoDate } from '@/lib/format';
 import { describeChange, versionLabel } from '@/lib/releaseChange';
 import { ScriptDiffList } from '@/components/modules/ScriptDiffList';
@@ -374,6 +377,18 @@ export function ModuleDetailSheet({ slug, onClose }: { slug: string; onClose: ()
                   </p>
                 </div>
               )}
+
+              {/* The install entry, repeated here: a reader who opened the
+                  sheet should not have to go back to the card. Counted the
+                  same way as the card button. */}
+              <a
+                href={installDeepLink(module.rawUrl)}
+                onClick={() => trackInstall(module.slug)}
+                className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-4 text-[12px] font-semibold text-[#0b0d12] transition-colors hover:bg-white/90"
+              >
+                <Download className="size-3.5" strokeWidth={2.4} aria-hidden="true" />
+                {t('导入 Surge')}
+              </a>
 
               {/* Share link points at the generated preview page, which carries
                   per-module OG meta so messengers render a real card. */}

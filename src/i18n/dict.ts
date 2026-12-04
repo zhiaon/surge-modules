@@ -412,6 +412,23 @@ export const EN: Record<string, DictValue> = {
   '仅说明信息变化': 'Description updated',
   '加载更多': 'Load more',
   '脚本更新': 'Scripts updated',
+
+  // Usage counters
+  '统计': 'Stats',
+  '访问与导入': 'Visits & installs',
+  '只统计访问次数与「导入 Surge」点击次数；不记录 IP、Cookie、设备或任何可识别个人的信息。':
+    'Only visits and taps on "Import to Surge" are counted. No IP address, cookie, device or anything that identifies a person is stored.',
+  '统计服务暂时不可用，稍后再试。': 'The counter is unavailable right now. Please try again later.',
+  '累计访问': 'Visits',
+  '按浏览器每天记一次': 'Once per browser per day',
+  '累计导入': 'Installs',
+  '点击「导入 Surge」的次数': 'Taps on "Import to Surge"',
+  '最近 14 天': 'Last 14 days',
+  '{n} 次访问': '{n} visits',
+  '{n} 次导入': '{n} installs',
+  '访问': 'Visits',
+  '导入': 'Installs',
+  '导入最多的模块': 'Most installed modules',
   '{n} / {total} 条': '{n} / {total} entries',
   '无差异记录': 'No recorded diff',
   '查看以往版本': 'Show earlier releases',
