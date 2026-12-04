@@ -30,12 +30,14 @@ export function DonateButton({
         href={href}
         target="_blank"
         rel="noreferrer noopener"
-        className="tap-target inline-flex items-center gap-1.5 text-[12.5px] text-muted transition-colors hover:text-fg"
+        className={cn(
+          'tap-target inline-flex items-center gap-1.5 rounded-full border px-3 py-1',
+          'border-[#ff5a7a]/35 bg-[#ff5a7a]/10 text-[12.5px] text-fg/90',
+          'transition-colors hover:border-[#ff5a7a]/60 hover:bg-[#ff5a7a]/16 hover:text-fg',
+        )}
       >
-        <Heart className="size-3.5" strokeWidth={2} aria-hidden="true" />
-        <span className="border-b border-transparent pb-0.5 transition-colors hover:border-line-strong">
-          {t('在爱发电支持本站')}
-        </span>
+        <Heart className="size-3.5 text-[#ff5a7a]" strokeWidth={2.2} aria-hidden="true" />
+        <span className="whitespace-nowrap">{t('赞助作者爱发电')}</span>
       </a>
     );
   }
@@ -47,15 +49,19 @@ export function DonateButton({
         target="_blank"
         rel="noreferrer noopener"
         className={cn(
-          'relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-md)]',
-          'h-12 px-6 text-[15px] font-medium',
-          'border border-[#ff5a7a]/35 bg-[#ff5a7a]/10 text-fg',
-          'transition-[background-color,border-color,transform] duration-200',
-          'hover:border-[#ff5a7a]/60 hover:bg-[#ff5a7a]/16 active:scale-[0.97]',
+          'relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full',
+          'h-12 px-6 text-[15px] font-semibold text-[#26060f]',
+          // Filled rather than outlined: the two neighbouring buttons are a solid
+          // primary and a quiet secondary, so the support pill needs its own
+          // weight to read as a third, deliberate action.
+          'bg-[linear-gradient(100deg,#ff7a95,#ff5a7a_55%,#ff9db1)]',
+          'shadow-[0_1px_0_0_rgba(255,255,255,0.45)_inset,0_8px_22px_-12px_rgba(255,90,122,0.85)]',
+          'transition-[transform,filter] duration-200',
+          'hover:brightness-[1.06] active:scale-[0.97]',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5a7a]',
         )}
       >
-        <Heart className="size-4 text-[#ff5a7a]" strokeWidth={2.2} aria-hidden="true" />
+        <Heart className="size-4 text-[#26060f]" strokeWidth={2.4} aria-hidden="true" fill="currentColor" />
         {t('赞助作者爱发电')}
       </a>
     );
@@ -66,7 +72,7 @@ export function DonateButton({
       href={href}
       target="_blank"
       rel="noreferrer noopener"
-      aria-label={t('在爱发电支持本站')}
+      aria-label={t('赞助作者爱发电')}
       title={label}
       className={cn(
         'inline-flex h-9 items-center gap-1.5 rounded-full border px-2.5',
