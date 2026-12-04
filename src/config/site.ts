@@ -37,6 +37,19 @@ export interface SiteConfig {
   issuesUrl: string;
   /** Support page (爱发电). Empty hides the button entirely. */
   donateUrl: string;
+  /**
+   * Advertising. `null` means "no ads": every ad slot renders nothing, and no
+   * third-party script is ever requested. Fill in provider + id to turn them on.
+   *
+   *   ads: { provider: 'adsense', id: 'ca-pub-0000000000000000', slot: '1234567890',
+   *          placements: ['list', 'footer'] }
+   */
+  ads: {
+    provider: 'adsense' | 'carbon' | 'custom';
+    id: string;
+    slot?: string;
+    placements: Array<'list' | 'content' | 'footer'>;
+  } | null;
   footer: {
     tagline: string;
     /** Affiliation disclaimer. Copyright notices live in the two fields below
@@ -74,6 +87,8 @@ export const siteConfig: SiteConfig = {
   issuesUrl: '',
   // 追踪参数（utm_*）去掉了：页面里只保留干净的主页地址。
   donateUrl: 'https://afdian.com/a/Son_777',
+  // 默认关闭：没有填写 id 时全站不加载任何广告脚本。
+  ads: null,
   footer: {
     tagline: '独立维护的 Surge 模块索引，非 Surge 官方产品。',
     // 三段式：关系澄清 → 模块内容归属 → 使用提示。用分号连成两句，

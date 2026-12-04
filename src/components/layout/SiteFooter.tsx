@@ -3,6 +3,7 @@ import { siteConfig } from '@/config/site';
 import { Container } from '@/components/common/Container';
 import { Logo } from '@/components/navigation/Logo';
 import { DonateButton } from '@/components/navigation/DonateButton';
+import { AdSlot } from '@/components/ads/AdSlot';
 import { Divider } from '@/components/common/Divider';
 import { useI18n } from '@/i18n';
 
@@ -57,6 +58,10 @@ export function SiteFooter() {
         </div>
 
         <Divider className="mt-10" />
+
+        {/* Footer ad slot: out of the way of the primary content, still on every
+            page that has a footer. Renders nothing unless ads are configured. */}
+        <AdSlot placement="footer" className="mt-6" />
 
         {/* Two tiers. The left column carries the legal text (affiliation, then
             who owns what), the right one is the identity/version stamp. It used

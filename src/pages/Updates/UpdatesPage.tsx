@@ -16,6 +16,7 @@ import { ErrorState } from '@/components/feedback/ErrorState';
 import { cn } from '@/lib/cn';
 import { changeKind, parts, type ChangeLike } from '@/lib/releaseChange';
 import { ScriptDiffList } from '@/components/modules/ScriptDiffList';
+import { AdSlot } from '@/components/ads/AdSlot';
 import type { ModuleVersion, ModuleWithMeta, ReleaseChange } from '@/types';
 
 /**
@@ -137,6 +138,8 @@ export function UpdatesPage() {
               ))}
             </div>
           )}
+
+          <AdSlot placement="content" className="mt-6" />
 
           {releases.data && items.length < releases.data.total && (
             <div className="mt-6 flex justify-center">

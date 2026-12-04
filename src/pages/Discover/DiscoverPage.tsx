@@ -10,6 +10,7 @@ import { ErrorState } from '@/components/feedback/ErrorState';
 import { useI18n } from '@/i18n';
 import { Button, ButtonLink } from '@/components/common/Button';
 import { CategoryCard } from '@/components/modules/CategoryCard';
+import { AdSlot } from '@/components/ads/AdSlot';
 import { useAsync } from '@/hooks/useAsync';
 import { moduleService } from '@/services/moduleService';
 import { categoryService } from '@/services/categoryService';
@@ -410,6 +411,10 @@ export function DiscoverPage() {
                   .map((m, i) => (
                     <ModuleCard key={m.id} module={m} priority={i < 3} />
                   ))}
+                {/* After the first row of cards: far enough that it is not the
+                    first thing a visitor sees, close enough to be seen at all.
+                    Renders nothing unless ads are configured. */}
+                <AdSlot placement="list" className="sm:col-span-2 lg:col-span-3 xl:col-span-4" />
               </div>
 
               {result.total > PAGE_SIZE && (

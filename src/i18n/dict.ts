@@ -318,6 +318,8 @@ export const EN: Record<string, DictValue> = {
   // ---- 爱发电 -----------------------------------------------------------
   '爱发电': 'Support',
   '赞助作者爱发电': 'Sponsor the author on Afdian',
+  '广告': 'Ad',
+  '赞助内容': 'Sponsored',
 
   // ---- footer ----------------------------------------------------------
   '独立维护的 Surge 模块索引，非 Surge 官方产品。': 'An independently maintained Surge module index. Not an official Surge product.',
