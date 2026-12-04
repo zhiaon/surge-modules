@@ -1582,5 +1582,6 @@
 "sub-sync": "tools",
 "reloc-antisnapback": "adblock",
 "maoyan-2": "tools",
-"soulcheckin": "tools"
+"soulcheckin": "tools",
+"nodeseek-checkin": "scripts"
 }

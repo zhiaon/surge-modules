@@ -20590,5 +20590,18 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-04T07:00:52Z"
+ },
+ "nodeseek-checkin": {
+  "slug": "nodeseek-checkin",
+  "repo": "zhiaon/Modules",
+  "branch": "main",
+  "path": "nodeseek-checkin.sgmodule",
+  "sha": "9a9f246a4ee37c55df0357695dddfc35eea91cd1",
+  "name": "NodeSeek签到",
+  "description": "自动抓取或手动填写 Cookie，每日定时领取 NodeSeek 鸡腿；无面板，支持自动签到、Cookie 抓取及失败通知开关。",
+  "author": "zhiaon",
+  "version": "v1.0.1",
+  "category": "adblock",
+  "updatedAt": "2026-12-04T11:08:44Z"
  }
 }
