@@ -1,7 +1,7 @@
 #!name=微信
 #!desc=固定云端订阅，自有可审计微信去广告模块：覆盖公众号文章广告(getappmsgad/getappmsgext)与商品推广卡(cps_product_info)，并提供文末推荐流精简、小程序广告素材防误杀与前端遥测可控开关。不含第三方脚本；不承诺清除朋友圈或视频号原生广告。
 #!author=mulanshan
-#!category=AdBlock
+#!category=国内净化
 #!tag=微信
 #!openUrl=https://apps.apple.com/cn/app/id414478124
 #!arguments=清理明确广告:true,隐藏文末推荐流:false,小程序广告素材策略:REJECT,前端遥测策略:REJECT-NO-DROP,启用调试模式:false

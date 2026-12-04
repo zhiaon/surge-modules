@@ -1,7 +1,7 @@
 #!name=扫描全能王
 #!desc=固定云端订阅，自有可审计扫描全能王专用模块：只处理第一方开屏、活动弹窗、运营位和广告采集接口，兼容 camscanner 与 intsig 双 API 主机。通用广告网络由基础去广告模块负责。
 #!author=mulanshan
-#!category=AdBlock
+#!category=国内净化
 #!tag=扫描全能王
 #!openUrl=https://apps.apple.com/app/id388627783
 #!arguments=清理明确广告:true,启用调试模式:false

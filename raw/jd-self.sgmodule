@@ -1,7 +1,7 @@
 #!name=京东
 #!desc=固定云端订阅，自有可审计京东去广告模块：清理开屏、首页/我的页营销卡、弹层、升级弹窗和搜索推荐，支持 HTTPDNS 阻断与京东诊断开关。不含第三方脚本，不修改账号、订单、支付或会员状态。
 #!author=mulanshan
-#!category=AdBlock
+#!category=国内净化
 #!tag=京东
 #!openUrl=https://apps.apple.com/cn/app/id414245413
 #!arguments=清理明确广告:true,禁用京东诊断:true,清理订单推广:true,HTTPDNS策略:REJECT,启用调试模式:false

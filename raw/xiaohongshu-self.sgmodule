@@ -1,7 +1,7 @@
 #!name=小红书
 #!desc=固定云端订阅，自有可审计小红书去广告模块：仅清理白名单 Feed、搜索结果、笔记、开屏与广告资源响应中具有明确结构标志的广告。不含第三方脚本。
 #!author=mulanshan
-#!category=AdBlock
+#!category=国内净化
 #!tag=小红书
 #!openUrl=https://apps.apple.com/cn/app/id741292507
 #!arguments=清理明确广告:true,启用调试模式:false

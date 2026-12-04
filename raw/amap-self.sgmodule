@@ -1,7 +1,7 @@
 #!name=高德地图
 #!desc=固定云端订阅，自有可审计高德地图去广告模块：清理开屏、消息盒子、首页推荐、搜索热词和明显广告接口，支持可选周边推广精简与仅限高德 UA 的 HTTPDNS 阻断，覆盖 m5、m5-zb、m5-x 与 m6 主机。不含第三方脚本。
 #!author=mulanshan
-#!category=AdBlock
+#!category=国内净化
 #!tag=高德地图
 #!openUrl=https://apps.apple.com/app/id461703208
 #!arguments=清理明确广告:true,精简周边与出行推广:false,高德HTTPDNS策略:REJECT,启用调试模式:false

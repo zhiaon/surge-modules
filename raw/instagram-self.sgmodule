@@ -1,7 +1,7 @@
 #!name=Instagram
 #!desc=固定云端订阅，自有可审计 Instagram 增强版：清理 Web Feed、探索页和 Reels 中的明确广告对象，并拦截真机验证的 netseer 网络关联辅助探测。原生 iOS App 主链路因证书钉扎无法解密，不强行 MITM。不含第三方脚本。
 #!author=mulanshan
-#!category=AdBlock
+#!category=海外净化
 #!tag=Instagram
 #!openUrl=https://apps.apple.com/us/app/instagram/id389801252
 #!arguments=启用调试模式:false

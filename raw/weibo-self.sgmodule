@@ -1,7 +1,7 @@
 #!name=微博
 #!desc=固定云端订阅，自有可审计微博去广告模块：仅清理白名单信息流、搜索、详情、评论容器中具有明确结构标志的广告，支持微博 HTTPDNS 阻断并精确空响应开屏广告接口。不处理账号、会员、私信或钱包接口。
 #!author=mulanshan
-#!category=AdBlock
+#!category=国内净化
 #!tag=微博
 #!openUrl=https://apps.apple.com/cn/app/id350962117
 #!arguments=清理明确广告:true,HTTPDNS策略:REJECT,启用调试模式:false

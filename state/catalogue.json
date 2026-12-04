@@ -14720,117 +14720,104 @@
   "repo": "mulanshan/surge",
   "branch": "main",
   "path": "rewrite/Surge/amap-self.sgmodule",
-  "sha": "b129b7a772293c73ec86d9bd37236094859197f4",
+  "sha": "ce4f9ddc3acab14c1aa65be7b53a2ec42eceee15",
   "name": "高德地图",
   "description": "固定云端订阅，自有可审计高德地图去广告模块：清理开屏、消息盒子、首页推荐、搜索热词和明显广告接口，支持可选周边推广精简与仅限高德 UA 的 HTTPDNS 阻断，覆盖 m5、m5-zb、m5-x 与 m6 主机。不含第三方脚本。",
   "author": "mulanshan",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-25T10:01:03Z"
- },
- "basic-adblock": {
-  "slug": "basic-adblock",
-  "repo": "mulanshan/surge",
-  "branch": "main",
-  "path": "rewrite/Surge/basic-adblock.sgmodule",
-  "sha": "1d707835d87ff515b4d9b5c9db9ac86542cfc4ad",
-  "name": "基础去广告模块",
-  "description": "基础域名级去广告：常见网页广告、移动广告联盟、弹窗跳转网络与真机日志确认的精确应用规则。无脚本、无 MITM、无响应改写。",
-  "author": "mulanshan",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-11-27T07:00:47Z"
+  "updatedAt": "2026-12-04T14:01:02Z"
  },
  "camscanner-self": {
   "slug": "camscanner-self",
   "repo": "mulanshan/surge",
   "branch": "main",
   "path": "rewrite/Surge/camscanner-self.sgmodule",
-  "sha": "4f0f9b79e7c5028bcf99de318f96318b141e414d",
+  "sha": "ab0610d06fb38eb321121858c75411f4c17e585e",
   "name": "扫描全能王",
   "description": "固定云端订阅，自有可审计扫描全能王专用模块：只处理第一方开屏、活动弹窗、运营位和广告采集接口，兼容 camscanner 与 intsig 双 API 主机。通用广告网络由基础去广告模块负责。",
   "author": "mulanshan",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-25T10:01:04Z"
+  "updatedAt": "2026-12-04T14:01:04Z"
  },
  "instagram-self": {
   "slug": "instagram-self",
   "repo": "mulanshan/surge",
   "branch": "main",
   "path": "rewrite/Surge/instagram-self.sgmodule",
-  "sha": "e57b3b8cd56cc38d12b6abfc35cae4a931df4f9c",
+  "sha": "166fd7562fc60f70ef68fcea0cba645d3d63c703",
   "name": "Instagram",
   "description": "固定云端订阅，自有可审计 Instagram 增强版：清理 Web Feed、探索页和 Reels 中的明确广告对象，并拦截真机验证的 netseer 网络关联辅助探测。原生 iOS App 主链路因证书钉扎无法解密，不强行 MITM。不含第三方脚本。",
   "author": "mulanshan",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-27T07:00:47Z"
+  "updatedAt": "2026-12-04T14:01:05Z"
  },
  "jd-self": {
   "slug": "jd-self",
   "repo": "mulanshan/surge",
   "branch": "main",
   "path": "rewrite/Surge/jd-self.sgmodule",
-  "sha": "8b8d448a4da3f1227bbb0ac13f06779b357af87e",
+  "sha": "4e6a18512acc197df5d58953115fc3b621e10659",
   "name": "京东",
   "description": "固定云端订阅，自有可审计京东去广告模块：清理开屏、首页/我的页营销卡、弹层、升级弹窗和搜索推荐，支持 HTTPDNS 阻断与京东诊断开关。不含第三方脚本，不修改账号、订单、支付或会员状态。",
   "author": "mulanshan",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-25T10:01:04Z"
+  "updatedAt": "2026-12-04T14:01:05Z"
  },
  "wechat-self": {
   "slug": "wechat-self",
   "repo": "mulanshan/surge",
   "branch": "main",
   "path": "rewrite/Surge/wechat-self.sgmodule",
-  "sha": "f3215f6ec011ded97ec44a90ea34164a1f4154c9",
+  "sha": "5c4c54c64d800b6d14ca7898f310108e2a6ee0f5",
   "name": "微信",
   "description": "固定云端订阅，自有可审计微信去广告模块：覆盖公众号文章广告(getappmsgad/getappmsgext)与商品推广卡(cps_product_info)，并提供文末推荐流精简、小程序广告素材防误杀与前端遥测可控开关。不含第三方脚本；不承诺清除朋友圈或视频号原生广告。",
   "author": "mulanshan",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-25T10:01:04Z"
+  "updatedAt": "2026-12-04T14:01:06Z"
  },
  "weibo-self": {
   "slug": "weibo-self",
   "repo": "mulanshan/surge",
   "branch": "main",
   "path": "rewrite/Surge/weibo-self.sgmodule",
-  "sha": "8798eb80e7911d78fe16d749c6b9beb78fe1a56e",
+  "sha": "88cdcf8ec1719a8376a21096613c1553b0317a07",
   "name": "微博",
   "description": "固定云端订阅，自有可审计微博去广告模块：仅清理白名单信息流、搜索、详情、评论容器中具有明确结构标志的广告，支持微博 HTTPDNS 阻断并精确空响应开屏广告接口。不处理账号、会员、私信或钱包接口。",
   "author": "mulanshan",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-25T10:01:05Z"
+  "updatedAt": "2026-12-04T14:01:07Z"
  },
  "xiaohongshu-self": {
   "slug": "xiaohongshu-self",
   "repo": "mulanshan/surge",
   "branch": "main",
   "path": "rewrite/Surge/xiaohongshu-self.sgmodule",
-  "sha": "20a76a085ddee059b16727a6dd067826c5996be2",
+  "sha": "74947d4d927a1cc65139e8b74a261dd75661d430",
   "name": "小红书",
   "description": "固定云端订阅，自有可审计小红书去广告模块：仅清理白名单 Feed、搜索结果、笔记、开屏与广告资源响应中具有明确结构标志的广告。不含第三方脚本。",
   "author": "mulanshan",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-25T10:01:05Z"
+  "updatedAt": "2026-12-04T14:01:07Z"
  },
  "youtube-self": {
   "slug": "youtube-self",
   "repo": "mulanshan/surge",
   "branch": "main",
   "path": "rewrite/Surge/youtube-self.sgmodule",
-  "sha": "f9e45009ef19bb1d5176dfad0487668d0ba6c131",
+  "sha": "8de7e8077b25448049c156c45dafcc513e0a6932",
   "name": "YouTube",
   "description": "固定云端订阅，自有可审计 YouTube 去广告与后台播放唯一入口：处理播放与 Shorts 插播广告，零解码清理首页、搜索及详情页赞助卡，支持可选底栏精简与网页端翻译字幕轨。不含第三方代码。",
   "author": "mulanshan",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-25T10:01:05Z"
+  "updatedAt": "2026-12-04T14:01:08Z"
  },
  "302": {
   "slug": "302",
@@ -16150,13 +16137,13 @@
   "repo": "mulanshan/surge",
   "branch": "main",
   "path": "rewrite/Surge/bilibili-self.sgmodule",
-  "sha": "cd57af3d0c7bd01525667daacd088ff15927ec96",
+  "sha": "473a36a02f4a059dba2e610a1880676f2adaa2ff",
   "name": "哔哩哔哩",
   "description": "固定云端订阅，自有可审计哔哩哔哩去广告模块：覆盖开屏、首页与竖屏推荐流、视频详情与相关推荐(gRPC)、评论区商业推广、动态流广告与搜索推广，并提供可选底栏精简与 PCDN 策略开关。不含第三方脚本，不修改登录、大会员或支付状态。",
   "author": "mulanshan",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-27T07:00:47Z"
+  "updatedAt": "2026-12-04T14:01:03Z"
  },
  "bilibili-adblock-workers": {
   "slug": "bilibili-adblock-workers",

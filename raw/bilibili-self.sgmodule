@@ -1,7 +1,7 @@
 #!name=哔哩哔哩
 #!desc=固定云端订阅，自有可审计哔哩哔哩去广告模块：覆盖开屏、首页与竖屏推荐流、视频详情与相关推荐(gRPC)、评论区商业推广、动态流广告与搜索推广，并提供可选底栏精简与 PCDN 策略开关。不含第三方脚本，不修改登录、大会员或支付状态。
 #!author=mulanshan
-#!category=AdBlock
+#!category=国内净化
 #!tag=哔哩哔哩
 #!openUrl=https://apps.apple.com/cn/app/id736536022
 #!arguments=清理明确广告:true,隐藏底栏会员购:false,PCDN节点策略:REJECT,启用调试模式:false

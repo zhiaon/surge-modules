@@ -1,7 +1,7 @@
 #!name=YouTube
 #!desc=固定云端订阅，自有可审计 YouTube 去广告与后台播放唯一入口：处理播放与 Shorts 插播广告，零解码清理首页、搜索及详情页赞助卡，支持可选底栏精简与网页端翻译字幕轨。不含第三方代码。
 #!author=mulanshan
-#!category=Enhance
+#!category=海外净化
 #!tag=YouTube
 #!openUrl=https://apps.apple.com/app/id544007664
 #!arguments=字幕翻译语言:off,隐藏上传按钮:false,隐藏Shorts入口:false,隐藏选段入口:false,启用调试模式:false
