@@ -19010,13 +19010,13 @@
   "repo": "mickeu/surge",
   "branch": "main",
   "path": "MemoryTraffic.sgmodule",
-  "sha": "5e105e6faf5d4f30321a315706d850662ea39908",
+  "sha": "7d64136044122277760b8ed0fbfd27f18acaf0fe",
   "name": "内存流量Tailscale实时监控",
   "description": "内存 + 流量 + Tailscale 状态卡：会话状态、本机、DERP、出口、流量（TCP/UDP 连接数）、设备在线数与直连中继分布、设备列表。入站设备自动识别，参数页无需填写任何设备",
   "author": "mickeu",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-28T01:55:31Z"
+  "updatedAt": "2026-12-05T02:00:57Z"
  },
  "miniwatts-realbattery": {
   "slug": "miniwatts-realbattery",
