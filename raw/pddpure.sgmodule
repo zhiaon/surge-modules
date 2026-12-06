@@ -1,0 +1,63 @@
+#!name=拼多多去广告与界面极致精简
+#!desc=同时接管标准版与长辈版首页（/homepage/hub 与 /homepage/hub/elder）：彻底去除首页顶部「多多买菜（明天达）」「百亿补贴」、双12大促领券横幅、限时秒杀金刚区与搜索框预填广告词；修复首页商品瀑布流误删普通竞价商品导致下拉刷新卡死的问题，恢复全量正常刷新与丝滑翻页；底栏仅留「首页·聊天·个人中心」，聊天页与个人中心底部商品推荐流及娱乐图标排彻底清空。
+#!author=Hey-sayiwanna
+#!category=Surge去广告
+#!date=2026-12-05
+#!version=2
+#!arguments=保留底栏聊天:1,保留底栏分类:0,精简首页顶栏:2,隐藏首页金刚区:1,隐藏大促横幅与补贴栏:1,保留百亿补贴入口:0,精简个人中心:1,去除信息流广告:1,脚本引擎:jsc
+#!arguments-desc=1. 保留底栏聊天：1=底栏保留「首页·聊天·个人中心」3栏（默认），0=连「聊天」一并隐藏仅留「首页·个人中心」2栏（「多多视频」「点我领券」「多多买菜」一律去除）\n2. 保留底栏分类：0=不显示底栏「分类」（默认），1=恢复底栏「分类」入口\n3. 精简首页顶栏：2=保留「推荐·食品·水果·女装」等清爽文字分类并去除花哨促销图标（默认），1=去除全部子分类仅留「推荐」，0=保持原样\n4. 隐藏首页金刚区：1=隐藏首页「限时秒杀·多多买菜·9块9特卖·潮流好价·其他」一整排营销图标（默认），0=保留\n5. 隐藏大促横幅与补贴栏：1=去除首页「多多买菜」横卡、双12大促送券横幅、新人专区与搜索框预填广告词（默认），0=保留\n6. 保留百亿补贴入口：0=连同首页「百亿补贴」横卡一并隐藏让首屏直接出商品流（默认），1=保留首页「百亿补贴」卡片\n7. 精简个人中心：1=去除个人中心「省钱月卡」横幅、多多果园/牧场/视频/消消乐/看短剧等娱乐栏、火车票营销条与底部推荐瀑布流（默认），0=仅去弹窗\n8. 去除信息流广告：1=仅剔除显式带广告角标与非商品活动横幅卡片、100%保留正常商品下拉刷新与翻页（默认），0=原样放行\n9. 脚本引擎：jsc=极速低内存（默认推荐），webview=兼容备用
+
+[Rule]
+# 阻断 QUIC 与 Titan 私有长连接 / WebSocket 隧道（含裸 IP /ngrtt/ 升级），强制个人中心与订单接口回退标准 HTTPS
+AND,((DOMAIN-SUFFIX,pinduoduo.com,extended-matching),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,yangkeduo.com,extended-matching),(PROTOCOL,QUIC)),REJECT
+DOMAIN,titan.pinduoduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,titan-mt.pinduoduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,titan.yangkeduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,xg.pinduoduo.com,REJECT-NO-DROP,extended-matching
+URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+\/ngrtt\/,REJECT-NO-DROP
+
+# 拼多多私有 HTTPDNS 秒拒（补齐 114.110.96.0/23 与 101.35.212.35 在 pre-matching 层 0ms 拦截，消除后台百次连接重试）
+IP-CIDR,114.110.96.0/23,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,101.35.204.35/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,101.35.212.35/32,REJECT-NO-DROP,no-resolve,pre-matching
+AND,((URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?:\/v?\d+)?\/d\d?\?,extended-matching),(USER-AGENT,*pinduoduo*)),REJECT-NO-DROP
+AND,((URL-REGEX,^http:\/\/\[[0-9a-fA-F:]+\](?:\/v?\d+)?\/d\d?\?,extended-matching),(USER-AGENT,*pinduoduo*)),REJECT-NO-DROP
+
+# 埋点、APM 性能日志与营销预推流秒断
+DOMAIN,th.pinduoduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN,th-a.pinduoduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN,th-b.pinduoduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN,ta.pinduoduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN,ta-a.pinduoduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN,abtk.pinduoduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN,apm.pinduoduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN,apm-a.pinduoduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN,cdl-1.pddpic.com,REJECT-NO-DROP,pre-matching
+DOMAIN,cdl-p2.pddpic.com,REJECT-NO-DROP,pre-matching
+DOMAIN,cd-1.pddpic.com,REJECT-NO-DROP,pre-matching
+
+# 核心接口与静态资源直连快速通道（跳过末尾 GEOIP CN 同步 DNS 解析锁）
+DOMAIN-SUFFIX,pinduoduo.com,DIRECT
+DOMAIN-SUFFIX,pinduoduo.net,DIRECT
+DOMAIN-SUFFIX,yangkeduo.com,DIRECT
+DOMAIN-SUFFIX,pddpic.com,DIRECT
+DOMAIN-SUFFIX,pddugc.com,DIRECT
+
+[Map Local]
+# 开屏广告、全屏弹窗层、首页底部悬浮领券条与多多视频红点轮询 0ms 秒空
+^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/growth\/nagato\/app\/index\/gather(?:\?|$) data-type=text data="{\"newer_index_banner\":{\"valid_data\":false},\"push_banner\":{\"valid_data\":false}}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/light\/live_tab\/query\/live_red_dot(?:\?|$) data-type=text data="{\"success\":true,\"error_code\":1000000,\"result\":{\"red_dot_result_list\":[]}}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/(?:aquarius|flow)\/hungary\/(?:window\/)?global\/ data-type=text data="{\"result\":{\"list\":[]},\"list\":[]}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\.pinduoduo\.net\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+# 搜索热词推广、聊天页商品推荐、个人中心/订单/收藏底部商品推荐瀑布流与评价催促弹窗 0ms 秒空
+^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_express_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+# 接管拼多多标准版与长辈版首页（/homepage/hub、/elder、/refresh）、底栏/顶栏、个人中心、商品流与订单页净化
+PDDPure-Core = type=http-response,pattern=^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+)|order\/|search(?:\?|$))|mobile\.yangkeduo\.com\/proxy\/api\/api\/express\/post\/waybill\/red_packet\/goods_list)(?:\?|$),requires-body=1,max-size=2097152,timeout=8,engine={{{脚本引擎}}},argument="保留底栏聊天={{{保留底栏聊天}}}&保留底栏分类={{{保留底栏分类}}}&精简首页顶栏={{{精简首页顶栏}}}&隐藏首页金刚区={{{隐藏首页金刚区}}}&隐藏大促横幅与补贴栏={{{隐藏大促横幅与补贴栏}}}&保留百亿补贴入口={{{保留百亿补贴入口}}}&精简个人中心={{{精简个人中心}}}&去除信息流广告={{{去除信息流广告}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.v2.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net
