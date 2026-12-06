@@ -1592,5 +1592,14 @@
 "kill-active-mcp-v7": "tools",
 "kill-active-mcp-v8": "tools",
 "kill-active-mcp-v9": "tools",
-"kill-active-mcp": "tools"
+"kill-active-mcp": "tools",
+"appledirect": "apple",
+"economistpure": "clean",
+"jdpure": "clean",
+"pddpure": "clean",
+"sanlianpure": "adblock",
+"taobaoflashpure": "clean",
+"tencentvideoadblock": "clean",
+"tencentvideohd-ipad": "adblock",
+"weibopure": "clean"
 }
