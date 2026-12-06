@@ -1583,5 +1583,14 @@
 "maoyan-2": "tools",
 "soulcheckin": "tools",
 "nodeseek-checkin": "scripts",
-"po0-firewall-offset": "tools"
+"po0-firewall-offset": "tools",
+"kill-active-mcp-v2": "tools",
+"kill-active-mcp-v3": "tools",
+"kill-active-mcp-v4": "tools",
+"kill-active-mcp-v5": "tools",
+"kill-active-mcp-v6": "tools",
+"kill-active-mcp-v7": "tools",
+"kill-active-mcp-v8": "tools",
+"kill-active-mcp-v9": "tools",
+"kill-active-mcp": "tools"
 }
