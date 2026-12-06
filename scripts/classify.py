@@ -202,8 +202,17 @@ def classify(name, desc, facts):
     return best
 
 
+MANUAL = os.path.join(STATE, 'categories.manual.json')
+
+
 def main():
     catalogue = json.load(open(os.path.join(STATE, 'catalogue.json')))
+    # A hand-picked category beats the keyword classifier. Without this the
+    # nightly build would overwrite every case where the heuristic is wrong
+    # (a video client that also blocks ads is not "adblock").
+    manual = {}
+    if os.path.exists(MANUAL):
+        manual = json.load(open(MANUAL))
     out = {}
     dist = Counter()
     samples = {}
@@ -215,6 +224,12 @@ def main():
             out[slug] = rec.get('category') or 'adblock'
             dist[out[slug]] += 1
             missing += 1
+            continue
+        if slug in manual:
+            cat = manual[slug]
+            out[slug] = cat
+            dist[cat] += 1
+            samples.setdefault(cat, []).append(rec['name'])
             continue
         text = open(fp, encoding='utf-8', errors='replace').read()
         facts = parse(text)
