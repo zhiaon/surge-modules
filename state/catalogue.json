@@ -20596,12 +20596,12 @@
   "repo": "vfelix7/rule_module_script",
   "branch": "master",
   "path": "surge/module/po0-firewall-offset.sgmodule",
-  "sha": "2c080d9e42508421a8f9d646e5816e1c7cc3a933",
-  "name": "po0 防火墙自动加白（错峰 7 分）",
-  "description": "每小时第 07、17、27、37、47、57 分向 po0 上报当前出口 IP。切换网络时也会上报，点击面板可手动刷新。",
+  "sha": "98d65c3bba24a10ce49a65728f339b7518ab82cf",
+  "name": "po0 防火墙自动加白",
+  "description": "调用 po0 防火墙 API 将本机当前出口 IP 加入白名单。支持多 token（英文逗号分割，对应多台机器），network-changed 事件与每 10 分钟 cron 自动触发，附带手动刷新面板。",
   "author": "reallinzc",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-06T08:01:03Z"
+  "updatedAt": "2026-12-06T11:01:02Z"
  }
 }
