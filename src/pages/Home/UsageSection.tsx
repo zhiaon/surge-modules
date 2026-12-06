@@ -7,6 +7,7 @@ import { Skeleton } from '@/components/common/Skeleton';
 import { formatDate } from '@/lib/format';
 import { fetchUsageStats, type UsageStats } from '@/services/counterService';
 import { useI18n } from '@/i18n';
+import { fillDays, peakOf } from '@/lib/usageChart';
 
 /**
  * Visits & installs, in the slot the featured block used to occupy.
@@ -39,8 +40,11 @@ export function UsageSection() {
     };
   }, []);
 
-  const days = stats?.series.slice(-14) ?? [];
-  const peak = Math.max(1, ...days.map((d) => Math.max(d.visit, d.install)));
+  // Always 14 buckets, zero-filled: a site three days old should still show a
+  // 14-day axis instead of three lonely bars.
+  const days = fillDays(stats?.series ?? [], 14);
+  const peak = peakOf(days);
+  const hasData = days.some((d) => d.visit > 0 || d.install > 0);
 
   return (
     <section className="border-y border-line bg-surface/40 py-12 sm:py-14 lg:py-16">
@@ -96,10 +100,10 @@ export function UsageSection() {
                   <div className="flex items-baseline justify-between gap-2">
                     <p className="text-[11.5px] text-faint">{t('最近 14 天')}</p>
                     <p className="font-mono text-[10px] tabular-nums text-faint">
-                      {days.length > 0 ? formatDate(days[days.length - 1].day) : ''}
+                      {formatDate(days[days.length - 1].day)}
                     </p>
                   </div>
-                  {days.length === 0 ? (
+                  {!hasData ? (
                     <p className="mt-6 text-[12px] text-faint">{t('还没有记录')}</p>
                   ) : (
                     <div className="mt-3 flex items-end gap-1.5" style={{ height: 72 }}>
@@ -110,12 +114,12 @@ export function UsageSection() {
                           title={`${d.day} · ${t('{n} 次访问', { n: d.visit })} · ${t('{n} 次导入', { n: d.install })}`}
                         >
                           <div
-                            className="w-full rounded-t-sm bg-accent/70"
-                            style={{ height: `${Math.max(2, Math.round((d.visit / peak) * 62))}%` }}
+                            className={d.visit > 0 ? 'w-full rounded-t-sm bg-accent/70' : 'w-full'}
+                            style={{ height: d.visit > 0 ? `${Math.max(3, Math.round((d.visit / peak) * 62))}%` : 0 }}
                           />
                           <div
-                            className="w-full rounded-t-sm bg-ok/60"
-                            style={{ height: `${Math.max(2, Math.round((d.install / peak) * 62))}%` }}
+                            className={d.install > 0 ? 'w-full rounded-t-sm bg-ok/60' : 'w-full'}
+                            style={{ height: d.install > 0 ? `${Math.max(3, Math.round((d.install / peak) * 62))}%` : 0 }}
                           />
                         </div>
                       ))}
