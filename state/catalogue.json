@@ -4671,13 +4671,13 @@
   "repo": "fmz200/wool_scripts",
   "branch": "main",
   "path": "Surge/module/split/part!!/AffiliateMarketing.sgmodule",
-  "sha": "db4f020be9a3fe3371105cd7d3579b2ec896af79",
+  "sha": "d06bd5677190279b0cf17af36a0c9dad34cff5bd",
   "name": "广告联盟",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-11T01:15:22Z"
+  "updatedAt": "2026-12-06T14:01:02Z"
  },
  "12123": {
   "slug": "12123",
