@@ -1582,5 +1582,6 @@
 "reloc-antisnapback": "adblock",
 "maoyan-2": "tools",
 "soulcheckin": "tools",
-"nodeseek-checkin": "scripts"
+"nodeseek-checkin": "scripts",
+"po0-firewall-offset": "tools"
 }
