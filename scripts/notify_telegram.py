@@ -156,6 +156,7 @@ def send(token, chat_id, text):
 
 def main():
     dry = '--dry-run' in sys.argv
+    force = '--force' in sys.argv
     if not os.path.exists(REPORT):
         print('没有 sync-report.json，跳过')
         return 0
@@ -172,6 +173,15 @@ def main():
             pass
 
     text = build_message(report, total)
+    if not text and force:
+        # Forced run: the point is to prove the channel works, so send a short
+        # status line instead of pretending something changed.
+        text = (
+            f'📦 <b>平台现状</b>\n'
+            f'现有 {total if total is not None else "?"} 个模块\n'
+            f'本轮没有上游变化\n'
+            f'🔗 https://son.zhiaon.top'
+        )
     if not text:
         print('没有变化，不发送')
         return 0

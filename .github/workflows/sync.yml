@@ -107,7 +107,7 @@ jobs:
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-        run: python3 scripts/notify_telegram.py
+        run: python3 scripts/notify_telegram.py ${{ inputs.force_notify && '--force' || '' }}
 
       - name: Commit state
         if: steps.sync.outputs.changed != '0' || inputs.force_deploy
