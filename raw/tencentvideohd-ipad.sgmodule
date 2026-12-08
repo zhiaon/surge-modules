@@ -50,9 +50,9 @@ DOMAIN,galileotelemetry.tencent.com,DIRECT
 ^https?:\/\/(?!fairplay\.)[^\/]+\.l\.qq\.com\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-TxVideoHD-Binary-Resp = type=http-response,pattern=^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|bypass\.video\.qq\.com\/[^?]*)(?:\?.*)?$,requires-body=1,binary-body-mode=1,max-size=1048576,timeout=8,engine={{{engine}}},argument="drop_more={{{drop_more}}}&own_splash=0",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.ipad.v1.21.js,script-update-interval=86400
+TxVideoHD-Binary-Resp = type=http-response,pattern=^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|bypass\.video\.qq\.com\/[^?]*)(?:\?.*)?$,requires-body=1,binary-body-mode=1,max-size=1048576,timeout=8,engine={{{engine}}},argument="drop_more={{{drop_more}}}&own_splash=0",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.ipad.v1.21.js,script-update-interval=86400
 
 [MITM]
-hostname = %INSERT% -fairplay.l.qq.com, i.video.qq.com, iacc.qq.com, bypass.video.qq.com, *.l.qq.com
+hostname = %APPEND% %INSERT% -fairplay.l.qq.com, i.video.qq.com, iacc.qq.com, bypass.video.qq.com, *.l.qq.com
 h2 = true
 auto-quic-block = true
