@@ -9,7 +9,6 @@ import { VersionBadge } from '../common/Badge';
 import { resolveCategoryIcon } from '@/lib/icons';
 import { GithubAvatar } from '@/components/home/StatSheetShared';
 import { installDeepLink } from '@/lib/credential';
-import { trackInstall } from '@/services/counterService';
 import { toast } from '@/components/feedback/Toast';
 import { openModuleSheet } from '@/stores/moduleSheet';
 import { useI18n } from '@/i18n';
@@ -109,7 +108,6 @@ function ModuleCardImpl({ module, variant = 'default', className, hideTags, prio
       {(
         <a
           href={installDeepLink(installUrl)}
-          onClick={() => trackInstall(module.slug)}
           className={cn(
             'inline-flex h-8 min-h-0 shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3',
             'bg-white text-[#0b0d12] text-[11px] font-semibold',

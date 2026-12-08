@@ -5,7 +5,6 @@ import { moduleService } from '@/services/moduleService';
 import { snapshots } from '@/lib/publicSnapshots';
 import { Hero } from './Hero';
 import { CategorySection } from './CategorySection';
-import { UsageSection } from './UsageSection';
 import { RecentUpdates } from './RecentUpdates';
 import { LibraryPreview, PlatformIntro } from './LibraryPreview';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -62,7 +61,6 @@ export function HomePage() {
       <Hero stats={stats.data} topCategory={topCategory} />
 
       {/* each block owns its own failure: one dead section must not blank the page */}
-      <UsageSection />
       <CategorySection
         categories={categories.data}
         loading={categories.status === 'loading' || categories.status === 'idle'}

@@ -22,23 +22,10 @@ interface Env {
   /** "1" blocks browser navigation; anything else lets it through. */
   UA_BLOCKING?: string;
   CACHE_TTL_SECONDS?: string;
-  /** Optional: without it the counters are simply unavailable, not broken. */
-  DB?: D1Database;
 }
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-/** Only these two things are counted; anything else is rejected outright. */
-const HIT_KINDS = new Set(['visit', 'install']);
-/** A single request may not inflate a counter beyond this. */
-const MAX_HITS_PER_REQUEST = 20;
-/** Browser origins allowed to report a hit (the site, plus local dev). */
-const ALLOWED_ORIGINS = new Set([
-  'https://son.zhiaon.top',
-  'http://localhost:5173',
-  'http://127.0.0.1:5173',
-  'http://127.0.0.1:4173',
-]);
 /** Conservative browser detection: only what a real Surge client never sends. */
 const BROWSER_UA = /(Mozilla\/|AppleWebKit\/|Chrome\/|Safari\/)/i;
 
@@ -47,116 +34,6 @@ function json(body: unknown, status = 200): Response {
     status,
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
   });
-}
-
-/**
- * Counters.
- *
- * The site is static and has no backend of its own, so hits are reported here:
- * one row per day, per kind, per slug. Nothing identifying is stored — no IP,
- * no cookie, no user agent, no session. A visitor is only ever a number.
- *
- * POST /stats   { kind: 'visit' | 'install', slug?: string, n?: number }
- * GET  /stats   →  totals, per-day series and the top modules
- */
-interface HitBody {
-  kind?: unknown;
-  slug?: unknown;
-  n?: unknown;
-}
-
-function cors(origin: string | null): Record<string, string> {
-  const allow = origin && ALLOWED_ORIGINS.has(origin) ? origin : 'https://son.zhiaon.top';
-  return {
-    'access-control-allow-origin': allow,
-    'access-control-allow-methods': 'GET, POST, OPTIONS',
-    'access-control-allow-headers': 'content-type',
-    'access-control-max-age': '86400',
-    vary: 'origin',
-  };
-}
-
-async function recordHits(db: D1Database, body: HitBody): Promise<Response> {
-  const kind = typeof body.kind === 'string' ? body.kind : '';
-  if (!HIT_KINDS.has(kind)) {
-    return json({ ok: false, error: { code: 'bad_request', message: '未知的统计类型' } }, 400);
-  }
-  const raw = typeof body.slug === 'string' ? body.slug : '';
-  const slug = raw && SLUG_RE.test(raw) ? raw : '';
-  if (raw && !slug) {
-    return json({ ok: false, error: { code: 'bad_request', message: 'slug 不合法' } }, 400);
-  }
-  const n = Math.min(MAX_HITS_PER_REQUEST, Math.max(1, Number(body.n) || 1));
-  const day = new Date().toISOString().slice(0, 10);
-
-  await db
-    .prepare(
-      `INSERT INTO proxy_stats (day, slug, hits, misses, errors, bytes)
-       VALUES (?, ?, ?, 0, 0, 0)
-       ON CONFLICT(day, slug) DO UPDATE SET hits = hits + excluded.hits`,
-    )
-    .bind(`${day}:${kind}`, slug || '-', n)
-    .run();
-  return json({ ok: true });
-}
-
-async function readStats(db: D1Database): Promise<Response> {
-  const days = await db
-    .prepare(
-      `SELECT day, SUM(hits) AS hits FROM proxy_stats
-       WHERE day LIKE '%:visit' OR day LIKE '%:install'
-       GROUP BY day ORDER BY day DESC LIMIT 30`,
-    )
-    .all<{ day: string; hits: number }>()
-    .catch(() => null);
-
-  const rows = days?.results ?? [];
-  let visit = 0;
-  let install = 0;
-  const series: Array<{ day: string; visit: number; install: number }> = [];
-  const byDay = new Map<string, { day: string; visit: number; install: number }>();
-  for (const row of rows) {
-    const date = String(row.day).slice(0, 10);
-    const isInstall = String(row.day).endsWith(':install');
-    if (isInstall) install += Number(row.hits);
-    else visit += Number(row.hits);
-    const entry = byDay.get(date) ?? { day: date, visit: 0, install: 0 };
-    if (isInstall) entry.install += Number(row.hits);
-    else entry.visit += Number(row.hits);
-    byDay.set(date, entry);
-  }
-  for (const entry of byDay.values()) series.push(entry);
-  series.sort((a, b) => (a.day < b.day ? -1 : 1));
-
-  const top = await db
-    .prepare(
-      `SELECT slug, SUM(hits) AS hits, MAX(day) AS last
-       FROM proxy_stats
-       WHERE (day LIKE '%:visit' OR day LIKE '%:install') AND slug <> '-'
-       GROUP BY slug ORDER BY hits DESC LIMIT 12`,
-    )
-    .all<{ slug: string; hits: number; last: string }>()
-    .catch(() => null);
-
-  const topInstalls = await db
-    .prepare(
-      `SELECT slug, SUM(hits) AS hits FROM proxy_stats
-       WHERE day LIKE '%:install' AND slug <> '-'
-       GROUP BY slug ORDER BY hits DESC LIMIT 12`,
-    )
-    .all<{ slug: string; hits: number }>()
-    .catch(() => null);
-
-  return json(
-    {
-      ok: true,
-      totals: { visit, install },
-      series,
-      top: top?.results ?? [],
-      topInstalls: topInstalls?.results ?? [],
-    },
-    200,
-  );
 }
 
 function blockedPage(): Response {
@@ -323,39 +200,6 @@ export default {
       return new Response('ok\n', {
         headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
       });
-    }
-
-    // Counters live here because this is the only part of the platform that can
-    // write to D1; the site itself is a static bundle.
-    if (path === '/stats' || path === '/stats/') {
-      const origin = request.headers.get('origin');
-      if (request.method === 'OPTIONS') {
-        return new Response(null, { status: 204, headers: cors(origin) });
-      }
-      if (request.method === 'GET') {
-        if (!env.DB) return json({ ok: false, error: { code: 'unavailable', message: '统计未启用' } }, 503);
-        const res = await readStats(env.DB);
-        const headers = new Headers(res.headers);
-        for (const [k, v] of Object.entries(cors(origin))) headers.set(k, v);
-        return new Response(res.body, { status: res.status, headers });
-      }
-      if (request.method === 'POST') {
-        if (!env.DB) return json({ ok: false, error: { code: 'unavailable', message: '统计未启用' } }, 503);
-        let parsed: unknown = null;
-        try {
-          parsed = await request.json();
-        } catch {
-          parsed = null;
-        }
-        if (typeof parsed !== 'object' || parsed === null) {
-          return json({ ok: false, error: { code: 'bad_request', message: '请求体格式不正确' } }, 400);
-        }
-        const res = await recordHits(env.DB, parsed as HitBody);
-        const headers = new Headers(res.headers);
-        for (const [k, v] of Object.entries(cors(origin))) headers.set(k, v);
-        return new Response(res.body, { status: res.status, headers });
-      }
-      return json({ ok: false, error: { code: 'method_not_allowed', message: '仅支持 GET/POST' } }, 405);
     }
 
     if (request.method !== 'GET' && request.method !== 'HEAD') {
