@@ -20279,19 +20279,6 @@
   "category": "adblock",
   "updatedAt": "2026-12-02T00:09:44Z"
  },
- "multi-platform-checkin": {
-  "slug": "multi-platform-checkin",
-  "repo": "zhiaon/Modules",
-  "branch": "main",
-  "path": "multi-platform-checkin.sgmodule",
-  "sha": "29a1d8aaef5138adee75cf780d3f86a7422b5e36",
-  "name": "多平台签到",
-  "description": "多平台签到中心：统一调度贴吧与 B 站签到，支持 Cookie 自动捕获、各平台独立开关与时间、失败重试；B 站直播签到已下线时会自动识别跳过并汇报每日任务状态；账号数据仅保存在本机，签到结果以接口回执为准。不含面板。",
-  "author": "zhiaon",
-  "version": "v1.0.5",
-  "category": "adblock",
-  "updatedAt": "2026-12-09T03:12:22Z"
- },
  "pingme-auto": {
   "slug": "pingme-auto",
   "repo": "zhiaon/Modules",
