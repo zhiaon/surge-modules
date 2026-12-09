@@ -72,15 +72,29 @@ def fix_append(text):
 
 
 def fix_case(text):
-    """Normalise section names that Surge spells in caps."""
+    """Normalise section names that Surge spells in caps.
+
+    Surge is case-sensitive about section names, and writers get this wrong in
+    both directions: `[MITM]` is the only correct spelling of that one, while
+    `[GENERAL]`, `[RULE]` or `[script]` must be written in title case. Everything
+    is mapped through one table so a new section cannot be half-handled.
+    """
+    canonical = {name.lower(): name for name in (
+        'General', 'Proxy', 'Proxy Group', 'Rule', 'Host', 'URL Rewrite',
+        'Header Rewrite', 'Body Rewrite', 'Map Local', 'Map Remote', 'Mitm',
+        'Script', 'Panel', 'Ruleset', 'Rule Set',
+    )}
+    canonical['mitm'] = 'MITM'
+
     changed = False
     out = []
     for line in text.split('\n'):
         m = re.match(r'^(\s*)\[([A-Za-z ]+)\](\s*)$', line)
         if m:
             name = m.group(2).strip()
-            if name.lower() == 'mitm' and name != 'MITM':
-                line = f'{m.group(1)}[MITM]{m.group(3)}'
+            want = canonical.get(name.lower())
+            if want and name != want:
+                line = f'{m.group(1)}[{want}]{m.group(3)}'
                 changed = True
         out.append(line)
     return '\n'.join(out), changed
