@@ -35,7 +35,7 @@ export function MobileTabBar() {
   // keyboard. Track the visual viewport and pin the bar to its visible bottom
   // edge instead — Egern behaves the same way (its bar never hides).
   const keyboardOpen = useKeyboardOpen();
-  const [bottom, setBottom] = useState('calc(4px + env(safe-area-inset-bottom))');
+  const [bottom, setBottom] = useState('calc(-2px + env(safe-area-inset-bottom))');
 
   useEffect(() => {
     const ua = navigator.userAgent;
@@ -47,12 +47,12 @@ export function MobileTabBar() {
     // Safari's floating address pill straddles the safe-area inset; a small
     // lift clears it without leaving a visible gap under the bar.
     const chromeLift = isIos && !standalone ? 12 : 0;
-    setBottom(`calc(4px + env(safe-area-inset-bottom) + ${chromeLift}px)`);
+    setBottom(`calc(-2px + env(safe-area-inset-bottom) + ${chromeLift}px)`);
     // Keep the page's bottom padding in sync so the last card never hides
     // behind the pill (46px = Safari address pill, 8px = the bar's own gap).
     document.documentElement.style.setProperty(
       '--content-bottom',
-      `calc(var(--tabbar-h) + ${chromeLift + 36}px + env(safe-area-inset-bottom))`,
+      `calc(var(--tabbar-h) + ${chromeLift + 30}px + env(safe-area-inset-bottom))`,
     );
   }, []);
 
