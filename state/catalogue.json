@@ -5854,13 +5854,13 @@
   "repo": "fmz200/wool_scripts",
   "branch": "main",
   "path": "Surge/module/split/partC/CaiYunWeather.sgmodule",
-  "sha": "f278301ab4eee879a6680c1c18c63428176e78a9",
+  "sha": "b6eaf0985968c8b40ca205ca6b378c3f6ab0bf57",
   "name": "彩云天气",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-09T09:01:56Z"
+  "updatedAt": "2026-12-09T14:17:11Z"
  },
  "camera360": {
   "slug": "camera360",
@@ -11405,13 +11405,13 @@
   "repo": "fmz200/wool_scripts",
   "branch": "main",
   "path": "Surge/module/split/partW/NetEaseCloudMusic.sgmodule",
-  "sha": "027c0610d2df31bd551ba8f10df12ecc42f18827",
+  "sha": "43dd10f8b39ccb55b27875819fc16264ec27fead",
   "name": "网易云音乐",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-09T09:05:56Z"
+  "updatedAt": "2026-12-09T14:17:12Z"
  },
  "neteasedashen": {
   "slug": "neteasedashen",
@@ -20902,5 +20902,18 @@
   "version": "v1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-09T13:54:39Z"
+ },
+ "chatgpt-status-panel": {
+  "slug": "chatgpt-status-panel",
+  "repo": "zhiaon/Modules",
+  "branch": "main",
+  "path": "chatgpt-status-panel.sgmodule",
+  "sha": "fb9d7b09859e9834a72577ab127c7b91e1d9154b",
+  "name": "ChatGPT 状态面板",
+  "description": "面板实时显示当前出口节点的 ChatGPT 可用性：地区、节点、IP、延迟，以及网页/会话/接口三项探测结果，并给出可直接照做的建议。图标随状态变色。",
+  "author": "zhiaon",
+  "version": "v1.3.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-09T14:17:17Z"
  }
 }

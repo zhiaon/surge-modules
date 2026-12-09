@@ -1606,5 +1606,6 @@
 "boxjs-2": "adblock",
 "substore-2": "scripts",
 "bili-checkin": "scripts",
-"tg-client-jump": "adblock"
+"tg-client-jump": "adblock",
+"chatgpt-status-panel": "tools"
 }
