@@ -20908,12 +20908,12 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "bili-checkin.sgmodule",
-  "sha": "5a884d63a4755c179392df8cb9b4fd2f4312ea42",
+  "sha": "12c600e17d1260244a7fa9ef59ab07734d5e3b5c",
   "name": "B站签到",
   "description": "打开哔哩哔哩时自动弹出带二维码的通知，扫码即可保存登录态（仅存本机）；支持直播每日签到、每日任务状态，可选分享与投币，按设定时间自动执行并通知。",
   "author": "zhiaon",
-  "version": "v1.1.4",
+  "version": "v1.2.1",
   "category": "adblock",
-  "updatedAt": "2026-12-09T02:47:01Z"
+  "updatedAt": "2026-12-09T03:40:16Z"
  }
 }
