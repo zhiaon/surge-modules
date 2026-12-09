@@ -1568,8 +1568,6 @@
 "network-info-2": "tools",
 "pako-adblock": "adblock",
 "spotify-enhance": "media",
-"telegram-jump": "adblock",
-"telegram-nagram-redirect": "adblock",
 "trakt-zh-redirect": "adblock",
 "wetalk-auto": "scripts",
 "xiaoheihe-checkin": "scripts",
@@ -1607,5 +1605,6 @@
 "allpanel": "tools",
 "boxjs-2": "adblock",
 "substore-2": "scripts",
-"bili-checkin": "scripts"
+"bili-checkin": "scripts",
+"tg-client-jump": "adblock"
 }
