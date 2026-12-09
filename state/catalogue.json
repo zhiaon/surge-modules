@@ -20284,13 +20284,13 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "multi-platform-checkin.sgmodule",
-  "sha": "2023f9dda6486288a4d5259ac0ca1564cfae3500",
+  "sha": "5ec439ffbad5388a47bc00e389b02f070206def1",
   "name": "多平台签到",
-  "description": "多平台签到中心：统一调度贴吧与 B 站签到，支持 Cookie 自动捕获、各平台独立开关与时间、失败重试与只读面板；账号数据仅保存在本机，签到结果以接口回执为准。",
+  "description": "多平台签到中心：统一调度贴吧与 B 站签到，支持 Cookie 自动捕获、各平台独立开关与时间、失败重试与只读面板；B 站直播签到已下线时会自动识别跳过并汇报每日任务状态；账号数据仅保存在本机，签到结果以接口回执为准。",
   "author": "zhiaon",
-  "version": "v1.0.1",
+  "version": "v1.0.3",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:09Z"
+  "updatedAt": "2026-12-09T03:05:34Z"
  },
  "pingme-auto": {
   "slug": "pingme-auto",
