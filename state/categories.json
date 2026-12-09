@@ -1591,5 +1591,21 @@
 "tencentvideohd-ipad": "media",
 "weibopure": "clean",
 "taobaoflashpure-2": "clean",
-"kill-active-mcp-v10": "tools"
+"kill-active-mcp-v10": "tools",
+"all-in-one-2-x": "media",
+"all-in-one": "media",
+"caiyunweather-2": "tools",
+"funscript": "adblock",
+"qx-surge": "adblock",
+"rewriteplus": "media",
+"spotifyunlock": "unlock",
+"surgepro-3": "media",
+"t-mobile": "tools",
+"tiktok-unlocktw": "media",
+"amap-2": "adblock",
+"gitproxy": "adblock",
+"reddit-4": "adblock",
+"allpanel": "tools",
+"boxjs-2": "adblock",
+"substore-2": "scripts"
 }
