@@ -186,6 +186,11 @@ html[data-theme='light'] {
        and the scroll restoration after navigation. Scoped to same-page anchors. */
     scroll-behavior: auto;
     scroll-padding-top: 5.5rem;
+    /* The canvas must live on <html>, not only <body>: iOS Safari paints the
+       area above and below the document — the status bar strip and the
+       home-indicator strip — from the root element. Without this a theme switch
+       leaves those bands white while the rest of the page turns dark. */
+    background-color: var(--color-canvas);
   }
 
   html,
@@ -204,7 +209,10 @@ html[data-theme='light'] {
   }
 
   body {
+    /* Same colour on both roots: iOS uses whichever it finds first for the
+       rubber-band area, and any mismatch shows up as a white strip. */
     background-color: var(--color-canvas);
+    color-scheme: inherit;
     color: var(--color-fg);
     font-family: var(--font-sans);
     font-feature-settings: 'cv02' 1, 'cv03' 1, 'cv04' 1, 'ss03' 1;
