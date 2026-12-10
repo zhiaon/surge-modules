@@ -20596,13 +20596,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "PDDPure.sgmodule",
-  "sha": "6bebc23d0a92faf31ec89b9ac02ae29270b0a8f8",
+  "sha": "92b2847f6e95700099e45d8e4b80b49d6c031de7",
   "name": "拼多多去广告与界面极致精简",
-  "description": "拼多多去广告与界面精简。v16：顶部横栏开关改名「多多买菜」（个人中心 → 服务区最后一个「去广告设置」）。",
+  "description": "拼多多去广告与界面精简。v15：去广告设置加了顶部横栏开关（个人中心 → 服务区最后一个「去广告设置」）。",
   "author": "Hey-sayiwanna",
-  "version": "16",
+  "version": "15",
   "category": "clean",
-  "updatedAt": "2026-12-10T03:00:55Z"
+  "updatedAt": "2026-12-10T03:12:56Z"
  },
  "tencentvideoadblock": {
   "slug": "tencentvideoadblock",
