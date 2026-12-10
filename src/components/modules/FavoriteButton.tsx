@@ -52,7 +52,7 @@ export function FavoriteButton({
         aria-pressed={active}
         className={cn(
           compact
-            ? 'inline-flex h-8 min-h-0 items-center justify-center gap-1 whitespace-nowrap rounded-full border px-1 text-[10.5px]'
+            ? 'inline-flex h-7 min-h-0 items-center justify-center gap-1 whitespace-nowrap rounded-full border px-2 text-[11px]'
             : 'inline-flex h-11 items-center justify-center gap-2 rounded-[var(--radius-md)] border px-4 text-[13px]',
           'font-medium transition-colors duration-200 active:scale-[0.98]',
           active
@@ -62,9 +62,9 @@ export function FavoriteButton({
         )}
       >
         {active ? (
-          <BookmarkCheck className="size-4" strokeWidth={1.75} aria-hidden="true" />
+          <BookmarkCheck className={compact ? 'size-3' : 'size-4'} strokeWidth={2} aria-hidden="true" />
         ) : (
-          <Bookmark className="size-4" strokeWidth={1.75} aria-hidden="true" />
+          <Bookmark className={compact ? 'size-3' : 'size-4'} strokeWidth={2} aria-hidden="true" />
         )}
         {active ? t('已收藏') : t('收藏')}
       </button>

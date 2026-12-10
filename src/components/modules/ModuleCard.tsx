@@ -226,7 +226,12 @@ function ModuleCardImpl({ module, variant = 'default', className, hideTags, prio
       {/* The bookmark sits at the card's top-right corner, above the stretched
           title link (z-10) so it keeps its own tap target. */}
       <div className="absolute right-3 top-3 z-10">
-        <FavoriteButton moduleId={module.id} moduleName={module.name} compact />
+        <FavoriteButton
+          moduleId={module.id}
+          moduleName={module.name}
+          variant="labelled"
+          compact
+        />
       </div>
 
       <header className="flex items-start gap-3">
