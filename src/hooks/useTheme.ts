@@ -50,7 +50,25 @@ function apply(next: ThemeMode): void {
   if (typeof document === 'undefined') return;
   const resolved = resolve(next);
   const root = document.documentElement;
-  if (root.dataset.theme !== resolved) root.dataset.theme = resolved;
+  const changing = root.dataset.theme !== resolved;
+
+  // Mark the swap so the stylesheet can drop transitions and backdrop filters
+  // for that one frame (see index.css). Without it the blur layers on the
+  // header/tab bar/cards are re-composited mid-transition and the switch feels
+  // like it takes half a second.
+  if (changing) {
+    root.setAttribute('data-theme-switching', '');
+    // Two frames: one for the paint with transitions off, one to restore them.
+    // requestAnimationFrame is paused in a background tab, so this also needs a
+    // timer fallback or the attribute would stick forever.
+    const restore = () => {
+      root.removeAttribute('data-theme-switching');
+    };
+    requestAnimationFrame(() => requestAnimationFrame(restore));
+    window.setTimeout(restore, 220);
+  }
+
+  if (changing) root.dataset.theme = resolved;
   root.style.colorScheme = resolved;
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (meta) meta.content = resolved === 'dark' ? '#0B0D12' : '#F6F7FA';

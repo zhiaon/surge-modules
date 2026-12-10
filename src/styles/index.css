@@ -161,6 +161,32 @@ html[data-theme='light'] {
 }
 
 /* ---------------------------------------------------------------------------
+   Theme switching
+   
+   Every surface is a CSS variable, so a switch is one style recalculation —
+   but the page also carries a dozen `backdrop-filter` layers (header, tab bar,
+   card action bars, sheets). Re-compositing all of them at once is what made
+   the switch feel laggy, and any `transition` on background/colour stretched it
+   further. Both are suspended for the frame in which the theme flips: colours
+   snap to the new palette immediately, then transitions come back.
+--------------------------------------------------------------------------- */
+html[data-theme-switching] *,
+html[data-theme-switching] *::before,
+html[data-theme-switching] *::after {
+  transition: none !important;
+}
+
+html[data-theme-switching] .glass,
+html[data-theme-switching] [class*='backdrop-blur'] {
+  /* A blur layer over a colour that just changed has to be re-rendered; on a
+     phone that is the single most expensive part of the switch. The glass
+     surfaces already have an opaque-ish background, so dropping the filter for
+     a frame is invisible. */
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ---------------------------------------------------------------------------
    Base
 --------------------------------------------------------------------------- */
 @layer base {
