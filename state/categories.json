@@ -1607,5 +1607,6 @@
 "substore-2": "scripts",
 "bili-checkin": "scripts",
 "tg-client-jump": "adblock",
-"chatgpt-status-panel": "tools"
+"chatgpt-status-panel": "tools",
+"xiaocanpure": "clean"
 }

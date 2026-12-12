@@ -1,0 +1,27 @@
+#!name=小蚕霸王餐去广告与界面精简
+#!desc=v1：小蚕霸王餐 3.23.5 首发，去首页、我的、会员页的广告横幅 / 悬浮窗 / 弹窗，金刚区只留小蚕自家入口，底栏去掉「抖音补贴」。
+#!author=Hey-sayiwanna
+#!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+#!category=Surge去广告
+#!date=2026-12-12
+#!version=1
+#!arguments=去掉底栏抖音补贴:1,金刚区只留小蚕入口:1
+#!arguments-desc=1. 去掉底栏抖音补贴：1=去掉（默认），0=保留\n2. 金刚区只留小蚕入口：1=首页金刚区只留挑战赛、红包雨、开红包、购物返现、爆品好价（默认），0=原样显示美团 / 淘宝 / 京东等外链图标\n看视频领成长值 / 元宝用的广告 SDK 没拦，这个功能照常能用
+
+[Rule]
+# 小蚕接口走 QUIC 时 MITM 接不住，逼回 HTTPS
+AND,((DOMAIN,gw.xiaocantech.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+# 首页 / 搜索框右侧 / 免费开红包悬浮 / 我的页中部这 4 个广告位的广告联盟（百合 ad、顺畅智行、上报 IP）
+DOMAIN-SUFFIX,baihemob.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,shunchangzhixing.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,bwton.com,REJECT-NO-DROP,pre-matching
+IP-CIDR,119.3.254.92/32,REJECT-NO-DROP,no-resolve,pre-matching
+# 行为统计
+DOMAIN,sensorsdata.xiaocanapp.com,REJECT-NO-DROP,pre-matching
+DOMAIN,analytics.oceanengine.com,REJECT-NO-DROP,pre-matching
+
+[Script]
+XiaocanPure-Core = type=http-response,pattern=^https?:\/\/gw\.xiaocantech\.com\/rpc(?:\?|$),requires-body=1,max-size=1048576,timeout=8,engine=jsc,argument="dy={{{去掉底栏抖音补贴}}}&jg={{{金刚区只留小蚕入口}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v1.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% gw.xiaocantech.com

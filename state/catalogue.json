@@ -20915,5 +20915,18 @@
   "version": "v1.3.0",
   "category": "adblock",
   "updatedAt": "2026-12-09T14:17:17Z"
+ },
+ "xiaocanpure": {
+  "slug": "xiaocanpure",
+  "repo": "Hey-sayiwanna/Surge-Modules",
+  "branch": "main",
+  "path": "Xiaocan/XiaocanPure.sgmodule",
+  "sha": "716baa229fc80307f78c17d2838d6822d6b769dc",
+  "name": "小蚕霸王餐去广告与界面精简",
+  "description": "v1：小蚕霸王餐 3.23.5 首发，去首页、我的、会员页的广告横幅 / 悬浮窗 / 弹窗，金刚区只留小蚕自家入口，底栏去掉「抖音补贴」。",
+  "author": "Hey-sayiwanna",
+  "version": "1",
+  "category": "adblock",
+  "updatedAt": "2026-12-12T13:00:51Z"
  }
 }
