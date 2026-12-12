@@ -18165,52 +18165,52 @@
   "repo": "DualSubs/YouTube",
   "branch": "release",
   "path": "https://github.com/DualSubs/YouTube/releases/latest/download/DualSubs.YouTube.sgmodule",
-  "sha": "bf4f037da08a73e087a7fcc1fd18d25bc195a41aa4ceb9d86efd9d08356e05cf",
+  "sha": "7ee44e5e2458c8ce47aac48d6b6c43b46c5b6a92ba8243fcf3150493bbcb6198",
   "name": "🍿️ DualSubs: ▶️ YouTube",
   "description": "YouTube 增强及双语字幕(歌词)",
   "author": "VirgilClyne[https://github.com/VirgilClyne]",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "category": "adblock",
-  "updatedAt": "2026-11-14T02:08:06Z"
+  "updatedAt": "2026-12-12T10:01:15Z"
  },
  "dualsubs-universal": {
   "slug": "dualsubs-universal",
   "repo": "DualSubs/Universal",
   "branch": "release",
   "path": "https://github.com/DualSubs/Universal/releases/latest/download/DualSubs.Universal.sgmodule",
-  "sha": "b5d001cae6ed6a9c65000b0134c9e354495e8290968be6de9a976db259d343ff",
+  "sha": "69641ef0640071fbe30050746bd731fdae38d4647dcf04b8b27ec9c2412723eb",
   "name": "🍿️ DualSubs: 🔣 Universal",
   "description": "流媒体平台字幕增强及双语模块\\n如需恢复TV完整支持\\n请配合“ iRingo: 📺 TV”使用",
   "author": "VirgilClyne[https://github.com/VirgilClyne]",
-  "version": "1.8.3",
+  "version": "1.8.4",
   "category": "adblock",
-  "updatedAt": "2026-11-14T02:08:07Z"
+  "updatedAt": "2026-12-12T10:01:16Z"
  },
  "dualsubs-spotify": {
   "slug": "dualsubs-spotify",
   "repo": "DualSubs/Spotify",
   "branch": "release",
   "path": "https://github.com/DualSubs/Spotify/releases/latest/download/DualSubs.Spotify.sgmodule",
-  "sha": "758e0820b819872650eb7508aaaf942dc93e4592f23f0b830b1d1d0ff9a49605",
+  "sha": "b2b8966f8d246ddc8444a8e71bb5d39749137e57f47fd48a4cbda68b1e628e38",
   "name": "🍿️ DualSubs: 🎵 Spotify",
   "description": "Spotify 增强及双语歌词",
   "author": "VirgilClyne[https://github.com/VirgilClyne]",
-  "version": "1.10.0",
+  "version": "1.10.1",
   "category": "adblock",
-  "updatedAt": "2026-11-14T02:08:08Z"
+  "updatedAt": "2026-12-12T10:01:17Z"
  },
  "dualsubs-netflix": {
   "slug": "dualsubs-netflix",
   "repo": "DualSubs/Netflix",
   "branch": "release",
   "path": "https://github.com/DualSubs/Netflix/releases/latest/download/DualSubs.Netflix.sgmodule",
-  "sha": "852d60a0b4a3e70e2b40a51ae363862bcf0a8349d5ee1df7b6e2be895c5d1416",
+  "sha": "f41556502fcddfe463efc9b1156e207eb005648558c0985727e099ca40f3a792",
   "name": "🍿️ DualSubs: 🇳 Netflix",
   "description": "Netflix 增强及双语字幕",
   "author": "VirgilClyne[https://github.com/VirgilClyne]",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "category": "adblock",
-  "updatedAt": "2026-11-14T02:08:09Z"
+  "updatedAt": "2026-12-12T10:01:17Z"
  },
  "bilibili-adblock-2": {
   "slug": "bilibili-adblock-2",
