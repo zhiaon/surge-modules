@@ -4670,14 +4670,14 @@
   "slug": "affiliatemarketing",
   "repo": "fmz200/wool_scripts",
   "branch": "main",
-  "path": "Surge/module/split/part!!/AffiliateMarketing.sgmodule",
+  "path": "Surge/module/split/partG/AffiliateMarketing.sgmodule",
   "sha": "753c9b46628b7bc71caa2ff5c025ce765cf92a35",
   "name": "广告联盟",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-09T09:00:59Z"
+  "updatedAt": "2026-12-12T15:49:45Z"
  },
  "12123": {
   "slug": "12123",
@@ -5684,14 +5684,14 @@
   "slug": "leke",
   "repo": "fmz200/wool_scripts",
   "branch": "main",
-  "path": "Surge/module/split/partB/LeKe.sgmodule",
+  "path": "Surge/module/split/partL/LeKe.sgmodule",
   "sha": "1f05421a1e09043f8e0943890eb207e23d290d40",
   "name": "乐刻",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-09T09:01:49Z"
+  "updatedAt": "2026-12-12T15:49:46Z"
  },
  "pantum": {
   "slug": "pantum",
@@ -5723,14 +5723,14 @@
   "slug": "zhangshangjingcai",
   "repo": "fmz200/wool_scripts",
   "branch": "main",
-  "path": "Surge/module/split/partB/ZhangShangJingCai.sgmodule",
+  "path": "Surge/module/split/partZ/ZhangShangJingCai.sgmodule",
   "sha": "01b8fab7a5cab81e486b7fd949c252b55c773298",
   "name": "掌上京彩",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-09T09:01:51Z"
+  "updatedAt": "2026-12-12T15:49:49Z"
  },
  "baicizhan": {
   "slug": "baicizhan",
@@ -9220,14 +9220,14 @@
   "slug": "quanminshenghuo",
   "repo": "fmz200/wool_scripts",
   "branch": "main",
-  "path": "Surge/module/split/partM/QuanMinShengHuo.sgmodule",
+  "path": "Surge/module/split/partQ/QuanMinShengHuo.sgmodule",
   "sha": "e1d0e65e3b467a1ecbd2ac8d56cd33a9918eb399",
   "name": "全民生活",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-09T09:04:23Z"
+  "updatedAt": "2026-12-12T15:49:48Z"
  },
  "abc": {
   "slug": "abc",
@@ -10884,14 +10884,14 @@
   "slug": "thunder",
   "repo": "fmz200/wool_scripts",
   "branch": "main",
-  "path": "Surge/module/split/partT/Thunder.sgmodule",
+  "path": "Surge/module/split/partX/Thunder.sgmodule",
   "sha": "321cbf06bb4c80fa92c9f6921d2a6fa6d895dc10",
   "name": "迅雷",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-09T09:05:35Z"
+  "updatedAt": "2026-12-12T15:49:48Z"
  },
  "tianfubankminiprogram": {
   "slug": "tianfubankminiprogram",
@@ -11365,27 +11365,27 @@
   "slug": "benlaishenghuo",
   "repo": "fmz200/wool_scripts",
   "branch": "main",
-  "path": "Surge/module/split/partW/BenLaiShengHuo.sgmodule",
+  "path": "Surge/module/split/partB/BenLaiShengHuo.sgmodule",
   "sha": "b262add9c97c55ea3885cc8df0a7251536f8d59a",
   "name": "本来生活",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-09T09:05:54Z"
+  "updatedAt": "2026-12-12T15:49:45Z"
  },
  "gaodingdesign": {
   "slug": "gaodingdesign",
   "repo": "fmz200/wool_scripts",
   "branch": "main",
-  "path": "Surge/module/split/partW/GaoDingDesign.sgmodule",
+  "path": "Surge/module/split/partG/GaoDingDesign.sgmodule",
   "sha": "887b9b3d58103939edc981f88a95f1847cccaf55",
   "name": "稿定设计",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-09T09:05:55Z"
+  "updatedAt": "2026-12-12T15:49:45Z"
  },
  "netease": {
   "slug": "netease",
@@ -11859,27 +11859,27 @@
   "slug": "midu",
   "repo": "fmz200/wool_scripts",
   "branch": "main",
-  "path": "Surge/module/split/partX/MiDu.sgmodule",
+  "path": "Surge/module/split/partM/MiDu.sgmodule",
   "sha": "4e090bc9bf33c8bd48a23e3820f9c9e615c41279",
   "name": "米读",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-09T09:06:16Z"
+  "updatedAt": "2026-12-12T15:49:47Z"
  },
  "miyoushe": {
   "slug": "miyoushe",
   "repo": "fmz200/wool_scripts",
   "branch": "main",
-  "path": "Surge/module/split/partX/MiYouShe.sgmodule",
+  "path": "Surge/module/split/partM/MiYouShe.sgmodule",
   "sha": "b2de5131ffc145feab2d992e12cb5b3109b0b2db",
   "name": "米游社",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-09T09:06:17Z"
+  "updatedAt": "2026-12-12T15:49:47Z"
  },
  "seewowhiteboard5": {
   "slug": "seewowhiteboard5",
@@ -20544,13 +20544,13 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "nodeseek-checkin.sgmodule",
-  "sha": "9a9f246a4ee37c55df0357695dddfc35eea91cd1",
+  "sha": "24d2197725a96a9d77f3967c373d665b01518208",
   "name": "NodeSeek签到",
-  "description": "自动抓取或手动填写 Cookie，每日定时领取 NodeSeek 鸡腿；无面板，支持自动签到、Cookie 抓取及失败通知开关。",
+  "description": "自动抓取或手动填写 Cookie，每日定时领取 NodeSeek 鸡腿；无面板，支持自动签到、Cookie 抓取、失败通知开关及 Telegram Bot 推送。",
   "author": "zhiaon",
-  "version": "v1.0.1",
+  "version": "v1.0.2",
   "category": "adblock",
-  "updatedAt": "2026-12-04T11:08:44Z"
+  "updatedAt": "2026-12-12T15:49:55Z"
  },
  "po0-firewall-offset": {
   "slug": "po0-firewall-offset",
@@ -20928,5 +20928,31 @@
   "version": "2",
   "category": "adblock",
   "updatedAt": "2026-12-12T14:00:51Z"
+ },
+ "weibo-4": {
+  "slug": "weibo-4",
+  "repo": "fmz200/wool_scripts",
+  "branch": "main",
+  "path": "Surge/module/split/partW/WeiBo.sgmodule",
+  "sha": "2efc51e28974de2b00451d426018b1b6b3a9bb57",
+  "name": "微博去广告&净化",
+  "description": "去除常见的广告和部分多余的模块",
+  "author": "奶思[https://github.com/fmz200]",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-12T15:49:48Z"
+ },
+ "xwebads": {
+  "slug": "xwebads",
+  "repo": "fmz200/wool_scripts",
+  "branch": "main",
+  "path": "Surge/module/split/partX/XWebAds.sgmodule",
+  "sha": "284bd4cf013d7a18747113a5eaffd34d5d63b9bf",
+  "name": "X(Twitter)网页版去广告",
+  "description": "移除网页版 X (Twitter) 广告。",
+  "author": "奶思[https://github.com/fmz200]",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-12T15:49:49Z"
  }
 }

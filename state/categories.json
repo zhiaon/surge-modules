@@ -1608,5 +1608,7 @@
 "bili-checkin": "scripts",
 "tg-client-jump": "adblock",
 "chatgpt-status-panel": "tools",
-"xiaocanpure": "clean"
+"xiaocanpure": "clean",
+"weibo-4": "clean",
+"xwebads": "adblock"
 }
