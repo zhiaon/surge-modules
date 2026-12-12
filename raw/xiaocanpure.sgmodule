@@ -1,12 +1,12 @@
 #!name=小蚕霸王餐去广告与界面精简
-#!desc=v1：小蚕霸王餐 3.23.5 首发，去首页、我的、会员页的广告横幅 / 悬浮窗 / 弹窗，金刚区只留小蚕自家入口，底栏去掉「抖音补贴」。
+#!desc=v2：修好每次打开都要重新登录，去掉首页顶部红包横幅、金刚区、抽免单悬浮窗、底栏「大额补贴」大图标和我的页免单横条。
 #!author=Hey-sayiwanna
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
 #!category=Surge去广告
 #!date=2026-12-12
-#!version=1
-#!arguments=去掉底栏抖音补贴:1,金刚区只留小蚕入口:1
-#!arguments-desc=1. 去掉底栏抖音补贴：1=去掉（默认），0=保留\n2. 金刚区只留小蚕入口：1=首页金刚区只留挑战赛、红包雨、开红包、购物返现、爆品好价（默认），0=原样显示美团 / 淘宝 / 京东等外链图标\n看视频领成长值 / 元宝用的广告 SDK 没拦，这个功能照常能用
+#!version=2
+#!arguments=去掉首页金刚区:1
+#!arguments-desc=去掉首页金刚区：1=整块去掉（默认），0=只留挑战赛、红包雨、开红包、购物返现、爆品好价\n看视频领成长值 / 元宝用的广告 SDK 没拦，这个功能照常能用
 
 [Rule]
 # 小蚕接口走 QUIC 时 MITM 接不住，逼回 HTTPS
@@ -19,9 +19,17 @@ IP-CIDR,119.3.254.92/32,REJECT-NO-DROP,no-resolve,pre-matching
 # 行为统计
 DOMAIN,sensorsdata.xiaocanapp.com,REJECT-NO-DROP,pre-matching
 DOMAIN,analytics.oceanengine.com,REJECT-NO-DROP,pre-matching
+# 小蚕自家接口和图片直连，不用每次先查 DNS 再匹配国内 IP 规则
+DOMAIN-SUFFIX,xiaocantech.com,DIRECT
+DOMAIN-SUFFIX,xinyifm.cn,DIRECT
+DOMAIN-SUFFIX,realtech-inc.com,DIRECT
+
+[Map Local]
+# 底栏「大额补贴」大动画图标（580 KB，每次打开都重下好几遍）
+^https?:\/\/web\.xinyifm\.cn\/oss\/xc-app-assets\/images\/lynx\/shopping-rebate\/tab_shopping_rebate_guide\.svga data-type=text data=" " status-code=404
 
 [Script]
-XiaocanPure-Core = type=http-response,pattern=^https?:\/\/gw\.xiaocantech\.com\/rpc(?:\?|$),requires-body=1,max-size=1048576,timeout=8,engine=jsc,argument="dy={{{去掉底栏抖音补贴}}}&jg={{{金刚区只留小蚕入口}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v1.js,script-update-interval=86400
+XiaocanPure-Core = type=http-response,pattern=^https?:\/\/gw\.xiaocantech\.com\/rpc(?:\?|$),requires-body=1,max-size=1048576,timeout=8,engine=jsc,argument="kk={{{去掉首页金刚区}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v2b.js,script-update-interval=86400
 
 [MITM]
-hostname = %APPEND% gw.xiaocantech.com
+hostname = %APPEND% gw.xiaocantech.com, web.xinyifm.cn
