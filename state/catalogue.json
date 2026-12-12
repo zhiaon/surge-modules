@@ -17096,7 +17096,7 @@
  },
  "apple-tv-beta": {
   "slug": "apple-tv-beta",
-  "repo": "NSRingo/TV",
+  "repo": "NSRingo/TVKit",
   "branch": "main",
   "path": "archive/modules/Apple_TV.beta.sgmodule",
   "sha": "3007dbd0cedc41b43e2295c20b5ef34ac7658c1d",
@@ -17109,7 +17109,7 @@
  },
  "apple-tv": {
   "slug": "apple-tv",
-  "repo": "NSRingo/TV",
+  "repo": "NSRingo/TVKit",
   "branch": "main",
   "path": "archive/modules/Apple_TV.sgmodule",
   "sha": "3b79b0b41db803c849daf001631d752e7c23ec9d",
@@ -17122,7 +17122,7 @@
  },
  "apple-tv-en": {
   "slug": "apple-tv-en",
-  "repo": "NSRingo/TV",
+  "repo": "NSRingo/TVKit",
   "branch": "main",
   "path": "archive/modules/Apple_TV_EN.sgmodule",
   "sha": "5054e8024917a942ec7d013f30829e558d28e0d0",
@@ -18123,16 +18123,16 @@
  },
  "iringo-tv": {
   "slug": "iringo-tv",
-  "repo": "NSRingo/TV",
+  "repo": "NSRingo/TVKit",
   "branch": "release",
-  "path": "https://github.com/NSRingo/TV/releases/latest/download/iRingo.TV.sgmodule",
-  "sha": "b55e17994449f80e03ada97482cfb5635f5b5d615eabbc3ca3cc4c57da2622f3",
-  "name": " iRingo: 📺 TV app",
+  "path": "https://github.com/NSRingo/TVKit/releases/latest/download/iRingo.TVKit.sgmodule",
+  "sha": "946a9c6be52e8dd2910af5586dcc168c322021ecd87f899197e4ccc649de0740",
+  "name": " iRingo: 📺 TVKit",
   "description": "全面自定义「TV app」功能",
   "author": "VirgilClyne[https://github.com/VirgilClyne]",
-  "version": "3.4.4",
+  "version": "4.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-14T02:08:03Z"
+  "updatedAt": "2026-12-12T11:24:43Z"
  },
  "iringo-news": {
   "slug": "iringo-news",

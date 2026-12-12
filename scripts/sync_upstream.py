@@ -149,6 +149,35 @@ def tree_of(owner, repo, branch):
     return tree_snapshot(owner, repo, branch)['files']
 
 
+def find_moved(existing, tree):
+    """Map old paths to new paths when upstream moved a file.
+
+    Upstream reorganisation is common: `rewrite/Surge/x.sgmodule` becomes
+    `Surge/x.sgmodule`, or everything lands under `modules/`. Treating that as
+    "9 files deleted + 9 files added" would churn the catalogue and lose each
+    module's history, so a file whose basename appears exactly once elsewhere in
+    the tree is treated as moved, not replaced.
+
+    Only unambiguous matches count: two candidates with the same name is a
+    different situation (a duplicate was added), and guessing there would
+    attach the wrong history.
+    """
+    by_name = {}
+    for node in tree:
+        base = node['path'].rsplit('/', 1)[-1].lower()
+        by_name.setdefault(base, []).append(node['path'])
+
+    moved = {}
+    for old_path in existing:
+        if any(node['path'] == old_path for node in tree):
+            continue
+        base = old_path.rsplit('/', 1)[-1].lower()
+        candidates = by_name.get(base) or []
+        if len(candidates) == 1 and candidates[0] != old_path:
+            moved[old_path] = candidates[0]
+    return moved
+
+
 def plan_removals(owner, repo, branch, existing, snapshot):
     """Fail closed; a large loss needs every original URL 404 and a stable tree.
 
@@ -384,7 +413,15 @@ def main():
                 report['errors'].append(f'{key}: {str(e)[:80]}')
             continue
         existing = by_repo.get(key, {})
-        vanished, block_reason = plan_removals(owner, repo, branch, existing, snapshot)
+        # A file that merely moved keeps its slug and history; only the rest can
+        # be candidates for removal.
+        moved = find_moved(list(existing.keys()), tree)
+        still_there = {p: v for p, v in existing.items() if p not in moved}
+        vanished, block_reason = plan_removals(owner, repo, branch, still_there, snapshot)
+        moved_to = {new: existing[old][0] for old, new in moved.items() if old in existing}
+        if moved:
+            for old_path, new_path in moved.items():
+                print(f'  → {key}: {old_path} 移动到 {new_path}', flush=True)
         if block_reason:
             report['errors'].append(f'{key}: {block_reason}')
             continue
@@ -419,6 +456,11 @@ def main():
 
             if prev:
                 slug = prev[0]
+                is_new = False
+            elif path in moved_to:
+                # The file moved: same module, new location. Keep the slug so the
+                # install URL, favourites and history all survive.
+                slug = moved_to[path]
                 is_new = False
             else:
                 # New file: derive a slug, then de-duplicate against EVERY

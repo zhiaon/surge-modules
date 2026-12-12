@@ -4,11 +4,6 @@
   "repo": "wool_scripts",
   "branch": "main"
  },
- "mulanshan/surge@main": {
-  "owner": "mulanshan",
-  "repo": "surge",
-  "branch": "main"
- },
  "Aoang/Surge@main": {
   "owner": "Aoang",
   "repo": "Surge",
@@ -159,11 +154,6 @@
   "repo": "GeoServices",
   "branch": "main"
  },
- "NSRingo/TV@main": {
-  "owner": "NSRingo",
-  "repo": "TV",
-  "branch": "main"
- },
  "NSRingo/News@main": {
   "owner": "NSRingo",
   "repo": "News",
@@ -243,5 +233,10 @@
   "owner": "tickmao",
   "repo": "Rules",
   "branch": "master"
+ },
+ "NSRingo/TVKit@main": {
+  "owner": "NSRingo",
+  "repo": "TVKit",
+  "branch": "main"
  }
 }
