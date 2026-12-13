@@ -187,6 +187,31 @@ def decide_status(prev, relatives, gone, inconclusive, classify_bad, now):
 
 SELF_TEST_CASES = []
 
+HEALTH_REPORT = '/tmp/health-report.json'
+
+
+def health_report(previous, current):
+    """Transitions between two health snapshots, for the Telegram digest.
+
+    A module that was already broken on the previous run is not news: repeating
+    it every night trains people to ignore the channel. The standing total lives
+    on the site card instead. An empty `previous` means there is nothing to
+    compare against, so the first run reports nothing rather than 60 breakages.
+    """
+    if not previous:
+        return {'newlyBroken': [], 'recovered': []}
+    newly, recovered = [], []
+    for slug, rec in current.items():
+        before = (previous.get(slug) or {}).get('status')
+        after = rec.get('status')
+        if after == 'broken' and before != 'broken':
+            newly.append({'slug': slug, 'reason': rec.get('reason') or 'mixed',
+                          'scripts': (rec.get('broken') or [])[:3]})
+        elif after == 'ok' and before == 'broken':
+            recovered.append(slug)
+    return {'newlyBroken': sorted(newly, key=lambda r: r['slug']),
+            'recovered': sorted(recovered)}
+
 
 def self_test():
     """The hide/show rules, checked without touching the network."""
@@ -230,6 +255,18 @@ def self_test():
                         lambda b: 'relative-path', now)
     cases.append(('relative path counts as a failure',
                   rel['status'] == 'ok' and rel['reason'] == 'relative-path'))
+    # 7) The digest reports transitions only: a module that was already broken
+    #    must not reappear in the chat every night.
+    prev = {'stays': {'status': 'broken'}, 'breaks': {'status': 'ok'},
+            'heals': {'status': 'broken'}}
+    cur = {'stays': {'status': 'broken'}, 'breaks': {'status': 'broken', 'reason': 'file-removed'},
+           'heals': {'status': 'ok'}}
+    rep = health_report(prev, cur)
+    cases.append(('digest lists only new breakages',
+                  [r['slug'] for r in rep['newlyBroken']] == ['breaks']))
+    cases.append(('digest lists recoveries', rep['recovered'] == ['heals']))
+    cases.append(('first run reports nothing',
+                  health_report({}, cur) == {'newlyBroken': [], 'recovered': []}))
 
     failed = [name for name, okk in cases if not okk]
     for name, okk in cases:
@@ -318,6 +355,13 @@ def main():
 
     json.dump(out, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
     if record_status:
+        # Digest for the Telegram step: only what changed this run.
+        delta = health_report(previous, out)
+        if delta['newlyBroken'] or delta['recovered']:
+            json.dump(delta, open(HEALTH_REPORT, 'w', encoding='utf-8'),
+                      ensure_ascii=False, separators=(',', ':'))
+        elif os.path.exists(HEALTH_REPORT):
+            os.remove(HEALTH_REPORT)
         # The public card describes what a visitor can actually install, so the
         # headline counts only modules still shown on the site. Dead scripts that
         # belong to hidden modules are still probed — that is how a recovered

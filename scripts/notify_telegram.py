@@ -154,9 +154,60 @@ def send(token, chat_id, text):
         return False, str(e)[:200]
 
 
+HEALTH_REPORT = '/tmp/health-report.json'
+
+
+def build_health_message(report):
+    """Nightly digest: which modules just broke, which came back."""
+    newly = report.get('newlyBroken') or []
+    back = report.get('recovered') or []
+    if not (newly or back):
+        return None
+    lines = []
+    if newly:
+        lines.append(f'⚠️ <b>{len(newly)} 个模块脚本失联，已下架</b>')
+        for m in newly[:MAX_LINES]:
+            lines.append(f'· <b>{esc(m["slug"])}</b> · {esc(m.get("reason") or "")}')
+        if len(newly) > MAX_LINES:
+            lines.append(f'  …另有 {len(newly) - MAX_LINES} 个')
+        lines.append('')
+    if back:
+        lines.append(f'✅ <b>{len(back)} 个模块恢复上架</b>')
+        for slug in back[:MAX_LINES]:
+            lines.append(f'· <b>{esc(slug)}</b>')
+        if len(back) > MAX_LINES:
+            lines.append(f'  …另有 {len(back) - MAX_LINES} 个')
+        lines.append('')
+    lines.append(f'🔗 <a href="{SITE}/updates">查看状态</a>')
+    return '\n'.join(lines).strip()
+
+
+def deliver(text, dry):
+    if dry:
+        print(text)
+        return 0
+    token = os.environ.get('TG_BOT_TOKEN', '').strip()
+    chat = os.environ.get('TG_CHAT_ID', '').strip()
+    if not token or not chat:
+        print('缺少 TG_BOT_TOKEN / TG_CHAT_ID，跳过发送')
+        return 0
+    ok, err = send(token, chat, text)
+    print('已发送' if ok else f'发送失败: {err}')
+    return 0
+
+
 def main():
     dry = '--dry-run' in sys.argv
     force = '--force' in sys.argv
+    if '--health' in sys.argv:
+        if not os.path.exists(HEALTH_REPORT):
+            print('本轮没有模块状态变化，跳过')
+            return 0
+        text = build_health_message(json.load(open(HEALTH_REPORT)))
+        if not text:
+            print('没有变化，不发送')
+            return 0
+        return deliver(text, dry)
     if not os.path.exists(REPORT):
         print('没有 sync-report.json，跳过')
         return 0
@@ -186,19 +237,7 @@ def main():
         print('没有变化，不发送')
         return 0
 
-    if dry:
-        print(text)
-        return 0
-
-    token = os.environ.get('TG_BOT_TOKEN', '').strip()
-    chat = os.environ.get('TG_CHAT_ID', '').strip()
-    if not token or not chat:
-        print('缺少 TG_BOT_TOKEN / TG_CHAT_ID，跳过发送')
-        return 0
-
-    ok, err = send(token, chat, text)
-    print('已发送' if ok else f'发送失败: {err}')
-    return 0
+    return deliver(text, dry)
 
 
 if __name__ == '__main__':

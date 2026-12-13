@@ -141,6 +141,17 @@ jobs:
             exit 1
           fi
 
+      # 脚本失联/恢复只在这里推一次：check_health.py 把「本次新坏」和「本次恢复」
+      # 写成 /tmp/health-report.json，没有变化就不写文件，这里直接跳过。
+      # 已下架模块不会重复提醒——同一个模块每晚再喊一遍只会让人屏蔽频道。
+      - name: Notify Telegram
+        if: always()
+        continue-on-error: true
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python3 scripts/notify_telegram.py --health
+
       - name: Summary
         if: always()
         run: |
