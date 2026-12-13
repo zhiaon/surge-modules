@@ -73,7 +73,7 @@ export function UpdateStatusPanel() {
               <>
                 <p>{t('最近完成')} · <StatusTime at={links.completedAt} /></p>
                 <p className="tabular-nums">
-                  {t('已探测 {checked} 条 · 确认失联 {missing} 条 · 结果未定 {inconclusive} 条', {
+                  {t('在架模块已探测 {checked} 条 · 确认失联 {missing} 条 · 结果未定 {inconclusive} 条', {
                     checked: links.checked, missing: links.missing, inconclusive: links.inconclusive,
                   })}
                 </p>
@@ -82,6 +82,11 @@ export function UpdateStatusPanel() {
                     {t('无法探测的相对路径 {relative} 处 · 缺少模块原文 {missing} 个', {
                       relative: links.relativeRefs, missing: links.missingFiles,
                     })}
+                  </p>
+                )}
+                {links.hiddenMissing > 0 && (
+                  <p className="tabular-nums">
+                    {t('已下架模块另有 {hidden} 条上游脚本失效', { hidden: links.hiddenMissing })}
                   </p>
                 )}
               </>

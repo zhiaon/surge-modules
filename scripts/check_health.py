@@ -143,6 +143,11 @@ def scripts_of(text):
     urls = []
     for m in SCRIPT_RE.finditer(text):
         u = m.group(1).strip().strip('"\'')
+        if '{{{' in u:
+            # Module argument placeholder (e.g. .../Test-{{{测试序号}}}.js): Surge
+            # substitutes it on import, so the literal text can only ever 404 and
+            # used to show up as a dead script forever.
+            continue
         if URL_OK.match(u):
             urls.append(u)
         elif u.startswith('/') or '.' in u.split('/')[0]:
@@ -313,8 +318,17 @@ def main():
 
     json.dump(out, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
     if record_status:
-        record_links(STATE, verdict, at=utc_now(), missing_files=missing_files,
-                     relative_refs=sum(u.startswith('(relative)') for _, urls in jobs for u in urls))
+        # The public card describes what a visitor can actually install, so the
+        # headline counts only modules still shown on the site. Dead scripts that
+        # belong to hidden modules are still probed — that is how a recovered
+        # module comes back — but they are reported as a separate number.
+        hidden_urls = {u for slug, urls in jobs
+                       if out.get(slug, {}).get('status') == 'broken'
+                       for u in urls if not u.startswith('(relative)')}
+        visible = {u: v for u, v in verdict.items() if u not in hidden_urls}
+        record_links(STATE, visible, at=utc_now(), missing_files=missing_files,
+                     relative_refs=sum(u.startswith('(relative)') for _, urls in jobs for u in urls),
+                     hidden_missing=sum(1 for u in hidden_urls if verdict.get(u) == 'gone'))
 
     total = len(out)
     pending = sum(1 for r in out.values()

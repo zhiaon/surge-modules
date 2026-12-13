@@ -65,7 +65,22 @@ class SiteStatusTest(unittest.TestCase):
         data = self.snapshot()
         self.assertEqual(data['upstream']['lastSuccess']['completedAt'], A)
         self.assertEqual(data['links'], {'completedAt': C, 'checked': 3, 'missing': 1,
-                                         'inconclusive': 1, 'relativeRefs': 4, 'missingFiles': 5})
+                                         'inconclusive': 1, 'relativeRefs': 4, 'missingFiles': 5,
+                                         'hiddenMissing': 0})
+
+    def test_hidden_module_failures_are_reported_separately(self):
+        record_links(self.state, {'a': 'gone', 'b': 'ok'},
+                     at=C, relative_refs=0, missing_files=0, hidden_missing=7)
+        links = self.snapshot()['links']
+        self.assertEqual(links['missing'], 1)
+        self.assertEqual(links['hiddenMissing'], 7)
+
+    def test_missing_hidden_field_defaults_to_zero(self):
+        (self.state / LINK_FILE).write_text(json.dumps({
+            'completedAt': C, 'checked': 2, 'missing': 1, 'inconclusive': 0,
+            'relativeRefs': 0, 'missingFiles': 0,
+        }))
+        self.assertEqual(self.snapshot()['links']['hiddenMissing'], 0)
 
     def test_invalid_record_does_not_hide_independent_snapshot(self):
         record_scan(self.state, report(), A)

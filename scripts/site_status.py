@@ -82,7 +82,13 @@ def public_links(data):
     totals = counts(data, 'checked', 'missing', 'inconclusive', 'relativeRefs', 'missingFiles')
     if not at or totals is None or totals['missing'] + totals['inconclusive'] > totals['checked']:
         return None
-    return {'completedAt': at, **totals}
+    # Dead scripts that belong to modules already hidden from the site. They are
+    # reported separately so the headline numbers only describe what a visitor can
+    # actually install. Snapshots written before this field existed default to 0.
+    hidden = data.get('hiddenMissing', 0)
+    if type(hidden) is not int or not 0 <= hidden <= 2**53 - 1:
+        hidden = 0
+    return {'completedAt': at, **totals, 'hiddenMissing': hidden}
 
 
 def record_scan(state, report, at):
@@ -96,7 +102,7 @@ def record_scan(state, report, at):
                      'lastSuccess': (previous or {}).get('lastSuccess') if had_errors else success})
 
 
-def record_links(state, verdicts, *, at, relative_refs, missing_files):
+def record_links(state, verdicts, *, at, relative_refs, missing_files, hidden_missing=0):
     write_json(Path(state) / LINK_FILE, {
         'completedAt': at,
         'checked': len(verdicts),
@@ -104,6 +110,7 @@ def record_links(state, verdicts, *, at, relative_refs, missing_files):
         'inconclusive': sum(verdict == 'unknown' for verdict in verdicts.values()),
         'relativeRefs': relative_refs,
         'missingFiles': missing_files,
+        'hiddenMissing': hidden_missing,
     })
 
 

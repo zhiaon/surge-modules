@@ -23,6 +23,8 @@ interface ScriptLinkCheck {
   inconclusive: number;
   relativeRefs: number;
   missingFiles: number;
+  /** Dead scripts in modules already hidden from the site; absent in older snapshots. */
+  hiddenMissing: number;
 }
 
 export interface UpdateStatus {
@@ -68,9 +70,11 @@ function parseLinks(value: unknown, now: number): ScriptLinkCheck | null {
   const inconclusive = count(links.inconclusive);
   const relativeRefs = count(links.relativeRefs);
   const missingFiles = count(links.missingFiles);
+  const hiddenMissing = links.hiddenMissing === undefined ? 0 : count(links.hiddenMissing);
   if (!completedAt || checked === null || missing === null || inconclusive === null ||
-    relativeRefs === null || missingFiles === null || missing + inconclusive > checked) return null;
-  return { completedAt, checked, missing, inconclusive, relativeRefs, missingFiles };
+    relativeRefs === null || missingFiles === null || hiddenMissing === null ||
+    missing + inconclusive > checked) return null;
+  return { completedAt, checked, missing, inconclusive, relativeRefs, missingFiles, hiddenMissing };
 }
 
 export function parseUpdateStatus(value: unknown, now = Date.now()): UpdateStatus {
