@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { siteConfig } from '@/config/site';
 import { useAsync } from '@/hooks/useAsync';
 import { categoryService } from '@/services/categoryService';
@@ -8,9 +9,14 @@ import { CategorySection } from './CategorySection';
 import { RecentUpdates } from './RecentUpdates';
 import { LibraryPreview, PlatformIntro } from './LibraryPreview';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { StatSheets } from '@/components/home/StatSheets';
 import { closeStatSheet, useStatSheet } from '@/stores/statSheet';
 import { useI18n } from '@/i18n';
+
+// The stat drawers are only mounted after a tile is tapped and they drag in the
+// bottom sheet, its gesture code and framer-motion. Keep them off the home page's
+// critical path.
+const StatSheets = lazy(() =>
+  import('@/components/home/StatSheets').then((m) => ({ default: m.StatSheets })));
 
 /**
  * Home page composition only — every block owns its own data needs and
@@ -82,7 +88,9 @@ export function HomePage() {
       />
       <PlatformIntro />
 
-      <StatSheets kind={kind} modules={library.data?.items} onClose={closeStatSheet} />
+      <Suspense fallback={null}>
+        <StatSheets kind={kind} modules={library.data?.items} onClose={closeStatSheet} />
+      </Suspense>
     </>
   );
 }

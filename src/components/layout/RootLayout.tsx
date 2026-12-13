@@ -1,15 +1,19 @@
 import { Outlet, useLocation } from 'react-router-dom';
-import { Suspense, useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
 import { MobileTabBar } from './MobileTabBar';
-import { ModuleDetailSheet } from '@/components/modules/ModuleDetailSheet';
 import { closeModuleSheet, useModuleSheet } from '@/stores/moduleSheet';
 import { analyticsService } from '@/services/analyticsService';
 import { ScrollToTop } from './ScrollToTop';
 import { ScrollJumps } from './ScrollJumps';
 import { useI18n } from '@/i18n';
 import { useScrollGlass } from '@/hooks/useScrollGlass';
+
+// The detail sheet pulls in the dialog, the merge logic and framer-motion. It is
+// only mounted once a card is tapped, so it has no business in the entry chunk.
+const ModuleDetailSheet = lazy(() =>
+  import('@/components/modules/ModuleDetailSheet').then((m) => ({ default: m.ModuleDetailSheet })));
 
 /** Pages are code-split, so a route change may wait one tick for its chunk. */
 function PageFallback() {
@@ -31,6 +35,15 @@ export function RootLayout() {
   useEffect(() => {
     analyticsService.trackPageView();
   }, [pathname]);
+
+  // Opening a module is the main interaction, so fetch its chunk once the first
+  // paint is done instead of making the first tap wait for a round trip.
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      void import('@/components/modules/ModuleDetailSheet');
+    }, 2000);
+    return () => window.clearTimeout(id);
+  }, []);
 
   return (
     <div className="flex min-h-svh flex-col">
@@ -58,7 +71,11 @@ export function RootLayout() {
       <ScrollJumps />
 
       {/* Detail sheet: opened by card taps and legacy /modules/:slug links. */}
-      {sheetSlug && <ModuleDetailSheet slug={sheetSlug} onClose={closeModuleSheet} />}
+      {sheetSlug && (
+        <Suspense fallback={null}>
+          <ModuleDetailSheet slug={sheetSlug} onClose={closeModuleSheet} />
+        </Suspense>
+      )}
 
       <ScrollToTop />
     </div>

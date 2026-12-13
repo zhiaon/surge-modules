@@ -382,6 +382,28 @@ html[data-theme-switching] [class*='backdrop-blur'] {
     backdrop-filter: none;
   }
 
+  /* Toasts used to be animated by framer-motion, which cost 137 KB of the entry
+     chunk for a fade and a 10 px slide. The queue drops an item at 2.6 s, so the
+     out animation starts at 2.4 s and ends exactly when the node goes away. */
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes toast-out {
+    to { opacity: 0; transform: translateY(6px) scale(0.98); }
+  }
+
+  .toast-item {
+    animation:
+      toast-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both,
+      toast-out 200ms ease-in 2400ms both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toast-item { animation: none; }
+  }
+
   /* ------------------------------------------------------------ soft glow
      A single, very wide accent bloom behind the hero. Pure CSS, no blur
      filter on a large element (expensive on iOS) — a radial gradient is
