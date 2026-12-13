@@ -370,6 +370,18 @@ html[data-theme-switching] [class*='backdrop-blur'] {
     }
   }
 
+  /* While the page is moving, drop the blur: a backdrop-filter re-samples the
+     content behind it on every frame, and the header plus the tab bar both sit
+     over the scrolling list. `useScrollGlass` sets the attribute on the first
+     scroll event and clears it 160 ms after the last one, so a resting page
+     still looks frosted. The opaque fill stops the bar from flashing see-through
+     during the swap. */
+  html[data-scrolling='true'] .glass {
+    background-color: var(--color-canvas);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
   /* ------------------------------------------------------------ soft glow
      A single, very wide accent bloom behind the hero. Pure CSS, no blur
      filter on a large element (expensive on iOS) — a radial gradient is

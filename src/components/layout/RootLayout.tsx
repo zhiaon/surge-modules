@@ -1,5 +1,5 @@
 import { Outlet, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
 import { MobileTabBar } from './MobileTabBar';
@@ -9,11 +9,18 @@ import { analyticsService } from '@/services/analyticsService';
 import { ScrollToTop } from './ScrollToTop';
 import { ScrollJumps } from './ScrollJumps';
 import { useI18n } from '@/i18n';
+import { useScrollGlass } from '@/hooks/useScrollGlass';
+
+/** Pages are code-split, so a route change may wait one tick for its chunk. */
+function PageFallback() {
+  return <div className="min-h-[60svh]" aria-busy="true" aria-live="polite" />;
+}
 
 export function RootLayout() {
   const { t } = useI18n();
   const { pathname } = useLocation();
   const { slug: sheetSlug } = useModuleSheet();
+  useScrollGlass();
 
   // A route change (back button, direct link, search result) must not leave the
   // sheet floating over an unrelated page.
@@ -39,7 +46,9 @@ export function RootLayout() {
       <SiteHeader />
 
       <main id="main" className="flex-1">
-        <Outlet />
+        <Suspense fallback={<PageFallback />}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <SiteFooter />

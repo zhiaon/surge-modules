@@ -1,15 +1,24 @@
-import { useEffect } from 'react';
+import { lazy, useEffect } from 'react';
 import { createBrowserRouter, Navigate, RouterProvider, useParams } from 'react-router-dom';
 import { openModuleSheet } from '@/stores/moduleSheet';
 import { RootLayout } from '@/components/layout/RootLayout';
 import { HomePage } from '@/pages/Home/HomePage';
-import { DiscoverPage } from '@/pages/Discover/DiscoverPage';
-import { FavoritesPage } from '@/pages/Favorites/FavoritesPage';
-import { UpdatesPage } from '@/pages/Updates/UpdatesPage';
-import { CollectionPage } from '@/pages/Collection/CollectionPage';
 import { NotFoundPage } from '@/pages/NotFound';
 import { ErrorPage } from '@/pages/ErrorPage';
-import { SiteHelpPage } from '@/pages/SiteHelpPage';
+
+// Every page except the landing one is fetched on demand. Importing them
+// eagerly put the whole site — the 1 500-module list, the changelog, the help
+// text — into the entry chunk, so opening the home page downloaded all of it.
+const DiscoverPage = lazy(() =>
+  import('@/pages/Discover/DiscoverPage').then((m) => ({ default: m.DiscoverPage })));
+const FavoritesPage = lazy(() =>
+  import('@/pages/Favorites/FavoritesPage').then((m) => ({ default: m.FavoritesPage })));
+const UpdatesPage = lazy(() =>
+  import('@/pages/Updates/UpdatesPage').then((m) => ({ default: m.UpdatesPage })));
+const CollectionPage = lazy(() =>
+  import('@/pages/Collection/CollectionPage').then((m) => ({ default: m.CollectionPage })));
+const SiteHelpPage = lazy(() =>
+  import('@/pages/SiteHelpPage').then((m) => ({ default: m.SiteHelpPage })));
 
 /**
  * Legacy /modules/:slug links open the detail sheet over the module list.
