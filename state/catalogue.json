@@ -20843,12 +20843,12 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Amap/AmapPure.sgmodule",
-  "sha": "908197610222a9d19c790a369a7107e6d4d5fc83",
+  "sha": "20f8860ab54ac29d430617db8c67b86c58a2e94e",
   "name": "Hey高德地图！",
-  "description": "v4：支持高德地图 17.06.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、打车页和我的页面；探索页和导航、打车等正常功能不动。",
+  "description": "v5：支持高德地图 17.06.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、打车页和我的页面；探索页和导航、打车等正常功能不动。",
   "author": "Hey-sayiwanna",
   "version": "4",
   "category": "adblock",
-  "updatedAt": "2026-12-13T08:00:43Z"
+  "updatedAt": "2026-12-13T11:09:02Z"
  }
 }
