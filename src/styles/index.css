@@ -404,38 +404,6 @@ html[data-theme-switching] [class*='backdrop-blur'] {
     .toast-item { animation: none; }
   }
 
-  /* The module detail panel flips up from its bottom edge. Deliberately no fill
-     mode: if the compositor clock is frozen the panel renders in its final
-     position instead of hanging mid-rotation, which is the bug the old
-     `initial={false}` was there to avoid. The leave state is driven by a timer in
-     the component, not by `animationend`, for the same reason. */
-  @keyframes detail-flip-in {
-    from { transform: perspective(1400px) rotateX(14deg) translateY(10px) scale(0.96); }
-  }
-
-  @keyframes detail-flip-out {
-    to { transform: perspective(1400px) rotateX(10deg) translateY(8px) scale(0.97); opacity: 0; }
-  }
-
-  .detail-panel {
-    transform-origin: 50% 100%;
-    animation: detail-flip-in 280ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .detail-panel-leave {
-    animation: detail-flip-out 200ms cubic-bezier(0.4, 0, 1, 1) forwards;
-  }
-
-  [data-leaving] {
-    opacity: 0;
-    transition: opacity 200ms ease;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .detail-panel,
-    .detail-panel-leave { animation: none; }
-  }
-
   /* ------------------------------------------------------------ soft glow
      A single, very wide accent bloom behind the hero. Pure CSS, no blur
      filter on a large element (expensive on iOS) — a radial gradient is
