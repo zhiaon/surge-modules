@@ -153,16 +153,21 @@ export function DiscoverPage() {
     [all.data],
   );
 
-  const filterSig = `${search}|${categorySlug}|${tag}|${panelOnly}|${sort}|${owner}`;
+  // 分页属于地址栏，所以这个签名只能由地址栏本身算出来（q，不是 search）。
+  // 以前用 `search` 参与签名：清空 / 重置在同一次点击里既 setSearch 又 setParams，
+  // setSearch 是同步更新、导航是 transition 提交，于是先渲染出的那一帧是「新
+  // search + 旧 params」。effect 从旧 params 克隆、删掉 page 再写回，就把刚被清掉
+  // 的 owner/category/tag/panel 原样复活 —— 第 2 页点「清除全部」等于没点。
+  // 只用地址栏算签名后，effect 看到的一定是它自己那一帧的 params，不会再拿旧值覆盖。
+  const filterSig = `${q}|${categorySlug}|${tag}|${panelOnly}|${sort}|${owner}`;
   const prevSig = useRef(filterSig);
   useEffect(() => {
-    if (prevSig.current === filterSig) return; // first paint / unrelated render
+    if (prevSig.current === filterSig) return; // first paint / page-only change
     prevSig.current = filterSig;
-    if (params.get('page')) {
-      const np = new URLSearchParams(params);
-      np.delete('page');
-      setParams(np, { replace: true });
-    }
+    if (!params.get('page')) return;
+    const np = new URLSearchParams(params);
+    np.delete('page');
+    setParams(np, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filterSig]);
 

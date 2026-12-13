@@ -125,6 +125,61 @@ await test('on the first page the separate clear-all control clears query, sort 
   });
 });
 
+// Regression: clearing everything from a later page used to be undone. The
+// click wrote an empty URL, then the pagination effect cloned the *previous*
+// render's search params (still holding owner/category/tag/panel) and wrote
+// them back without the page — so the filters reappeared right after 清除全部.
+await test('clear-all on a later page is not undone by the stale pagination effect', async () => {
+  await withPage('?owner=alice%2Fmodules&category=tools&tag=ads&panel=1&page=2&q=hello&sort=name', async ({ host, router, navigations }) => {
+    await act(async () => button(host, '清除全部').click());
+    assert.equal(router.state.location.search, '', 'the filters cleared by the click must stay cleared');
+    assert.equal(navigations.length, 1, 'one clear-all click must call setParams exactly once');
+    assert.equal(router.state.historyAction, 'REPLACE', 'clear-all must replace, not push, browser history');
+    assert.equal(router.state.location.pathname, '/discover');
+    assert.equal(host.querySelector<HTMLInputElement>('[aria-label="筛选模块"]')?.value, '');
+    assert.equal(button(host, '推荐').getAttribute('aria-pressed'), 'true');
+    assert.equal(Array.from(host.querySelectorAll('button')).some((item) => item.textContent?.trim() === '清除全部'), false);
+  });
+});
+
+// Same race with a single search filter: the search box's own state change is
+// what lets the pagination effect run before the cleared URL is committed.
+await test('clear-all on a later page with only a query stays cleared', async () => {
+  await withPage('?q=%E9%9D%A2%E6%9D%BF&page=5', async ({ host, router, navigations }) => {
+    await act(async () => button(host, '清除全部').click());
+    assert.equal(router.state.location.search, '', 'clearing a query must not bring the query back');
+    assert.equal(navigations.length, 1);
+    assert.equal(router.state.historyAction, 'REPLACE');
+    assert.equal(host.querySelector<HTMLInputElement>('[aria-label="筛选模块"]')?.value, '');
+  });
+});
+
+// Behavior that must not change: a page-only navigation (翻页) keeps the
+// filters and never triggers the filter-reset effect.
+await test('paging to a later page keeps every filter and is not reset by the effect', async () => {
+  await withPage('?tag=ads&q=hello&page=1', async ({ router, navigations }) => {
+    await act(async () => {
+      await router.navigate('/discover?tag=ads&q=hello&page=2');
+    });
+    assert.equal(router.state.location.search, '?tag=ads&q=hello&page=2');
+    assert.equal(navigations.length, 1, 'a page-only change must not write the URL again');
+  });
+});
+
+// Behavior that must not change: a shared link restores filters and page as-is.
+await test('a shared link with filters and a page is restored without rewriting the URL', async () => {
+  await withPage('?owner=alice&category=tools&tag=ads&panel=1&page=2&q=hello&sort=name', async ({ router, navigations }) => {
+    const next = new URLSearchParams(router.state.location.search);
+    assert.equal(next.get('page'), '2');
+    assert.equal(next.get('owner'), 'alice');
+    assert.equal(next.get('category'), 'tools');
+    assert.equal(next.get('tag'), 'ads');
+    assert.equal(next.get('panel'), '1');
+    assert.equal(next.get('sort'), 'name');
+    assert.equal(navigations.length, 0, 'remounting a shared link must not navigate');
+  });
+});
+
 await dom.happyDOM.close();
 console.log(`\ndiscover-reset: ${passed} passed, ${failures.length} failed`);
 process.exit(failures.length ? 1 : 0);
