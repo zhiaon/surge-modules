@@ -20609,13 +20609,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TencentVideoAdBlock.sgmodule",
-  "sha": "656affb9da3b3695a5628cd44b16bc238dab71bb",
+  "sha": "a48050b9a40333ddc289efb1fa34716f6ae761e4",
   "name": "Hey腾讯视频！",
-  "description": "v1.21：支持腾讯视频 9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、片头和暂停广告及首页信息流广告，精简详情页和个人中心。自定义：模块参数里可精简底栏、隐藏个人中心「更多功能」。",
+  "description": "v1.25：支持腾讯视频 9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、片头和暂停广告及首页信息流广告，精简详情页和个人中心。自定义：模块参数里可选底栏留哪几个、隐藏个人中心「更多功能」。",
   "author": "Hey-sayiwanna",
   "version": "1.0.0",
   "category": "media",
-  "updatedAt": "2026-12-13T07:00:52Z"
+  "updatedAt": "2026-12-13T08:00:43Z"
  },
  "tencentvideohd-ipad": {
   "slug": "tencentvideohd-ipad",
@@ -20960,12 +20960,12 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Amap/AmapPure.sgmodule",
-  "sha": "62a352019139dab9bf049e3dcba48a6efc346ce3",
+  "sha": "908197610222a9d19c790a369a7107e6d4d5fc83",
   "name": "Hey高德地图！",
-  "description": "v1：支持高德地图 17.06.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、打车页和我的页面；探索页和导航、打车等正常功能不动。",
+  "description": "v4：支持高德地图 17.06.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、打车页和我的页面；探索页和导航、打车等正常功能不动。",
   "author": "Hey-sayiwanna",
-  "version": "1",
+  "version": "4",
   "category": "adblock",
-  "updatedAt": "2026-12-13T07:00:49Z"
+  "updatedAt": "2026-12-13T08:00:43Z"
  }
 }
