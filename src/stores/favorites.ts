@@ -15,6 +15,12 @@ export interface FavoriteRecord {
   addedAt: string;
 }
 
+/** Separates the in-memory toggle from whether the browser saved it. */
+export interface FavoriteToggleResult {
+  active: boolean;
+  persisted: boolean;
+}
+
 const STORAGE_KEY = 'surge-modules:favorites:v1';
 
 type Listener = () => void;
@@ -50,14 +56,17 @@ function getSnapshot(): FavoriteRecord[] {
   return cache;
 }
 
-function commit(next: FavoriteRecord[]): void {
+function commit(next: FavoriteRecord[]): boolean {
   cache = next;
+  let persisted = false;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    persisted = true;
   } catch {
     /* quota or private mode — keep the in-memory state */
   }
   listeners.forEach((l) => l());
+  return persisted;
 }
 
 function subscribe(listener: Listener): () => void {
@@ -70,12 +79,14 @@ const EMPTY: FavoriteRecord[] = [];
 export const favoritesStore = {
   subscribe,
   getSnapshot,
+  /** Whether memory changed, not whether localStorage accepted the write. */
   add(moduleId: string): boolean {
     const current = getSnapshot();
     if (current.some((f) => f.moduleId === moduleId)) return false;
     commit([{ moduleId, addedAt: new Date().toISOString() }, ...current]);
     return true;
   },
+  /** Whether memory changed, not whether localStorage accepted the write. */
   remove(moduleId: string): boolean {
     const current = getSnapshot();
     const next = current.filter((f) => f.moduleId !== moduleId);
@@ -83,10 +94,18 @@ export const favoritesStore = {
     commit(next);
     return true;
   },
+  /** Legacy return value describes only the current in-memory state. */
   toggle(moduleId: string): boolean {
-    return favoritesStore.isFavorite(moduleId)
-      ? (favoritesStore.remove(moduleId), false)
-      : (favoritesStore.add(moduleId), true);
+    return favoritesStore.toggleWithResult(moduleId).active;
+  },
+  /** Use this result when feedback must distinguish a saved change from memory only. */
+  toggleWithResult(moduleId: string): FavoriteToggleResult {
+    const current = getSnapshot();
+    const active = !current.some((f) => f.moduleId === moduleId);
+    const next = active
+      ? [{ moduleId, addedAt: new Date().toISOString() }, ...current]
+      : current.filter((f) => f.moduleId !== moduleId);
+    return { active, persisted: commit(next) };
   },
   isFavorite(moduleId: string): boolean {
     return getSnapshot().some((f) => f.moduleId === moduleId);

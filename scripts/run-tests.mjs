@@ -30,6 +30,7 @@ const suites = [
   { name: 'scroll-jumps', entry: 'tests/scroll-jumps.test.ts' },
   { name: 'detail-dialog', entry: 'tests/detail-dialog.test.ts' },
   { name: 'favorites', entry: 'tests/favorites.test.ts' },
+  { name: 'discover-reset', entry: 'tests/discover-reset.test.ts' },
   { name: 'release-change', entry: 'tests/release-change.test.ts' },
   { name: 'donate-link', entry: 'tests/donate-link.test.ts' },
   { name: 'ad-slot', entry: 'tests/ad-slot.test.ts' },

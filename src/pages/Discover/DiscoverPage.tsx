@@ -333,10 +333,11 @@ export function DiscoverPage() {
               <button
                 type="button"
                 onClick={() => {
-                  setParam('owner', null);
-                  setParam('category', null);
-                  setParam('tag', null);
-                  setParam('panel', null);
+                  const next = new URLSearchParams(params);
+                  for (const key of ['owner', 'category', 'tag', 'panel', 'page']) {
+                    next.delete(key);
+                  }
+                  setParams(next, { replace: true });
                 }}
                 className="inline-flex items-center gap-1.5 text-[11.5px] text-muted underline-offset-4 hover:text-fg hover:underline lg:col-span-full lg:justify-self-start"
               >

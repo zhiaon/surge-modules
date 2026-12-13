@@ -34,8 +34,18 @@ export function FavoriteButton({
   const onClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    const next = favoritesStore.toggle(moduleId);
+    const { active: next, persisted } = favoritesStore.toggleWithResult(moduleId);
     analyticsService.trackFavorite(moduleId, next);
+    if (!persisted) {
+      toast.show(
+        next ? t('收藏未能保存到浏览器') : t('取消收藏未能保存到浏览器'),
+        next
+          ? t('仅在当前页面保留，关闭页面后可能丢失。')
+          : t('仅在当前页面取消，刷新后收藏可能恢复。'),
+        'default',
+      );
+      return;
+    }
     toast.show(
       next ? t('已加入收藏') : t('已取消收藏'),
       next ? moduleName : undefined,
