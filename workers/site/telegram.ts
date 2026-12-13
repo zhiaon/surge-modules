@@ -18,7 +18,7 @@
  * ever placed in the URL of an outgoing api.telegram.org call.
  */
 
-import { handleBatchCallback, showOverview, answer as answerCb } from './tg-batch-ui';
+import { handleBatchCallback, showOverview } from './tg-batch-ui';
 
 const TG_API = 'https://api.telegram.org';
 const MAX_TEXT = 3800;
@@ -609,7 +609,6 @@ export async function handleTelegramWebhook(
     const [action, arg, taskId] = data.split(':');
     const chatId = cq.message?.chat.id;
     const messageId = cq.message?.message_id;
-    const originalText = cq.message?.text ?? '';
 
     // confirmation step for destructive actions
     if (action === 'c' && arg && taskId) {

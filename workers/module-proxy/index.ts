@@ -19,6 +19,8 @@ export interface Env {
   DB?: D1Database;
   /** secret: read-only Contents permission, scoped to the operator's repos */
   GITHUB_READ_TOKEN?: string;
+  /** secret: pepper for hashing client IPs in the access log */
+  RATE_LIMIT_SALT?: string;
   /** base URL of this worker, e.g. https://raw.example.com */
   PUBLIC_BASE?: string;
   ENVIRONMENT?: string;
@@ -107,12 +109,10 @@ export default {
     // without ever reaching the key check. Off by default: the switch lives in
     // user_settings.ua_blocking and an admin can enable it without a deploy.
     const uaEnabled = await uaBlockingEnabled(env.DB);
-    let clientOk = true;
     if (uaEnabled) {
       const policies = await loadPolicies(env.DB);
       const verdict = evaluateClient(request, policies);
       if (!verdict.allowed) {
-        clientOk = false;
         await recordAccess(
           { DB: env.DB, RATE_LIMIT_SALT: env.RATE_LIMIT_SALT },
           {
@@ -265,7 +265,7 @@ export default {
     const maxBytes = intFromEnv(env.MAX_MODULE_BYTES, DEFAULT_MAX_BYTES, 1024, 4_194_304);
     const timeoutMs = intFromEnv(env.UPSTREAM_TIMEOUT_MS, DEFAULT_TIMEOUT_MS, 1000, 25_000);
 
-    const revision = (row.content_hash ?? 'v0').slice(0, 64);
+    const revision = String(mapped.content_hash ?? 'v0').slice(0, 64);
     const origin = env.PUBLIC_BASE ?? url.origin;
     // In credential mode the cache key must include the user, otherwise one
     // user's authorised response could be served to another (or to an expired

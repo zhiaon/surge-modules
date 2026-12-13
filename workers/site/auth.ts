@@ -203,6 +203,9 @@ export type AdminAction =
   | 'settings:write'
   | 'admin:manage'
   | 'sync:run'
+  /** third-party repository registry (super only) and its ad-hoc checks */
+  | 'thirdparty:write'
+  | 'thirdparty:check'
   /** destructive removals that editors must not perform */
   | 'content:delete';
 

@@ -23,7 +23,7 @@
  */
 
 import type { ParsedMeta } from './sync';
-import { parseModuleMeta, sha256, slugify } from './sync';
+import { parseModuleMeta, sha256 } from './sync';
 import { notifyReviewTask } from './telegram';
 
 // ---------------------------------------------------------------- constants
@@ -909,8 +909,9 @@ export async function inspectRepository(
   // spent its budget on the same head slice. Sorting new-first guarantees each
   // run makes permanent progress before time runs out.
   const rank = (c: ChangedFile): number => (c.status === 'added' ? 0 : 1);
-  const queue = candidates
-    .filter((c) => c.status !== ('unchanged' as const))
+  // `candidates` never carries 'unchanged' (those go to `outcomes`), so the
+  // queue is just the ranked slice.
+  const queue = [...candidates]
     .sort((a, b) => rank(a) - rank(b) || a.path.localeCompare(b.path))
     .slice(0, limit);
 

@@ -10,6 +10,7 @@
  */
 
 import { jsonError, jsonOk, methodNotAllowed } from '../../packages/shared/src/http';
+import type { ApiErrorCode } from '../../packages/shared/src/contract';
 import {
   createReviewTask,
   decryptSecret,
@@ -1453,15 +1454,17 @@ export async function decideReview(ctx: ThirdPartyCtx, id: string): Promise<Resp
 
   const result = await decideTask(ctx.env, input);
   if (!result.ok) {
-    const status =
+    // `invalid` is this module's own marker for a rejected payload; it is not
+    // part of the public error contract, so translate rather than leak it.
+    const mapped: { code: ApiErrorCode; status: number } =
       result.code === 'not_found'
-        ? 404
+        ? { code: 'not_found', status: 404 }
         : result.code === 'conflict'
-          ? 409
+          ? { code: 'conflict', status: 409 }
           : result.code === 'invalid'
-            ? 400
-            : 500;
-    return jsonError(result.code, result.message, { status });
+            ? { code: 'bad_request', status: 400 }
+            : { code: 'internal_error', status: 500 };
+    return jsonError(mapped.code, result.message, { status: mapped.status });
   }
 
   return jsonOk({

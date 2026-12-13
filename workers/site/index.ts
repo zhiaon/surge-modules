@@ -54,6 +54,13 @@ export interface Env {
    * A-Za-z0-9_- in it, while that key is base64 and may contain +/.
    */
   TELEGRAM_WEBHOOK_SECRET?: string;
+  /* ---- 用户系统（邮件验证） ---- */
+  /** secret: Resend API key. Unset means email features stay off. */
+  RESEND_API_KEY?: string;
+  /** plain var: From: address for verification mail */
+  EMAIL_FROM?: string;
+  /** plain var: display name used in mail and user-facing copy */
+  SITE_NAME?: string;
 }
 
 const API_PREFIX = '/api/v1';

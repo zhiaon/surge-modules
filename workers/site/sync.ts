@@ -384,11 +384,11 @@ export async function syncSource(
     const existing = new Map(
       (
         await DB.prepare(
-          `SELECT id, slug, source_path, content_hash FROM modules
+          `SELECT id, slug, source_path, content_hash, version FROM modules
             WHERE source_id = ? AND deleted_at IS NULL`,
         )
           .bind(sourceId)
-          .all<{ id: string; slug: string; source_path: string; content_hash: string | null }>()
+          .all<{ id: string; slug: string; source_path: string; content_hash: string | null; version: string }>()
       ).results?.map((r) => [r.source_path, r]) ?? [],
     );
 

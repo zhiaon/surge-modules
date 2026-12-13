@@ -28,14 +28,24 @@ export function jsonOk<T>(
 export function jsonError(
   code: ApiErrorCode,
   message: string,
-  extra?: { fields?: Record<string, string>; headers?: Record<string, string> },
+  extra?: {
+    fields?: Record<string, string>;
+    headers?: Record<string, string>;
+    /**
+     * Override the status derived from `code`. A few call sites raise the same
+     * code with a different HTTP status (a wrong password is 401 everywhere,
+     * but a banned account is 403 on a 403-shaped endpoint). Callers pass it
+     * explicitly; dropping it silently made every one of those replies 400.
+     */
+    status?: number;
+  },
 ): Response {
   const body: ApiErr = {
     ok: false,
     error: { code, message, ...(extra?.fields ? { fields: extra.fields } : {}) },
   };
   return new Response(JSON.stringify(body), {
-    status: ERROR_STATUS[code],
+    status: extra?.status ?? ERROR_STATUS[code],
     headers: { ...JSON_HEADERS, ...extra?.headers },
   });
 }

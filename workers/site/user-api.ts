@@ -15,6 +15,7 @@
  */
 
 import { jsonError, jsonOk, methodNotAllowed } from '../../packages/shared/src/http';
+import type { ApiErrorCode } from '../../packages/shared/src/contract';
 import {
   clearedUserCookie,
   hashPassword,
@@ -116,8 +117,6 @@ async function isEmailBlacklisted(db: D1Database, email: string): Promise<boolea
     .first<{ x: number }>();
   return Boolean(row);
 }
-
-const SESSION_SELECT = `SELECT u.id, u.username, u.email, u.status, u.email_verified_at, u.registered_at`;
 
 /** Issues a session row and returns the plaintext token for the cookie. */
 async function createSession(
@@ -243,15 +242,18 @@ async function handleSendCode(request: Request, env: UserApiEnv): Promise<Respon
   );
 
   if (!result.ok) {
-    const status =
+    // The mailer reports its own fine-grained codes. Map them onto the public
+    // error contract so the response stays inside ApiErrorCode while keeping
+    // the HTTP status each one deserves.
+    const mapped: { code: ApiErrorCode; status: number } =
       result.code === 'rate_limited'
-        ? 429
+        ? { code: 'too_many_requests', status: 429 }
         : result.code === 'not_configured'
-          ? 503
-          : result.code === 'blocked_domain'
-            ? 400
-            : 502;
-    return jsonError(result.code, result.message, { status });
+          ? { code: 'internal_error', status: 503 }
+          : result.code === 'blocked_domain' || result.code === 'invalid_email'
+            ? { code: 'bad_request', status: 400 }
+            : { code: 'upstream_error', status: 502 };
+    return jsonError(mapped.code, result.message, { status: mapped.status });
   }
 
   return jsonOk({ sent: true, cooldownSeconds: settings.emailSendCooldownSeconds });
