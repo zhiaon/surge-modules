@@ -306,11 +306,12 @@ def main():
             'id': f"mod-{rec['slug']}",
             'slug': rec['slug'],
             'name': rec['name'],
-            # Upstream descriptions are one boilerplate sentence for ~1000
-            # modules; enrich.py writes a factual replacement for those.
+            # The summary always holds the display text: either the upstream
+            # description with its leading "v1.30：" changelog marker stripped, or
+            # a generated line for the ~880 modules whose upstream description is
+            # just "某些APP要清除缓存…" boilerplate.
             'description': ((enrich.get(rec['slug']) or {}).get('summary')
-                            if (enrich.get(rec['slug']) or {}).get('generated')
-                            else rec['description']),
+                            or rec['description']),
             'author': rec['author'],
             'category': {'id': cat['id'], 'name': cat['name'], 'slug': cat['slug']},
             'tags': (enrich.get(rec['slug']) or {}).get('tags', []),

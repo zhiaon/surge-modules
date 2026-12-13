@@ -142,10 +142,31 @@ def make_tags(rec, facts, text):
     return out[:5]
 
 
+# A leading "v1.30：" or "1.2.3 -" is a changelog marker, not a description.
+VERSION_PREFIX = re.compile(r'^\s*[vV]?\d+(?:\.\d+)*\s*[：:\-–—]\s*')
+
+# A description should say what changes. "Test Pixiv" is just the name again;
+# "隐藏状态栏上的 VPN 图标" is short but tells you what the module does.
+DESC_VERB = re.compile(
+    '隐藏|跳过|重定向|解锁|去除|移除|启用|开启|关闭|拦截|屏蔽|修复|自动|替换|'
+    '合并|同步|显示|转换|禁止|允许|精简|净化|加速|伪装|统计|替换')
+
+
+def strip_version(desc):
+    return VERSION_PREFIX.sub('', desc).strip()
+
+
+def informative(desc):
+    return bool(desc) and (len(desc) >= 16 or bool(DESC_VERB.search(desc)))
+
+
 def make_summary(rec, facts):
-    desc = (rec.get('description') or '').strip()
-    # keep a genuinely informative upstream description untouched
-    if len(desc) >= 40 and not TEMPLATE_DESC.search(desc):
+    raw = (rec.get('description') or '').strip()
+    desc = strip_version(raw)
+    # Keep an upstream description that actually says what the module changes —
+    # the generated line below only describes the mechanism ("覆盖 2 个域名"),
+    # which is not an answer to "what does this module do".
+    if desc and not TEMPLATE_DESC.search(desc) and informative(desc):
         return desc, False
 
     name = rec['name']
@@ -154,7 +175,11 @@ def make_summary(rec, facts):
         action = '拦截广告与追踪请求' if facts['rejects'] else '重写请求与响应'
         parts.append(f'{action}')
     if facts['mitm']:
-        parts.append(f'覆盖 {len(facts["mitm"])} 个域名')
+        hosts = facts['mitm']
+        # Name the host: "覆盖 1 个域名" says nothing, "覆盖 i3.app" at least
+        # tells you which app the module touches.
+        head = hosts[0]
+        parts.append(f'覆盖 {head}' if len(hosts) == 1 else f'覆盖 {head} 等 {len(hosts)} 个域名')
     if facts['scripts']:
         parts.append(f'引用 {len(facts["scripts"])} 个脚本')
     if facts['crons']:
