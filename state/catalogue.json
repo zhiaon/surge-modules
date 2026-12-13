@@ -20570,91 +20570,91 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "AppleDirect.sgmodule",
-  "sha": "51135cd94756dfa45ecb8d9265b4b0b3a0787523",
-  "name": "苹果直连 v8（仅 App Store / Apple Music / 图书 / 云上贵州直连 + 广告秒断）",
-  "description": "白名单精简架构：仅对 App Store（浏览/搜索/预览视频/下载更新，含 se2 与 apptrailers）、Apple Music（流媒体与曲库，排除 tv.applemusic.com）、Apple 图书（books.apple.com / books.itunes.apple.com / apple-ibooks.cn）及中国区云上贵州（icloud.com.cn / icloud-content.com.cn / apple.com.cn）走 DIRECT 直连提速；其余苹果服务（Apple News、Apple 播客、Apple TV 策略组、定位、地图、天气、国际区 iCloud 等）完全不触碰，交由外层配置各自策略组分流；同时用 pre-matching + REJECT-NO-DROP 秒断 fides-pol 空记录域名、Apple Search Ads 归因（api-adservices.apple.com）与内置 iAd 广告。",
+  "sha": "42ad3a10fd862abadc7c2ec8929c684946a2999c",
+  "name": "Hey苹果直连！",
+  "description": "v8：支持 iPadOS 17.4（只给 iPad 用）。主要功能：App Store、Apple Music、图书和云上贵州 iCloud 直连提速，拦掉苹果搜索广告。",
   "author": "Hey-sayiwanna",
   "version": "1.0.0",
   "category": "apple",
-  "updatedAt": "2026-12-06T23:13:14Z"
+  "updatedAt": "2026-12-13T07:00:49Z"
  },
  "jdpure": {
   "slug": "jdpure",
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "JDPure.sgmodule",
-  "sha": "c3481b3e43cc3593403976de89476312a103033b",
-  "name": "京东去广告与界面极致精简",
-  "description": "v20：去订单页顶部「500 元补贴金」横幅和每单下面的「购物券」「PLUS 权益」横条，首页商品流跟上新接口，启动少解析一个 750 KB 的大包；首页底栏左边的「东东」在京东「我的 → 设置 → 通用 → APP底部AI入口」里关。v19：脚本同时兼容 Quantumult X（另有 JDPure.qx.conf 重写和 JDPure.qx.list 分流），Surge 下效果不变。三个开关——首页顶栏保留「特价」（默认开）、保留「新品」（默认关）、「我的」页保留钱包（默认关），也可以在京东「我的 → 设置 → 去广告设置」里点；其余功能一直开着。商品页去「红包即将过期」黄条和分享键上的「领福利」；特价、新品点开直接是商品，新品页只留商品流；首页图标、搜索页热榜去掉；秒送页去「常点」、购物页去顶部图标和「下单返现」悬浮窗、外卖页去插播横幅（京东 App 秒送页另去横条 / 超级补贴，京东外卖 App 首页顶部保持原样），外卖「我的」去「每日赚钱」那排；我的页去「工具」气泡和秒送券；消息页「优惠」「互动」点进去是空的。京东和京东外卖 App 都生效。底栏「逛」是主程序写死的，去不掉。",
+  "sha": "6bc6cc43ce13e7f889fb7973804203b191560945",
+  "name": "Hey京东！",
+  "description": "v20：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」，或模块参数。",
   "author": "Hey-sayiwanna",
   "version": "20",
   "category": "clean",
-  "updatedAt": "2026-12-12T11:00:43Z"
+  "updatedAt": "2026-12-13T07:00:49Z"
  },
  "pddpure": {
   "slug": "pddpure",
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "PDDPure.sgmodule",
-  "sha": "80657eac963393738b2760276008ec6a42fe9b97",
-  "name": "拼多多去广告与界面极致精简",
-  "description": "拼多多去广告与界面精简。v16：去广告设置说明改写，补两个长连接 IP（个人中心 → 服务区最后一个「去广告设置」）。",
+  "sha": "9c12c9136c965bbcb5669ab1980f8cd37e09d2c6",
+  "name": "Hey拼多多！",
+  "description": "v16：支持拼多多 8.34.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。",
   "author": "Hey-sayiwanna",
   "version": "16",
   "category": "clean",
-  "updatedAt": "2026-12-10T09:00:46Z"
+  "updatedAt": "2026-12-13T07:00:50Z"
  },
  "tencentvideoadblock": {
   "slug": "tencentvideoadblock",
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TencentVideoAdBlock.sgmodule",
-  "sha": "98c8b22a65fb5ad215732f2e2647d8293a50f509",
-  "name": "腾讯视频去广告（协议净化版）v1.21",
-  "description": "基于 ZenmoFeiShi 协议逻辑适配 Surge 二进制接口（v1.21）：顶部频道栏不再被强推新剧 / 活动专题标签；去除开屏广告、前贴/中插/暂停广告、首页焦点与信息流广告、视频详情页横幅与双列推荐流广告及个人中心广告。默认保留底栏全部入口，可在模块参数中按需开启底栏精简。",
+  "sha": "656affb9da3b3695a5628cd44b16bc238dab71bb",
+  "name": "Hey腾讯视频！",
+  "description": "v1.21：支持腾讯视频 9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、片头和暂停广告及首页信息流广告，精简详情页和个人中心。自定义：模块参数里可精简底栏、隐藏个人中心「更多功能」。",
   "author": "Hey-sayiwanna",
   "version": "1.0.0",
   "category": "media",
-  "updatedAt": "2026-12-08T15:28:01Z"
+  "updatedAt": "2026-12-13T07:00:52Z"
  },
  "tencentvideohd-ipad": {
   "slug": "tencentvideohd-ipad",
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TencentVideoHD-iPad.sgmodule",
-  "sha": "3b28950c71ba0f0e5b1d9c1533331368e73902bb",
-  "name": "腾讯视频 HD 去广告（iPad 极速专享版）v1.21",
-  "description": "专为 iPad 腾讯视频 HD (QQLiveHD) 极速定制（v1.21）：顶部频道栏不再被强推新剧 / 活动专题标签；彻底移除 i.video.qq.com 请求级脚本阻塞与 config.ab 冗余拦截，根治冷启动底栏白屏；遵循 VIP 极简提速原则跳过前贴片无效拆包，仅精准净化暂停广告、开屏超时与页面/二创广告；内置腾讯视频 API 与流媒体直连免 DNS 快速通道。手机端请使用 iOS 版模块。",
+  "sha": "b915c03d8468b2881ef5cee5d2138fc383a9477d",
+  "name": "Hey腾讯视频HD！",
+  "description": "v1.21：支持腾讯视频 HD（iPad）9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、暂停和页面广告，加快冷启动。自定义：模块参数里可隐藏个人中心「更多功能」、切换脚本引擎。",
   "author": "Hey-sayiwanna",
   "version": "1.0.0",
   "category": "media",
-  "updatedAt": "2026-12-08T15:28:02Z"
+  "updatedAt": "2026-12-13T07:00:53Z"
  },
  "weibopure": {
   "slug": "weibopure",
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "WeiboPure.sgmodule",
-  "sha": "7172efef7c8e3b6a941d576f10ab5795aa25206b",
-  "name": "微博去广告与极致精简",
-  "description": "v26：点赞 / 关注后不再弹「领钱」弹窗和首页右上角「完成关注任务」气泡（断掉推它的消息网关、清掉微博里的红包弹窗地址，私信不受影响）；从微信点开别人分享的微博不再弹「助力领现金」。v25：任务中心整个封掉（「更多功能」里删掉入口，网页和接口都打不开）。v24：补关服务器改用新写法下发的点赞奖励红包弹窗；修复个性桌面图标过几天掉回默认图标的问题（补齐双端冷启动自检与 32 位安全到期时间）。v23：去掉点赞、评论后弹出的「完成点赞任务 获得 x 元 · 领取奖励」弹窗；删除「默认进关注」参数，首页默认进哪页按官方来。v22：修复轻享版在「极简模式」关闭「首页推荐」后首页空白的问题。v21：消息页「动态」删掉「微博任务」的「你完成了一项任务，快去领取奖励」等领红包通知；任务中心去掉活动大弹窗、回归红包等弹窗（任务、积分、提现照常）。v20：脚本同时兼容 Quantumult X（另有 WeiboPure.qx.conf），Surge 下效果不变。单模块同时接管「微博」与「微博轻享版（原国际版）」，无需再挂其他微博去广告模块。内置开屏/信息流/评论区/视频流去广告与双端「微博投票」水帖屏",
+  "sha": "aeee5676b339b2e54c579bee431846f74c9d23fa",
+  "name": "Hey微博！",
+  "description": "v26：支持微博 16.12.0、微博轻享版 7.2.9。主要功能：去除开屏广告及点赞领钱等各类弹窗广告，去信息流、评论区广告，封掉任务中心，精简首页和我的页面。自定义：模块参数（隐藏顶栏推荐、屏蔽投票微博、精简评论区等）；轻享版另在「我 → 设置 → 极简模式」。",
   "author": "Hey-sayiwanna",
   "version": "26",
   "category": "clean",
-  "updatedAt": "2026-12-13T06:00:43Z"
+  "updatedAt": "2026-12-13T07:00:53Z"
  },
  "taobaoflashpure-2": {
   "slug": "taobaoflashpure-2",
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TaobaoFlash/TaobaoFlashPure.sgmodule",
-  "sha": "2f2489064190e4e5f557bbb4ef732e9701a8e0eb",
-  "name": "淘宝闪购去广告与界面精简",
-  "description": "v20：淘宝闪购（饿了么 12.11+）去广告：开屏、弹窗、首页金刚区角标与营销卡、信息流广告店和横幅、搜索热词、「我的」页会员横幅与推荐流、消息页推广、订单页地图上的免单 / 开卡浮标、「本单限时福利」红包和底部商品推荐。首页顶部按钮、红包助手、悦享会员卡、我的关注 · 常点的店、搜索页推荐榜单，在「我的 → 更多功能 / 全部功能 → 去广告设置」里选。底栏中间是「AI 点外卖」的：开着本模块把淘宝闪购卸载重装一次，就会变回自带的「爆红包」。Egern 必须开启 MITM 并信任证书，否则淘宝闪购会连不上。",
+  "sha": "9b510d77a15466266ba8410d7223d5c1195ced92",
+  "name": "Hey淘宝闪购！",
+  "description": "v20：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页和我的页面。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」。",
   "author": "Hey-sayiwanna",
   "version": "20",
   "category": "adblock",
-  "updatedAt": "2026-12-08T15:28:01Z"
+  "updatedAt": "2026-12-13T07:00:51Z"
  },
  "kill-active-mcp-v10": {
   "slug": "kill-active-mcp-v10",
@@ -20921,13 +20921,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Xiaocan/XiaocanPure.sgmodule",
-  "sha": "733d28acc334c361394b0409408d318771759eb1",
-  "name": "小蚕霸王餐去广告与界面精简",
-  "description": "v2：修好每次打开都要重新登录，去掉首页顶部红包横幅、金刚区、抽免单悬浮窗、底栏「大额补贴」大图标和我的页免单横条。",
+  "sha": "b603f6032f72ecd2e1e79185cd479331044c0a06",
+  "name": "Hey小蚕霸王餐！",
+  "description": "v3：支持小蚕霸王餐 3.23.5。主要功能：去除各类弹窗广告，修好每次打开都要重新登录，精简首页、会员页和我的页面。自定义：模块参数「去掉首页金刚区」。",
   "author": "Hey-sayiwanna",
-  "version": "2",
+  "version": "3",
   "category": "adblock",
-  "updatedAt": "2026-12-12T14:00:51Z"
+  "updatedAt": "2026-12-13T07:00:54Z"
  },
  "weibo-4": {
   "slug": "weibo-4",
@@ -20954,5 +20954,18 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-12T15:49:49Z"
+ },
+ "amappure": {
+  "slug": "amappure",
+  "repo": "Hey-sayiwanna/Surge-Modules",
+  "branch": "main",
+  "path": "Amap/AmapPure.sgmodule",
+  "sha": "62a352019139dab9bf049e3dcba48a6efc346ce3",
+  "name": "Hey高德地图！",
+  "description": "v1：支持高德地图 17.06.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、打车页和我的页面；探索页和导航、打车等正常功能不动。",
+  "author": "Hey-sayiwanna",
+  "version": "1",
+  "category": "adblock",
+  "updatedAt": "2026-12-13T07:00:49Z"
  }
 }

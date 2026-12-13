@@ -1587,7 +1587,7 @@
 "tencentvideoadblock": "media",
 "tencentvideohd-ipad": "media",
 "weibopure": "clean",
-"taobaoflashpure-2": "clean",
+"taobaoflashpure-2": "adblock",
 "kill-active-mcp-v10": "tools",
 "all-in-one-2-x": "media",
 "all-in-one": "media",
@@ -1608,7 +1608,8 @@
 "bili-checkin": "scripts",
 "tg-client-jump": "adblock",
 "chatgpt-status-panel": "tools",
-"xiaocanpure": "clean",
+"xiaocanpure": "unlock",
 "weibo-4": "clean",
-"xwebads": "adblock"
+"xwebads": "adblock",
+"amappure": "adblock"
 }

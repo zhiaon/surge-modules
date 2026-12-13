@@ -1,0 +1,20 @@
+#!name=Hey高德地图！
+#!desc=v1：支持高德地图 17.06.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、打车页和我的页面；探索页和导航、打车等正常功能不动。
+#!author=Hey-sayiwanna
+#!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+#!category=Surge去广告
+#!date=2026-12-13
+#!version=1
+
+[Map Local]
+# 开屏广告：固定回「没有开屏」（和没投放时服务器回的一模一样）
+^https?:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen data-type=text data="{\"result\":\"false\",\"code\":\"7\",\"message\":\"Not found.\",\"version\":\"1.0\",\"data\":{}}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+# 首页卡片推送流：去打车卡、天气 / 优惠券双列卡、扫街榜信息流，留「设置家 / 单位 / 常去地点」
+AmapPure-Home = type=http-response,pattern=^https?:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs(?:\?|$),requires-body=1,max-size=2097152,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v1.js,script-update-interval=86400
+# 打车页活动横幅 / 券包弹窗 / 顶部券包横条，我的页达人任务及以下
+AmapPure-Core = type=http-response,pattern=^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/(?:promotion-web\/resource(?:\/home)?|boss\/car\/order\/content_info|shield\/dsp\/profile\/index\/nodefaasv3)(?:\?|$),requires-body=1,max-size=1048576,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v1.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% ai.amap.com, m5.amap.com, m5-zb.amap.com

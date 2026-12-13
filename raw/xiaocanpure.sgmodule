@@ -1,10 +1,10 @@
-#!name=小蚕霸王餐去广告与界面精简
-#!desc=v2：修好每次打开都要重新登录，去掉首页顶部红包横幅、金刚区、抽免单悬浮窗、底栏「大额补贴」大图标和我的页免单横条。
+#!name=Hey小蚕霸王餐！
+#!desc=v3：支持小蚕霸王餐 3.23.5。主要功能：去除各类弹窗广告，修好每次打开都要重新登录，精简首页、会员页和我的页面。自定义：模块参数「去掉首页金刚区」。
 #!author=Hey-sayiwanna
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
 #!category=Surge去广告
 #!date=2026-12-12
-#!version=2
+#!version=3
 #!arguments=去掉首页金刚区:1
 #!arguments-desc=去掉首页金刚区：1=整块去掉（默认），0=只留挑战赛、红包雨、开红包、购物返现、爆品好价\n看视频领成长值 / 元宝用的广告 SDK 没拦，这个功能照常能用
 
@@ -29,7 +29,7 @@ DOMAIN-SUFFIX,realtech-inc.com,DIRECT
 ^https?:\/\/web\.xinyifm\.cn\/oss\/xc-app-assets\/images\/lynx\/shopping-rebate\/tab_shopping_rebate_guide\.svga data-type=text data=" " status-code=404
 
 [Script]
-XiaocanPure-Core = type=http-response,pattern=^https?:\/\/gw\.xiaocantech\.com\/rpc(?:\?|$),requires-body=1,max-size=1048576,timeout=8,engine=jsc,argument="kk={{{去掉首页金刚区}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v2b.js,script-update-interval=86400
+XiaocanPure-Core = type=http-response,pattern=^https?:\/\/gw\.xiaocantech\.com\/rpc(?:\?|$),requires-body=1,max-size=1048576,timeout=8,engine=jsc,argument="kk={{{去掉首页金刚区}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v3.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% gw.xiaocantech.com, web.xinyifm.cn
