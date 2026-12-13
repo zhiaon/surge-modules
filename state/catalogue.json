@@ -20492,13 +20492,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TencentVideoAdBlock.sgmodule",
-  "sha": "7303a54fa1fd6048207305b55a653ae4c32e4396",
+  "sha": "12ff097998fd5b101f3452868990bf357520e2bb",
   "name": "Hey腾讯视频！",
-  "description": "v1.30：支持腾讯视频 9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、片头和暂停广告及首页信息流广告，精简详情页和个人中心（去掉「更多功能」），按版本自动改底栏：9.04.66 及以前只留首页、会员、我的三格，之后的版本把「好物」换成「好片」。自定义：模块参数 tabbar。",
+  "description": "v1.30：支持腾讯视频 9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、片头和暂停广告及首页信息流广告，精简详情页和个人中心（去掉「更多功能」），按版本自动改底栏：9.04.66 及以前开着模块冷启动两次，底栏只有首页、会员、我的三个图标；之后的版本把「好物」换成「好片」。自定义：模块参数 tabbar。",
   "author": "Hey-sayiwanna",
   "version": "1.0.0",
   "category": "media",
-  "updatedAt": "2026-12-13T12:45:56Z"
+  "updatedAt": "2026-12-13T13:42:41Z"
  },
  "tencentvideohd-ipad": {
   "slug": "tencentvideohd-ipad",
@@ -20850,5 +20850,18 @@
   "version": "4",
   "category": "adblock",
   "updatedAt": "2026-12-13T12:25:58Z"
+ },
+ "gongkaoleidapure": {
+  "slug": "gongkaoleidapure",
+  "repo": "Hey-sayiwanna/Surge-Modules",
+  "branch": "main",
+  "path": "Gongkaoleida/GongkaoleidaPure.sgmodule",
+  "sha": "43fca374bcba24306c56c09db0d8dac35ec5f33e",
+  "name": "Hey公考雷达！",
+  "description": "v1：支持公考雷达 6.8.0。主要功能：去除开屏、弹窗和右下角浮窗广告，去掉首页和我的页面的角标，精简我的页面（去掉活动、帮助中心和省考横条）；精选考试、推荐公告等内容不动。",
+  "author": "Hey-sayiwanna",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-13T13:42:41Z"
  }
 }

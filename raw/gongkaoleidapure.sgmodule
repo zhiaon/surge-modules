@@ -1,0 +1,12 @@
+#!name=Hey公考雷达！
+#!desc=v1：支持公考雷达 6.8.0。主要功能：去除开屏、弹窗和右下角浮窗广告，去掉首页和我的页面的角标，精简我的页面（去掉活动、帮助中心和省考横条）；精选考试、推荐公告等内容不动。
+#!author=Hey-sayiwanna
+#!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+#!category=Surge去广告
+#!date=2026-12-13
+
+[Script]
+GKLD-Clean = type=http-response,pattern=^https?:\/\/api\.gongkaoleida\.com\/api\/(?:v2\/ad\/info|v5\/getGlobalPopupInfo|v1\/getUserOpenCreenAdStatus|home\/v6\/index|v5\/my\/index)\?,requires-body=1,max-size=1048576,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Gongkaoleida/GongkaoleidaPure.v1.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% api.gongkaoleida.com
