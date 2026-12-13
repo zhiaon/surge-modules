@@ -47,18 +47,16 @@ export function RootLayout() {
       cleanup();
       void import('@/components/modules/ModuleDetailSheet');
     };
-    const idle = window.setTimeout(load, 4000);
     const opts: AddEventListenerOptions = { passive: true, once: true };
     const cleanup = () => {
-      window.clearTimeout(idle);
       window.removeEventListener('pointerdown', load, opts);
       window.removeEventListener('touchstart', load, opts);
-      window.removeEventListener('scroll', load, opts);
       window.removeEventListener('keydown', load, opts);
     };
+    // Deliberate actions only: a reader who just scrolls the home page should
+    // not pay 140 KB for a sheet they never open.
     window.addEventListener('pointerdown', load, opts);
     window.addEventListener('touchstart', load, opts);
-    window.addEventListener('scroll', load, opts);
     window.addEventListener('keydown', load, opts);
     return cleanup;
   }, []);
