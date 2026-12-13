@@ -20544,13 +20544,13 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "nodeseek-checkin.sgmodule",
-  "sha": "24d2197725a96a9d77f3967c373d665b01518208",
+  "sha": "9b4762a5ed5b1c63ade44b55ab9770e00f7572aa",
   "name": "NodeSeek签到",
   "description": "自动抓取或手动填写 Cookie，每日定时领取 NodeSeek 鸡腿；无面板，支持自动签到、Cookie 抓取、失败通知开关及 Telegram Bot 推送。",
   "author": "zhiaon",
-  "version": "v1.0.2",
+  "version": "v1.0.3",
   "category": "adblock",
-  "updatedAt": "2026-12-12T15:49:55Z"
+  "updatedAt": "2026-12-13T09:31:44Z"
  },
  "po0-firewall-offset": {
   "slug": "po0-firewall-offset",
@@ -20609,13 +20609,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TencentVideoAdBlock.sgmodule",
-  "sha": "1f07d178f90fdc72d05bd105e8e0c00de2a3e847",
+  "sha": "ca46ade8a161625e8d2cc4060a70ca0856bb80c7",
   "name": "Hey腾讯视频！",
-  "description": "v1.27：支持腾讯视频 9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、片头和暂停广告及首页信息流广告，精简详情页和个人中心。自定义：模块参数里可选底栏留哪几个、隐藏个人中心「更多功能」。",
+  "description": "v1.29：支持腾讯视频 9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、片头和暂停广告及首页信息流广告，精简详情页和个人中心。自定义：模块参数里可隐藏个人中心「更多功能」。",
   "author": "Hey-sayiwanna",
   "version": "1.0.0",
   "category": "media",
-  "updatedAt": "2026-12-13T09:00:43Z"
+  "updatedAt": "2026-12-13T09:31:26Z"
  },
  "tencentvideohd-ipad": {
   "slug": "tencentvideohd-ipad",
