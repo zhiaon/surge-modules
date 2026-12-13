@@ -36,13 +36,31 @@ export function RootLayout() {
     analyticsService.trackPageView();
   }, [pathname]);
 
-  // Opening a module is the main interaction, so fetch its chunk once the first
-  // paint is done instead of making the first tap wait for a round trip.
+  // Opening a module is the main interaction, so fetch its chunk before the tap
+  // finishes — but a page that is only being read should not pay for it. Load on
+  // the first touch / scroll / key press, or after four idle seconds.
   useEffect(() => {
-    const id = window.setTimeout(() => {
+    let done = false;
+    const load = () => {
+      if (done) return;
+      done = true;
+      cleanup();
       void import('@/components/modules/ModuleDetailSheet');
-    }, 2000);
-    return () => window.clearTimeout(id);
+    };
+    const idle = window.setTimeout(load, 4000);
+    const opts: AddEventListenerOptions = { passive: true, once: true };
+    const cleanup = () => {
+      window.clearTimeout(idle);
+      window.removeEventListener('pointerdown', load, opts);
+      window.removeEventListener('touchstart', load, opts);
+      window.removeEventListener('scroll', load, opts);
+      window.removeEventListener('keydown', load, opts);
+    };
+    window.addEventListener('pointerdown', load, opts);
+    window.addEventListener('touchstart', load, opts);
+    window.addEventListener('scroll', load, opts);
+    window.addEventListener('keydown', load, opts);
+    return cleanup;
   }, []);
 
   return (

@@ -88,9 +88,14 @@ export function HomePage() {
       />
       <PlatformIntro />
 
-      <Suspense fallback={null}>
-        <StatSheets kind={kind} modules={library.data?.items} onClose={closeStatSheet} />
-      </Suspense>
+      {/* Only mount the drawers once one is actually open: a lazily imported
+          component still loads its chunk as soon as it is rendered, and this one
+          drags in the bottom sheet and framer-motion with it. */}
+      {kind && (
+        <Suspense fallback={null}>
+          <StatSheets kind={kind} modules={library.data?.items} onClose={closeStatSheet} />
+        </Suspense>
+      )}
     </>
   );
 }
