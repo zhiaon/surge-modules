@@ -16,6 +16,16 @@ import { useI18n } from '@/i18n';
 
 type Variant = 'default' | 'compact' | 'horizontal' | 'featured';
 
+/**
+ * Some upstream modules write the author as `名字[https://github.com/x]`.
+ * The link is noise on a card, and it is long enough to eat both lines, so the
+ * card shows the name and keeps the raw string in the title attribute.
+ */
+function authorLabel(author: string): string {
+  const cleaned = author.replace(/\s*\[[^\]]*\]\s*/g, ' ').trim();
+  return cleaned || author;
+}
+
 export interface ModuleCardProps {
   module: ModuleWithMeta;
   variant?: Variant;
@@ -88,7 +98,7 @@ function ModuleCardImpl({ module, variant = 'default', className, hideTags, prio
         />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[13px] font-medium text-fg">{module.name}</span>
-          <span className="mt-0.5 block truncate text-[11.5px] text-faint">{module.author}</span>
+          <span className="mt-0.5 block truncate text-[11.5px] text-faint">{authorLabel(module.author)}</span>
         </span>
         <VersionBadge version={module.version} />
       </div>
@@ -265,7 +275,7 @@ function ModuleCardImpl({ module, variant = 'default', className, hideTags, prio
             className="line-clamp-2 w-full break-words text-center text-[8.5px] leading-[1.15] text-faint"
             title={module.author}
           >
-            {module.author}
+            {authorLabel(module.author)}
           </span>
         </div>
 
