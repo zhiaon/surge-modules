@@ -211,6 +211,33 @@ export const EN: Record<string, DictValue> = {
   '保存在本机的 Surge 模块收藏。': 'Surge modules saved on this device.',
   '收藏保存在这台设备的浏览器中，刷新或重新打开都不会丢失。':
     'Favorites are stored in this browser; reloading or reopening keeps them.',
+  '收藏仅保存在当前浏览器。导入会合并收藏并跳过重复项，已有收藏会保留。':
+    'Favorites are stored only in this browser. Imports add new favorites, skip duplicates and keep your existing favorites.',
+  '导入时会保留已有收藏，自动跳过重复项。': 'Imports keep your existing favorites and automatically skip duplicates.',
+  '导出收藏 JSON': 'Export favorites as JSON',
+  '导入收藏 JSON': 'Import favorites from JSON',
+  '无法导出收藏备份': 'Could not export the favorites backup',
+  '无法导入收藏备份': 'Could not import the favorites backup',
+  '收藏备份超过大小或条数限制（2 MiB，10,000 条）。': 'The backup exceeds the limit of 2 MiB or 10,000 favorites.',
+  '不支持此收藏备份版本。': 'This version of the favorites backup is not supported.',
+  '文件不是有效的收藏 JSON 备份。': 'This file is not a valid JSON backup of favorites.',
+  '无法读取所选文件。': 'Could not read the selected file.',
+  '无法将收藏导入浏览器': 'Could not import favorites into this browser',
+  '浏览器存储可能受限或已满。现有收藏未更改。': 'Browser storage may be restricted or full. Your favorites are unchanged.',
+  '没有新增收藏': 'No new favorites',
+  '跳过重复 {n} 条。': { one: 'Skipped {n} duplicate.', many: 'Skipped {n} duplicates.' },
+  '已导入收藏': 'Favorites imported',
+  '新增 {added} 条，跳过重复 {duplicates} 条。': 'Added {added} · Skipped {duplicates} as duplicates',
+  '收藏名称未能保存到浏览器': 'Could not save favorite names in this browser',
+  '收藏未能保存到浏览器': 'Could not save this favorite in your browser',
+  '取消收藏未能保存到浏览器': 'Could not remove this favorite from browser storage',
+  '仅在当前页面保留，关闭页面后可能丢失。': 'Saved only on this page. Closing it may remove this favorite.',
+  '仅在当前页面取消，刷新后收藏可能恢复。': 'Removed only on this page. This favorite may return when you reload.',
+  '共 {n} 个收藏': { one: '{n} favorite', many: '{n} favorites' },
+  '暂时无法核对模块状态': 'Could not check module status right now',
+  '正在核对模块状态…': 'Checking module status…',
+  '模块状态未知': 'Module status unknown',
+  '模块已下架或隐藏': 'Module removed or hidden',
   '收藏加载失败': 'Could not load favorites',
   '还没有收藏任何模块': 'No favorites yet',
   '在模块卡片或详情页点击收藏，之后可以在这里集中查看。收藏只保存在本机，不会上传。':
@@ -230,6 +257,24 @@ export const EN: Record<string, DictValue> = {
   // ---- updates ---------------------------------------------------------
   '平台公告与模块版本更新记录。': 'Site announcements and module release history.',
   '平台公告与模块版本记录。当前版本 v{version}。': 'Announcements and module version history. Current version v{version}.',
+  '状态暂时无法读取': 'Status temporarily unavailable',
+  '暂无状态记录': 'No status records yet',
+  '同步与链接检查': 'Sync and link checks',
+  '上游扫描': 'Upstream scan',
+  '扫描有异常': 'Scan errors',
+  '记录已过期': 'Out of date',
+  '最近一次成功': 'Last successful scan',
+  '新增 {added} · 更新 {updated} · 下架 {removed}': '{added} added · {updated} updated · {removed} removed',
+  '暂无成功扫描记录': 'No successful scans recorded yet',
+  '最近记录的扫描出现异常': 'The latest scan encountered errors',
+  '脚本链接检查': 'Script link check',
+  '有异常或未确认项': 'Issues or inconclusive results',
+  '最近完成': 'Last completed',
+  '已探测 {checked} 条 · 确认失联 {missing} 条 · 结果未定 {inconclusive} 条':
+    '{checked} checked · {missing} confirmed broken · {inconclusive} inconclusive',
+  '无法探测的相对路径 {relative} 处 · 缺少模块原文 {missing} 个':
+    'Unchecked relative paths: {relative} · Missing module files: {missing}',
+  '链接可达不代表脚本或模块功能有效。': 'A working link does not guarantee that the script or module works.',
   '模块更新': 'Module updates',
   '{n} 条': { one: '{n} entry', many: '{n} entries' },
   '暂无模块更新': 'No module updates yet',
@@ -320,6 +365,41 @@ export const EN: Record<string, DictValue> = {
   '赞助作者爱发电': 'Sponsor the author on Afdian',
   '广告': 'Ad',
   '赞助内容': 'Sponsored',
+
+  // ---- help, privacy and feedback --------------------------------------
+  '反馈此模块': 'Report an issue with this module',
+  '反馈问题': 'Report an issue',
+  '使用说明': 'User guide',
+  '隐私说明': 'Privacy notice',
+  '站点帮助': 'Site help',
+  '保存在浏览器的数据': 'Data stored in your browser',
+  '收藏、语言和主题偏好保存在当前浏览器。本站不会把这些设置上传用来做跨设备同步。清除站点数据会删除这些设置。':
+    'This browser stores your favorites, language and theme. We do not upload them to sync across devices. Clearing site data removes them.',
+  '收藏备份的导入和导出在本地浏览器完成，请自行保管备份文件。':
+    'Your browser imports and exports favorites locally. Keep your backup files safe.',
+  '托管与第三方服务': 'Hosting and third-party services',
+  '本站由 Cloudflare Pages 提供托管。访问网页、获取站点数据或下载模块时，网络请求会由相关服务处理。':
+    'Cloudflare Pages hosts this site. The services involved process your requests when you visit pages, load site data or download modules.',
+  '页面加载 Google AdSense 脚本用于站点验证。目前未开启站内广告位；第三方脚本仍可能向 Google 发出请求。':
+    'We load Google AdSense to verify this site. Ad slots are currently disabled, but third-party scripts may still send requests to Google.',
+  'Google 如何处理合作网站的数据': 'How Google uses data from partner sites',
+  '提交反馈': 'Sending feedback',
+  '反馈入口会打开 GitHub 的公开问题页面，不会自动发布。请勿在反馈中附上账号信息、私人配置或含有私密参数的安装链接。':
+    'Feedback links open a public GitHub issue form. Nothing is posted automatically. Do not include account details, private settings or install links with sensitive parameters.',
+  '导入模块': 'Importing modules',
+  '搜索模块，再打开详情核对用途、来源和适用版本。':
+    'Search for a module and open its details to check what it does, where it comes from and which versions it supports.',
+  '在装有 Surge 的设备上点「导入 Surge」，到 Surge 中确认安装和启用。':
+    'On a device with Surge installed, tap “Install in Surge”. Confirm installation and enable the module in Surge.',
+  '查看和安装更新': 'Checking for and installing updates',
+  '查看版本、日期和已记录的变化，点开条目可查看历史。已安装的模块可以在 Surge 的模块管理中检查更新。':
+    'Review versions, dates and changes. Open an entry to see its history. Check for updates to installed modules in Surge’s module manager.',
+  '导入失败或启用后无效': 'If a module fails to import or does not work',
+  '先确认设备已安装 Surge，再核对模块是否已启用、所需参数是否已填写。站点的链接检查只说明相关文件能否访问，不保证模块在你的设备上正常运行。':
+    'Check that Surge is installed, the module is enabled and all required parameters are set. Link checks only verify file access. They cannot guarantee the module will work on your device.',
+  '反馈时请提供模块名、版本、设备系统、Surge 版本和复现步骤，不要贴私人配置。':
+    'Include the module name and version, your device’s operating system, the Surge version and steps to reproduce the issue. Keep private settings out of your report.',
+  '到 GitHub 反馈': 'Send feedback on GitHub',
 
   // ---- footer ----------------------------------------------------------
   '独立维护的 Surge 模块索引，非 Surge 官方产品。': 'An independently maintained Surge module index. Not an official Surge product.',

@@ -16,20 +16,25 @@ export interface FavoriteEntry {
 }
 
 export const favoriteService = {
-  /** MOCK (local) */
+  /** Resolves the local list against one full public catalogue request. */
   async getFavorites(): Promise<FavoriteEntry[]> {
     const records = favoritesStore.getSnapshot();
-    const all = await moduleService.getAllModules();
-    const byId = new Map(all.map((m) => [m.id, m]));
+    const byId = await favoriteService.getFavoriteModules();
     return records.flatMap((rec) => {
       const module = byId.get(rec.moduleId);
       return module ? [{ module, addedAt: rec.addedAt }] : [];
     });
   },
 
+  /** Independent of local favorites, so local changes never trigger a catalogue request. */
+  async getFavoriteModules(): Promise<ReadonlyMap<string, ModuleWithMeta>> {
+    const all = await moduleService.getAllModules();
+    return new Map(all.map((module) => [module.id, module]));
+  },
+
   /** MOCK (local) */
-  async addFavorite(moduleId: string): Promise<void> {
-    favoritesStore.add(moduleId);
+  async addFavorite(moduleId: string, moduleName?: string): Promise<void> {
+    favoritesStore.add(moduleId, moduleName);
   },
 
   /** MOCK (local) */

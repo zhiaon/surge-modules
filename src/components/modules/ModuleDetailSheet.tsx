@@ -27,6 +27,7 @@ import { describeChange, versionLabel } from '@/lib/releaseChange';
 import { ScriptDiffList } from '@/components/modules/ScriptDiffList';
 import { resolveCategoryIcon } from '@/lib/icons';
 import { useI18n } from '@/i18n';
+import { moduleFeedbackUrl } from '@/lib/moduleFeedback';
 
 /**
  * Module detail in a safe, centered dialog with one internal vertical scroller.
@@ -45,6 +46,7 @@ export function ModuleDetailSheet({ slug, onClose }: { slug: string; onClose: ()
     () => moduleService.getModuleBySlug(slug),
     [slug],
   );
+  const feedbackUrl = module ? moduleFeedbackUrl(module) : null;
   const { data: versions } = useAsync(
     () => (module ? moduleService.getVersions(module.slug) : Promise.resolve([])),
     [module?.slug],
@@ -482,6 +484,11 @@ export function ModuleDetailSheet({ slug, onClose }: { slug: string; onClose: ()
                   author: module.author || t('所有作者'),
                 })}
               </p>
+              {feedbackUrl && (
+                <a href={feedbackUrl} target="_blank" rel="noreferrer" className="tap-target mt-1 inline-flex items-center text-xs text-muted underline underline-offset-4 hover:text-fg">
+                  {t('反馈此模块')}
+                </a>
+              )}
             </div>
           </>
         )}

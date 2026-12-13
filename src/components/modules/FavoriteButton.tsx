@@ -34,7 +34,7 @@ export function FavoriteButton({
   const onClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    const { active: next, persisted } = favoritesStore.toggleWithResult(moduleId);
+    const { active: next, persisted } = favoritesStore.toggleWithResult(moduleId, moduleName);
     analyticsService.trackFavorite(moduleId, next);
     if (!persisted) {
       toast.show(

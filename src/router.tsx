@@ -9,6 +9,7 @@ import { UpdatesPage } from '@/pages/Updates/UpdatesPage';
 import { CollectionPage } from '@/pages/Collection/CollectionPage';
 import { NotFoundPage } from '@/pages/NotFound';
 import { ErrorPage } from '@/pages/ErrorPage';
+import { SiteHelpPage } from '@/pages/SiteHelpPage';
 
 /**
  * Legacy /modules/:slug links open the detail sheet over the module list.
@@ -35,6 +36,8 @@ export const router = createBrowserRouter([
       { path: 'favorites', element: <FavoritesPage /> },
       { path: 'updates', element: <UpdatesPage /> },
       { path: 'collection', element: <CollectionPage /> },
+      { path: 'help', element: <SiteHelpPage /> },
+      { path: 'privacy', element: <SiteHelpPage privacy /> },
       // The About page is gone; keep the URL working by sending people home.
       { path: 'about', element: <Navigate to="/" replace /> },
       // The full detail page is gone: modules open in the detail sheet. Old

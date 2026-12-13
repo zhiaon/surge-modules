@@ -1,17 +1,27 @@
-import { BookmarkX } from 'lucide-react';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { BookmarkX, Download, Upload } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 import { EmptyState } from '@/components/common/EmptyState';
-import { ButtonLink } from '@/components/common/Button';
+import { Button, ButtonLink } from '@/components/common/Button';
+import { FavoriteButton } from '@/components/modules/FavoriteButton';
 import { ModuleCard } from '@/components/modules/ModuleCard';
 import { ErrorState } from '@/components/feedback/ErrorState';
-import { Skeleton } from '@/components/common/Skeleton';
+import { toast } from '@/components/feedback/Toast';
 import { useAsync } from '@/hooks/useAsync';
 import { favoriteService } from '@/services/favoriteService';
-import { useFavorites } from '@/stores/favorites';
-import { favoriteSignature, snapshots } from '@/lib/publicSnapshots';
+import { favoritesStore, useFavorites } from '@/stores/favorites';
+import { downloadFavoriteBackup, FavoriteBackupError, readFavoriteBackup } from '@/lib/favoriteBackup';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { formatRelative, toIsoDate } from '@/lib/format';
 import { useI18n } from '@/i18n';
+
+type FavoriteModules = Awaited<ReturnType<typeof favoriteService.getFavoriteModules>>;
+let lastCatalogue: FavoriteModules | undefined;
+const catalogueSnapshot = {
+  key: 'favorites:catalogue',
+  peek: () => lastCatalogue,
+  save: (modules: FavoriteModules) => { lastCatalogue = modules; },
+};
 
 export function FavoritesPage() {
   const { t } = useI18n();
@@ -21,18 +31,73 @@ export function FavoritesPage() {
     path: '/favorites',
   });
 
-  // subscribe so removing a favorite on this page updates immediately
   const records = useFavorites();
-  // Snapshot key = the exact favorite records (id + addedAt, in order). Adding,
-  // removing or re-adding any module changes the key, so a list built from an
-  // older set is never reused; when the set is identical the revisit paints the
-  // saved list on the first frame and refreshes it in the background.
-  const signature = favoriteSignature(records);
-  const { data, status, error, reload } = useAsync(
-    () => favoriteService.getFavorites(),
-    [signature],
-    snapshots.favorites(signature),
+  const catalogue = useAsync(
+    () => favoriteService.getFavoriteModules(),
+    [],
+    catalogueSnapshot,
   );
+  const { data, status } = catalogue;
+  const catalogueError = status === 'error' ? catalogue.error
+    : status === 'success' ? catalogue.refreshError : undefined;
+  const [importing, setImporting] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const importInProgress = useRef(false);
+
+  useEffect(() => {
+    if (!data || !records.some((record) => !record.moduleName && data.get(record.moduleId)?.name.trim())) return;
+    const names = new Map<string, string>();
+    for (const { moduleId } of records) {
+      const module = data.get(moduleId);
+      if (module) names.set(moduleId, module.name);
+    }
+    if (!favoritesStore.rememberNames(names)) {
+      toast.show(t('收藏名称未能保存到浏览器'), undefined, 'default');
+    }
+  }, [data, records, t]);
+
+  function exportBackup() {
+    try {
+      downloadFavoriteBackup(favoritesStore.exportBackup());
+    } catch (failure) {
+      toast.show(t('无法导出收藏备份'),
+        failure instanceof FavoriteBackupError && failure.code === 'too-large'
+          ? t('收藏备份超过大小或条数限制（2 MiB，10,000 条）。')
+          : undefined,
+        'default');
+    }
+  }
+
+  async function importBackup(event: ChangeEvent<HTMLInputElement>) {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file || importInProgress.current) return;
+    importInProgress.current = true;
+    setImporting(true);
+    try {
+      const result = favoritesStore.importBackup(await readFavoriteBackup(file));
+      if (!result.persisted) {
+        toast.show(t('无法将收藏导入浏览器'), t('浏览器存储可能受限或已满。现有收藏未更改。'), 'default');
+      } else if (result.added === 0) {
+        toast.show(t('没有新增收藏'), t('跳过重复 {n} 条。', { n: result.duplicates }), 'default');
+      } else {
+        toast.show(t('已导入收藏'), t('新增 {added} 条，跳过重复 {duplicates} 条。', { added: result.added, duplicates: result.duplicates }), 'success');
+      }
+    } catch (failure) {
+      const detail = failure instanceof FavoriteBackupError
+        ? failure.code === 'too-large'
+          ? t('收藏备份超过大小或条数限制（2 MiB，10,000 条）。')
+          : failure.code === 'unsupported-version'
+            ? t('不支持此收藏备份版本。')
+            : t('文件不是有效的收藏 JSON 备份。')
+        : t('无法读取所选文件。');
+      toast.show(t('无法导入收藏备份'), detail, 'default');
+    } finally {
+      importInProgress.current = false;
+      setImporting(false);
+    }
+  }
 
   return (
     <Container size="wide" className="py-8 sm:py-12">
@@ -42,28 +107,27 @@ export function FavoritesPage() {
           {t('我的收藏')}
         </h1>
         <p className="mt-3 text-[14px] leading-relaxed text-muted">
-          {t('收藏保存在这台设备的浏览器中，刷新或重新打开都不会丢失。')}
+          {t('收藏仅保存在当前浏览器。导入会合并收藏并跳过重复项，已有收藏会保留。')}
         </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button size="sm" onClick={exportBackup} icon={<Download className="size-4" aria-hidden="true" />}>
+            {t('导出收藏 JSON')}
+          </Button>
+          <Button size="sm" disabled={importing} aria-busy={importing} onClick={() => fileInput.current?.click()}
+            icon={<Upload className="size-4" aria-hidden="true" />}>
+            {t('导入收藏 JSON')}
+          </Button>
+          <input ref={fileInput} type="file" accept=".json,application/json" hidden onChange={importBackup} />
+        </div>
       </header>
 
       <div className="mt-7">
-        {status === 'error' ? (
-          <ErrorState title={t('收藏加载失败')} error={error} onRetry={reload} />
-        ) : status === 'loading' && !data ? (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <div
-                key={i}
-                className="rounded-[var(--radius-lg)] border border-line bg-raised card-spotlight p-5"
-              >
-                <Skeleton className="mb-3 h-8 w-8" rounded="md" />
-                <Skeleton className="mb-2 h-4 w-2/3" />
-                <Skeleton className="mb-1.5 h-3 w-full" />
-                <Skeleton className="h-3 w-4/5" />
-              </div>
-            ))}
+        {catalogueError && records.length > 0 && (
+          <div className="mb-4">
+            <ErrorState title={t('暂时无法核对模块状态')} error={catalogueError} onRetry={catalogue.reload} />
           </div>
-        ) : !data || data.length === 0 ? (
+        )}
+        {records.length === 0 ? (
           <EmptyState
             icon={BookmarkX}
             title={t('还没有收藏任何模块')}
@@ -76,22 +140,36 @@ export function FavoritesPage() {
           />
         ) : (
           <>
-            <p className="mb-4 flex items-baseline gap-2 text-[12px] text-faint">
-              <span className="font-mono text-[13px] tabular-nums text-fg">{data.length}</span>
-              {t('{n} 个收藏 · 按添加时间倒序', { n: data.length })}
+            <p className="mb-4 text-[12px] text-faint">
+              {t('共 {n} 个收藏', { n: records.length })}
             </p>
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {data.map((entry, i) => (
-                <li key={entry.module.id} className="flex min-w-0 flex-col gap-1.5">
-                  <ModuleCard module={entry.module} priority={i < 3} />
-                  <p className="pl-1 text-[10.5px] text-faint">
-                    {t('收藏于')}{' '}
-                    <time dateTime={toIsoDate(entry.addedAt)}>
-                      {formatRelative(entry.addedAt)}
-                    </time>
-                  </p>
-                </li>
-              ))}
+              {records.map((record, i) => {
+                const module = data?.get(record.moduleId);
+                const name = record.moduleName ?? record.moduleId;
+                return (
+                  <li key={record.moduleId} className="flex min-w-0 flex-col gap-1.5">
+                    {module ? <ModuleCard module={module} priority={i < 3} /> : (
+                      <div className="flex items-start justify-between gap-2 rounded-[var(--radius-lg)] border border-line bg-raised p-4">
+                        <div className="min-w-0">
+                          <h2 className="break-words text-[14px] font-semibold text-fg">{name}</h2>
+                          <p className="mt-1 text-[12px] text-muted">
+                            {catalogue.refreshing || status === 'idle' ? t('正在核对模块状态…')
+                              : catalogueError ? t('模块状态未知') : t('模块已下架或隐藏')}
+                          </p>
+                        </div>
+                        <FavoriteButton moduleId={record.moduleId} moduleName={name} />
+                      </div>
+                    )}
+                    <p className="pl-1 text-[10.5px] text-faint">
+                      {t('收藏于')}{' '}
+                      <time dateTime={toIsoDate(record.addedAt)}>
+                        {formatRelative(record.addedAt)}
+                      </time>
+                    </p>
+                  </li>
+                );
+              })}
             </ul>
           </>
         )}

@@ -43,6 +43,12 @@ const React = await import('react');
 const { act } = React;
 const { createRoot } = await import('react-dom/client');
 const { FavoriteButton } = await import('../src/components/modules/FavoriteButton');
+const { FavoritesPage } = await import('../src/pages/Favorites/FavoritesPage');
+const { MemoryRouter } = await import('react-router-dom');
+const {
+  MAX_FAVORITE_BACKUP_BYTES, MAX_FAVORITE_BACKUP_RECORDS,
+  FavoriteBackupError, parseFavoriteBackup, readFavoriteBackup, serializeFavoriteBackup,
+} = await import('../src/lib/favoriteBackup');
 const { toast } = await import('../src/components/feedback/Toast');
 const { analyticsService } = await import('../src/services/analyticsService');
 
@@ -159,7 +165,7 @@ await test('removing a non-first-page favorite leaves other favorites intact', a
   assert.deepEqual((await favoriteService.getFavorites()).map(({ module }) => module.id), ['module-129']);
   assert.equal(favoriteService.isFavorite('module-100'), false);
 });
-await test('unavailable modules do not hide valid favorites or erase saved records', async () => {
+await test('legacy service omits missing metadata but the local record remains intact', async () => {
   favoritesStore.add('missing-module'); favoritesStore.add('module-100');
   const before = window.localStorage.getItem('surge-modules:favorites:v1');
   assert.deepEqual((await favoriteService.getFavorites()).map(({ module }) => module.id), ['module-100']);
@@ -228,6 +234,7 @@ await test('real icon and labelled button clicks preserve normal add/remove feed
   await clickFavorite();
   expectActive(true);
   assert.deepEqual(savedIds(), ['module-100']);
+  assert.equal(JSON.parse(storage.getItem(STORAGE_KEY) ?? '[]')[0].moduleName, 'Module 100');
   assert.deepEqual(notices, [['已加入收藏', 'Module 100', 'success']]);
   assert.deepEqual(tracked, [['module-100', true]]);
   await clickFavorite(1);
@@ -278,6 +285,129 @@ for (const errorName of ['QuotaExceededError', 'SecurityError'] as const) {
     assert.deepEqual(notices.at(-1), ['已取消收藏', undefined, 'default']);
   });
 }
+
+const oldDate = '2021-01-02T03:04:05.678Z';
+const otherDate = '2020-04-05T06:07:08+08:00';
+const backup = (favorites: unknown, version = 1) =>
+  JSON.stringify({ format: 'surge-modules:favorites', version, favorites });
+const hasBackupError = (code: string) => (error: unknown) =>
+  error instanceof FavoriteBackupError && error.code === code;
+
+await test('export includes named and historical entries in original order, offline', async () => {
+  favoritesStore.add('mod-legacy');
+  favoritesStore.add('mod-hidden', '保留模块 🎬');
+  const fetches = catalogueFetches;
+  const text = favoritesStore.exportBackup();
+  const envelope = JSON.parse(text);
+  assert.equal(envelope.format, 'surge-modules:favorites');
+  assert.equal(envelope.version, 1);
+  assert.deepEqual(parseFavoriteBackup(`\uFEFF${text}`), favoritesStore.getSnapshot());
+  assert.equal(envelope.favorites[0].moduleName, '保留模块 🎬');
+  assert.equal(Object.hasOwn(envelope.favorites[1], 'moduleName'), false);
+  assert.equal(catalogueFetches, fetches);
+});
+
+await test('merge preserves saved order and dates, appends new entries and deduplicates by ID', async () => {
+  favoritesStore.add('mod-existing', 'Saved name');
+  const [existing] = favoritesStore.getSnapshot();
+  const newEntry = { moduleId: 'mod-hidden', moduleName: 'Imported name', addedAt: oldDate };
+  const legacy = { moduleId: 'mod-legacy', addedAt: otherDate };
+  const text = backup([{ moduleId: existing.moduleId, addedAt: oldDate, moduleName: 'Do not replace' },
+    newEntry, { ...newEntry, moduleName: 'Ignore later duplicate' }, legacy]);
+  const fetches = catalogueFetches;
+  assert.deepEqual(favoritesStore.importBackup(text), { persisted: true, added: 2, duplicates: 2 });
+  assert.deepEqual(favoritesStore.getSnapshot(), [existing, newEntry, legacy]);
+  assert.deepEqual(JSON.parse(storage.getItem(STORAGE_KEY) ?? '[]'), [existing, newEntry, legacy]);
+  rejectWrites('QuotaExceededError');
+  assert.deepEqual(favoritesStore.importBackup(text), { persisted: true, added: 0, duplicates: 4 });
+  assert.equal(storageWrites, 0);
+  assert.equal(catalogueFetches, fetches);
+});
+
+await test('malformed, unsupported and oversized backups do not modify existing favorites', async () => {
+  favoritesStore.add('mod-existing', 'Saved name');
+  const before = storage.getItem(STORAGE_KEY);
+  const snapshot = favoritesStore.getSnapshot();
+  const valid = { moduleId: 'mod-valid', addedAt: oldDate };
+  for (const text of ['{', '[]', '{"version":1,"favorites":[]}', backup({}),
+    backup([valid, { ...valid, addedAt: '2020-02-30T03:04:05Z' }]),
+    backup([{ ...valid, addedAt: 20 }]), backup([{ ...valid, moduleId: '  ' }]),
+    backup([{ ...valid, moduleName: false }]), backup([{ ...valid, moduleName: 'x'.repeat(513) }])]) {
+    assert.throws(() => favoritesStore.importBackup(text), hasBackupError('invalid'));
+  }
+  assert.throws(() => favoritesStore.importBackup(backup([], 2)), hasBackupError('unsupported-version'));
+  assert.throws(() => favoritesStore.importBackup(backup(Array(MAX_FAVORITE_BACKUP_RECORDS + 1).fill(valid))),
+    hasBackupError('too-large'));
+  assert.throws(() => favoritesStore.importBackup('界'.repeat(Math.floor(MAX_FAVORITE_BACKUP_BYTES / 3) + 1)),
+    hasBackupError('too-large'));
+  await assert.rejects(readFavoriteBackup({ size: MAX_FAVORITE_BACKUP_BYTES + 1,
+    text: () => { assert.fail('oversized files must not be read'); } } as unknown as File), hasBackupError('too-large'));
+  assert.equal(favoritesStore.getSnapshot(), snapshot);
+  assert.equal(storage.getItem(STORAGE_KEY), before);
+});
+
+for (const errorName of ['QuotaExceededError', 'SecurityError'] as const) {
+  await test(`${errorName}: import is atomic and may be retried`, async () => {
+    favoritesStore.add('mod-existing', 'Saved name');
+    const snapshot = favoritesStore.getSnapshot();
+    const stored = storage.getItem(STORAGE_KEY);
+    const text = serializeFavoriteBackup([{ moduleId: 'mod-imported', addedAt: oldDate }]);
+    let notifications = 0;
+    const unsubscribe = favoritesStore.subscribe(() => { notifications++; });
+    try {
+      rejectWrites(errorName);
+      assert.deepEqual(favoritesStore.importBackup(text), { persisted: false });
+      assert.equal(storageWrites, 1);
+      assert.equal(favoritesStore.getSnapshot(), snapshot);
+      assert.equal(storage.getItem(STORAGE_KEY), stored);
+      assert.equal(notifications, 0);
+      restoreWrites();
+      assert.deepEqual(favoritesStore.importBackup(text), { persisted: true, added: 1, duplicates: 0 });
+      assert.equal(notifications, 1);
+    } finally { unsubscribe(); }
+  });
+}
+
+await test('import refuses corrupt storage and merges new records saved by another tab', async () => {
+  favoritesStore.add('mod-local');
+  const incoming = backup([{ moduleId: 'mod-imported', addedAt: oldDate }]);
+  storage.setItem(STORAGE_KEY, '{broken');
+  assert.deepEqual(favoritesStore.importBackup(incoming), { persisted: false });
+  assert.equal(storage.getItem(STORAGE_KEY), '{broken');
+  const otherTab = { moduleId: 'mod-other-tab', addedAt: otherDate };
+  storage.setItem(STORAGE_KEY, JSON.stringify([otherTab]));
+  assert.deepEqual(favoritesStore.importBackup(incoming), { persisted: true, added: 1, duplicates: 0 });
+  assert.deepEqual(savedIds(), ['mod-other-tab', 'mod-imported']);
+});
+
+await test('favorites page keeps unavailable saved names and renders a real ID when no name is known', async () => {
+  favoritesStore.add('module-100');
+  favoritesStore.add('mod-hidden', 'Previously Visible');
+  favoritesStore.add('mod-historical');
+  const dates = favoritesStore.getSnapshot().map(({ addedAt }) => addedAt);
+  host = document.createElement('div');
+  document.body.append(host);
+  root = createRoot(host);
+  await act(async () => root!.render(React.createElement(MemoryRouter, null,
+    React.createElement(FavoritesPage))));
+  const headings = [...host.querySelectorAll('li h2')].map((node) => node.textContent);
+  assert.deepEqual(headings, ['mod-historical', 'Previously Visible']);
+  assert.equal(host.textContent?.match(/模块已下架或隐藏/g)?.length, 2);
+  assert.equal(host.querySelectorAll('ul.grid > li').length, 3);
+  for (const row of [...host.querySelectorAll('ul.grid > li')].slice(0, 2)) {
+    assert.equal(row.querySelectorAll('a').length, 0);
+    assert.ok(row.querySelector('button[aria-pressed="true"]'));
+  }
+  const records = parseFavoriteBackup(favoritesStore.exportBackup());
+  assert.deepEqual(records.map(({ addedAt }) => addedAt), dates);
+  assert.deepEqual(records.map(({ moduleName }) => moduleName), [undefined, 'Previously Visible', 'Module 100']);
+  assert.deepEqual(JSON.parse(storage.getItem(STORAGE_KEY) ?? '[]'), records);
+  const remove = host.querySelector<HTMLButtonElement>('[aria-label="取消收藏 Previously Visible"]');
+  assert.ok(remove);
+  await act(async () => remove.click());
+  assert.equal(favoritesStore.isFavorite('mod-hidden'), false);
+  assert.equal(host.querySelectorAll('ul.grid > li').length, 2);
+});
 
 restoreWrites();
 toast.show = originalToastShow;

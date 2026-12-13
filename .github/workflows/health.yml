@@ -6,53 +6,152 @@ on:
     - cron: '30 18 * * *'   # UTC 18:30 = 北京 02:30
   workflow_dispatch:
 
+# 与 sync.yml 共用 pages-publish：两个 workflow 都会 wrangler pages deploy 到
+# 同一个 Pages 项目，必须串行。
+#
+# 注意 GitHub 的限制：一个 concurrency group 只保留「运行中 1 个 + 挂起 1 个」。
+# 挂起位被占时再来新 run，会取消**旧的挂起 run**。所以这是「最多一个挂起」，
+# 不是无限排队；与整点同步撞车时可能有一个 run 被丢弃，下一次 cron 会再来。
+concurrency:
+  group: pages-publish
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
 jobs:
-  health:
+  # 发布闸门：类型检查 + 完整测试。健康检查的结论会直接决定哪些模块从站点上
+  # 消失，所以判定逻辑（check_health.py 的 self-test）和前端/Worker 的编译都要
+  # 先过，任何一项失败都不发布。
+  verify:
+    name: 类型检查与测试
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
-      - run: npm ci
-      - name: Repoint moved script URLs
-        run: python3 scripts/apply_url_rewrites.py
 
-      # The hide rules are what decide whether a module leaves the site, so
-      # they are checked before anything is probed.
+      - name: Install dependencies
+        run: npm ci
+
+      - name: 前端 + Worker 类型检查
+        run: npm run typecheck
+
+      # npm test 已包含 tests/python（scripts/run-tests.mjs 最后一步），
+      # 所以下面不再单独跑一遍 Python 单测。
+      - name: 完整测试（前端 / Worker / Python）
+        run: npm test
+
+      # 隐藏规则决定模块是否下架，先单独验证一遍规则本身，再让它去改数据。
       - name: Check the hide rules
         run: python3 scripts/check_health.py --self-test
+
+  health:
+    name: 探测 / 构建 / 发布
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # 需要完整历史来判断 checkout 是否落后 main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Repoint moved script URLs
+        run: python3 scripts/apply_url_rewrites.py
 
       - name: Probe module scripts
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/check_health.py
-      - name: Rebuild data & deploy
+        run: python3 scripts/check_health.py --record-site-status
+
+      # 构建前确认 checkout 没落后：探测要跑十几分钟，期间 main 可能已经前进。
+      # 落后就整轮失败——用旧 state 构建会把别人的新增模块从发布内容里抹掉。
+      - name: Preflight — 确认 checkout 没有落后 main
+        run: |
+          git config user.name  'surge-modules-bot'
+          git config user.email 'bot@users.noreply.github.com'
+          git fetch --prune origin main
+          if ! git merge-base --is-ancestor origin/main HEAD; then
+            echo "::error::checkout 落后于 origin/main，本轮不构建、不发布、不写 state"
+            git log --oneline HEAD..origin/main | head -20
+            exit 1
+          fi
+          echo "checkout 与 origin/main 一致"
+
+      - name: Rebuild data
+        run: npm run build:static
+
+      # 先落盘再发布：health.json 一旦推上去，下一轮就知道这批判决已经生效。
+      # 顺序反过来的话，push 冲突时线上已经按新 health 隐藏了模块、仓库里却
+      # 没有记录，下一轮会从旧 health 重新推导，站点内容来回跳。
+      # 冲突一律失败退出：不 --force，不静默覆盖别人刚推上来的 state。
+      - name: Commit health snapshot
+        run: |
+          git add -- state/health.json state/script-link-check.json raw/
+          if git diff --cached --quiet; then
+            echo "health 快照无变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "health: $(date -u +%Y-%m-%d)"
+          pushed=0
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              pushed=1
+              break
+            fi
+            echo "::warning::push 第 $attempt 次失败"
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::health 快照无法推送到 main（与 main 上的新提交冲突）。本轮终止：不发布。已探测的结果没有写入，下一次 cron 会基于最新 main 重新探测。"
+            git status --short | head -30
+            exit 1
+          fi
+
+      - name: Deploy to Cloudflare Pages
         env:
           CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
           CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          npm run build:static
-          npx wrangler pages deploy dist --project-name surge-modules --branch main
-      - name: Commit health snapshot
-        run: |
-          git config user.name  'surge-modules-bot'
-          git config user.email 'bot@users.noreply.github.com'
-          git add state/health.json raw/
-          git diff --cached --quiet || git commit -m "health: $(date -u +%Y-%m-%d)"
-          git push
+          ok=0
+          for attempt in 1 2 3; do
+            if npx wrangler pages deploy dist --project-name surge-modules --branch main; then
+              ok=1
+              break
+            fi
+            echo "::warning::Pages 部署第 $attempt 次失败"
+            sleep 10
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::error::Pages 部署失败。health.json 已提交（判决不会丢），线上仍是上一版；修复后手动 Run workflow 重新发布。"
+            exit 1
+          fi
+
       - name: Summary
+        if: always()
         run: |
-          python3 - <<'PY'
-          import json
+          python3 - <<'PY' >> $GITHUB_STEP_SUMMARY
+          import json, os
           from collections import Counter
-          h = json.load(open('state/health.json'))
-          c = Counter(v['status'] for v in h.values())
-          print(f"### 健康检查\n- 正常 **{c['ok']}**\n- 脚本失效 **{c['broken']}**\n- 无需检查 **{c['unknown']}**")
+          p = 'state/health.json'
+          if not os.path.exists(p):
+              print('### 健康检查\n未产生 state/health.json（探测步骤未完成）')
+          else:
+              h = json.load(open(p))
+              c = Counter(v.get('status') for v in h.values())
+              print(f"### 健康检查\n- 正常 **{c['ok']}**\n- 脚本失效 **{c['broken']}**\n- 无需检查 **{c['unknown']}**")
           PY

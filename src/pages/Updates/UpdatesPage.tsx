@@ -17,6 +17,7 @@ import { cn } from '@/lib/cn';
 import { changeKind, parts, type ChangeLike } from '@/lib/releaseChange';
 import { ScriptDiffList } from '@/components/modules/ScriptDiffList';
 import { AdSlot } from '@/components/ads/AdSlot';
+import { UpdateStatusPanel } from './UpdateStatusPanel';
 import type { ModuleVersion, ModuleWithMeta, ReleaseChange } from '@/types';
 
 /**
@@ -65,6 +66,8 @@ export function UpdatesPage() {
           {t('平台公告与模块版本记录。当前版本 v{version}。', { version: siteConfig.version })}
         </p>
       </header>
+
+      <UpdateStatusPanel />
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
         <section aria-labelledby="module-versions" className="min-w-0">

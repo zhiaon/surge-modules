@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       full_rebuild:
-        description: '忽略缓存，全量重建'
+        description: '忽略缓存，全量重建（保留字段；sync_upstream.py 目前无对应开关）'
         type: boolean
         default: false
       force_deploy:
@@ -20,17 +20,28 @@ on:
         type: boolean
         default: false
 
+# 与 health.yml 共用同一个 group：两个 workflow 都会 wrangler pages deploy 到
+# 同一个 Pages 项目，必须串行。
+#
+# GitHub 的 concurrency 每个 group 只保留「运行中 1 个 + 挂起 1 个」：
+# 挂起位已有 run 时再来新 run，会把**旧的挂起 run 取消**。所以这里是
+# 「最多一个挂起」，不是无限排队——整点同步和 02:30 的健康检查撞上时，
+# 后到的那一个可能被丢掉，下一次 cron 会再触发，不需要人为补偿。
 concurrency:
-  group: sync
+  group: pages-publish
   cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
-  sync:
+  # 发布前的闸门：类型检查 + 完整测试。构建失败不可发布，测试失败同样不可发布。
+  # `npm test` 内部已经 `python3 -m unittest discover -s tests/python`（见
+  # scripts/run-tests.mjs），所以同步步骤里不再重复跑一遍 Python 单测。
+  verify:
+    name: 类型检查与测试
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -42,23 +53,55 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: 前端 + Worker 类型检查
+        run: npm run typecheck
+
+      - name: 完整测试（前端 / Worker / Python）
+        run: npm test
+
+      - name: 确认没有密钥进入仓库
+        run: npm run check:secrets
+
+  sync:
+    name: 同步 / 构建 / 发布
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # 需要完整历史，才能判断本地是否落后 origin/main（见下面的 preflight）
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
       - name: Python deps
-        run: pip install --quiet pypinyin pillow
+        # 两个包都是可选依赖：enrich.py 缺 pypinyin 时 HAS_PINYIN=False（只少拼音
+        # 索引），build_og.py 缺 pillow 时 HAS_PIL=False（不生成分类封面）。装不上
+        # 也不该让整轮同步失败，但失败要留痕，所以 continue-on-error + 显式告警。
+        continue-on-error: true
+        run: |
+          pip install --quiet pypinyin pillow \
+            || echo "::warning::pypinyin/pillow 安装失败，拼音索引或分类封面本轮降级"
 
       - name: Sync upstream repositories
         id: sync
         env:
           GITHUB_TOKEN: ${{ secrets.SYNC_TOKEN }}
         run: |
-          python3 -m unittest discover -s tests/python -v
-          python3 scripts/sync_upstream.py
+          python3 scripts/sync_upstream.py --record-site-status
           python3 - <<'EOF'
-          import json
+          import json, os
           r = json.load(open('/tmp/sync-report.json'))
           changed = len(r['new']) + len(r['updated']) + len(r['removed'])
           print(f"new={len(r['new'])} updated={len(r['updated'])} removed={len(r['removed'])} errors={len(r['errors'])}")
           open('/tmp/changed.txt','w').write(str(changed))
-          import os
           if os.environ.get('GITHUB_OUTPUT'):
               with open(os.environ['GITHUB_OUTPUT'],'a') as f:
                   f.write(f"changed={changed}\n")
@@ -89,8 +132,60 @@ jobs:
       - name: Repoint moved script URLs
         run: python3 scripts/apply_url_rewrites.py
 
+      # 构建之前的最后一次「checkout 是不是已经过期」检查。worker 可能在前面的
+      # 步骤里跑了几分钟，期间 main 上已经有了新提交；此时强行 rebase 会把别人
+      # 的 state 覆盖掉。检查失败就整轮失败，不发布、不写 state。
+      - name: Preflight — 确认 checkout 没有落后 main
+        run: |
+          git config user.name  'surge-modules-bot'
+          git config user.email 'bot@users.noreply.github.com'
+          git fetch --prune origin main
+          if ! git merge-base --is-ancestor origin/main HEAD; then
+            echo "::error::checkout 落后于 origin/main，本轮不构建、不发布、不写 state（下一轮 cron 重新拉取）"
+            git log --oneline HEAD..origin/main | head -20
+            exit 1
+          fi
+          echo "checkout 与 origin/main 一致"
+
       - name: Build frontend
         run: npm run build:static
+
+      # 先落盘 state，再发布 Pages。
+      #
+      # 顺序理由：state 是「这批变化已经被处理过」的唯一记录。若先发布再写
+      # state，push 冲突时线上已经是新内容、仓库里却没有记录，下一轮会重新
+      # 检测到同一批变化并再发一条 Telegram（重复通知 + 重复修复）。
+      # 反过来，state 写失败就停在这里，线上仍是上一版，下一轮自然重试。
+      # push 冲突（别人刚推了 main）明确失败，绝不 --force，也不静默覆盖。
+      - name: Commit state
+        env:
+          INCLUDE_DATA: ${{ steps.sync.outputs.changed != '0' || inputs.force_deploy == true }}
+        run: |
+          # 零变化也保存本轮扫描时间，随下一次 Pages 发布展示。
+          git add -- state/upstream-scan.json
+          if [ "$INCLUDE_DATA" = "true" ]; then
+            git add -- state/ raw/
+          fi
+          if git diff --cached --quiet; then
+            echo "state 无变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "sync: $(date -u +%Y-%m-%dT%H:%MZ) (+${{ steps.sync.outputs.new }} ~${{ steps.sync.outputs.updated }} -${{ steps.sync.outputs.removed }})"
+          pushed=0
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              pushed=1
+              break
+            fi
+            echo "::warning::push 第 $attempt 次失败"
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::state 无法推送到 main（很可能与他人的提交冲突）。本轮终止：不发布、不发通知，raw/ 与 state/ 不会被覆盖。下一次 cron 会基于最新 main 重新同步。"
+            git status --short | head -30
+            exit 1
+          fi
 
       - name: Deploy to Cloudflare Pages
         if: steps.sync.outputs.changed != '0' || inputs.force_deploy
@@ -98,37 +193,28 @@ jobs:
           CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
           CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx wrangler pages deploy dist --project-name surge-modules --branch main
-
-      - name: Commit state
-        if: steps.sync.outputs.changed != '0' || inputs.force_deploy
         run: |
-          git config user.name  'surge-modules-bot'
-          git config user.email 'bot@users.noreply.github.com'
-          git add state/ raw/ 2>/dev/null || true
-          git diff --cached --quiet || git commit -m "sync: $(date -u +%Y-%m-%dT%H:%MZ) (+${{ steps.sync.outputs.new }} ~${{ steps.sync.outputs.updated }} -${{ steps.sync.outputs.removed }})"
-          # The job may have been queued before commits landed on main. Without
-          # this pull the stale worktree is pushed over newer state and silently
-          # drops modules that were added in the meantime.
-          # 先落盘再通知：提交失败时状态没写入，下一轮会重新检测到同一批变化
-          # 并再发一次通知，造成重复推送。因此这里失败要重试，不能静默放过。
-          pushed=0
+          # state 已经在上一歩落盘；这里失败时线上仍是上一版，属于「已记录、
+          # 未发布」。用同一份 dist 重试两次，仍然失败就明确报错，并给出恢复
+          # 方式（重跑本 workflow，勾选 force_deploy），不留下半截状态。
+          ok=0
           for attempt in 1 2 3; do
-            if git pull --rebase --autostash origin main && git push; then
-              pushed=1
+            if npx wrangler pages deploy dist --project-name surge-modules --branch main; then
+              ok=1
               break
             fi
-            echo "push attempt $attempt failed"
-            git rebase --abort 2>/dev/null || true
-            sleep 5
+            echo "::warning::Pages 部署第 $attempt 次失败"
+            sleep 10
           done
-          # 三次都没推上去就失败退出：状态没落盘时绝不发通知，否则下一轮会
-          # 重复检测到同一批变化，把同一条消息再推一遍。
-          [ "$pushed" = "1" ] || exit 1
+          if [ "$ok" != "1" ]; then
+            echo "::error::Pages 部署失败。state 已提交（这批变化不会重复通知），但线上仍是上一版。修复后手动 Run workflow 并勾选 force_deploy 重新发布。"
+            exit 1
+          fi
 
+      # 通知放在发布成功之后：state 没落盘或 Pages 没发出去时都不该对外说
+      # 「有新模块」。通知本身失败不影响已经发布的结果。
       - name: Notify Telegram
         if: steps.sync.outputs.changed != '0' || inputs.force_notify
-        # A failed notification must never sink the deploy that already shipped.
         continue-on-error: true
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
@@ -136,14 +222,21 @@ jobs:
         run: python3 scripts/notify_telegram.py ${{ inputs.force_notify && '--force' || '' }}
 
       - name: Summary
+        if: always()
         run: |
           echo "### 同步结果" >> $GITHUB_STEP_SUMMARY
           echo "- 新增 **${{ steps.sync.outputs.new }}**" >> $GITHUB_STEP_SUMMARY
           echo "- 更新 **${{ steps.sync.outputs.updated }}**" >> $GITHUB_STEP_SUMMARY
           echo "- 移除 **${{ steps.sync.outputs.removed }}**" >> $GITHUB_STEP_SUMMARY
-          python3 - <<'EOF'
+          if [ ! -f /tmp/sync-report.json ]; then
+            echo "- 同步未产生报告（步骤提前失败）" >> $GITHUB_STEP_SUMMARY
+            exit 0
+          fi
+          python3 - <<'EOF' >> $GITHUB_STEP_SUMMARY
           import json
           r = json.load(open('/tmp/sync-report.json'))
+          print('| 变化 | 名称 | 来源 |')
+          print('| --- | --- | --- |')
           for m in r['new'][:10]:
               print(f"| 新增 | {m['name']} | {m['repo']} |")
           for m in r['updated'][:10]:

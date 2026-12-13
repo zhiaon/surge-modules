@@ -82,9 +82,8 @@ export const siteConfig: SiteConfig = {
     src: '/favicon.svg',
     alt: 'Surge Modules',
   },
-  // 未配置：仓库尚未公开，留空而不是编造地址
   githubUrl: '',
-  issuesUrl: '',
+  issuesUrl: 'https://github.com/zhiaon/surge-modules/issues',
   // 追踪参数（utm_*）去掉了：页面里只保留干净的主页地址。
   donateUrl: 'https://afdian.com/a/Son_777',
   // 默认关闭：没有填写 id 时全站不加载任何广告脚本。

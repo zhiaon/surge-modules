@@ -32,6 +32,7 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from site_status import record_links, utc_now
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_DIR = os.path.join(ROOT, 'raw')
@@ -242,6 +243,7 @@ def main():
     limit = None
     if '--limit' in sys.argv:
         limit = int(sys.argv[sys.argv.index('--limit') + 1])
+    record_status = '--record-site-status' in sys.argv and only is None and limit is None
 
     catalogue = json.load(open(os.path.join(STATE, 'catalogue.json')))
     slugs = [only] if only else sorted(catalogue)
@@ -253,9 +255,11 @@ def main():
     # 1) collect work
     jobs = []      # (slug, [urls])
     no_scripts = []
+    missing_files = 0
     for slug in slugs:
         fp = os.path.join(RAW_DIR, f'{slug}.sgmodule')
         if not os.path.exists(fp):
+            missing_files += 1
             continue
         text = open(fp, encoding='utf-8', errors='replace').read()
         urls = scripts_of(text)
@@ -308,6 +312,9 @@ def main():
         out[slug] = {'status': 'unknown', 'broken': [], 'checked': now}
 
     json.dump(out, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
+    if record_status:
+        record_links(STATE, verdict, at=utc_now(), missing_files=missing_files,
+                     relative_refs=sum(u.startswith('(relative)') for _, urls in jobs for u in urls))
 
     total = len(out)
     pending = sum(1 for r in out.values()

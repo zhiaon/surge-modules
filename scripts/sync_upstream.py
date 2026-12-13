@@ -35,6 +35,7 @@ from module_diff import change_record, diff_sections
 import commit_note
 import script_refs
 from repo_removal import confirmed_missing_repo, missing_public_module
+from site_status import record_scan, utc_now
 
 # Repo root: works both in the sandbox and on a GitHub runner.
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -284,6 +285,8 @@ def slugify(name, path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--record-site-status', action='store_true',
+                    help='write the public scan snapshot after a full run')
     args = ap.parse_args()
 
     catalogue = json.load(open(CATALOGUE)) if os.path.exists(CATALOGUE) else {}
@@ -693,6 +696,8 @@ def main():
     report['touched'] = sorted({m['slug'] for m in report['new']} |
                                {m['slug'] for m in report['updated']})
     json.dump(report, open(REPORT, 'w'), ensure_ascii=False, indent=1)
+    if args.record_site_status:
+        record_scan(STATE, report, utc_now())
 
     print(f"新增 {len(report['new'])} · 更新 {len(report['updated'])} · "
           f"移除 {len(report['removed'])} · 错误 {len(report['errors'])}")

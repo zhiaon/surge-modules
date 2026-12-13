@@ -16,6 +16,8 @@ import json
 import os
 import sys
 
+from site_status import write_public_status
+
 # Repo root: works both in the sandbox and on a GitHub runner.
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, 'state', 'catalogue.json')
@@ -359,6 +361,7 @@ def main():
     json.dump(categories, open(f'{OUT}/categories.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump(settings, open(f'{OUT}/settings.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump([], open(f'{OUT}/announcements.json', 'w'))
+    write_public_status(os.path.dirname(STATE), f'{OUT}/status.json')
 
 
     # detail files: one per module, versions come from the state if present
