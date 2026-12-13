@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ModuleWithMeta } from '@/types';
+import { avatarMapReady, avatarUrl, loadAvatarMap } from '@/lib/avatars';
 const shownAvatars = new Set<string>();
 function rememberAvatar(src: string) {
   shownAvatars.delete(src);
@@ -23,7 +24,22 @@ export function GithubAvatar({
   className?: string;
 }) {
   const [failed, setFailed] = useState(false);
-  const src = `https://github.com/${owner}.png?size=${size * 2}`;
+  const [ready, setReady] = useState(avatarMapReady);
+
+  // Resolve the direct CDN URL first: the github.com form answers with a 302,
+  // which is a second round trip per avatar on a slow network.
+  useEffect(() => {
+    if (ready) return;
+    let alive = true;
+    void loadAvatarMap().then(() => {
+      if (alive) setReady(true);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [ready]);
+
+  const src = avatarUrl(owner, size);
 
   if (failed) {
     return (
@@ -43,10 +59,21 @@ export function GithubAvatar({
     );
   }
 
+  if (!ready) {
+    return (
+      <span
+        className={cn('shrink-0 rounded-full border border-line bg-inset', className)}
+        style={{ width: size, height: size }}
+        aria-hidden="true"
+      />
+    );
+  }
+
   return (
     <img
       src={src}
       alt=""
+      decoding="async"
       loading={priority || shownAvatars.has(src) ? 'eager' : 'lazy'}
       onLoad={() => rememberAvatar(src)}
       onError={() => setFailed(true)}

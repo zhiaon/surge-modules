@@ -6,6 +6,7 @@ import { initTheme } from './hooks/useTheme';
 import { initLang } from './i18n';
 import { initMotionPolicy } from './lib/motionPolicy';
 import { installClickEffects } from './lib/clickEffects';
+import { loadAvatarMap } from './lib/avatars';
 import './styles/index.css';
 import './styles/visual-fx.css';
 
@@ -17,6 +18,8 @@ initLang();
 initMotionPolicy();
 // one delegated listener for every interactive element on the site
 installClickEffects();
+// start resolving avatars before the first card renders
+void loadAvatarMap();
 
 const container = document.getElementById('root');
 if (!container) throw new Error('#root not found');
