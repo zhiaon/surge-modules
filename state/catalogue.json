@@ -20609,13 +20609,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TencentVideoAdBlock.sgmodule",
-  "sha": "a48050b9a40333ddc289efb1fa34716f6ae761e4",
+  "sha": "1f07d178f90fdc72d05bd105e8e0c00de2a3e847",
   "name": "Hey腾讯视频！",
-  "description": "v1.25：支持腾讯视频 9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、片头和暂停广告及首页信息流广告，精简详情页和个人中心。自定义：模块参数里可选底栏留哪几个、隐藏个人中心「更多功能」。",
+  "description": "v1.27：支持腾讯视频 9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、片头和暂停广告及首页信息流广告，精简详情页和个人中心。自定义：模块参数里可选底栏留哪几个、隐藏个人中心「更多功能」。",
   "author": "Hey-sayiwanna",
   "version": "1.0.0",
   "category": "media",
-  "updatedAt": "2026-12-13T08:00:43Z"
+  "updatedAt": "2026-12-13T09:00:43Z"
  },
  "tencentvideohd-ipad": {
   "slug": "tencentvideohd-ipad",

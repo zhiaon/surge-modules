@@ -1,5 +1,5 @@
 #!name=Hey腾讯视频！
-#!desc=v1.25：支持腾讯视频 9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、片头和暂停广告及首页信息流广告，精简详情页和个人中心。自定义：模块参数里可选底栏留哪几个、隐藏个人中心「更多功能」。
+#!desc=v1.27：支持腾讯视频 9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、片头和暂停广告及首页信息流广告，精简详情页和个人中心。自定义：模块参数里可选底栏留哪几个、隐藏个人中心「更多功能」。
 #!arguments=tabbar:首页+短剧+会员+好物+我的,hide_more:是
 #!arguments-desc=tabbar＝底栏留哪几个：用 + 连起来写，可选 首页、短剧、会员、好物、我的（也可以写编号 1～5，按这个顺序）。例：只留首页、会员、我的 → 首页+会员+我的。首页和我的一直保留；保持默认或写「全部」＝不精简。\nhide_more＝隐藏个人中心底部「更多功能」：是 / 否。\n（参数名只能用英文，这是 Surge 的规定，值照样写中文。）
 
@@ -11,9 +11,9 @@ DOMAIN,accvideo.wns.qq.com,REJECT
 DOMAIN,disp-qryapi.3g.qq.com,REJECT
 
 [Script]
-TxVideo-tRPC-Req = type=http-request,pattern=^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$,requires-body=1,binary-body-mode=1,max-size=524288,timeout=10,argument="tabbar={{{tabbar}}}&hide_more={{{hide_more}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.25.js,script-update-interval=86400
-TxVideo-Binary-Resp = type=http-response,pattern=^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/GetTabRemoteConfig)(?:\?.*)?$,requires-body=1,binary-body-mode=1,max-size=2097152,timeout=10,argument="tabbar={{{tabbar}}}&hide_more={{{hide_more}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.25.js,script-update-interval=86400
-TxVideo-RDelivery-Resp = type=http-response,pattern=^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$,requires-body=1,max-size=262144,timeout=10,argument="tabbar={{{tabbar}}}&hide_more={{{hide_more}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.25.js,script-update-interval=86400
+TxVideo-tRPC-Req = type=http-request,pattern=^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$,requires-body=1,binary-body-mode=1,max-size=524288,timeout=10,argument="tabbar={{{tabbar}}}&hide_more={{{hide_more}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.27.js,script-update-interval=86400
+TxVideo-Binary-Resp = type=http-response,pattern=^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/GetTabRemoteConfig)(?:\?.*)?$,requires-body=1,binary-body-mode=1,max-size=2097152,timeout=10,argument="tabbar={{{tabbar}}}&hide_more={{{hide_more}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.27.js,script-update-interval=86400
+TxVideo-RDelivery-Resp = type=http-response,pattern=^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$,requires-body=1,max-size=262144,timeout=10,argument="tabbar={{{tabbar}}}&hide_more={{{hide_more}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.27.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% i.video.qq.com,iacc.qq.com,config.ab.qq.com,rdelivery.qq.com
