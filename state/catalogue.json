@@ -20856,12 +20856,12 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Gongkaoleida/GongkaoleidaPure.sgmodule",
-  "sha": "43fca374bcba24306c56c09db0d8dac35ec5f33e",
+  "sha": "ef437e51b3fe84e5ec8a68d5332fdeb24d6decfa",
   "name": "Hey公考雷达！",
   "description": "v1：支持公考雷达 6.8.0。主要功能：去除开屏、弹窗和右下角浮窗广告，去掉首页和我的页面的角标，精简我的页面（去掉活动、帮助中心和省考横条）；精选考试、推荐公告等内容不动。",
   "author": "Hey-sayiwanna",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-13T13:42:41Z"
+  "updatedAt": "2026-12-13T14:10:07Z"
  }
 }
