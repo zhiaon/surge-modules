@@ -9,6 +9,7 @@ import { ScrollToTop } from './ScrollToTop';
 import { ScrollJumps } from './ScrollJumps';
 import { useI18n } from '@/i18n';
 import { useScrollGlass } from '@/hooks/useScrollGlass';
+import { useRoutePrefetch } from '@/hooks/useRoutePrefetch';
 
 // The detail sheet pulls in the dialog, the merge logic and framer-motion. It is
 // only mounted once a card is tapped, so it has no business in the entry chunk.
@@ -25,6 +26,7 @@ export function RootLayout() {
   const { pathname } = useLocation();
   const { slug: sheetSlug } = useModuleSheet();
   useScrollGlass();
+  useRoutePrefetch();
 
   // A route change (back button, direct link, search result) must not leave the
   // sheet floating over an unrelated page.
