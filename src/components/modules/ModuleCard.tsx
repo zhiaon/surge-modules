@@ -238,7 +238,7 @@ function ModuleCardImpl({ module, variant = 'default', className, hideTags, prio
         {/* Author avatar as the card's lead image, with the name underneath so
             the credit is readable without hovering. Falls back to the
             icon-only tile when there is no GitHub owner. */}
-        <div className="mt-0.5 flex w-12 shrink-0 flex-col items-center gap-1">
+        <div className="mt-0.5 flex w-14 shrink-0 flex-col items-center gap-1">
           <span aria-hidden="true">
             {repoOwner ? (
               <GithubAvatar
@@ -259,8 +259,10 @@ function ModuleCardImpl({ module, variant = 'default', className, hideTags, prio
               </span>
             )}
           </span>
+          {/* Two lines, breaking at the hyphen: GitHub handles are long and a
+              single line would clip "Hey-sayiwanna" to "Hey-sayiw…". */}
           <span
-            className="w-full truncate text-center text-[9px] leading-tight text-faint"
+            className="line-clamp-2 w-full break-words text-center text-[8.5px] leading-[1.15] text-faint"
             title={module.author}
           >
             {module.author}
