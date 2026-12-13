@@ -327,7 +327,9 @@ def main():
                        for u in urls if not u.startswith('(relative)')}
         visible = {u: v for u, v in verdict.items() if u not in hidden_urls}
         record_links(STATE, visible, at=utc_now(), missing_files=missing_files,
-                     relative_refs=sum(u.startswith('(relative)') for _, urls in jobs for u in urls),
+                     relative_refs=sum(u.startswith('(relative)') for slug, urls in jobs
+                                       if out.get(slug, {}).get('status') != 'broken'
+                                       for u in urls),
                      hidden_missing=sum(1 for u in hidden_urls if verdict.get(u) == 'gone'))
 
     total = len(out)
