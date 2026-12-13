@@ -404,6 +404,25 @@ html[data-theme-switching] [class*='backdrop-blur'] {
     .toast-item { animation: none; }
   }
 
+  /* Route change: a short rise so the swap reads as a transition instead of a
+     jump. No fill mode on purpose — a frozen compositor renders the final frame
+     rather than parking the page at opacity 0. */
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(6px); }
+  }
+
+  .page-enter {
+    animation: page-in 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-enter { animation: none; }
+  }
+
+  html[data-motion='off'] .page-enter {
+    animation: none;
+  }
+
   /* ------------------------------------------------------------ soft glow
      A single, very wide accent bloom behind the hero. Pure CSS, no blur
      filter on a large element (expensive on iOS) — a radial gradient is

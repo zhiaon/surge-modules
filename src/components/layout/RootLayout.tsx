@@ -10,6 +10,7 @@ import { ScrollJumps } from './ScrollJumps';
 import { useI18n } from '@/i18n';
 import { useScrollGlass } from '@/hooks/useScrollGlass';
 import { useRoutePrefetch } from '@/hooks/useRoutePrefetch';
+import { ModuleCardSkeleton } from '@/components/common/Skeleton';
 
 // The detail sheet pulls in the dialog, the merge logic and framer-motion. It is
 // only mounted once a card is tapped, so it has no business in the entry chunk.
@@ -18,7 +19,13 @@ const ModuleDetailSheet = lazy(() =>
 
 /** Pages are code-split, so a route change may wait one tick for its chunk. */
 function PageFallback() {
-  return <div className="min-h-[60svh]" aria-busy="true" aria-live="polite" />;
+  return (
+    <div className="mx-auto w-full max-w-6xl px-4 py-6" aria-busy="true" aria-live="polite">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }, (_, i) => <ModuleCardSkeleton key={i} />)}
+      </div>
+    </div>
+  );
 }
 
 export function RootLayout() {
@@ -77,9 +84,14 @@ export function RootLayout() {
       <SiteHeader />
 
       <main id="main" className="flex-1">
-        <Suspense fallback={<PageFallback />}>
-          <Outlet />
-        </Suspense>
+        {/* Keyed on the path so the entrance runs on every route change. The
+            animation has no fill mode: a frozen compositor shows the final frame
+            instead of parking the page at opacity 0. */}
+        <div key={pathname} className="page-enter">
+          <Suspense fallback={<PageFallback />}>
+            <Outlet />
+          </Suspense>
+        </div>
       </main>
 
       <SiteFooter />
