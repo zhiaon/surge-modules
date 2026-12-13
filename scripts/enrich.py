@@ -143,7 +143,7 @@ def make_tags(rec, facts, text):
 
 
 # A leading "v1.30：" or "1.2.3 -" is a changelog marker, not a description.
-VERSION_PREFIX = re.compile(r'^\s*[vV]?\d+(?:\.\d+)*\s*[：:\-–—]\s*')
+VERSION_PREFIX = re.compile(r'^\s*(?:[vV]\d+(?:\.\d+)*|\d+(?:\.\d+)+)\s*[：:\-–—]\s*')
 
 # A description should say what changes. "Test Pixiv" is just the name again;
 # "隐藏状态栏上的 VPN 图标" is short but tells you what the module does.
