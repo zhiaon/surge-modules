@@ -235,30 +235,37 @@ function ModuleCardImpl({ module, variant = 'default', className, hideTags, prio
       </div>
 
       <header className="flex items-start gap-3">
-        {/* Author avatar as the card's lead image; the category icon rides on
-            it as a small badge so users still see what the module does. Falls
-            back to the icon-only tile when there is no GitHub owner. */}
-        <span className="relative mt-0.5 shrink-0" aria-hidden="true">
-          {repoOwner ? (
-            <GithubAvatar
-              owner={repoOwner}
-              priority={priority}
-              size={36}
-              className="transition-transform duration-300 group-hover:scale-[1.04]"
-            />
-          ) : (
-            <span
-              className={cn(
-                'flex size-9 items-center justify-center rounded-[var(--radius-sm)]',
-                'border border-line bg-inset text-muted transition-colors duration-300',
-                'group-hover:border-[var(--line-accent-32)] group-hover:text-accent',
-              )}
-            >
-              <Icon className="size-[17px]" strokeWidth={1.7} />
-            </span>
-          )}
-
-        </span>
+        {/* Author avatar as the card's lead image, with the name underneath so
+            the credit is readable without hovering. Falls back to the
+            icon-only tile when there is no GitHub owner. */}
+        <div className="mt-0.5 flex w-12 shrink-0 flex-col items-center gap-1">
+          <span aria-hidden="true">
+            {repoOwner ? (
+              <GithubAvatar
+                owner={repoOwner}
+                priority={priority}
+                size={36}
+                className="transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            ) : (
+              <span
+                className={cn(
+                  'flex size-9 items-center justify-center rounded-[var(--radius-sm)]',
+                  'border border-line bg-inset text-muted transition-colors duration-300',
+                  'group-hover:border-[var(--line-accent-32)] group-hover:text-accent',
+                )}
+              >
+                <Icon className="size-[17px]" strokeWidth={1.7} />
+              </span>
+            )}
+          </span>
+          <span
+            className="w-full truncate text-center text-[9px] leading-tight text-faint"
+            title={module.author}
+          >
+            {module.author}
+          </span>
+        </div>
 
         <div className="min-w-0 flex-1">
           <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
