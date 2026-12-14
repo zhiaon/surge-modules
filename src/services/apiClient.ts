@@ -22,6 +22,7 @@ import type {
   PublicModuleDetail,
   PublicSettings,
 } from '../../packages/shared/src/contract';
+import type { ModuleStats } from '@/types';
 import { i18n } from '@/i18n';
 
 const DATA = '/data';
@@ -58,6 +59,29 @@ async function loadJson<T>(path: string): Promise<T> {
 /* -------------------------------------------------------------- catalogue */
 // Cached after the first fetch: every list/search/sort reuses it.
 let catalogue: Promise<PublicModule[]> | null = null;
+
+/* -------------------------------------------------------------------- home */
+// The landing page reads three counters, five update rows and six cards. Those
+// used to come out of the full catalogue; this is the same data in about two
+// kilobytes, so the first screen no longer waits on ~125 KB it will not use.
+export interface HomeResponse {
+  stats: ModuleStats;
+  recent: PublicModule[];
+  preview: PublicModule[];
+  total: number;
+}
+
+let homePayload: Promise<HomeResponse> | null = null;
+
+function homeData(): Promise<HomeResponse> {
+  if (!homePayload) {
+    homePayload = loadJson<HomeResponse>('/home.json').catch((err) => {
+      homePayload = null; // a failed load must not poison the cache
+      throw err;
+    });
+  }
+  return homePayload;
+}
 
 function allModules(): Promise<PublicModule[]> {
   if (!catalogue) {
@@ -147,6 +171,11 @@ function filterAndPage(items: PublicModule[], params: ModuleListParams): ModuleL
 }
 
 export const api = {
+  /** Landing page payload: counters + newest rows, no catalogue. */
+  getHome(): Promise<HomeResponse> {
+    return homeData();
+  },
+
   /** Full cached catalogue for ID lookups; browsing pagination must not hide favorites. */
   getAllModules(): Promise<PublicModule[]> {
     return allModules();

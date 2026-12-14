@@ -15,26 +15,35 @@ import { GithubAvatar, groupBySource } from './StatSheetShared';
 import { warmAvatars } from '@/lib/avatarCache';
 import { openModuleSheet, closeModuleSheet } from '@/stores/moduleSheet';
 import { closeStatSheet } from '@/stores/statSheet';
+import { useAsync } from '@/hooks/useAsync';
+import { moduleService } from '@/services/moduleService';
+import { snapshots } from '@/lib/publicSnapshots';
 import type { ModuleWithMeta } from '@/types';
 import { cn } from '@/lib/cn';
 import { useI18n } from '@/i18n';
 import { formatRelative } from '@/lib/format';
 
 /**
- * Four stat sheets over the homepage. All of them read the same static
- * catalogue (passed in as props) — no extra fetch per open, no skeleton wait
- * after the first render.
+ * Four stat sheets over the homepage. They are the only thing on the page that
+ * needs the full catalogue, so they load it themselves — the component is
+ * mounted by the first tap on a tile, which keeps those ~125 KB out of the
+ * landing page's own load. Once fetched, the shared catalogue snapshot makes
+ * the next open instant.
  */
 export function StatSheets({
   kind,
-  modules,
   onClose,
 }: {
   kind: 'modules' | 'categories' | 'sources' | 'updates' | null;
-  modules: ModuleWithMeta[] | undefined;
   onClose: () => void;
 }) {
   const { t } = useI18n();
+  const catalogue = useAsync(
+    () => moduleService.getModules({ perPage: 9999 }),
+    [],
+    snapshots.catalogue(),
+  );
+  const modules = catalogue.data?.items;
   // Route change must not leave a sheet floating over an unrelated page.
   const key = kind ?? 'none';
   useEffect(() => {

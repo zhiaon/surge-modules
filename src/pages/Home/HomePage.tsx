@@ -34,37 +34,29 @@ export function HomePage() {
     path: '/',
   });
 
-  const stats = useAsync(() => moduleService.getModuleStats(), [], snapshots.stats());
-  const recent = useAsync(
-    () => moduleService.getRecentlyUpdated(5),
-    [],
-    snapshots.recent(5),
-  );
+  // Everything above the fold comes from one small file: the counters, the
+  // five update rows and the six preview cards. The full catalogue is no
+  // longer fetched here — nothing on the home page reads past the sixth row,
+  // and the stat sheets pull it themselves once one is opened.
+  const home = useAsync(() => moduleService.getHome(), [], snapshots.home());
   const categories = useAsync(
     () => categoryService.getCategories(),
     [],
     snapshots.categories(),
   );
-  // Full catalogue: stat sheets search/page locally, LibraryPreview takes
-  // the first 6 — one fetch serves everything on the page, and the same
-  // snapshot is shared with Discover and Collection.
-  const library = useAsync(
-    () => moduleService.getModules({ perPage: 9999 }),
-    [],
-    snapshots.catalogue(),
-  );
+
+  const homeLoading = home.status === 'loading' || home.status === 'idle';
 
   const topCategory = categories.data
     ? [...categories.data].sort((a, b) => b.moduleCount - a.moduleCount)[0]
     : undefined;
 
-  // Stat sheets read the same catalogue as the library preview — one fetch
-  // serves both, and opening a sheet costs nothing extra.
+  // A stat sheet needs the whole catalogue; it asks for it on open.
   const { kind } = useStatSheet();
 
   return (
     <>
-      <Hero stats={stats.data} topCategory={topCategory} />
+      <Hero stats={home.data?.stats} topCategory={topCategory} />
 
       {/* each block owns its own failure: one dead section must not blank the page */}
       <CategorySection
@@ -74,17 +66,17 @@ export function HomePage() {
         onRetry={categories.reload}
       />
       <RecentUpdates
-        modules={recent.data}
-        loading={recent.status === 'loading' || recent.status === 'idle'}
-        error={recent.error}
-        onRetry={recent.reload}
+        modules={home.data?.recent}
+        loading={homeLoading}
+        error={home.error}
+        onRetry={home.reload}
       />
       <LibraryPreview
-        modules={library.data?.items.slice(0, 6)}
-        total={library.data?.total}
-        loading={library.status === 'loading' || library.status === 'idle'}
-        error={library.error}
-        onRetry={library.reload}
+        modules={home.data?.preview}
+        total={home.data?.total}
+        loading={homeLoading}
+        error={home.error}
+        onRetry={home.reload}
       />
       <PlatformIntro />
 
@@ -93,7 +85,7 @@ export function HomePage() {
           drags in the bottom sheet and framer-motion with it. */}
       {kind && (
         <Suspense fallback={null}>
-          <StatSheets kind={kind} modules={library.data?.items} onClose={closeStatSheet} />
+          <StatSheets kind={kind} onClose={closeStatSheet} />
         </Suspense>
       )}
     </>

@@ -11,6 +11,7 @@
 import type {
   Announcement,
   Category,
+  HomePayload,
   ListResult,
   Module,
   ModuleStats,
@@ -115,6 +116,18 @@ export const moduleService = {
     return {
       items: page.items.map((m) => toModuleWithMeta(m, categories)),
       total: page.total,
+    };
+  },
+
+  /** Landing page: counters, the five newest rows and the six preview cards. */
+  async getHome(): Promise<HomePayload> {
+    await requireApi();
+    const [home, categories] = await Promise.all([api.getHome(), api.listCategories()]);
+    return {
+      stats: home.stats,
+      recent: home.recent.map((m) => toModuleWithMeta(m, categories)),
+      preview: home.preview.map((m) => toModuleWithMeta(m, categories)),
+      total: home.total,
     };
   },
 

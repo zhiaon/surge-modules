@@ -17,7 +17,7 @@
  *    list produced before an add/remove can never be served again.
  */
 
-import type { Category, ListResult, ModuleStats, ModuleWithMeta } from '@/types';
+import type { Category, HomePayload, ListResult, ModuleStats, ModuleWithMeta } from '@/types';
 
 /**
  * What `categoryService.getCategories()` returns. Restated here (instead of
@@ -94,9 +94,13 @@ function binding<T>(store: SnapshotStore<T>, key: string): SnapshotBinding<T> {
   };
 }
 
+/** The landing page's own payload — small, and nothing else reads it. */
+export const HOME_KEY = 'modules:home';
+
 /** One catalogue entry for every page that shows the whole library. */
 export const CATALOGUE_KEY = 'modules:catalogue';
 
+const homeStore = createSnapshotStore<HomePayload>(1);
 const catalogueStore = createSnapshotStore<ListResult<ModuleWithMeta>>(2);
 const moduleListStore = createSnapshotStore<ModuleWithMeta[]>(8);
 const categoryStore = createSnapshotStore<CategorySnapshotEntry[]>(1);
@@ -104,6 +108,8 @@ const statsStore = createSnapshotStore<ModuleStats>(1);
 const favoriteStore = createSnapshotStore<Array<{ module: ModuleWithMeta; addedAt: string }>>(8);
 
 export const snapshots = {
+  /** `getHome()` — the landing page's counters and newest rows. */
+  home: (): SnapshotBinding<HomePayload> => binding(homeStore, HOME_KEY),
   /** `getModules({ perPage: 9999 })` — Home preview, Discover, Collection. */
   catalogue: (): SnapshotBinding<ListResult<ModuleWithMeta>> => binding(catalogueStore, CATALOGUE_KEY),
   featured: (limit: number): SnapshotBinding<ModuleWithMeta[]> =>
@@ -137,6 +143,7 @@ export function favoriteSignature(
 
 /** Test/HMR helper: forget every public snapshot. */
 export function clearPublicSnapshots(): void {
+  homeStore.clear();
   catalogueStore.clear();
   moduleListStore.clear();
   categoryStore.clear();

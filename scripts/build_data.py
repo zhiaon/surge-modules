@@ -359,6 +359,24 @@ def main():
     settings['sourceCount'] = len({r['repo'] for r in catalogue.values()})
 
     json.dump(modules, open(f'{OUT}/modules.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+
+    # The landing page reads three counters, five update rows and six cards.
+    # Serving that as its own file keeps the first screen from downloading the
+    # whole catalogue (~125 KB gzipped) to show six cards.
+    home = {
+        'stats': {
+            'modules': len(modules),
+            'categories': len(categories),
+            'authors': settings['sourceCount'],
+            'versions': settings['totalVersions'],
+            'lastUpdatedAt': modules[0]['updatedAt'] if modules else None,
+        },
+        'recent': modules[:5],
+        'preview': modules[:6],
+        'total': len(modules),
+    }
+    json.dump(home, open(f'{OUT}/home.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+
     json.dump(categories, open(f'{OUT}/categories.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump(settings, open(f'{OUT}/settings.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump([], open(f'{OUT}/announcements.json', 'w'))

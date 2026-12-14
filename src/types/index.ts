@@ -113,6 +113,22 @@ export interface ModuleStats {
   lastUpdatedAt: string | null;
 }
 
+/**
+ * The landing page's whole payload, shipped as /data/home.json.
+ *
+ * The home page only needs three counters, five update rows and six cards, but
+ * it used to read them out of the full catalogue — ~125 KB gzipped for what is
+ * a couple of kilobytes of actual content.
+ */
+export interface HomePayload {
+  stats: ModuleStats;
+  /** newest 5, for the update rows */
+  recent: ModuleWithMeta[];
+  /** newest 6, for the library rail */
+  preview: ModuleWithMeta[];
+  total: number;
+}
+
 export interface Announcement {
   id: string;
   title: string;
