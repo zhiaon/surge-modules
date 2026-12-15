@@ -177,57 +177,55 @@ export function RulesPage() {
                   key={item.id}
                   className="rounded-[var(--radius-md)] border border-line bg-raised/40 px-3.5 py-3 sm:px-4"
                 >
-                  <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="truncate text-[14px] font-medium">{item.name}</span>
-                        <Badge tone="outline" mono>
-                          {KIND_LABEL[item.kind]}
-                        </Badge>
-                        <Badge tone="neutral">{SOURCE_LABEL[item.source] ?? item.source}</Badge>
-                      </div>
-                      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-faint">
-                        <span className="font-mono">{item.file}</span>
-                        <span className="tabular-nums">{t('{n} 条', { n: item.count.toLocaleString() })}</span>
-                        {item.updatedAt && <span>{t('更新于 {d}', { d: item.updatedAt.slice(0, 10) })}</span>}
-                      </div>
-                    </div>
-
+                  <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <button
-                        type="button"
-                        className={PILL_NEUTRAL}
-                        onClick={() => copy(t('已复制链接'), urlKey, item.url)}
-                      >
-                        {copied === urlKey ? (
-                          <Check className="size-3.5" strokeWidth={2} aria-hidden="true" />
-                        ) : (
-                          <Copy className="size-3.5" strokeWidth={1.8} aria-hidden="true" />
-                        )}
-                        {t('复制链接')}
-                      </button>
-                      <button
-                        type="button"
-                        className={PILL_ACCENT}
-                        onClick={() => copy(t('已复制引用语句'), stmtKey, statementFor(item))}
-                      >
-                        {copied === stmtKey ? (
-                          <Check className="size-3.5" strokeWidth={2} aria-hidden="true" />
-                        ) : (
-                          <Copy className="size-3.5" strokeWidth={1.8} aria-hidden="true" />
-                        )}
-                        {t('复制语句')}
-                      </button>
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        className={PILL_NEUTRAL}
-                      >
-                        <ExternalLink className="size-3.5" strokeWidth={1.8} aria-hidden="true" />
-                        {t('原文')}
-                      </a>
+                      <span className="break-words text-[14px] font-medium leading-snug">{item.name}</span>
+                      <Badge tone="outline" mono>
+                        {KIND_LABEL[item.kind]}
+                      </Badge>
+                      <Badge tone="neutral">{SOURCE_LABEL[item.source] ?? item.source}</Badge>
                     </div>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-faint">
+                      <span className="font-mono">{item.file}</span>
+                      <span className="tabular-nums">{t('{n} 条', { n: item.count.toLocaleString() })}</span>
+                      {item.updatedAt && <span>{t('更新于 {d}', { d: item.updatedAt.slice(0, 10) })}</span>}
+                    </div>
+                  </div>
+
+                  <div className="mt-2.5 flex flex-wrap items-center justify-end gap-1.5">
+                    <button
+                      type="button"
+                      className={PILL_NEUTRAL}
+                      onClick={() => copy(t('已复制链接'), urlKey, item.url)}
+                    >
+                      {copied === urlKey ? (
+                        <Check className="size-3.5" strokeWidth={2} aria-hidden="true" />
+                      ) : (
+                        <Copy className="size-3.5" strokeWidth={1.8} aria-hidden="true" />
+                      )}
+                      {t('复制链接')}
+                    </button>
+                    <button
+                      type="button"
+                      className={PILL_ACCENT}
+                      onClick={() => copy(t('已复制引用语句'), stmtKey, statementFor(item))}
+                    >
+                      {copied === stmtKey ? (
+                        <Check className="size-3.5" strokeWidth={2} aria-hidden="true" />
+                      ) : (
+                        <Copy className="size-3.5" strokeWidth={1.8} aria-hidden="true" />
+                      )}
+                      {t('复制语句')}
+                    </button>
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className={PILL_NEUTRAL}
+                    >
+                      <ExternalLink className="size-3.5" strokeWidth={1.8} aria-hidden="true" />
+                      {t('原文')}
+                    </a>
                   </div>
                 </li>
               );
