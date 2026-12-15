@@ -182,9 +182,16 @@ def sync_sukka(previous):
             url = f'https://ruleset.skk.moe/List/{kind}/{name}'
             old = previous.get(item_id)
             if old and old.get('sha') == f['sha']:
+                # 旧状态里已经收进来的 Deprecated 空壳也要剔掉（之前没过滤）
+                if (old.get('name') or '').strip() == 'Deprecated' or not old.get('count'):
+                    continue
                 items.append(old)
                 continue
             head = head_text(url)
+            # Sukka 把并入其他文件的规则集留下一个空壳，头部写着 Deprecated。
+            # 它们只有注释、count 为 0，摆到规则集列表里是一条没用的行。
+            if re.search(r'^#.*Deprecated', head, re.M):
+                continue
             m_title = re.search(r'^#\s*Sukka[^\n]*?-\s*(.+?)\s*$', head, re.M)
             m_updated = re.search(r'^#\s*Last Updated:\s*(\S+)', head, re.M)
             m_size = re.search(r'^#\s*Size:\s*(\d+)', head, re.M)
