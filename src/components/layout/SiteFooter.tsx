@@ -73,6 +73,7 @@ export function SiteFooter() {
             <p className="text-pretty">{t(siteConfig.footer.contentLicense)}</p>
             <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-[12px] text-muted">
               <Link to="/help" className="tap-target hover:text-fg">{t('使用说明')}</Link>
+              <Link to="/privacy" className="tap-target hover:text-fg">{t('隐私说明')}</Link>
               {siteConfig.issuesUrl && (
                 <a href={siteConfig.issuesUrl} target="_blank" rel="noreferrer" className="tap-target hover:text-fg">{t('反馈问题')}</a>
               )}

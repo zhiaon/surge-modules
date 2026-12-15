@@ -49,8 +49,7 @@ export const router = createBrowserRouter([
       { path: 'updates', element: <UpdatesPage /> },
       { path: 'collection', element: <CollectionPage /> },
       { path: 'help', element: <SiteHelpPage /> },
-      // 隐私说明页已撤掉；旧链接落到使用说明。
-      { path: 'privacy', element: <Navigate to="/help" replace /> },
+      { path: 'privacy', element: <SiteHelpPage privacy /> },
       // The About page is gone; keep the URL working by sending people home.
       { path: 'about', element: <Navigate to="/" replace /> },
       // The full detail page is gone: modules open in the detail sheet. Old
