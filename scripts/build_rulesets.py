@@ -12,16 +12,22 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, 'state', 'rulesets.json')
 OUT = os.path.join(ROOT, 'dist', 'data', 'rulesets.json')
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ruleset_desc import describe  # noqa: E402
+
 
 def main():
     if not os.path.exists(STATE):
         print('! 缺少 state/rulesets.json — 先跑 scripts/sync_rulesets.py', file=sys.stderr)
         return 1
     src = json.load(open(STATE))
-    items = [
-        {k: v for k, v in x.items() if k != 'sha'}
-        for x in src.get('items', [])
-    ]
+    items = []
+    for x in src.get('items', []):
+        row = {k: v for k, v in x.items() if k != 'sha'}
+        note = describe(x.get('id', ''))
+        if note:
+            row['desc'] = note
+        items.append(row)
     payload = {
         'generatedAt': src.get('generatedAt'),
         'sources': src.get('sources', []),

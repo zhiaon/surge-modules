@@ -154,6 +154,8 @@ export interface RuleSetItem {
   count: number;
   updatedAt: string | null;
   file: string;
+  /** Chinese one-liner saying what the set is for (scripts/ruleset_desc.py). */
+  desc?: string;
 }
 
 export interface RuleSetsPayload {

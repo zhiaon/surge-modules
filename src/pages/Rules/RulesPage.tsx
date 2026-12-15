@@ -169,6 +169,9 @@ export function RulesPage() {
                       </Badge>
                       <Badge tone="neutral">{RULESET_SOURCE_LABEL[item.source] ?? item.source}</Badge>
                     </div>
+                    {item.desc && (
+                      <p className="mt-1.5 break-words text-[12.5px] leading-relaxed text-muted">{item.desc}</p>
+                    )}
                     <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-faint">
                       <span className="font-mono">{item.file}</span>
                       <span className="tabular-nums">{t('{n} 条', { n: item.count.toLocaleString() })}</span>

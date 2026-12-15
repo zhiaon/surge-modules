@@ -578,6 +578,7 @@ function RulesetsList({ items }: { items: RuleSetItem[] }) {
       (it) =>
         it.name.toLowerCase().includes(query) ||
         it.file.toLowerCase().includes(query) ||
+        (it.desc ?? '').toLowerCase().includes(query) ||
         (RULESET_SOURCE_LABEL[it.source] ?? it.source).toLowerCase().includes(query),
     );
   }, [items, q]);
@@ -626,6 +627,9 @@ function RulesetsList({ items }: { items: RuleSetItem[] }) {
             >
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[13px] font-medium text-fg">{item.name}</span>
+                {item.desc && (
+                  <span className="mt-0.5 block truncate text-[11.5px] text-muted">{item.desc}</span>
+                )}
                 <span className="mt-0.5 block truncate text-[11px] text-faint">
                   {RULESET_KIND_LABEL[item.kind]} · {RULESET_SOURCE_LABEL[item.source] ?? item.source} · {item.file}
                 </span>
