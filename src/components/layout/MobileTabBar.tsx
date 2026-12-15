@@ -1,15 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useKeyboardOpen } from '@/hooks/useKeyboardOpen';
 import { NavLink } from 'react-router-dom';
-import { Home, Compass, Bookmark, History } from 'lucide-react';
+import { Home, Compass, History, ListTree } from 'lucide-react';
 import { cn } from '@/lib/cn';
-import { useFavorites } from '@/stores/favorites';
 import { useI18n } from '@/i18n';
 
 const TABS = [
   { to: '/', label: '首页', icon: Home, end: true },
   { to: '/discover', label: '发现', icon: Compass, end: false },
-  { to: '/favorites', label: '收藏', icon: Bookmark, end: false },
+  { to: '/rules', label: '规则集', icon: ListTree, end: false },
   { to: '/updates', label: '更新', icon: History, end: false },
 ] as const;
 
@@ -28,7 +27,6 @@ const TABS = [
  * never covers the suggestions bar.
  */
 export function MobileTabBar() {
-  const favorites = useFavorites();
   const { t } = useI18n();
   // Keyboard: Safari shrinks the *visual* viewport while leaving the layout
   // viewport alone, so a bar pinned to the layout bottom ends up behind the
@@ -79,7 +77,6 @@ export function MobileTabBar() {
       <ul className="flex items-stretch justify-around px-1">
         {TABS.map((tab) => {
           const Icon = tab.icon;
-          const showBadge = tab.to === '/favorites' && favorites.length > 0;
           return (
             <li key={tab.to} className="flex-1">
               <NavLink
@@ -102,12 +99,6 @@ export function MobileTabBar() {
                         strokeWidth={isActive ? 1.9 : 1.6}
                         aria-hidden="true"
                       />
-                      {showBadge && (
-                        <span
-                          className="absolute -right-1.5 -top-1 size-1.5 rounded-full bg-accent"
-                          aria-hidden="true"
-                        />
-                      )}
                     </span>
                     <span
                       className={cn(
@@ -118,9 +109,6 @@ export function MobileTabBar() {
                       aria-hidden="true"
                     />
                     <span className="relative z-10">{t(tab.label)}</span>
-                    {showBadge && <span className="sr-only">
-                      {t('有 {n} 个收藏', { n: favorites.length })}
-                    </span>}
                   </>
                 )}
               </NavLink>

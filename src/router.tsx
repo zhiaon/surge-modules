@@ -19,6 +19,8 @@ const CollectionPage = lazy(() =>
   import('@/pages/Collection/CollectionPage').then((m) => ({ default: m.CollectionPage })));
 const SiteHelpPage = lazy(() =>
   import('@/pages/SiteHelpPage').then((m) => ({ default: m.SiteHelpPage })));
+const RulesPage = lazy(() =>
+  import('@/pages/Rules/RulesPage').then((m) => ({ default: m.RulesPage })));
 
 /**
  * Legacy /modules/:slug links open the detail sheet over the module list.
@@ -43,6 +45,7 @@ export const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: 'discover', element: <DiscoverPage /> },
       { path: 'favorites', element: <FavoritesPage /> },
+      { path: 'rules', element: <RulesPage /> },
       { path: 'updates', element: <UpdatesPage /> },
       { path: 'collection', element: <CollectionPage /> },
       { path: 'help', element: <SiteHelpPage /> },

@@ -112,6 +112,7 @@ export const siteConfig: SiteConfig = {
     { label: '分类', to: '/discover#categories', inMenu: false },
     { label: '合集', to: '/collection', primary: true },
     { label: '收藏', to: '/favorites', primary: true },
+    { label: '规则集', to: '/rules', primary: true },
     { label: '更新日志', to: '/updates', primary: true },
   ],
   usesSampleData: false,

@@ -129,6 +129,32 @@ export interface HomePayload {
   total: number;
 }
 
+/** Where a rule set comes from. */
+export interface RuleSetSource {
+  id: string;
+  name: string;
+  url: string;
+  count: number;
+}
+
+export interface RuleSetItem {
+  id: string;
+  name: string;
+  source: string;
+  /** `domainset` is referenced with DOMAIN-SET; everything else with RULE-SET. */
+  kind: 'domainset' | 'non_ip' | 'ip' | 'ruleset';
+  url: string;
+  count: number;
+  updatedAt: string | null;
+  file: string;
+}
+
+export interface RuleSetsPayload {
+  generatedAt: string | null;
+  sources: RuleSetSource[];
+  items: RuleSetItem[];
+}
+
 export interface Announcement {
   id: string;
   title: string;

@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""Sync Surge rule sets from three upstream repositories into state/rulesets.json.
+
+Upstreams:
+  Matrix-io      Centralmatrix3/Matrix-io         Ruleset/Surge/*.list      (RULE-SET)
+  Loyalsoldier   Loyalsoldier/surge-rules         release: *.txt            (DOMAIN-SET)
+                                                  release: ruleset/*.txt    (RULE-SET)
+  Sukka          SukkaLab/ruleset.skk.moe         List/{domainset,non_ip,ip}/*.conf
+
+Matrix and Sukka files carry their name and count in the first header lines, so
+only a range request is needed for those. Loyalsoldier has no header: those
+files are downloaded and counted, but only when their blob sha changes.
+
+Usage:
+  python3 scripts/sync_rulesets.py
+  python3 scripts/sync_rulesets.py --dry-run
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import time
+import urllib.request
+import urllib.error
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATE = os.path.join(ROOT, 'state', 'rulesets.json')
+REPORT = '/tmp/ruleset-report.json'
+
+TOKEN = os.environ.get('GITHUB_TOKEN', '').strip()
+API = 'https://api.github.com'
+UA = 'surge-modules-rulesets'
+
+
+def get(url, accept='*/*', extra=None, timeout=40):
+    headers = {'User-Agent': UA, 'Accept': accept}
+    if TOKEN:
+        headers['Authorization'] = f'Bearer {TOKEN}'
+    if extra:
+        headers.update(extra)
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as res:
+        return res.read()
+
+
+def gh_list(owner, repo, path, ref):
+    url = f'{API}/repos/{owner}/{repo}/contents/{path}?ref={ref}'
+    data = json.loads(get(url, accept='application/vnd.github+json'))
+    if not isinstance(data, list):
+        raise RuntimeError(f'unexpected contents payload for {owner}/{repo}/{path}')
+    return [x for x in data if x.get('type') == 'file']
+
+
+def head_text(url, size=700):
+    """First bytes of a file — enough for the comment header."""
+    try:
+        raw = get(url, extra={'Range': f'bytes=0-{size - 1}'})
+        return raw.decode('utf-8', errors='ignore')
+    except Exception:
+        return ''
+
+
+# Loyalsoldier file → short Chinese name (taken from its own README).
+LOYAL_NAMES = {
+    'direct': '直连域名',
+    'proxy': '代理域名',
+    'reject': '广告域名',
+    'private': '私有网络域名',
+    'apple': 'Apple 直连',
+    'icloud': 'iCloud',
+    'google': 'Google 直连',
+    'gfw': 'GFWList 域名',
+    'greatfire': 'GreatFire 域名',
+    'tld-not-cn': '非中国 TLD',
+    'telegramcidr': 'Telegram IP',
+    'cncidr': '中国大陆 IP',
+}
+
+KIND_LABEL = {'domainset': 'DOMAIN-SET', 'non_ip': 'RULE-SET', 'ip': 'RULE-SET', 'ruleset': 'RULE-SET'}
+
+
+def parse_domain_count(text):
+    lines = 0
+    for line in text.splitlines():
+        s = line.strip()
+        if s and not s.startswith('#'):
+            lines += 1
+    return lines
+
+
+def sync_matrix(previous):
+    owner, repo, ref, path = 'Centralmatrix3', 'Matrix-io', 'master', 'Ruleset/Surge'
+    items = []
+    for f in sorted(gh_list(owner, repo, path, ref), key=lambda x: x['name']):
+        name = f['name']
+        item_id = f'matrix:{name}'
+        url = f'https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{path}/{name}'
+        old = previous.get(item_id)
+        if old and old.get('sha') == f['sha']:
+            items.append(old)
+            continue
+        head = head_text(url)
+        m_name = re.search(r'规则名称[:：]\s*(\S+)', head)
+        m_count = re.search(r'规则统计[:：]\s*(\d+)', head)
+        items.append({
+            'id': item_id,
+            'name': (m_name.group(1) if m_name else name[:-5]),
+            'source': 'matrix',
+            'kind': 'ruleset',
+            'url': url,
+            'count': int(m_count.group(1)) if m_count else 0,
+            'updatedAt': None,
+            'file': name,
+            'sha': f['sha'],
+        })
+    return items
+
+
+def sync_loyalsoldier(previous):
+    owner, repo, ref = 'Loyalsoldier', 'surge-rules', 'release'
+    items = []
+    # DOMAIN-SET: bare domain list at the branch root
+    for f in sorted(gh_list(owner, repo, '', ref), key=lambda x: x['name']):
+        if not f['name'].endswith('.txt'):
+            continue
+        stem = f['name'][:-4]
+        item_id = f'loyalsoldier:domainset:{stem}'
+        url = f'https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{f["name"]}'
+        old = previous.get(item_id)
+        if old and old.get('sha') == f['sha']:
+            items.append(old)
+            continue
+        text = get(url).decode('utf-8', errors='ignore')
+        items.append({
+            'id': item_id,
+            'name': LOYAL_NAMES.get(stem, stem),
+            'source': 'loyalsoldier',
+            'kind': 'domainset',
+            'url': url,
+            'count': parse_domain_count(text),
+            'updatedAt': None,
+            'file': f['name'],
+            'sha': f['sha'],
+        })
+    # RULE-SET: same data in Surge rule syntax under ruleset/
+    for f in sorted(gh_list(owner, repo, 'ruleset', ref), key=lambda x: x['name']):
+        if not f['name'].endswith('.txt'):
+            continue
+        stem = f['name'][:-4]
+        item_id = f'loyalsoldier:ruleset:{stem}'
+        url = f'https://raw.githubusercontent.com/{owner}/{repo}/{ref}/ruleset/{f["name"]}'
+        old = previous.get(item_id)
+        if old and old.get('sha') == f['sha']:
+            items.append(old)
+            continue
+        text = get(url).decode('utf-8', errors='ignore')
+        items.append({
+            'id': item_id,
+            'name': LOYAL_NAMES.get(stem, stem),
+            'source': 'loyalsoldier',
+            'kind': 'ruleset',
+            'url': url,
+            'count': parse_domain_count(text),
+            'updatedAt': None,
+            'file': f['name'],
+            'sha': f['sha'],
+        })
+    return items
+
+
+def sync_sukka(previous):
+    owner, repo, ref = 'SukkaLab', 'ruleset.skk.moe', 'master'
+    items = []
+    for kind in ('domainset', 'non_ip', 'ip'):
+        for f in sorted(gh_list(owner, repo, f'List/{kind}', ref), key=lambda x: x['name']):
+            if not f['name'].endswith('.conf'):
+                continue
+            name = f['name']
+            item_id = f'sukka:{kind}:{name}'
+            url = f'https://ruleset.skk.moe/List/{kind}/{name}'
+            old = previous.get(item_id)
+            if old and old.get('sha') == f['sha']:
+                items.append(old)
+                continue
+            head = head_text(url)
+            m_title = re.search(r'^#\s*Sukka[^\n]*?-\s*(.+?)\s*$', head, re.M)
+            m_updated = re.search(r'^#\s*Last Updated:\s*(\S+)', head, re.M)
+            m_size = re.search(r'^#\s*Size:\s*(\d+)', head, re.M)
+            title = m_title.group(1) if m_title else name[:-5]
+            items.append({
+                'id': item_id,
+                'name': title,
+                'source': 'sukka',
+                'kind': kind,
+                'url': url,
+                'count': int(m_size.group(1)) if m_size else 0,
+                'updatedAt': m_updated.group(1) if m_updated else None,
+                'file': name,
+                'sha': f['sha'],
+            })
+    return items
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--dry-run', action='store_true')
+    args = ap.parse_args(argv)
+
+    previous = {}
+    if os.path.exists(STATE):
+        try:
+            old = json.load(open(STATE))
+            previous = {x['id']: x for x in old.get('items', [])}
+        except Exception:
+            previous = {}
+
+    items = []
+    errors = []
+    for name, fn in (('matrix', sync_matrix), ('loyalsoldier', sync_loyalsoldier), ('sukka', sync_sukka)):
+        try:
+            items.extend(fn(previous))
+        except Exception as exc:  # one broken source must not lose the others
+            errors.append(f'{name}: {exc}')
+            # keep last known items of the failed source so the page stays whole
+            items.extend(x for x in previous.values() if x.get('source') == name)
+
+    sources = [
+        {'id': 'matrix', 'name': 'Matrix-io', 'url': 'https://github.com/Centralmatrix3/Matrix-io', 'count': sum(1 for x in items if x['source'] == 'matrix')},
+        {'id': 'loyalsoldier', 'name': 'Loyalsoldier', 'url': 'https://github.com/Loyalsoldier/surge-rules', 'count': sum(1 for x in items if x['source'] == 'loyalsoldier')},
+        {'id': 'sukka', 'name': 'Sukka', 'url': 'https://github.com/SukkaW/Surge', 'count': sum(1 for x in items if x['source'] == 'sukka')},
+    ]
+
+    payload = {'generatedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'sources': sources, 'items': items}
+
+    changed = 0
+    for x in items:
+        old = previous.get(x['id'])
+        if not old or old.get('sha') != x.get('sha'):
+            changed += 1
+
+    if not args.dry_run:
+        json.dump(payload, open(STATE, 'w'), ensure_ascii=False, separators=(',', ':'))
+    report = {'changed': changed, 'added': changed, 'total': len(items), 'errors': errors}
+    if not args.dry_run:
+        json.dump(report, open(REPORT, 'w'), ensure_ascii=False)
+    print(f'规则集 {len(items)} 条（新增/变更 {changed}，错误 {len(errors)}）')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

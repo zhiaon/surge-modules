@@ -96,11 +96,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.SYNC_TOKEN }}
         run: |
           python3 scripts/sync_upstream.py --record-site-status
+          python3 scripts/sync_rulesets.py || echo "::warning::规则集同步失败，本轮沿用 state/rulesets.json 里已有的数据"
           python3 - <<'EOF'
           import json, os
           r = json.load(open('/tmp/sync-report.json'))
-          changed = len(r['new']) + len(r['updated']) + len(r['removed'])
-          print(f"new={len(r['new'])} updated={len(r['updated'])} removed={len(r['removed'])} errors={len(r['errors'])}")
+          ruleset_changed = 0
+          try:
+              ruleset_changed = json.load(open('/tmp/ruleset-report.json')).get('changed', 0)
+          except Exception:
+              pass
+          changed = len(r['new']) + len(r['updated']) + len(r['removed']) + ruleset_changed
+          print(f"new={len(r['new'])} updated={len(r['updated'])} removed={len(r['removed'])} ruleset={ruleset_changed} errors={len(r['errors'])}")
           open('/tmp/changed.txt','w').write(str(changed))
           if os.environ.get('GITHUB_OUTPUT'):
               with open(os.environ['GITHUB_OUTPUT'],'a') as f:

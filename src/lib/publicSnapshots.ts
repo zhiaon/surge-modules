@@ -17,7 +17,7 @@
  *    list produced before an add/remove can never be served again.
  */
 
-import type { Category, HomePayload, ListResult, ModuleStats, ModuleWithMeta } from '@/types';
+import type { Category, HomePayload, ListResult, ModuleStats, ModuleWithMeta, RuleSetsPayload } from '@/types';
 
 /**
  * What `categoryService.getCategories()` returns. Restated here (instead of
@@ -101,6 +101,7 @@ export const HOME_KEY = 'modules:home';
 export const CATALOGUE_KEY = 'modules:catalogue';
 
 const homeStore = createSnapshotStore<HomePayload>(1);
+const rulesetsStore = createSnapshotStore<RuleSetsPayload>(1);
 const catalogueStore = createSnapshotStore<ListResult<ModuleWithMeta>>(2);
 const moduleListStore = createSnapshotStore<ModuleWithMeta[]>(8);
 const categoryStore = createSnapshotStore<CategorySnapshotEntry[]>(1);
@@ -108,6 +109,8 @@ const statsStore = createSnapshotStore<ModuleStats>(1);
 const favoriteStore = createSnapshotStore<Array<{ module: ModuleWithMeta; addedAt: string }>>(8);
 
 export const snapshots = {
+  /** `getRuleSets()` — the rule set index page. */
+  rulesets: (): SnapshotBinding<RuleSetsPayload> => binding(rulesetsStore, 'rulesets'),
   /** `getHome()` — the landing page's counters and newest rows. */
   home: (): SnapshotBinding<HomePayload> => binding(homeStore, HOME_KEY),
   /** `getModules({ perPage: 9999 })` — Home preview, Discover, Collection. */
@@ -144,6 +147,7 @@ export function favoriteSignature(
 /** Test/HMR helper: forget every public snapshot. */
 export function clearPublicSnapshots(): void {
   homeStore.clear();
+  rulesetsStore.clear();
   catalogueStore.clear();
   moduleListStore.clear();
   categoryStore.clear();

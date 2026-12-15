@@ -10,6 +10,7 @@
 const LOADERS: Record<string, () => Promise<unknown>> = {
   '/discover': () => import('@/pages/Discover/DiscoverPage'),
   '/favorites': () => import('@/pages/Favorites/FavoritesPage'),
+  '/rules': () => import('@/pages/Rules/RulesPage'),
   '/updates': () => import('@/pages/Updates/UpdatesPage'),
   '/collection': () => import('@/pages/Collection/CollectionPage'),
   '/help': () => import('@/pages/SiteHelpPage'),
@@ -28,5 +29,5 @@ export function prefetchRoute(to: string): void {
 
 /** The tabs a thumb can reach in one tap. */
 export function prefetchTabs(): void {
-  ['/discover', '/favorites', '/updates'].forEach(prefetchRoute);
+  ['/discover', '/rules', '/updates'].forEach(prefetchRoute);
 }

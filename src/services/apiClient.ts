@@ -22,7 +22,7 @@ import type {
   PublicModuleDetail,
   PublicSettings,
 } from '../../packages/shared/src/contract';
-import type { ModuleStats } from '@/types';
+import type { ModuleStats, RuleSetsPayload } from '@/types';
 import { i18n } from '@/i18n';
 
 const DATA = '/data';
@@ -59,6 +59,20 @@ async function loadJson<T>(path: string): Promise<T> {
 /* -------------------------------------------------------------- catalogue */
 // Cached after the first fetch: every list/search/sort reuses it.
 let catalogue: Promise<PublicModule[]> | null = null;
+
+/* ---------------------------------------------------------------- rulesets */
+// Rule sets come from three upstream repositories (see scripts/sync_rulesets.py).
+let rulesets: Promise<RuleSetsPayload> | null = null;
+
+function rulesetData(): Promise<RuleSetsPayload> {
+  if (!rulesets) {
+    rulesets = loadJson<RuleSetsPayload>('/rulesets.json').catch((err) => {
+      rulesets = null;
+      throw err;
+    });
+  }
+  return rulesets;
+}
 
 /* -------------------------------------------------------------------- home */
 // The landing page reads three counters, five update rows and six cards. Those
@@ -171,6 +185,11 @@ function filterAndPage(items: PublicModule[], params: ModuleListParams): ModuleL
 }
 
 export const api = {
+  /** Rule sets synced from the three upstream repositories. */
+  getRuleSets(): Promise<RuleSetsPayload> {
+    return rulesetData();
+  },
+
   /** Landing page payload: counters + newest rows, no catalogue. */
   getHome(): Promise<HomeResponse> {
     return homeData();
