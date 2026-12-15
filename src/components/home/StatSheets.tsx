@@ -21,7 +21,7 @@ import { rulesetService } from '@/services/rulesetService';
 import { snapshots } from '@/lib/publicSnapshots';
 import { copyText } from '@/lib/format';
 import { toast } from '@/components/feedback/Toast';
-import { RULESET_KIND_LABEL, RULESET_SOURCE_LABEL, rulesetStatement } from '@/lib/ruleset';
+import { RULESET_KIND_LABEL, RULESET_SOURCE_LABEL } from '@/lib/ruleset';
 import type { ListResult, ModuleWithMeta, RuleSetItem } from '@/types';
 import { cn } from '@/lib/cn';
 import { useI18n } from '@/i18n';
@@ -588,14 +588,13 @@ function RulesetsList({ items }: { items: RuleSetItem[] }) {
   const safePage = Math.min(page, totalPages);
   const slice = filtered.slice((safePage - 1) * PER, safePage * PER);
 
-  async function copyStatement(item: RuleSetItem) {
-    const stmt = rulesetStatement(item);
-    const ok = await copyText(stmt);
+  async function copyLink(item: RuleSetItem) {
+    const ok = await copyText(item.url);
     if (!ok) {
       toast.show(t('复制失败'), t('请手动选择文本复制。'), 'default');
       return;
     }
-    toast.show(t('已复制引用语句'), stmt.length > 60 ? `${stmt.slice(0, 60)}…` : stmt, 'success');
+    toast.show(t('已复制链接'), item.url.length > 60 ? `${item.url.slice(0, 60)}…` : item.url, 'success');
   }
 
   return (
@@ -619,7 +618,7 @@ function RulesetsList({ items }: { items: RuleSetItem[] }) {
           <li key={item.id}>
             <button
               type="button"
-              onClick={() => void copyStatement(item)}
+              onClick={() => void copyLink(item)}
               className={cn(
                 'flex w-full items-center gap-3 rounded-[var(--radius-md)] border border-line bg-inset p-3',
                 'text-left transition-colors hover:border-line-strong hover:bg-raised',
