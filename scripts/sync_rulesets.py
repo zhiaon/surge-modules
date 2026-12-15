@@ -23,6 +23,7 @@ import sys
 import time
 import urllib.request
 import urllib.error
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, 'state', 'rulesets.json')
@@ -202,6 +203,97 @@ def sync_sukka(previous):
     return items
 
 
+def count_rules(text):
+    """Lines that are not blank and not a comment."""
+    return sum(1 for line in text.splitlines() if line.strip() and not line.lstrip().startswith('#'))
+
+
+def sync_aegis(previous):
+    owner, repo, ref, path = 'Thoseyearsbrian', 'Aegis', 'main', 'rules'
+    items = []
+    for f in sorted(gh_list(owner, repo, path, ref), key=lambda x: x['name']):
+        if not f['name'].endswith('.list'):
+            continue
+        item_id = f"aegis:{f['name']}"
+        url = f'https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{path}/{f["name"]}'
+        old = previous.get(item_id)
+        if old and old.get('sha') == f['sha']:
+            items.append(old)
+            continue
+        text = get(url).decode('utf-8', errors='ignore')
+        m_name = re.search(r'（(.+?)）', text.splitlines()[0] if text else '')
+        m_upd = re.search(r'更新时间[:：]\s*(\d{4}-\d{2}-\d{2})', text)
+        items.append({
+            'id': item_id,
+            'name': m_name.group(1).strip() if m_name else f['name'][:-5],
+            'source': 'aegis',
+            'kind': 'ruleset',
+            'url': url,
+            'count': count_rules(text),
+            'updatedAt': m_upd.group(1) if m_upd else None,
+            'file': f['name'],
+            'sha': f['sha'],
+        })
+    return items
+
+
+def sync_vpsdance(previous):
+    owner, repo, ref, path = 'VPSDance', 'ai-proxy-rules', 'main', 'rules/surge'
+    items = []
+    for f in sorted(gh_list(owner, repo, path, ref), key=lambda x: x['name']):
+        if not f['name'].endswith('.list'):
+            continue
+        item_id = f"vpsdance:{f['name']}"
+        url = f'https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{path}/{f["name"]}'
+        old = previous.get(item_id)
+        if old and old.get('sha') == f['sha']:
+            items.append(old)
+            continue
+        text = get(url).decode('utf-8', errors='ignore')
+        first = text.splitlines()[0] if text else ''
+        name = first.split(' - ', 1)[1].strip() if ' - ' in first else f['name'][:-5]
+        items.append({
+            'id': item_id,
+            'name': name,
+            'source': 'vpsdance',
+            'kind': 'ruleset',
+            'url': url,
+            'count': count_rules(text),
+            'updatedAt': None,
+            'file': f['name'],
+            'sha': f['sha'],
+        })
+    return items
+
+
+def sync_tickmao(previous):
+    owner, repo, ref, path = 'tickmao', 'Rules', 'master', 'Surge/Rules'
+    items = []
+    for f in sorted(gh_list(owner, repo, path, ref), key=lambda x: x['name']):
+        if not f['name'].endswith('.list'):
+            continue
+        item_id = f"tickmao:{f['name']}"
+        url = f'https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{path}/{f["name"]}'
+        old = previous.get(item_id)
+        if old and old.get('sha') == f['sha']:
+            items.append(old)
+            continue
+        text = get(url).decode('utf-8', errors='ignore')
+        m_time = re.search(r'@SyncTime\s+(\d{4}-\d{2}-\d{2})', text)
+        items.append({
+            'id': item_id,
+            'name': f['name'][:-5],
+            'source': 'tickmao',
+            'kind': 'ruleset',
+            'url': url,
+            'count': count_rules(text),
+            'updatedAt': m_time.group(1) if m_time else None,
+            'file': f['name'],
+            'sha': f['sha'],
+        })
+    return items
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
@@ -217,7 +309,7 @@ def main(argv=None):
 
     items = []
     errors = []
-    for name, fn in (('matrix', sync_matrix), ('loyalsoldier', sync_loyalsoldier), ('sukka', sync_sukka)):
+    for name, fn in (('matrix', sync_matrix), ('loyalsoldier', sync_loyalsoldier), ('sukka', sync_sukka), ('aegis', sync_aegis), ('vpsdance', sync_vpsdance), ('tickmao', sync_tickmao)):
         try:
             items.extend(fn(previous))
         except Exception as exc:  # one broken source must not lose the others
@@ -229,6 +321,9 @@ def main(argv=None):
         {'id': 'matrix', 'name': 'Matrix-io', 'url': 'https://github.com/Centralmatrix3/Matrix-io', 'count': sum(1 for x in items if x['source'] == 'matrix')},
         {'id': 'loyalsoldier', 'name': 'Loyalsoldier', 'url': 'https://github.com/Loyalsoldier/surge-rules', 'count': sum(1 for x in items if x['source'] == 'loyalsoldier')},
         {'id': 'sukka', 'name': 'Sukka', 'url': 'https://github.com/SukkaW/Surge', 'count': sum(1 for x in items if x['source'] == 'sukka')},
+        {'id': 'aegis', 'name': 'Aegis', 'url': 'https://github.com/Thoseyearsbrian/Aegis', 'count': sum(1 for x in items if x['source'] == 'aegis')},
+        {'id': 'vpsdance', 'name': 'VPSDance AI', 'url': 'https://github.com/VPSDance/ai-proxy-rules', 'count': sum(1 for x in items if x['source'] == 'vpsdance')},
+        {'id': 'tickmao', 'name': 'tickmao', 'url': 'https://github.com/tickmao/Rules', 'count': sum(1 for x in items if x['source'] == 'tickmao')},
     ]
 
     payload = {'generatedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'sources': sources, 'items': items}

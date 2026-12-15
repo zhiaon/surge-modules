@@ -4,6 +4,9 @@ export const RULESET_SOURCE_LABEL: Record<string, string> = {
   matrix: 'Matrix-io',
   loyalsoldier: 'Loyalsoldier',
   sukka: 'Sukka',
+  aegis: 'Aegis',
+  vpsdance: 'VPSDance AI',
+  tickmao: 'tickmao',
 };
 
 export const RULESET_KIND_LABEL: Record<RuleSetItem['kind'], string> = {
