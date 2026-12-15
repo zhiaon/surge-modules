@@ -20518,13 +20518,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "WeiboPure.sgmodule",
-  "sha": "aeee5676b339b2e54c579bee431846f74c9d23fa",
+  "sha": "6d8ea439affdbeb422089f9a6dc24da8ee305b1d",
   "name": "Hey微博！",
-  "description": "v26：支持微博 16.12.0、微博轻享版 7.2.9。主要功能：去除开屏广告及点赞领钱等各类弹窗广告，去信息流、评论区广告，封掉任务中心，精简首页和我的页面。自定义：模块参数（隐藏顶栏推荐、屏蔽投票微博、精简评论区等）；轻享版另在「我 → 设置 → 极简模式」。",
+  "description": "v27：支持微博 16.12.0、微博轻享版 7.2.9。主要功能：去除开屏广告及点赞领钱等各类弹窗广告，去信息流、评论区广告，封掉任务中心，精简首页和我的页面。自定义：模块参数（隐藏顶栏推荐、屏蔽投票微博、精简评论区等）；轻享版另在「我 → 设置 → 极简模式」。",
   "author": "Hey-sayiwanna",
-  "version": "26",
+  "version": "27",
   "category": "clean",
-  "updatedAt": "2026-12-13T07:00:53Z"
+  "updatedAt": "2026-12-15T03:01:33Z"
  },
  "taobaoflashpure-2": {
   "slug": "taobaoflashpure-2",
