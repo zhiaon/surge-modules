@@ -410,6 +410,28 @@ DESC.update({f'vpsdance:{k}': v for k, v in _VPSDANCE.items()})
 DESC.update({f'tickmao:{k}': v for k, v in _TICKMAO.items()})
 
 
+SOURCE_LABELS = {
+    'matrix': 'Matrix-io',
+    'loyalsoldier': 'Loyalsoldier',
+    'sukka': 'Sukka',
+    'aegis': 'Aegis',
+    'vpsdance': 'VPSDance AI',
+    'tickmao': 'tickmao',
+}
+
+
 def describe(item_id: str) -> str | None:
     """Chinese note for a rule set id, or None when we have nothing yet."""
     return DESC.get(item_id)
+
+
+def note_for(item: dict) -> str:
+    """Curated note when we have one, otherwise a placeholder that still tells
+    the reader where the set comes from. check_ruleset_desc.py reports the
+    placeholder cases so a real note can be written."""
+    note = describe(item.get('id', ''))
+    if note:
+        return note
+    label = SOURCE_LABELS.get(item.get('source'), item.get('source') or '')
+    name = item.get('name') or item.get('file') or ''
+    return f'{name} 规则集（来自 {label}，中文说明待补充）'

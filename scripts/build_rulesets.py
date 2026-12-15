@@ -13,7 +13,7 @@ STATE = os.path.join(ROOT, 'state', 'rulesets.json')
 OUT = os.path.join(ROOT, 'dist', 'data', 'rulesets.json')
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ruleset_desc import describe  # noqa: E402
+from ruleset_desc import note_for  # noqa: E402
 
 
 def main():
@@ -24,9 +24,7 @@ def main():
     items = []
     for x in src.get('items', []):
         row = {k: v for k, v in x.items() if k != 'sha'}
-        note = describe(x.get('id', ''))
-        if note:
-            row['desc'] = note
+        row['desc'] = note_for(x)
         items.append(row)
     payload = {
         'generatedAt': src.get('generatedAt'),

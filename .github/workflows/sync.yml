@@ -154,6 +154,23 @@ jobs:
           fi
           echo "checkout 与 origin/main 一致"
 
+      # 每个规则集卡片都带一句中文说明（scripts/ruleset_desc.py）。上游新增规则集时
+      # 构建会先用占位说明顶上，这里把还欠说明的 id 打出来提醒补上。
+      - name: Check rule set Chinese notes
+        run: |
+          python3 scripts/check_ruleset_desc.py --warn --out /tmp/ruleset-missing-desc.json
+          python3 - <<'EOF'
+          import json
+          try:
+              miss = json.load(open('/tmp/ruleset-missing-desc.json'))
+          except Exception:
+              miss = []
+          if miss:
+              print(f"::warning::{len(miss)} 个规则集还没有中文注释（scripts/ruleset_desc.py），卡片暂用占位说明")
+              for x in miss[:20]:
+                  print(f"  - {x['id']}  {x['name']}")
+          EOF
+
       - name: Build frontend
         run: npm run build:static
 
@@ -261,4 +278,16 @@ jobs:
                       print(f"| 更新 | {x['name']} | {x['source']} |")
                   for x in rr.get('removed', [])[:10]:
                       print(f"| 移除 | {x['name']} | {x['source']} |")
+          EOF
+          python3 - <<'EOF' >> $GITHUB_STEP_SUMMARY
+          import json
+          try:
+              miss = json.load(open('/tmp/ruleset-missing-desc.json'))
+          except Exception:
+              miss = []
+          if miss:
+              print()
+              print(f"⚠️ **{len(miss)} 个规则集缺少中文注释**（卡片暂用占位说明，补到 scripts/ruleset_desc.py 后重新发布）：")
+              for x in miss[:20]:
+                  print(f"- {x['name']}（{x['id']}）")
           EOF
