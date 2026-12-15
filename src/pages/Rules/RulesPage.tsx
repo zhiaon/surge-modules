@@ -195,6 +195,7 @@ export function RulesPage() {
                   <div className="mt-2.5 flex flex-wrap items-center justify-end gap-1.5">
                     <button
                       type="button"
+                      data-compact
                       className={PILL_NEUTRAL}
                       onClick={() => copy(t('已复制链接'), urlKey, item.url)}
                     >
@@ -207,6 +208,7 @@ export function RulesPage() {
                     </button>
                     <button
                       type="button"
+                      data-compact
                       className={PILL_ACCENT}
                       onClick={() => copy(t('已复制引用语句'), stmtKey, statementFor(item))}
                     >
