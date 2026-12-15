@@ -20187,5 +20187,18 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-13T14:18:36Z"
+ },
+ "siri-llm": {
+  "slug": "siri-llm",
+  "repo": "Rabbit-Spec/Surge",
+  "branch": "Master",
+  "path": "Module/Spec/Siri-LLM/Siri.LLM.sgmodule",
+  "sha": "b3632b255591d81686a8e1ef25861cafdca8c457",
+  "name": "Siri 大模型",
+  "description": "把 Siri 的通用问答和画图改成用你自己的大模型，写作工具和视觉智能也一并接管，每一项都能单独开关。\\n支持 Grok / Claude / GPT / Gemini / DeepSeek 和 OpenAI 兼容中转，设置面板里还能添加自己的服务商。\\n密钥和模型名可以在模块参数里填，也可以在设置面板里改：iOS 设置 > 千问 > 反馈与申诉。\\n状态看 Surge 的面板。",
+  "author": "baby",
+  "version": "1.6.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-15T12:53:29Z"
  }
 }
