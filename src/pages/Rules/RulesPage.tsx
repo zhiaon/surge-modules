@@ -32,8 +32,8 @@ const KIND_LABEL: Record<RuleSetItem['kind'], string> = {
 /** Pill-shaped action buttons on each card — the label is the point, so it is
  *  always shown (icon-only buttons read as mystery meat on a phone). */
 const PILL =
-  'inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 ' +
-  'text-[12px] font-medium transition-colors active:scale-[0.97]';
+  'inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 ' +
+  'text-[11.5px] font-medium leading-none transition-colors active:scale-[0.97]';
 const PILL_NEUTRAL = `${PILL} border-line text-muted hover:border-line-strong hover:text-fg`;
 const PILL_ACCENT =
   `${PILL} border-[var(--line-accent-45)] bg-[var(--tint-accent-12)] text-accent-soft hover:bg-[var(--tint-accent-28)]`;
@@ -200,9 +200,9 @@ export function RulesPage() {
                       onClick={() => copy(t('已复制链接'), urlKey, item.url)}
                     >
                       {copied === urlKey ? (
-                        <Check className="size-3.5" strokeWidth={2} aria-hidden="true" />
+                        <Check className="size-3" strokeWidth={2} aria-hidden="true" />
                       ) : (
-                        <Copy className="size-3.5" strokeWidth={1.8} aria-hidden="true" />
+                        <Copy className="size-3" strokeWidth={1.8} aria-hidden="true" />
                       )}
                       {t('复制链接')}
                     </button>
@@ -213,9 +213,9 @@ export function RulesPage() {
                       onClick={() => copy(t('已复制引用语句'), stmtKey, statementFor(item))}
                     >
                       {copied === stmtKey ? (
-                        <Check className="size-3.5" strokeWidth={2} aria-hidden="true" />
+                        <Check className="size-3" strokeWidth={2} aria-hidden="true" />
                       ) : (
-                        <Copy className="size-3.5" strokeWidth={1.8} aria-hidden="true" />
+                        <Copy className="size-3" strokeWidth={1.8} aria-hidden="true" />
                       )}
                       {t('复制语句')}
                     </button>
@@ -225,7 +225,7 @@ export function RulesPage() {
                       rel="noreferrer noopener"
                       className={PILL_NEUTRAL}
                     >
-                      <ExternalLink className="size-3.5" strokeWidth={1.8} aria-hidden="true" />
+                      <ExternalLink className="size-3" strokeWidth={1.8} aria-hidden="true" />
                       {t('原文')}
                     </a>
                   </div>
