@@ -60,7 +60,8 @@ export function RulesPage() {
       return (
         item.name.toLowerCase().includes(q) ||
         item.file.toLowerCase().includes(q) ||
-        item.url.toLowerCase().includes(q)
+        item.url.toLowerCase().includes(q) ||
+        (item.desc ?? '').toLowerCase().includes(q)
       );
     });
   }, [items, query, source]);
