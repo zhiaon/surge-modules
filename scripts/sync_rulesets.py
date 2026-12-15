@@ -328,18 +328,41 @@ def main(argv=None):
 
     payload = {'generatedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'sources': sources, 'items': items}
 
-    changed = 0
+    added, updated, removed = [], [], []
+    seen = set()
     for x in items:
+        seen.add(x['id'])
         old = previous.get(x['id'])
-        if not old or old.get('sha') != x.get('sha'):
-            changed += 1
+        row = {
+            'id': x['id'], 'name': x.get('name'), 'source': x.get('source'),
+            'file': x.get('file'), 'count': x.get('count', 0),
+        }
+        if old is None:
+            added.append(row)
+        elif old.get('sha') != x.get('sha'):
+            row['old_count'] = old.get('count', 0)
+            updated.append(row)
+    for old_id, old in previous.items():
+        if old_id not in seen:
+            removed.append({
+                'id': old_id, 'name': old.get('name'),
+                'source': old.get('source'), 'file': old.get('file'),
+            })
 
+    changed = len(added) + len(updated) + len(removed)
     if not args.dry_run:
         json.dump(payload, open(STATE, 'w'), ensure_ascii=False, separators=(',', ':'))
-    report = {'changed': changed, 'added': changed, 'total': len(items), 'errors': errors}
+    report = {
+        'changed': changed,
+        'added': added,
+        'updated': updated,
+        'removed': removed,
+        'total': len(items),
+        'errors': errors,
+    }
     if not args.dry_run:
         json.dump(report, open(REPORT, 'w'), ensure_ascii=False)
-    print(f'规则集 {len(items)} 条（新增/变更 {changed}，错误 {len(errors)}）')
+    print(f'规则集 {len(items)} 条（新增 {len(added)} · 更新 {len(updated)} · 移除 {len(removed)}，错误 {len(errors)}）')
     return 0
 
 

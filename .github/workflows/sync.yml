@@ -114,6 +114,7 @@ jobs:
                   f.write(f"new={len(r['new'])}\n")
                   f.write(f"updated={len(r['updated'])}\n")
                   f.write(f"removed={len(r['removed'])}\n")
+                  f.write(f"ruleset={ruleset_changed}\n")
           EOF
 
       # Upstream keeps shipping modules that break on load or, worse, quietly
@@ -234,12 +235,13 @@ jobs:
           echo "- 新增 **${{ steps.sync.outputs.new }}**" >> $GITHUB_STEP_SUMMARY
           echo "- 更新 **${{ steps.sync.outputs.updated }}**" >> $GITHUB_STEP_SUMMARY
           echo "- 移除 **${{ steps.sync.outputs.removed }}**" >> $GITHUB_STEP_SUMMARY
+          echo "- 规则集变化 **${{ steps.sync.outputs.ruleset }}**" >> $GITHUB_STEP_SUMMARY
           if [ ! -f /tmp/sync-report.json ]; then
             echo "- 同步未产生报告（步骤提前失败）" >> $GITHUB_STEP_SUMMARY
             exit 0
           fi
           python3 - <<'EOF' >> $GITHUB_STEP_SUMMARY
-          import json
+          import json, os
           r = json.load(open('/tmp/sync-report.json'))
           print('| 变化 | 名称 | 来源 |')
           print('| --- | --- | --- |')
@@ -247,4 +249,16 @@ jobs:
               print(f"| 新增 | {m['name']} | {m['repo']} |")
           for m in r['updated'][:10]:
               print(f"| 更新 | {m['name']} | v{m['version']} |")
+          if os.path.exists('/tmp/ruleset-report.json'):
+              rr = json.load(open('/tmp/ruleset-report.json'))
+              if rr.get('changed'):
+                  print()
+                  print('| 规则集 | 名称 | 来源 |')
+                  print('| --- | --- | --- |')
+                  for x in rr.get('added', [])[:10]:
+                      print(f"| 新增 | {x['name']} | {x['source']} |")
+                  for x in rr.get('updated', [])[:10]:
+                      print(f"| 更新 | {x['name']} | {x['source']} |")
+                  for x in rr.get('removed', [])[:10]:
+                      print(f"| 移除 | {x['name']} | {x['source']} |")
           EOF

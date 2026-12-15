@@ -24,17 +24,65 @@ import urllib.parse
 import urllib.request
 
 REPORT = '/tmp/sync-report.json'
+RULESET_REPORT = '/tmp/ruleset-report.json'
 SITE = 'https://son.zhiaon.top'
 MAX_LINES = 12  # keep the message readable; the rest is summarised
 
 
-def build_message(report, total_modules=None):
+RULESET_SOURCE = {
+    'matrix': 'Matrix-io', 'loyalsoldier': 'Loyalsoldier', 'sukka': 'Sukka',
+    'aegis': 'Aegis', 'vpsdance': 'VPSDance AI', 'tickmao': 'tickmao',
+}
+
+
+def build_ruleset_lines(ruleset):
+    """新增 / 更新 / 移除的规则集，格式跟模块的变动区块一致。"""
+    if not ruleset:
+        return []
+    added = ruleset.get('added') or []
+    updated = ruleset.get('updated') or []
+    removed = ruleset.get('removed') or []
+    if not (added or updated or removed):
+        return []
+    lines = []
+
+    def source_of(r):
+        return RULESET_SOURCE.get(r.get('source'), r.get('source') or '')
+
+    if added:
+        lines.append(f'🧩 <b>新增规则集 {len(added)} 个</b>')
+        for r in added[:MAX_LINES]:
+            lines.append(f'· <b>{esc(r.get("name") or "")}</b> · {esc(source_of(r))}')
+        if len(added) > MAX_LINES:
+            lines.append(f'  …另有 {len(added) - MAX_LINES} 个')
+        lines.append('')
+    if updated:
+        lines.append(f'🧩 <b>规则集更新 {len(updated)} 个</b>')
+        for r in updated[:MAX_LINES]:
+            before, after = r.get('old_count'), r.get('count')
+            delta = f' · {before} → {after} 条' if before != after else ''
+            lines.append(f'· <b>{esc(r.get("name") or "")}</b> · {esc(source_of(r))}{delta}')
+        if len(updated) > MAX_LINES:
+            lines.append(f'  …另有 {len(updated) - MAX_LINES} 个')
+        lines.append('')
+    if removed:
+        lines.append(f'🗑 <b>规则集移除 {len(removed)} 个</b>')
+        for r in removed[:6]:
+            lines.append(f'· {esc(r.get("name") or "")} · {esc(source_of(r))}')
+        if len(removed) > 6:
+            lines.append(f'  …另有 {len(removed) - 6} 个')
+        lines.append('')
+    return lines
+
+
+def build_message(report, total_modules=None, ruleset=None, total_rulesets=None):
     new = report.get('new', [])
     updated = report.get('updated', [])
     removed = report.get('removed', [])
     errors = report.get('errors', [])
 
-    if not (new or updated or removed):
+    rs_lines = build_ruleset_lines(ruleset)
+    if not (new or updated or removed or rs_lines):
         return None
 
     lines = []
@@ -86,6 +134,8 @@ def build_message(report, total_modules=None):
             lines.append(f'  …另有 {len(removed) - 6} 个')
         lines.append('')
 
+    lines.extend(rs_lines)
+
     fixed = report.get('fixed') or {}
     if fixed:
         label = {'append': '%APPEND%', 'case': '[MITM] 大小写',
@@ -93,8 +143,13 @@ def build_message(report, total_modules=None):
         parts = [f'{label.get(k, k)} {v}' for k, v in sorted(fixed.items(), key=lambda kv: -kv[1])]
         lines.append(f'🔧 格式修复 {len(parts)} 类：{" · ".join(parts)}')
 
+    total_bits = []
     if total_modules:
-        lines.append(f'📦 平台现有 <b>{total_modules}</b> 个模块')
+        total_bits.append(f'{total_modules} 个模块')
+    if total_rulesets:
+        total_bits.append(f'{total_rulesets} 个规则集')
+    if total_bits:
+        lines.append(f'📦 平台现有 <b>{" · ".join(total_bits)}</b>')
     lines.append(f'🔗 <a href="{SITE}/discover">查看站点</a>')
 
     if errors:
@@ -208,28 +263,43 @@ def main():
             print('没有变化，不发送')
             return 0
         return deliver(text, dry)
-    if not os.path.exists(REPORT):
+    if not os.path.exists(REPORT) and not os.path.exists(RULESET_REPORT):
         print('没有 sync-report.json，跳过')
         return 0
 
-    report = json.load(open(REPORT))
+    report = json.load(open(REPORT)) if os.path.exists(REPORT) else {}
+    ruleset = None
+    if os.path.exists(RULESET_REPORT):
+        try:
+            ruleset = json.load(open(RULESET_REPORT))
+        except Exception:
+            ruleset = None
 
     total = None
-    dist_modules = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                                'dist', 'data', 'modules.json')
+    dist_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            'dist', 'data')
+    dist_modules = os.path.join(dist_dir, 'modules.json')
     if os.path.exists(dist_modules):
         try:
             total = len(json.load(open(dist_modules)))
         except Exception:
             pass
 
-    text = build_message(report, total)
+    total_rulesets = None
+    dist_rulesets = os.path.join(dist_dir, 'rulesets.json')
+    if os.path.exists(dist_rulesets):
+        try:
+            total_rulesets = len(json.load(open(dist_rulesets)).get('items', []))
+        except Exception:
+            pass
+
+    text = build_message(report, total, ruleset, total_rulesets)
     if not text and force:
         # Forced run: the point is to prove the channel works, so send a short
         # status line instead of pretending something changed.
         text = (
             f'📦 <b>平台现状</b>\n'
-            f'现有 {total if total is not None else "?"} 个模块\n'
+            f'现有 {total if total is not None else "?"} 个模块 · {total_rulesets if total_rulesets is not None else "?"} 个规则集\n'
             f'本轮没有上游变化\n'
             f'🔗 https://son.zhiaon.top'
         )
