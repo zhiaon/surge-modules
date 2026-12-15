@@ -14,7 +14,6 @@ const LOADERS: Record<string, () => Promise<unknown>> = {
   '/updates': () => import('@/pages/Updates/UpdatesPage'),
   '/collection': () => import('@/pages/Collection/CollectionPage'),
   '/help': () => import('@/pages/SiteHelpPage'),
-  '/privacy': () => import('@/pages/SiteHelpPage'),
 };
 
 const started = new Set<string>();
