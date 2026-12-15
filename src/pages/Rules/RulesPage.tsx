@@ -180,7 +180,7 @@ export function RulesPage() {
                     <button
                       type="button"
                       data-compact
-                      className={PILL_NEUTRAL}
+                      className={PILL_ACCENT}
                       onClick={() => copy(t('已复制链接'), urlKey, item.url)}
                     >
                       {copied === urlKey ? (
@@ -193,7 +193,7 @@ export function RulesPage() {
                     <button
                       type="button"
                       data-compact
-                      className={PILL_ACCENT}
+                      className={PILL_NEUTRAL}
                       onClick={() => copy(t('已复制引用语句'), stmtKey, rulesetStatement(item))}
                     >
                       {copied === stmtKey ? (
