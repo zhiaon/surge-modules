@@ -208,6 +208,15 @@ def version_rows(slug, rec, history, notes=None):
     return rows[:MAX_VERSIONS]
 
 
+def ruleset_stats(state_dir):
+    """Count of synced rule sets — the home page shows it instead of last update."""
+    try:
+        rs = json.load(open(os.path.join(state_dir, 'rulesets.json')))
+        return {'count': len(rs.get('items', [])), 'sources': len(rs.get('sources', []))}
+    except Exception:
+        return {'count': 0, 'sources': 0}
+
+
 def main():
     if not os.path.exists(STATE):
         print(f'! 缺少 {STATE}', file=sys.stderr)
@@ -374,6 +383,7 @@ def main():
         'recent': modules[:5],
         'preview': modules[:6],
         'total': len(modules),
+        'rulesets': ruleset_stats(os.path.dirname(STATE)),
     }
     json.dump(home, open(f'{OUT}/home.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 

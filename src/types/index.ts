@@ -120,8 +120,15 @@ export interface ModuleStats {
  * it used to read them out of the full catalogue — ~125 KB gzipped for what is
  * a couple of kilobytes of actual content.
  */
+export interface RuleSetStats {
+  count: number;
+  sources: number;
+}
+
 export interface HomePayload {
   stats: ModuleStats;
+  /** synced rule sets (state/rulesets.json) — shown as a home stat card */
+  rulesets: RuleSetStats;
   /** newest 5, for the update rows */
   recent: ModuleWithMeta[];
   /** newest 6, for the library rail */

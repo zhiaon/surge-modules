@@ -1,16 +1,17 @@
-import { ArrowRight, Layers, Sparkles, Users, Zap } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Layers, ListTree, Sparkles, Users } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 import { ButtonLink } from '@/components/common/Button';
-import { formatDate } from '@/lib/format';
 import { useEnter } from '@/hooks/useEnter';
 import { cn } from '@/lib/cn';
 import { openStatSheet, type StatSheetKind } from '@/stores/statSheet';
 import { DonateButton } from '@/components/navigation/DonateButton';
-import type { ModuleStats } from '@/types';
+import type { ModuleStats, RuleSetStats } from '@/types';
 import { useI18n } from '@/i18n';
 
 export interface HeroProps {
   stats: ModuleStats | undefined;
+  rulesets?: RuleSetStats | undefined;
   topCategory?: { name: string; slug: string } | undefined;
 }
 
@@ -30,7 +31,7 @@ export interface HeroProps {
  * Cards are interactive: each opens a stat sheet over the homepage; the whole
  * surface of a card is the tap target.
  */
-export function Hero({ stats, topCategory }: HeroProps) {
+export function Hero({ stats, rulesets, topCategory }: HeroProps) {
   const enter = useEnter();
   const { t } = useI18n();
 
@@ -39,7 +40,10 @@ export function Hero({ stats, topCategory }: HeroProps) {
     value: string;
     hint: string;
     icon: typeof Layers;
-    kind: StatSheetKind;
+    /** opens a stat sheet */
+    kind?: StatSheetKind;
+    /** or navigates (the rule set card has no sheet — it goes to /rules) */
+    to?: string;
   }> = [
     {
       label: t('模块总数'),
@@ -63,11 +67,11 @@ export function Hero({ stats, topCategory }: HeroProps) {
       kind: 'sources',
     },
     {
-      label: t('最近更新'),
-      value: stats?.lastUpdatedAt ? formatDate(stats.lastUpdatedAt) : '—',
-      hint: stats ? t('{n} 个版本记录', { n: stats.versions }) : t('按发布倒序'),
-      icon: Zap,
-      kind: 'updates',
+      label: t('规则总数'),
+      value: rulesets ? String(rulesets.count) : '—',
+      hint: rulesets ? t('来自 {n} 个上游仓库', { n: rulesets.sources }) : t('分流规则集'),
+      icon: ListTree,
+      to: '/rules',
     },
   ];
 
@@ -149,22 +153,8 @@ export function Hero({ stats, topCategory }: HeroProps) {
             >
               {cards.map((card) => {
                 const Icon = card.icon;
-                return (
-                  <button
-                    key={card.label}
-                    type="button"
-                    onClick={() => openStatSheet(card.kind)}
-                    aria-label={t('查看{label}', { label: card.label })}
-                    className={cn(
-                      'group text-left rounded-[var(--radius-lg)] border border-line bg-raised card-spotlight p-4',
-                      'shadow-[var(--shadow-card)]',
-                      'transition-[transform,box-shadow,border-color] duration-200 ease-out',
-                      'hover:-translate-y-0.5 hover:border-[var(--line-accent-32)] hover:shadow-[var(--shadow-raised)]',
-                      'active:scale-[0.98] active:translate-y-0',
-                      'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]',
-                      'lg:p-5',
-                    )}
-                  >
+                const body = (
+                  <>
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-[11px] uppercase tracking-[0.1em] text-faint">{card.label}</p>
                       <Icon
@@ -177,6 +167,34 @@ export function Hero({ stats, topCategory }: HeroProps) {
                       {card.value}
                     </p>
                     <p className="mt-1.5 truncate text-[10.5px] text-faint">{card.hint}</p>
+                  </>
+                );
+                const className = cn(
+                  'group text-left rounded-[var(--radius-lg)] border border-line bg-raised card-spotlight p-4',
+                  'shadow-[var(--shadow-card)]',
+                  'transition-[transform,box-shadow,border-color] duration-200 ease-out',
+                  'hover:-translate-y-0.5 hover:border-[var(--line-accent-32)] hover:shadow-[var(--shadow-raised)]',
+                  'active:scale-[0.98] active:translate-y-0',
+                  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]',
+                  'lg:p-5',
+                );
+                const ariaLabel = t('查看{label}', { label: card.label });
+                if (card.to) {
+                  return (
+                    <Link key={card.label} to={card.to} aria-label={ariaLabel} className={className}>
+                      {body}
+                    </Link>
+                  );
+                }
+                return (
+                  <button
+                    key={card.label}
+                    type="button"
+                    onClick={() => card.kind && openStatSheet(card.kind)}
+                    aria-label={ariaLabel}
+                    className={className}
+                  >
+                    {body}
                   </button>
                 );
               })}

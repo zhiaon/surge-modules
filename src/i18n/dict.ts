@@ -532,4 +532,6 @@ export const EN: Record<string, DictValue> = {
   '打开原始文件': 'Open the original file',
 
   '原文': 'Original',
+  '规则总数': 'Rule sets',
+  '来自 {n} 个上游仓库': 'From {n} upstream repos',
 };

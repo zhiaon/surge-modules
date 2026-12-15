@@ -56,7 +56,7 @@ export function HomePage() {
 
   return (
     <>
-      <Hero stats={home.data?.stats} topCategory={topCategory} />
+      <Hero stats={home.data?.stats} rulesets={home.data?.rulesets} topCategory={topCategory} />
 
       {/* each block owns its own failure: one dead section must not blank the page */}
       <CategorySection

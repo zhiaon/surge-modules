@@ -128,6 +128,7 @@ export const moduleService = {
       recent: home.recent.map((m) => toModuleWithMeta(m, categories)),
       preview: home.preview.map((m) => toModuleWithMeta(m, categories)),
       total: home.total,
+      rulesets: home.rulesets,
     };
   },
 

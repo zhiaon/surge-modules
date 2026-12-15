@@ -22,7 +22,7 @@ import type {
   PublicModuleDetail,
   PublicSettings,
 } from '../../packages/shared/src/contract';
-import type { ModuleStats, RuleSetsPayload } from '@/types';
+import type { ModuleStats, RuleSetStats, RuleSetsPayload } from '@/types';
 import { i18n } from '@/i18n';
 
 const DATA = '/data';
@@ -80,6 +80,7 @@ function rulesetData(): Promise<RuleSetsPayload> {
 // kilobytes, so the first screen no longer waits on ~125 KB it will not use.
 export interface HomeResponse {
   stats: ModuleStats;
+  rulesets: RuleSetStats;
   recent: PublicModule[];
   preview: PublicModule[];
   total: number;
