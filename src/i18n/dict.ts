@@ -514,8 +514,7 @@ export const EN: Record<string, DictValue> = {
   // ---- rule sets -------------------------------------------------------
   '规则集': 'Rule sets',
   '分流规则集': 'Rule sets',
-  '来自三个上游仓库的 Surge 分流规则集，复制链接或引用语句即可使用。': 'Surge rule sets from three upstream repositories. Copy the URL or the rule line and use it right away.',
-  '来自 {matrix}、{loyal}、{sukka} 三个上游仓库的 Surge 规则集。复制链接，或复制引用语句后在 Surge 配置的 [Rule] 段里使用——把「策略组」换成你自己的策略组名。': 'Surge rule sets from three upstream repositories: {matrix}, {loyal} and {sukka}. Copy the URL, or copy the rule line into the [Rule] section of your Surge config — replace 策略组 with your own policy name.',
+  '浏览 Surge 分流规则集，复制链接或引用语句即可使用。': 'Browse Surge rule sets and copy a URL or rule line to use in your configuration.',
   '搜索规则集名称或文件名': 'Search rule sets or file names',
   '搜索规则集': 'Search rule sets',
   '规则集加载失败': 'Could not load rule sets',
