@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { Check, Copy, ExternalLink, ListTree } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 import { Badge } from '@/components/common/Badge';
-import { Button } from '@/components/common/Button';
 import { SearchInput } from '@/components/common/SearchInput';
 import { EmptyState } from '@/components/common/EmptyState';
 import { Skeleton } from '@/components/common/Skeleton';
@@ -29,6 +28,15 @@ const KIND_LABEL: Record<RuleSetItem['kind'], string> = {
   ip: 'RULE-SET',
   ruleset: 'RULE-SET',
 };
+
+/** Pill-shaped action buttons on each card — the label is the point, so it is
+ *  always shown (icon-only buttons read as mystery meat on a phone). */
+const PILL =
+  'inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 ' +
+  'text-[12px] font-medium transition-colors active:scale-[0.97]';
+const PILL_NEUTRAL = `${PILL} border-line text-muted hover:border-line-strong hover:text-fg`;
+const PILL_ACCENT =
+  `${PILL} border-[var(--line-accent-45)] bg-[var(--tint-accent-12)] text-accent-soft hover:bg-[var(--tint-accent-28)]`;
 
 /** The line a Surge config needs in [Rule] to use this set. */
 function statementFor(item: RuleSetItem): string {
@@ -169,7 +177,7 @@ export function RulesPage() {
                   key={item.id}
                   className="rounded-[var(--radius-md)] border border-line bg-raised/40 px-3.5 py-3 sm:px-4"
                 >
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="truncate text-[14px] font-medium">{item.name}</span>
@@ -185,41 +193,39 @@ export function RulesPage() {
                       </div>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-1.5">
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        aria-label={t('复制链接')}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        className={PILL_NEUTRAL}
                         onClick={() => copy(t('已复制链接'), urlKey, item.url)}
                       >
                         {copied === urlKey ? (
-                          <Check className="size-4" strokeWidth={2} aria-hidden="true" />
+                          <Check className="size-3.5" strokeWidth={2} aria-hidden="true" />
                         ) : (
-                          <Copy className="size-4" strokeWidth={1.8} aria-hidden="true" />
+                          <Copy className="size-3.5" strokeWidth={1.8} aria-hidden="true" />
                         )}
-                        <span className="hidden sm:inline">{t('复制链接')}</span>
-                      </Button>
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        aria-label={t('复制引用语句')}
+                        {t('复制链接')}
+                      </button>
+                      <button
+                        type="button"
+                        className={PILL_ACCENT}
                         onClick={() => copy(t('已复制引用语句'), stmtKey, statementFor(item))}
                       >
                         {copied === stmtKey ? (
-                          <Check className="size-4" strokeWidth={2} aria-hidden="true" />
+                          <Check className="size-3.5" strokeWidth={2} aria-hidden="true" />
                         ) : (
-                          <Copy className="size-4" strokeWidth={1.8} aria-hidden="true" />
+                          <Copy className="size-3.5" strokeWidth={1.8} aria-hidden="true" />
                         )}
-                        <span className="hidden sm:inline">{t('复制语句')}</span>
-                      </Button>
+                        {t('复制语句')}
+                      </button>
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noreferrer noopener"
-                        aria-label={t('打开原始文件')}
-                        className="inline-flex size-10 items-center justify-center rounded-[var(--radius-sm)] border border-line text-muted transition-colors hover:border-line-strong hover:text-fg"
+                        className={PILL_NEUTRAL}
                       >
-                        <ExternalLink className="size-4" strokeWidth={1.8} aria-hidden="true" />
+                        <ExternalLink className="size-3.5" strokeWidth={1.8} aria-hidden="true" />
+                        {t('原文')}
                       </a>
                     </div>
                   </div>

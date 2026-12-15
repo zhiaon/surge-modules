@@ -531,4 +531,5 @@ export const EN: Record<string, DictValue> = {
   '请手动选择文本复制。': 'Select the text to copy manually.',
   '打开原始文件': 'Open the original file',
 
+  '原文': 'Original',
 };
