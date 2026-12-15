@@ -14,20 +14,7 @@ import { snapshots } from '@/lib/publicSnapshots';
 import { copyText } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import { useI18n } from '@/i18n';
-import type { RuleSetItem } from '@/types';
-
-const SOURCE_LABEL: Record<string, string> = {
-  matrix: 'Matrix-io',
-  loyalsoldier: 'Loyalsoldier',
-  sukka: 'Sukka',
-};
-
-const KIND_LABEL: Record<RuleSetItem['kind'], string> = {
-  domainset: 'DOMAIN-SET',
-  non_ip: 'RULE-SET',
-  ip: 'RULE-SET',
-  ruleset: 'RULE-SET',
-};
+import { RULESET_KIND_LABEL, RULESET_SOURCE_LABEL, rulesetStatement } from '@/lib/ruleset';
 
 /** Pill-shaped action buttons on each card — the label is the point, so it is
  *  always shown (icon-only buttons read as mystery meat on a phone). */
@@ -37,11 +24,6 @@ const PILL =
 const PILL_NEUTRAL = `${PILL} border-line text-muted hover:border-line-strong hover:text-fg`;
 const PILL_ACCENT =
   `${PILL} border-[var(--line-accent-45)] bg-[var(--tint-accent-12)] text-accent-soft hover:bg-[var(--tint-accent-28)]`;
-
-/** The line a Surge config needs in [Rule] to use this set. */
-function statementFor(item: RuleSetItem): string {
-  return `${KIND_LABEL[item.kind]},${item.url},策略组`;
-}
 
 /**
  * Rule set index.
@@ -181,9 +163,9 @@ export function RulesPage() {
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="break-words text-[14px] font-medium leading-snug">{item.name}</span>
                       <Badge tone="outline" mono>
-                        {KIND_LABEL[item.kind]}
+                        {RULESET_KIND_LABEL[item.kind]}
                       </Badge>
-                      <Badge tone="neutral">{SOURCE_LABEL[item.source] ?? item.source}</Badge>
+                      <Badge tone="neutral">{RULESET_SOURCE_LABEL[item.source] ?? item.source}</Badge>
                     </div>
                     <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-faint">
                       <span className="font-mono">{item.file}</span>
@@ -210,7 +192,7 @@ export function RulesPage() {
                       type="button"
                       data-compact
                       className={PILL_ACCENT}
-                      onClick={() => copy(t('已复制引用语句'), stmtKey, statementFor(item))}
+                      onClick={() => copy(t('已复制引用语句'), stmtKey, rulesetStatement(item))}
                     >
                       {copied === stmtKey ? (
                         <Check className="size-3" strokeWidth={2} aria-hidden="true" />

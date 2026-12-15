@@ -8,7 +8,7 @@ import { useSyncExternalStore } from 'react';
  * trigger it without threading props.
  */
 
-export type StatSheetKind = 'modules' | 'categories' | 'sources' | 'updates';
+export type StatSheetKind = 'modules' | 'categories' | 'sources' | 'updates' | 'rulesets';
 
 type Listener = () => void;
 const listeners = new Set<Listener>();

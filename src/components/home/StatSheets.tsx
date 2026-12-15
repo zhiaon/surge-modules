@@ -15,10 +15,14 @@ import { GithubAvatar, groupBySource } from './StatSheetShared';
 import { warmAvatars } from '@/lib/avatarCache';
 import { openModuleSheet, closeModuleSheet } from '@/stores/moduleSheet';
 import { closeStatSheet } from '@/stores/statSheet';
-import { useAsync } from '@/hooks/useAsync';
+import { useAsync, type AsyncSnapshot } from '@/hooks/useAsync';
 import { moduleService } from '@/services/moduleService';
+import { rulesetService } from '@/services/rulesetService';
 import { snapshots } from '@/lib/publicSnapshots';
-import type { ModuleWithMeta } from '@/types';
+import { copyText } from '@/lib/format';
+import { toast } from '@/components/feedback/Toast';
+import { RULESET_KIND_LABEL, RULESET_SOURCE_LABEL, rulesetStatement } from '@/lib/ruleset';
+import type { ListResult, ModuleWithMeta, RuleSetItem } from '@/types';
 import { cn } from '@/lib/cn';
 import { useI18n } from '@/i18n';
 import { formatRelative } from '@/lib/format';
@@ -34,29 +38,39 @@ export function StatSheets({
   kind,
   onClose,
 }: {
-  kind: 'modules' | 'categories' | 'sources' | 'updates' | null;
+  kind: 'modules' | 'categories' | 'sources' | 'updates' | 'rulesets' | null;
   onClose: () => void;
 }) {
   const { t } = useI18n();
+  const rulesetOnly = kind === 'rulesets';
   const catalogue = useAsync(
-    () => moduleService.getModules({ perPage: 9999 }),
-    [],
-    snapshots.catalogue(),
+    () => (rulesetOnly ? Promise.resolve(null) : moduleService.getModules({ perPage: 9999 })),
+    [kind],
+    (rulesetOnly ? undefined : snapshots.catalogue()) as
+      | AsyncSnapshot<ListResult<ModuleWithMeta> | null>
+      | undefined,
+  );
+  const rulesets = useAsync(
+    () => (rulesetOnly ? rulesetService.getRuleSets() : Promise.resolve(null)),
+    [kind],
   );
   const modules = catalogue.data?.items;
+  const rulesetItems = rulesets.data?.items;
   // Route change must not leave a sheet floating over an unrelated page.
   const key = kind ?? 'none';
   useEffect(() => {
     closeModuleSheet();
   }, [key]);
 
-  if (!kind || !modules) return null;
+  if (!kind) return null;
+  if (rulesetOnly ? !rulesetItems : !modules) return null;
 
   const titles = {
     modules: '模块总数',
     categories: '模块分类',
     sources: '模块来源',
     updates: '最近更新',
+    rulesets: '规则总数',
   } as const;
 
   return (
@@ -84,10 +98,11 @@ export function StatSheets({
         <h2 className="text-[1.1rem] font-semibold tracking-[-0.02em]">{t(titles[kind])}</h2>
       </div>
 
-      {kind === 'modules' && <ModulesList modules={modules} />}
-      {kind === 'categories' && <CategoriesList modules={modules} />}
-      {kind === 'sources' && <SourcesList modules={modules} />}
-      {kind === 'updates' && <UpdatesList modules={modules} />}
+      {kind === 'rulesets' && rulesetItems && <RulesetsList items={rulesetItems} />}
+      {kind === 'modules' && modules && <ModulesList modules={modules} />}
+      {kind === 'categories' && modules && <CategoriesList modules={modules} />}
+      {kind === 'sources' && modules && <SourcesList modules={modules} />}
+      {kind === 'updates' && modules && <UpdatesList modules={modules} />}
     </BottomSheet>
   );
 }
@@ -545,5 +560,108 @@ function ModuleRow({ module: m, showDate = false }: { module: ModuleWithMeta; sh
         <span className="shrink-0 font-mono text-[10.5px] text-faint">v{m.version}</span>
       </button>
     </li>
+  );
+}
+
+/* ---------------------------------------------------------------- rulesets */
+
+function RulesetsList({ items }: { items: RuleSetItem[] }) {
+  const { t } = useI18n();
+  const [q, setQ] = useState('');
+  const [page, setPage] = useState(1);
+  const PER = 20;
+
+  const filtered = useMemo(() => {
+    const query = q.trim().toLowerCase();
+    if (!query) return items;
+    return items.filter(
+      (it) =>
+        it.name.toLowerCase().includes(query) ||
+        it.file.toLowerCase().includes(query) ||
+        (RULESET_SOURCE_LABEL[it.source] ?? it.source).toLowerCase().includes(query),
+    );
+  }, [items, q]);
+
+  useEffect(() => setPage(1), [q]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PER));
+  const safePage = Math.min(page, totalPages);
+  const slice = filtered.slice((safePage - 1) * PER, safePage * PER);
+
+  async function copyStatement(item: RuleSetItem) {
+    const stmt = rulesetStatement(item);
+    const ok = await copyText(stmt);
+    if (!ok) {
+      toast.show(t('复制失败'), t('请手动选择文本复制。'), 'default');
+      return;
+    }
+    toast.show(t('已复制引用语句'), stmt.length > 60 ? `${stmt.slice(0, 60)}…` : stmt, 'success');
+  }
+
+  return (
+    <div className="px-5 pb-6">
+      <div className="mb-3 flex items-center gap-2 rounded-[var(--radius-md)] border border-line bg-inset px-3 py-2">
+        <Search className="size-3.5 shrink-0 text-faint" strokeWidth={1.9} aria-hidden="true" />
+        <input
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={t('搜索规则集名称、文件名或来源')}
+          className="w-full bg-transparent text-[13px] text-fg outline-none placeholder:text-faint"
+        />
+      </div>
+
+      <p className="mb-2 text-[11px] text-faint">
+        {t('共 {n} 个规则集 · 第 {page}/{pages} 页', { n: filtered.length, page: safePage, pages: totalPages })}
+      </p>
+
+      <ul className="space-y-1.5">
+        {slice.map((item) => (
+          <li key={item.id}>
+            <button
+              type="button"
+              onClick={() => void copyStatement(item)}
+              className={cn(
+                'flex w-full items-center gap-3 rounded-[var(--radius-md)] border border-line bg-inset p-3',
+                'text-left transition-colors hover:border-line-strong hover:bg-raised',
+              )}
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[13px] font-medium text-fg">{item.name}</span>
+                <span className="mt-0.5 block truncate text-[11px] text-faint">
+                  {RULESET_KIND_LABEL[item.kind]} · {RULESET_SOURCE_LABEL[item.source] ?? item.source} · {item.file}
+                </span>
+              </span>
+              <span className="shrink-0 font-mono text-[10.5px] text-faint">
+                {t('{n} 条', { n: item.count.toLocaleString() })}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      {filtered.length > PER && (
+        <div className="mt-3 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setPage((p) => Math.max(1, p - 1))}
+            disabled={safePage <= 1}
+            className="inline-flex h-8 items-center rounded-full border border-line px-3 text-[11.5px] text-muted transition-colors hover:text-fg disabled:opacity-40"
+          >
+            {t('上一页')}
+          </button>
+          <span className="text-[11px] tabular-nums text-faint">
+            {safePage} / {totalPages}
+          </span>
+          <button
+            type="button"
+            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+            disabled={safePage >= totalPages}
+            className="inline-flex h-8 items-center rounded-full border border-line px-3 text-[11.5px] text-muted transition-colors hover:text-fg disabled:opacity-40"
+          >
+            {t('下一页')}
+          </button>
+        </div>
+      )}
+    </div>
   );
 }

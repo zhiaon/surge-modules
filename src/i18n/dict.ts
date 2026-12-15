@@ -534,4 +534,6 @@ export const EN: Record<string, DictValue> = {
   '原文': 'Original',
   '规则总数': 'Rule sets',
   '来自 {n} 个上游仓库': 'From {n} upstream repos',
+  '搜索规则集名称、文件名或来源': 'Search rule sets, files or sources',
+  '共 {n} 个规则集 · 第 {page}/{pages} 页': '{n} rule sets · page {page}/{pages}',
 };
