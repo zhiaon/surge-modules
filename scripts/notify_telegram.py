@@ -78,15 +78,11 @@ def build_ruleset_lines(ruleset):
 
 
 def build_message(report, total_modules=None, ruleset=None, total_rulesets=None):
+    """Only brand-new modules and newly added rule sets earn a bot post."""
     new = report.get('new', [])
-    updated = report.get('updated', [])
-    removed = report.get('removed', [])
+    added_rulesets = (ruleset or {}).get('added') or []
     errors = report.get('errors', [])
-
-    # Rule set changes are visible on the site, but they never produce a
-    # Telegram post of their own and are not listed here. Only module changes
-    # (or an explicit --force status line) reach the bot.
-    if not (new or updated or removed):
+    if not (new or added_rulesets):
         return None
 
     lines = []
@@ -101,42 +97,7 @@ def build_message(report, total_modules=None, ruleset=None, total_rulesets=None)
             lines.append(f'  …另有 {len(new) - MAX_LINES} 个')
         lines.append('')
 
-    if updated:
-        lines.append(f'🔄 <b>模块更新 {len(updated)} 个</b>')
-        for m in updated[:MAX_LINES]:
-            # 版本号只有部分上游会维护；不变时说明是内容变更，比谎报一个
-            # 假的版本跃迁诚实，也不至于让人以为没更新。
-            frm = str(m.get('from_version') or '').lstrip('vV')
-            to = str(m.get('version') or '').lstrip('vV')
-            if frm and to and frm != to:
-                change = f'v{esc(frm)} → v{esc(to)}'
-            elif to:
-                change = f'v{esc(to)} · 内容变更'
-            else:
-                change = '内容变更'
-            detail = format_diff(m.get('diff'))
-            lines.append(
-                f'· <b>{esc(m["name"])}</b> {change}\n'
-                f'  <code>{esc(m["repo"])}</code>'
-                + (f'\n  {detail}' if detail else '')
-            )
-        if len(updated) > MAX_LINES:
-            lines.append(f'  …另有 {len(updated) - MAX_LINES} 个')
-        lines.append('')
-
-    if removed:
-        lines.append(f'🗑 <b>已下架 {len(removed)} 个</b>')
-        # 下架要能看出是「上游删了」还是「我们主动拉黑」：前者用户该去找替代，
-        # 后者是我们自己的运营决定，混在一起会让人以为上游出了问题。
-        REASON = {'upstream-removed': '上游已删除', 'denylisted': '站点黑名单'}
-        for m in removed[:6]:
-            why = REASON.get(m.get('reason'))
-            repo = f' · <code>{esc(m["repo"])}</code>' if m.get('repo') else ''
-            suffix = f' · {why}' if why else ''
-            lines.append(f'· {esc(m.get("name") or m["slug"])}{suffix}{repo}')
-        if len(removed) > 6:
-            lines.append(f'  …另有 {len(removed) - 6} 个')
-        lines.append('')
+    lines.extend(build_ruleset_lines({'added': added_rulesets}))
 
     fixed = report.get('fixed') or {}
     if fixed:

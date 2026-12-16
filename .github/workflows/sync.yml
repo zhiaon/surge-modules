@@ -101,12 +101,15 @@ jobs:
           import json, os
           r = json.load(open('/tmp/sync-report.json'))
           ruleset_changed = 0
+          ruleset_added = 0
           try:
-              ruleset_changed = json.load(open('/tmp/ruleset-report.json')).get('changed', 0)
+              rr = json.load(open('/tmp/ruleset-report.json'))
+              ruleset_changed = rr.get('changed', 0)
+              ruleset_added = len(rr.get('added') or [])
           except Exception:
               pass
           changed = len(r['new']) + len(r['updated']) + len(r['removed']) + ruleset_changed
-          print(f"new={len(r['new'])} updated={len(r['updated'])} removed={len(r['removed'])} ruleset={ruleset_changed} errors={len(r['errors'])}")
+          print(f"new={len(r['new'])} updated={len(r['updated'])} removed={len(r['removed'])} ruleset={ruleset_changed} ruleset_new={ruleset_added} errors={len(r['errors'])}")
           open('/tmp/changed.txt','w').write(str(changed))
           if os.environ.get('GITHUB_OUTPUT'):
               with open(os.environ['GITHUB_OUTPUT'],'a') as f:
@@ -115,6 +118,7 @@ jobs:
                   f.write(f"updated={len(r['updated'])}\n")
                   f.write(f"removed={len(r['removed'])}\n")
                   f.write(f"ruleset={ruleset_changed}\n")
+                  f.write(f"ruleset_added={ruleset_added}\n")
           EOF
 
       # Upstream keeps shipping modules that break on load or, worse, quietly
@@ -242,9 +246,9 @@ jobs:
       # 通知放在发布成功之后：state 没落盘或 Pages 没发出去时都不该对外说
       # 「有新模块」。通知本身失败不影响已经发布的结果。
       - name: Notify Telegram
-        # Rule set changes still deploy and commit state, but only module
-        # changes (or an explicit force_notify run) may send a bot message.
-        if: steps.sync.outputs.new != '0' || steps.sync.outputs.updated != '0' || steps.sync.outputs.removed != '0' || inputs.force_notify
+        # Updates/removals still deploy and commit state. The bot only hears
+        # about newly added modules and newly added rule sets.
+        if: steps.sync.outputs.new != '0' || steps.sync.outputs.ruleset_added != '0' || inputs.force_notify
         continue-on-error: true
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
