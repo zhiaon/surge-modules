@@ -412,23 +412,6 @@ DESC.update({f'aegis:{k}': v for k, v in _AEGIS.items()})
 DESC.update({f'vpsdance:{k}': v for k, v in _VPSDANCE.items()})
 DESC.update({f'tickmao:{k}': v for k, v in _TICKMAO.items()})
 
-# Notes written by the hourly sync (scripts/fill_ruleset_desc.py) when a new
-# rule set arrives without a curated line. Curated entries above always win.
-try:
-    import json as _json
-    import os as _os
-
-    _auto_path = _os.path.join(
-        _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))),
-        'state', 'ruleset_desc_auto.json',
-    )
-    if _os.path.exists(_auto_path):
-        for _id, _note in _json.load(open(_auto_path, encoding='utf-8')).items():
-            if _id not in DESC and isinstance(_note, str) and _note.strip():
-                DESC[_id] = _note.strip()
-except Exception:
-    pass
-
 SOURCE_LABELS = {
     'matrix': 'Matrix-io',
     'loyalsoldier': 'Loyalsoldier',
