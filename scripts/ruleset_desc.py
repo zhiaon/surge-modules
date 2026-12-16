@@ -412,6 +412,15 @@ CURATED.update({f'aegis:{k}': v for k, v in _AEGIS.items()})
 CURATED.update({f'vpsdance:{k}': v for k, v in _VPSDANCE.items()})
 CURATED.update({f'tickmao:{k}': v for k, v in _TICKMAO.items()})
 
+# Notes for the five sources added 2026-12-16 (Repcz, HotKids, geekdada,
+# Vaerios Nyora, deezertidal). Kept in their own table to keep this file
+# readable.
+try:
+    from ruleset_desc_extra import EXTRA_CURATED
+except ImportError:  # imported as scripts.ruleset_desc in some contexts
+    from .ruleset_desc_extra import EXTRA_CURATED
+CURATED.update(EXTRA_CURATED)
+
 DESC: dict[str, str] = dict(CURATED)
 
 # Template notes the hourly sync writes for new rule sets
@@ -460,4 +469,4 @@ def note_for(item: dict) -> str:
         return note
     label = SOURCE_LABELS.get(item.get('source'), item.get('source') or '')
     name = item.get('name') or item.get('file') or ''
-    return f'{name} 规则集（来自 {label}，中文说明待补充）'
+    return f'{name}（来自 {label}，中文说明待补充）'

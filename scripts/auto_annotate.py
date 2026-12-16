@@ -9,7 +9,7 @@ ruleset_desc.py merges that file into DESC, curated notes still win.
 No model involved — the template only uses the item's name:
 
     广告识别规则集        -> 广告识别规则集
-    Perplexity           -> Perplexity 规则集
+    Perplexity           -> Perplexity
 
 Usage:
   python3 scripts/auto_annotate.py
@@ -35,7 +35,7 @@ def template_note(item):
         return ''
     if CJK.search(name) or name.endswith('规则集'):
         return name
-    return f'{name} 规则集'
+    return name
 
 
 def main():
@@ -50,7 +50,11 @@ def main():
     added = 0
     for x in items:
         item_id = x.get('id', '')
-        if not item_id or item_id in CURATED or item_id in auto:
+        if not item_id or item_id in CURATED:
+            # A curated note always supersedes an earlier template line.
+            auto.pop(item_id, None)
+            continue
+        if item_id in auto:
             continue
         note = template_note(x)
         if note:
