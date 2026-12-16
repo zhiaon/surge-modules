@@ -242,7 +242,9 @@ jobs:
       # 通知放在发布成功之后：state 没落盘或 Pages 没发出去时都不该对外说
       # 「有新模块」。通知本身失败不影响已经发布的结果。
       - name: Notify Telegram
-        if: steps.sync.outputs.changed != '0' || inputs.force_notify
+        # Rule set changes still deploy and commit state, but only module
+        # changes (or an explicit force_notify run) may send a bot message.
+        if: steps.sync.outputs.new != '0' || steps.sync.outputs.updated != '0' || steps.sync.outputs.removed != '0' || inputs.force_notify
         continue-on-error: true
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}

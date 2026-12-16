@@ -83,8 +83,10 @@ def build_message(report, total_modules=None, ruleset=None, total_rulesets=None)
     removed = report.get('removed', [])
     errors = report.get('errors', [])
 
-    rs_lines = build_ruleset_lines(ruleset)
-    if not (new or updated or removed or rs_lines):
+    # Rule set changes are visible on the site, but they never produce a
+    # Telegram post of their own and are not listed here. Only module changes
+    # (or an explicit --force status line) reach the bot.
+    if not (new or updated or removed):
         return None
 
     lines = []
@@ -135,8 +137,6 @@ def build_message(report, total_modules=None, ruleset=None, total_rulesets=None)
         if len(removed) > 6:
             lines.append(f'  …另有 {len(removed) - 6} 个')
         lines.append('')
-
-    lines.extend(rs_lines)
 
     fixed = report.get('fixed') or {}
     if fixed:
