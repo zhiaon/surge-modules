@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, Megaphone, Pin, RotateCw } from 'lucide-react';
 import { Container } from '@/components/common/Container';
@@ -7,6 +7,7 @@ import { Button } from '@/components/common/Button';
 import { Skeleton } from '@/components/common/Skeleton';
 import { EmptyState } from '@/components/common/EmptyState';
 import { useAsync } from '@/hooks/useAsync';
+import { usePageState } from '@/hooks/usePageState';
 import { moduleService } from '@/services/moduleService';
 import { snapshots } from '@/lib/publicSnapshots';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -36,6 +37,11 @@ import type { ModuleVersion, ModuleWithMeta, ReleaseChange } from '@/types';
 
 const PAGE_STEP = 80;
 
+interface UpdatesViewState {
+  limit: number;
+  openSlugs: string[];
+}
+
 export function UpdatesPage() {
   const { t } = useI18n();
   usePageMeta({
@@ -51,7 +57,11 @@ export function UpdatesPage() {
   );
   // Growing window instead of one fixed slice: the catalogue has 1500+ modules,
   // rendering all of them at once makes the page hundreds of screens long.
-  const [limit, setLimit] = useState(PAGE_STEP);
+  const [view, setView] = usePageState<UpdatesViewState>('updates:view', () => ({
+    limit: PAGE_STEP,
+    openSlugs: [],
+  }));
+  const limit = Math.max(PAGE_STEP, view.limit);
   const releases = useAsync(
     () => moduleService.getModules({ perPage: limit, sort: 'updated' }),
     [limit],
@@ -147,11 +157,28 @@ export function UpdatesPage() {
                     </span>
                   </div>
                   <ol className="space-y-2.5">
-                    {group.items.map((m) => (
-                      <li key={m.slug}>
-                        <ReleaseRow module={m} isLatest={items[0]?.slug === m.slug} />
-                      </li>
-                    ))}
+                    {group.items.map((m) => {
+                      const isOpen = view.openSlugs.includes(m.slug);
+                      return (
+                        <li key={m.slug}>
+                          <ReleaseRow
+                            module={m}
+                            isLatest={items[0]?.slug === m.slug}
+                            open={isOpen}
+                            onOpenChange={(next) => {
+                              setView((prev) => ({
+                                ...prev,
+                                openSlugs: next
+                                  ? (prev.openSlugs.includes(m.slug)
+                                      ? prev.openSlugs
+                                      : [...prev.openSlugs, m.slug])
+                                  : prev.openSlugs.filter((slug) => slug !== m.slug),
+                              }));
+                            }}
+                          />
+                        </li>
+                      );
+                    })}
                   </ol>
                 </div>
               ))}
@@ -175,7 +202,7 @@ export function UpdatesPage() {
                 size="sm"
                 variant="ghost"
                 disabled={releasePending || Boolean(releaseError)}
-                onClick={() => setLimit((n) => n + PAGE_STEP)}
+                onClick={() => setView((prev) => ({ ...prev, limit: prev.limit + PAGE_STEP }))}
               >
                 {t('加载更多')}
               </Button>
@@ -253,9 +280,18 @@ export function UpdatesPage() {
  * One release. The collapsed state answers "what changed"; opening it fetches
  * the module's earlier releases and shows each with its own change set.
  */
-function ReleaseRow({ module, isLatest }: { module: ModuleWithMeta; isLatest: boolean }) {
+function ReleaseRow({
+  module,
+  isLatest,
+  open,
+  onOpenChange,
+}: {
+  module: ModuleWithMeta;
+  isLatest: boolean;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const { t } = useI18n();
-  const [open, setOpen] = useState(false);
   const [versions, setVersions] = useState<ModuleVersion[] | null>(null);
   const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle');
 
@@ -273,9 +309,15 @@ function ReleaseRow({ module, isLatest }: { module: ModuleWithMeta; isLatest: bo
       .catch(() => setState('error'));
   };
 
+  useEffect(() => {
+    // A restored expanded row has no local versions yet; fetch them once open.
+    if (open) load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
   const toggle = () => {
-    setOpen((v) => !v);
     if (!open) load();
+    onOpenChange(!open);
   };
 
   return (

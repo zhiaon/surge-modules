@@ -1,24 +1,40 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import { readScroll, rememberScroll, scrollKey } from '@/lib/scrollMemory';
 
 /**
- * Reset scroll on route change, keep anchor navigation working.
+ * Remember each route's scroll offset in memory and put it back when the
+ * reader returns via a bottom tab. First visits still start at the top.
  *
- * The naive `window.scrollTo({ top: 0, behavior: 'auto' })` does NOT defeat a
- * CSS `scroll-behavior: smooth` on <html>: `behavior: 'auto'` means "use the
- * CSS value", so the reset animates. If the new route is shorter than the old
- * one, the animation clamps midway and the page can end up parked near the
- * bottom — which is exactly the "I open a module and land at the footer" bug.
- *
- * Fix: force `scroll-behavior: auto` on the root for the duration of the call,
- * then put it back so in-page anchor links stay smooth.
+ * Reset uses scroll-behavior:auto for the jump (the CSS rule would otherwise
+ * animate it) and restores the CSS value afterwards. A saved offset can be
+ * larger than the first paint when a lazy page has not mounted yet; in that
+ * case keep retrying on content resize until it is reachable or the reader
+ * starts scrolling themselves.
  */
 export function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { pathname, search, hash } = useLocation();
+  const key = scrollKey(pathname, search);
+  const keyRef = useRef(key);
+  const stopRestoreRef = useRef<(() => void) | null>(null);
+  const restoringRef = useRef(false);
 
   useEffect(() => {
+    const onScroll = () => {
+      // A scrollTo(clamped) fires before lazy content exists; do not treat
+      // that intermediate offset as where the reader left the page.
+      if (!restoringRef.current) rememberScroll(keyRef.current, window.scrollY);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useLayoutEffect(() => {
+    keyRef.current = key;
+    stopRestoreRef.current?.();
+    stopRestoreRef.current = null;
+
     const root = document.documentElement;
-    const previous = root.style.scrollBehavior;
 
     if (hash) {
       const el = document.getElementById(hash.slice(1));
@@ -28,18 +44,65 @@ export function ScrollToTop() {
       }
     }
 
+    const target = readScroll(key) ?? 0;
+    const previous = root.style.scrollBehavior;
     root.style.scrollBehavior = 'auto';
-    window.scrollTo(0, 0);
-    // restore on the next frame so the instant jump isn't re-animated
-    const id = window.setTimeout(() => {
-      root.style.scrollBehavior = previous;
-    }, 0);
+    restoringRef.current = target > 0;
+    window.scrollTo(0, target);
 
-    return () => {
-      window.clearTimeout(id);
+    if (target <= 0) {
+      restoringRef.current = false;
+      const id = window.setTimeout(() => {
+        root.style.scrollBehavior = previous;
+      }, 0);
+      return () => {
+        window.clearTimeout(id);
+        root.style.scrollBehavior = previous;
+      };
+    }
+
+    let stopped = false;
+    let frame = 0;
+    let timer = 0;
+    let observer: ResizeObserver | undefined;
+
+    const stop = () => {
+      if (stopped) return;
+      stopped = true;
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      observer?.disconnect();
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchstart', stop);
+      window.removeEventListener('keydown', stop);
+      window.removeEventListener('pointerdown', stop);
+      restoringRef.current = false;
       root.style.scrollBehavior = previous;
+      if (stopRestoreRef.current === stop) stopRestoreRef.current = null;
     };
-  }, [pathname, hash]);
+
+    const attempt = () => {
+      if (stopped) return;
+      window.scrollTo(0, target);
+      // Reaching the offset means layout tall enough; clamp to bottom if the
+      // restored list is now shorter than when the reader left.
+      if (Math.abs(window.scrollY - target) <= 1) stop();
+    };
+
+    stopRestoreRef.current = stop;
+    frame = window.requestAnimationFrame(attempt);
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(attempt);
+      observer.observe(document.body);
+    }
+    timer = window.setTimeout(stop, 1500);
+    window.addEventListener('wheel', stop, { passive: true, once: true });
+    window.addEventListener('touchstart', stop, { passive: true, once: true });
+    window.addEventListener('keydown', stop, { once: true });
+    window.addEventListener('pointerdown', stop, { passive: true, once: true });
+
+    return stop;
+  }, [key, hash]);
 
   return null;
 }

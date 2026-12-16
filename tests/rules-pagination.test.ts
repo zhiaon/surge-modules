@@ -43,6 +43,7 @@ const React = await import('react');
 const { createRoot } = await import('react-dom/client');
 const { RulesPage } = await import('../src/pages/Rules/RulesPage');
 const { clearPublicSnapshots } = await import('../src/lib/publicSnapshots');
+const { clearPageStates } = await import('../src/hooks/usePageState');
 const { act } = React;
 let passed = 0;
 const failures: string[] = [];
@@ -91,8 +92,9 @@ async function source(host: HTMLElement, label: string) {
   await act(async () => chip.click());
   assert.equal(chip.getAttribute('aria-pressed'), 'true');
 }
-async function withPage(run: (host: HTMLElement) => Promise<void>) {
+async function withPage(run: (host: HTMLElement) => Promise<void>, clearView = true) {
   clearPublicSnapshots();
+  if (clearView) clearPageStates();
   copied.length = 0;
   const host = document.createElement('div');
   document.body.append(host);
@@ -162,6 +164,28 @@ await test('an unmatched search replaces a later page with the empty state, not 
   await act(async () => button(host, '清空搜索').click());
   expectPage(host, 1, 21, items.slice(0, 30));
 }));
+
+await test('search, source and page survive a remount (tab switch)', async () => {
+  const inMatrix = items.filter(
+    (item) => item.source === 'matrix' && (item.desc ?? '').includes('回归检索组'),
+  );
+  await withPage(async (host) => {
+    await source(host, 'Matrix-io');
+    await next(host);
+    expectPage(host, 2, 11, items.filter((item) => item.source === 'matrix').slice(30, 60));
+    await search(host, '回归检索组');
+    expectPage(host, 1, 2, inMatrix.slice(0, 30));
+    await next(host);
+    expectPage(host, 2, 2, inMatrix.slice(30, 60));
+  });
+
+  await withPage(async (host) => {
+    const input = host.querySelector<HTMLInputElement>('[aria-label="搜索规则集"]');
+    assert.equal(input?.value, '回归检索组');
+    assert.ok(host.querySelector('button[aria-pressed="true"]')?.textContent?.startsWith('Matrix-io'));
+    expectPage(host, 2, 2, inMatrix.slice(30, 60));
+  }, false);
+});
 
 await dom.happyDOM.close();
 console.log(`\nrules-pagination: ${passed} passed, ${failures.length} failed`);

@@ -30,6 +30,8 @@ const suites = [
   { name: 'rules-pagination', entry: 'tests/rules-pagination.test.ts' },
   { name: 'api-cache', entry: 'tests/api-cache.test.ts' },
   { name: 'updates-pagination', entry: 'tests/updates-pagination.test.ts' },
+  { name: 'tab-prefetch', entry: 'tests/tab-prefetch.test.ts' },
+  { name: 'scroll-memory', entry: 'tests/scroll-memory.test.ts' },
   { name: 'scroll-jumps', entry: 'tests/scroll-jumps.test.ts' },
   { name: 'detail-dialog', entry: 'tests/detail-dialog.test.ts' },
   { name: 'favorites', entry: 'tests/favorites.test.ts' },

@@ -1,5 +1,20 @@
 import { useEffect } from 'react';
 import { prefetchRoute, prefetchTabs } from '@/lib/routePrefetch';
+import { prefetchRouteData, prefetchTabData } from '@/lib/tabPrefetch';
+
+type IdleWindow = Window & {
+  requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+  cancelIdleCallback?: (id: number) => void;
+};
+
+function onIdle(win: IdleWindow, run: () => void): () => void {
+  if (typeof win.requestIdleCallback === 'function') {
+    const id = win.requestIdleCallback(run, { timeout: 2500 });
+    return () => win.cancelIdleCallback?.(id);
+  }
+  const id = window.setTimeout(run, 2000);
+  return () => window.clearTimeout(id);
+}
 
 /**
  * Fetch a route chunk the moment a link is pressed, and warm the bottom tabs
@@ -13,29 +28,35 @@ export function useRoutePrefetch(): void {
     const onPointerDown = (event: Event) => {
       const target = event.target as HTMLElement | null;
       const link = target?.closest?.('a[href^="/"]') as HTMLAnchorElement | null;
-      if (link) prefetchRoute(link.getAttribute('href') || '');
+      if (link) {
+        const href = link.getAttribute('href') || '';
+        prefetchRoute(href);
+        void prefetchRouteData(href);
+      }
     };
     document.addEventListener('pointerdown', onPointerDown, { passive: true, capture: true });
 
-    // The three bottom tabs are one tap away from every page, so warm them while
-    // the reader is doing nothing. ~40 KB raw in total, and only after idle.
-    const w = window as unknown as {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
+    // The three bottom tabs are one tap away from every page, so warm their
+    // chunks while the reader is doing nothing.
+    const w = window as IdleWindow;
+    const cancelChunks = onIdle(w, prefetchTabs);
+
+    // Their data waits for the page load event as well, so home first paints
+    // and fetches its own JSON without competing with the prefetch.
+    let cancelData: (() => void) | null = null;
+    const onLoad = () => {
+      cancelData = onIdle(w, () => {
+        void prefetchTabData();
+      });
     };
-    let idleId = 0;
-    let usedIdle = false;
-    if (typeof w.requestIdleCallback === 'function') {
-      usedIdle = true;
-      idleId = w.requestIdleCallback(() => prefetchTabs(), { timeout: 3000 });
-    } else {
-      idleId = window.setTimeout(prefetchTabs, 2000);
-    }
+    if (document.readyState === 'complete') onLoad();
+    else window.addEventListener('load', onLoad, { once: true });
 
     return () => {
       document.removeEventListener('pointerdown', onPointerDown, { capture: true } as EventListenerOptions);
-      if (usedIdle && typeof w.cancelIdleCallback === 'function') w.cancelIdleCallback(idleId);
-      else window.clearTimeout(idleId);
+      window.removeEventListener('load', onLoad);
+      cancelChunks();
+      cancelData?.();
     };
   }, []);
 }

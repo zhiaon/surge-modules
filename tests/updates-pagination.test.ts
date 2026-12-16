@@ -21,6 +21,7 @@ const { createRoot } = await import('react-dom/client');
 const { MemoryRouter } = await import('react-router-dom');
 const { moduleService } = await import('../src/services/moduleService');
 const { clearPublicSnapshots, snapshots } = await import('../src/lib/publicSnapshots');
+const { clearPageStates } = await import('../src/hooks/usePageState');
 const { UpdatesPage } = await import('../src/pages/Updates/UpdatesPage');
 const { act } = React;
 type Releases = ListResult<ModuleWithMeta>;
@@ -92,8 +93,9 @@ function retained(host: HTMLElement, original: HTMLElement[], history: HTMLEleme
   assert.equal(button(current[0], '收起').getAttribute('aria-expanded'), 'true');
   assert.equal(versionRequests.length, 1, 'retained history must not be refetched');
 }
-async function withPage(run: (host: HTMLElement) => Promise<void>, clear = true) {
+async function withPage(run: (host: HTMLElement) => Promise<void>, clear = true, clearView = true) {
   if (clear) clearPublicSnapshots();
+  if (clearView) clearPageStates();
   requests.length = 0;
   versionRequests.length = 0;
   const host = document.createElement('div');
@@ -207,6 +209,33 @@ await test('revisit uses only the 80 snapshot; failed background refresh preserv
     assert.equal(button(host, '加载更多').disabled, false);
     assert.equal(snapshots.releases(160).peek(), second);
   }, false);
+});
+
+await test('expanded rows and the larger window survive a tab round trip', async () => {
+  await withPage(async (host) => {
+    await act(async () => requests[0].resolve(result(80)));
+    const history = await expand(host);
+    await click(host, '加载更多');
+    assert.equal(requests[1].limit, 160);
+    await act(async () => requests[1].resolve(result(160)));
+    assert.equal(rows(host).length, 160);
+    assert.equal(host.querySelector('#release-release-1'), history);
+  });
+
+  await withPage(async (host) => {
+    assert.equal(rows(host).length, 160, 'returning shows the larger window immediately');
+    assert.deepEqual(requests.map((r) => r.limit), [160], 'refresh uses the remembered window');
+    const row = rows(host)[0];
+    assert.equal(button(row, '收起').getAttribute('aria-expanded'), 'true');
+    await act(async () => {});
+    assert.match(row.textContent ?? '', /历史版本保留标记/);
+    assert.deepEqual(versionRequests, ['release-1']);
+
+    await act(async () => requests[0].resolve(result(160)));
+    assert.equal(button(host, '加载更多').disabled, false);
+    await click(host, '加载更多');
+    assert.equal(requests.at(-1)?.limit, 240);
+  }, false, false);
 });
 
 await dom.happyDOM.close();

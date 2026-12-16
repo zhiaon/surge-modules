@@ -9,6 +9,7 @@ import { ErrorState } from '@/components/feedback/ErrorState';
 import { toast } from '@/components/feedback/Toast';
 import { useAsync } from '@/hooks/useAsync';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { usePageState } from '@/hooks/usePageState';
 import { rulesetService } from '@/services/rulesetService';
 import { snapshots } from '@/lib/publicSnapshots';
 import { copyText } from '@/lib/format';
@@ -20,6 +21,12 @@ import { searchTokens } from '@/lib/searchAliases';
 /** Pill-shaped action buttons on each card — the label is the point, so it is
  *  always shown (icon-only buttons read as mystery meat on a phone). */
 const PAGE_SIZE = 30;
+
+interface RulesViewState {
+  query: string;
+  source: string;
+  page: number;
+}
 
 const PILL =
   'inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 ' +
@@ -48,9 +55,12 @@ export function RulesPage() {
     [],
     snapshots.rulesets(),
   );
-  const [query, setQuery] = useState('');
-  const [source, setSource] = useState('all');
-  const [page, setPage] = useState(1);
+  const [view, setView] = usePageState<RulesViewState>('rules:view', () => ({
+    query: '',
+    source: 'all',
+    page: 1,
+  }));
+  const { query, source } = view;
   const listTopRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState<string | null>(null);
 
@@ -68,11 +78,11 @@ export function RulesPage() {
   }, [items, query, source]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const currentPage = Math.min(page, totalPages);
+  const currentPage = Math.max(1, Math.min(view.page, totalPages));
   const visibleItems = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   function changePage(next: number) {
-    setPage(Math.max(1, Math.min(next, totalPages)));
+    setView((prev) => ({ ...prev, page: Math.max(1, Math.min(next, totalPages)) }));
     listTopRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
@@ -114,8 +124,7 @@ export function RulesPage() {
         <SearchInput
           value={query}
           onChange={(value) => {
-            setQuery(value);
-            setPage(1);
+            setView((prev) => ({ ...prev, query: value, page: 1 }));
           }}
           placeholder={t('搜索规则集名称或文件名')}
           size="lg"
@@ -130,8 +139,7 @@ export function RulesPage() {
             key={chip.id}
             type="button"
             onClick={() => {
-              setSource(chip.id);
-              setPage(1);
+              setView((prev) => ({ ...prev, source: chip.id, page: 1 }));
             }}
             aria-pressed={source === chip.id}
             className={cn(
