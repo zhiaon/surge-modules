@@ -154,8 +154,12 @@ jobs:
           fi
           echo "checkout 与 origin/main 一致"
 
-      # 每个规则集卡片都带一句中文说明（scripts/ruleset_desc.py）。上游新增规则集时
-      # 构建会先用占位说明顶上，这里把还欠说明的 id 打出来提醒补上。
+      # 每个规则集卡片都带一句中文说明（scripts/ruleset_desc.py）。同步带来新规则集时
+      # 先用固定模板生成一句（state/ruleset_desc_auto.json，随 state 一起提交），
+      # 再检查有没有漏网的。
+      - name: Auto-annotate new rule sets
+        run: python3 scripts/auto_annotate.py
+
       - name: Check rule set Chinese notes
         run: |
           python3 scripts/check_ruleset_desc.py --warn --out /tmp/ruleset-missing-desc.json

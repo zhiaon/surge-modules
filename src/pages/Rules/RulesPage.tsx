@@ -15,6 +15,7 @@ import { copyText } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import { useI18n } from '@/i18n';
 import { RULESET_KIND_LABEL, RULESET_SOURCE_LABEL, rulesetStatement } from '@/lib/ruleset';
+import { searchTokens } from '@/lib/searchAliases';
 
 /** Pill-shaped action buttons on each card — the label is the point, so it is
  *  always shown (icon-only buttons read as mystery meat on a phone). */
@@ -53,16 +54,12 @@ export function RulesPage() {
   const items = data?.items ?? [];
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const terms = searchTokens(query);
     return items.filter((item) => {
       if (source !== 'all' && item.source !== source) return false;
-      if (!q) return true;
-      return (
-        item.name.toLowerCase().includes(q) ||
-        item.file.toLowerCase().includes(q) ||
-        item.url.toLowerCase().includes(q) ||
-        (item.desc ?? '').toLowerCase().includes(q)
-      );
+      if (terms.length === 0) return true;
+      const hay = `${item.name}\n${item.file}\n${item.url}\n${item.desc ?? ''}`.toLowerCase();
+      return terms.some((term) => hay.includes(term));
     });
   }, [items, query, source]);
 

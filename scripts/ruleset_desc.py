@@ -402,15 +402,34 @@ _TICKMAO = {
     'YouTube.list': 'YouTube（油管）',
 }
 
-DESC: dict[str, str] = {}
-DESC.update({f'matrix:{k}': v for k, v in _MATRIX.items()})
+CURATED: dict[str, str] = {}
+CURATED.update({f'matrix:{k}': v for k, v in _MATRIX.items()})
 for _kind, _suffix in _LOYAL_SUFFIX.items():
     for _stem, _text in _LOYAL.items():
-        DESC[f'loyalsoldier:{_kind}:{_stem}'] = _text + _suffix
-DESC.update({f'sukka:{k}': v for k, v in _SUKKA.items()})
-DESC.update({f'aegis:{k}': v for k, v in _AEGIS.items()})
-DESC.update({f'vpsdance:{k}': v for k, v in _VPSDANCE.items()})
-DESC.update({f'tickmao:{k}': v for k, v in _TICKMAO.items()})
+        CURATED[f'loyalsoldier:{_kind}:{_stem}'] = _text + _suffix
+CURATED.update({f'sukka:{k}': v for k, v in _SUKKA.items()})
+CURATED.update({f'aegis:{k}': v for k, v in _AEGIS.items()})
+CURATED.update({f'vpsdance:{k}': v for k, v in _VPSDANCE.items()})
+CURATED.update({f'tickmao:{k}': v for k, v in _TICKMAO.items()})
+
+DESC: dict[str, str] = dict(CURATED)
+
+# Template notes the hourly sync writes for new rule sets
+# (scripts/auto_annotate.py). Curated entries above always win.
+try:
+    import json as _json
+    import os as _os
+
+    _auto_path = _os.path.join(
+        _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))),
+        'state', 'ruleset_desc_auto.json',
+    )
+    if _os.path.exists(_auto_path):
+        for _id, _note in _json.load(open(_auto_path, encoding='utf-8')).items():
+            if _id not in DESC and isinstance(_note, str) and _note.strip():
+                DESC[_id] = _note.strip()
+except Exception:
+    pass
 
 SOURCE_LABELS = {
     'matrix': 'Matrix-io',

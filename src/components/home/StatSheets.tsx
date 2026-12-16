@@ -580,15 +580,12 @@ function RulesetsList({ items }: { items: RuleSetItem[] }) {
   const PER = 20;
 
   const filtered = useMemo(() => {
-    const query = q.trim().toLowerCase();
-    if (!query) return items;
-    return items.filter(
-      (it) =>
-        it.name.toLowerCase().includes(query) ||
-        it.file.toLowerCase().includes(query) ||
-        (it.desc ?? '').toLowerCase().includes(query) ||
-        (RULESET_SOURCE_LABEL[it.source] ?? it.source).toLowerCase().includes(query),
-    );
+    const terms = searchTokens(q);
+    if (terms.length === 0) return items;
+    return items.filter((it) => {
+      const hay = `${it.name}\n${it.file}\n${it.desc ?? ''}\n${RULESET_SOURCE_LABEL[it.source] ?? it.source}`.toLowerCase();
+      return terms.some((term) => hay.includes(term));
+    });
   }, [items, q]);
 
   useEffect(() => setPage(1), [q]);
