@@ -19855,13 +19855,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TaobaoFlash/TaobaoFlashPure.sgmodule",
-  "sha": "f8e4448314a91688899785efd4a66eb0268b4902",
+  "sha": "6171bd11979175c050cb5a68c2785144a859b7e6",
   "name": "Hey淘宝闪购！",
-  "description": "v24：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页和我的页面。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」。",
+  "description": "v25：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。",
   "author": "Hey-sayiwanna",
-  "version": "24",
+  "version": "25",
   "category": "adblock",
-  "updatedAt": "2026-12-16T09:01:40Z"
+  "updatedAt": "2026-12-16T16:01:47Z"
  },
  "kill-active-mcp-v10": {
   "slug": "kill-active-mcp-v10",
