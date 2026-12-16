@@ -19855,13 +19855,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TaobaoFlash/TaobaoFlashPure.sgmodule",
-  "sha": "bdc12ab9f27a0f962ec19320a70a8bb326d8164f",
+  "sha": "f8e4448314a91688899785efd4a66eb0268b4902",
   "name": "Hey淘宝闪购！",
-  "description": "v21：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页和我的页面。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」。",
+  "description": "v24：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页和我的页面。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」。",
   "author": "Hey-sayiwanna",
-  "version": "21",
+  "version": "24",
   "category": "adblock",
-  "updatedAt": "2026-12-16T06:01:44Z"
+  "updatedAt": "2026-12-16T09:01:40Z"
  },
  "kill-active-mcp-v10": {
   "slug": "kill-active-mcp-v10",
@@ -20200,5 +20200,18 @@
   "version": "1.6.0",
   "category": "adblock",
   "updatedAt": "2026-12-15T12:53:29Z"
+ },
+ "taobaoglobal": {
+  "slug": "taobaoglobal",
+  "repo": "Hey-sayiwanna/Surge-Modules",
+  "branch": "main",
+  "path": "TaobaoGlobal/TaobaoGlobal.sgmodule",
+  "sha": "ee80559df0046e65d76b751a91b188ccfb595bc6",
+  "name": "Hey淘宝Global！",
+  "description": "v2：支持淘宝 10.69.16（地区选「全球」的国际版界面）。主要功能：首页顶栏「推荐」后面加「闪购」频道，首页图标排最前面加「淘宝闪购」入口。自定义：模块参数「顶栏闪购」「图标闪购」。",
+  "author": "Hey-sayiwanna",
+  "version": "2",
+  "category": "adblock",
+  "updatedAt": "2026-12-16T09:01:41Z"
  }
 }
