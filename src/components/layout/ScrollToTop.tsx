@@ -65,6 +65,7 @@ export function ScrollToTop() {
     let frame = 0;
     let timer = 0;
     let observer: ResizeObserver | undefined;
+    let domObserver: MutationObserver | undefined;
 
     const stop = () => {
       if (stopped) return;
@@ -72,6 +73,7 @@ export function ScrollToTop() {
       window.cancelAnimationFrame(frame);
       window.clearTimeout(timer);
       observer?.disconnect();
+      domObserver?.disconnect();
       window.removeEventListener('wheel', stop);
       window.removeEventListener('touchstart', stop);
       window.removeEventListener('keydown', stop);
@@ -94,6 +96,10 @@ export function ScrollToTop() {
     if (typeof ResizeObserver !== 'undefined') {
       observer = new ResizeObserver(attempt);
       observer.observe(document.body);
+    }
+    if (typeof MutationObserver !== 'undefined') {
+      domObserver = new MutationObserver(attempt);
+      domObserver.observe(document.body, { childList: true, subtree: true });
     }
     timer = window.setTimeout(stop, 1500);
     window.addEventListener('wheel', stop, { passive: true, once: true });
