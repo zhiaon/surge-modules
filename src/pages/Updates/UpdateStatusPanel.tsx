@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Badge } from '@/components/common/Badge';
 import { useAsync } from '@/hooks/useAsync';
+import { snapshots } from '@/lib/publicSnapshots';
 import { useI18n } from '@/i18n';
 import { isStatusStale, LINK_MAX_AGE, loadUpdateStatus, SCAN_MAX_AGE } from './updateStatus';
 
@@ -14,7 +15,7 @@ function StatusTime({ at }: { at: string }) {
 
 export function UpdateStatusPanel() {
   const { t } = useI18n();
-  const status = useAsync(loadUpdateStatus, []);
+  const status = useAsync(loadUpdateStatus, [], snapshots.updateStatus());
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 60_000);
@@ -23,7 +24,7 @@ export function UpdateStatusPanel() {
 
   const { upstream, links } = status.data ?? {};
   const success = upstream?.lastSuccess;
-  const noData = status.status === 'loading' ? t('加载中…')
+  const noData = status.status === 'idle' || status.status === 'loading' ? t('加载中…')
     : status.status === 'error' ? t('状态暂时无法读取') : t('暂无状态记录');
   const scanStale = success && isStatusStale(success.completedAt, SCAN_MAX_AGE, now);
   const linksStale = links && isStatusStale(links.completedAt, LINK_MAX_AGE, now);

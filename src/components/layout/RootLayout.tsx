@@ -38,25 +38,25 @@ export function RootLayout() {
     analyticsService.trackPageView();
   }, [pathname]);
 
-  // Opening a module is the main interaction, so fetch its chunk before the tap
-  // finishes — but a page that is only being read should not pay for it. Load on
-  // the first touch / scroll / key press, or after four idle seconds.
+  // Preload the detail chunk only for an actual detail entry, not a tab tap.
   useEffect(() => {
     let done = false;
-    const load = () => {
-      if (done) return;
+    const load = (event: Event) => {
+      if (done || !(event.target instanceof Element)) return;
+      if (!event.target.closest('[data-module-detail]')) return;
+      if (event instanceof KeyboardEvent && event.key !== 'Enter' && event.key !== ' ') return;
       done = true;
       cleanup();
-      void import('@/components/modules/ModuleDetailSheet');
+      void import('@/components/modules/ModuleDetailSheet').catch(() => {
+        // The lazy entry can retry when it is opened if preloading fails.
+      });
     };
-    const opts: AddEventListenerOptions = { passive: true, once: true };
+    const opts: AddEventListenerOptions = { passive: true };
     const cleanup = () => {
       window.removeEventListener('pointerdown', load, opts);
       window.removeEventListener('touchstart', load, opts);
       window.removeEventListener('keydown', load, opts);
     };
-    // Deliberate actions only: a reader who just scrolls the home page should
-    // not pay 140 KB for a sheet they never open.
     window.addEventListener('pointerdown', load, opts);
     window.addEventListener('touchstart', load, opts);
     window.addEventListener('keydown', load, opts);

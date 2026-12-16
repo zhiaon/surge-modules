@@ -158,6 +158,7 @@ function ModuleCardImpl({ module, variant = 'default', className, hideTags, prio
         <button
           type="button"
           data-compact
+          data-module-detail
           onClick={() => openModuleSheet(module.slug)}
           className={cn(
             'inline-flex h-7 min-h-0 min-w-0 items-center gap-1 whitespace-nowrap rounded-full border border-line px-2.5',

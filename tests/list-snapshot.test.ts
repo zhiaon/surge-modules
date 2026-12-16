@@ -5,6 +5,7 @@ import {
   createSnapshotStore,
   favoriteSignature,
   snapshots,
+  type SnapshotBinding,
 } from '../src/lib/publicSnapshots';
 import { begin, fromSnapshot, idle, reject, resolve } from '../src/hooks/asyncState';
 import { isFirstEntry, markPainted, resetEntrySession } from '../src/lib/pageSession';
@@ -167,6 +168,137 @@ await test('favorites snapshot only matches the exact records', () => {
   const emptySig = favoriteSignature([]);
   snapshots.favorites(emptySig).save([]);
   assert.deepEqual(snapshots.favorites(emptySig).peek(), []);
+});
+
+await test('release snapshots match the exact updated limit without replacing the catalogue', () => {
+  clearPublicSnapshots();
+  const first = snapshots.releases(80);
+  const more = snapshots.releases(160);
+  const catalogue = snapshots.catalogue();
+  assert.notEqual(first.key, more.key);
+  assert.ok(first.key.includes('updated'), 'the fixed release sort is part of the key');
+  assert.notEqual(first.key, catalogue.key);
+  assert.notEqual(first.key, snapshots.recent(80).key);
+
+  const firstPage = { items: Array.from({ length: 80 }, (_, i) => module(`release-${i}`)), total: 200 };
+  const morePage = { items: Array.from({ length: 160 }, (_, i) => module(`release-${i}`)), total: 200 };
+  const complete = { items: [module('catalogue')], total: 1 };
+  catalogue.save(complete);
+  first.save(firstPage);
+  assert.equal(more.peek(), undefined, 'an unvisited limit must not reuse the smaller list');
+  assert.equal(fromSnapshot(more.peek()).status, 'idle');
+  more.save(morePage);
+
+  assert.equal(snapshots.releases(80).peek(), firstPage);
+  assert.equal(snapshots.releases(80).peek()?.items.length, 80);
+  assert.equal(snapshots.releases(160).peek(), morePage);
+  assert.equal(snapshots.releases(160).peek()?.items.length, 160);
+  assert.equal(catalogue.peek(), complete, 'partial release windows never replace the catalogue');
+  assert.equal(snapshots.recent(80).peek(), undefined);
+});
+
+await test('update bindings stay cold until their own first successful load', () => {
+  clearPublicSnapshots();
+  function assertCold<T>(binding: SnapshotBinding<T>): void {
+    assert.equal(binding.peek(), undefined);
+    const initial = fromSnapshot(binding.peek());
+    assert.equal(initial.status, 'idle');
+    const pending = begin(initial);
+    assert.equal(pending.status, 'loading');
+    assert.equal(pending.data, undefined);
+    const failed = reject(pending, new Error('first load failed'));
+    assert.equal(failed.status, 'error');
+    assert.equal(failed.data, undefined);
+    assert.equal(begin(failed).status, 'loading', 'the first-load retry still shows loading');
+  }
+  assertCold(snapshots.releases(80));
+  assertCold(snapshots.announcements());
+  assertCold(snapshots.updateStatus());
+});
+
+await test('announcements and update status reuse only their own settled snapshots', () => {
+  clearPublicSnapshots();
+  const announcements = snapshots.announcements();
+  const status = snapshots.updateStatus();
+  const releases = snapshots.releases(80);
+  assert.notEqual(announcements.key, status.key);
+  assert.notEqual(announcements.key, releases.key);
+  assert.notEqual(status.key, releases.key);
+  const notices = [{ id: 'notice', title: 'Update', body: 'Published', publishedAt: '2026-01-01T00:00:00Z', pinned: false }];
+  announcements.save(notices);
+  assert.equal(status.peek(), undefined);
+  assert.equal(releases.peek(), undefined);
+  const record = { upstream: null, links: null };
+  status.save(record);
+  assert.equal(snapshots.announcements().peek(), notices);
+  assert.equal(snapshots.updateStatus().peek(), record);
+  assert.equal(fromSnapshot(announcements.peek()).status, 'success');
+  assert.equal(fromSnapshot(status.peek()).status, 'success');
+});
+
+await test('empty update snapshots are settled results, not first-load placeholders', () => {
+  clearPublicSnapshots();
+  const releases = snapshots.releases(80);
+  const announcements = snapshots.announcements();
+  const status = snapshots.updateStatus();
+  releases.save({ items: [], total: 0 });
+  announcements.save([]);
+  status.save({ upstream: null, links: null });
+  assert.equal(fromSnapshot(releases.peek()).status, 'success');
+  assert.deepEqual(fromSnapshot(releases.peek()).data, { items: [], total: 0 });
+  assert.equal(fromSnapshot(announcements.peek()).status, 'success');
+  assert.deepEqual(fromSnapshot(announcements.peek()).data, []);
+  assert.equal(fromSnapshot(status.peek()).status, 'success');
+  assert.deepEqual(fromSnapshot(status.peek()).data, { upstream: null, links: null });
+});
+
+await test('failed update refreshes preserve the last successful release, notice and status', () => {
+  clearPublicSnapshots();
+  function assertRetained<T>(binding: SnapshotBinding<T>, value: T): void {
+    binding.save(value);
+    const pending = begin(fromSnapshot(binding.peek()));
+    assert.equal(pending.status, 'success');
+    assert.equal(pending.refreshing, true);
+    const failed = reject(pending, new Error('refresh failed'));
+    assert.equal(failed.status, 'success');
+    assert.equal(failed.data, value);
+    assert.equal(failed.error, undefined);
+    assert.equal(failed.refreshError?.message, 'refresh failed');
+    assert.equal(binding.peek(), value, 'a rejected refresh must not overwrite the snapshot');
+  }
+  assertRetained(snapshots.releases(80), { items: [module('release')], total: 1 });
+  assertRetained(snapshots.announcements(), [
+    { id: 'notice', title: 'Update', body: 'Published', publishedAt: '2026-01-01T00:00:00Z', pinned: false },
+  ]);
+  assertRetained(snapshots.updateStatus(), {
+    upstream: {
+      attemptedAt: '2026-01-01T00:00:00Z',
+      hadErrors: false,
+      lastSuccess: { completedAt: '2026-01-01T00:00:00Z', added: 1, updated: 2, removed: 0 },
+    },
+    links: null,
+  });
+});
+
+await test('clearPublicSnapshots clears every release limit, announcement and update status', () => {
+  clearPublicSnapshots();
+  const first = snapshots.releases(80);
+  const more = snapshots.releases(160);
+  const announcements = snapshots.announcements();
+  const status = snapshots.updateStatus();
+  first.save({ items: [module('first')], total: 200 });
+  more.save({ items: [module('more')], total: 200 });
+  announcements.save([]);
+  status.save({ upstream: null, links: null });
+  clearPublicSnapshots();
+  assert.equal(first.peek(), undefined, 'existing bindings observe the cleared stores');
+  assert.equal(more.peek(), undefined);
+  assert.equal(announcements.peek(), undefined);
+  assert.equal(status.peek(), undefined);
+  assert.equal(snapshots.releases(80).peek(), undefined);
+  assert.equal(snapshots.releases(160).peek(), undefined);
+  assert.equal(snapshots.announcements().peek(), undefined);
+  assert.equal(snapshots.updateStatus().peek(), undefined);
 });
 
 await test('entrance motion only plays for the first page of a document load', () => {

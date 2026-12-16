@@ -61,6 +61,18 @@ async function loadJson<T>(path: string): Promise<T> {
 // Cached after the first fetch: every list/search/sort reuses it.
 let catalogue: Promise<PublicModule[]> | null = null;
 
+let categories: Promise<PublicCategory[]> | null = null;
+
+function categoriesData(): Promise<PublicCategory[]> {
+  if (!categories) {
+    categories = loadJson<PublicCategory[]>('/categories.json').catch((err) => {
+      categories = null;
+      throw err;
+    });
+  }
+  return categories;
+}
+
 /* ---------------------------------------------------------------- rulesets */
 // Rule sets come from three upstream repositories (see scripts/sync_rulesets.py).
 let rulesets: Promise<RuleSetsPayload> | null = null;
@@ -215,7 +227,7 @@ export const api = {
   },
 
   listCategories(): Promise<PublicCategory[]> {
-    return loadJson<PublicCategory[]>('/categories.json');
+    return categoriesData();
   },
 
   listAnnouncements(): Promise<PublicAnnouncement[]> {

@@ -17,7 +17,8 @@
  *    list produced before an add/remove can never be served again.
  */
 
-import type { Category, HomePayload, ListResult, ModuleStats, ModuleWithMeta, RuleSetsPayload } from '@/types';
+import type { Announcement, Category, HomePayload, ListResult, ModuleStats, ModuleWithMeta, RuleSetsPayload } from '@/types';
+import type { UpdateStatus } from '@/pages/Updates/updateStatus';
 
 /**
  * What `categoryService.getCategories()` returns. Restated here (instead of
@@ -103,6 +104,9 @@ export const CATALOGUE_KEY = 'modules:catalogue';
 const homeStore = createSnapshotStore<HomePayload>(1);
 const rulesetsStore = createSnapshotStore<RuleSetsPayload>(1);
 const catalogueStore = createSnapshotStore<ListResult<ModuleWithMeta>>(2);
+const releasesStore = createSnapshotStore<ListResult<ModuleWithMeta>>(8);
+const announcementsStore = createSnapshotStore<Announcement[]>(1);
+const updateStatusStore = createSnapshotStore<UpdateStatus>(1);
 const moduleListStore = createSnapshotStore<ModuleWithMeta[]>(8);
 const categoryStore = createSnapshotStore<CategorySnapshotEntry[]>(1);
 const statsStore = createSnapshotStore<ModuleStats>(1);
@@ -115,6 +119,11 @@ export const snapshots = {
   home: (): SnapshotBinding<HomePayload> => binding(homeStore, HOME_KEY),
   /** `getModules({ perPage: 9999 })` — Home preview, Discover, Collection. */
   catalogue: (): SnapshotBinding<ListResult<ModuleWithMeta>> => binding(catalogueStore, CATALOGUE_KEY),
+  /** `getModules({ perPage: limit, sort: 'updated' })` — exact release window. */
+  releases: (limit: number): SnapshotBinding<ListResult<ModuleWithMeta>> =>
+    binding(releasesStore, `modules:releases:updated:${limit}`),
+  announcements: (): SnapshotBinding<Announcement[]> => binding(announcementsStore, 'announcements'),
+  updateStatus: (): SnapshotBinding<UpdateStatus> => binding(updateStatusStore, 'updates:status'),
   featured: (limit: number): SnapshotBinding<ModuleWithMeta[]> =>
     binding(moduleListStore, `modules:featured:${limit}`),
   recent: (limit: number): SnapshotBinding<ModuleWithMeta[]> =>
@@ -149,6 +158,9 @@ export function clearPublicSnapshots(): void {
   homeStore.clear();
   rulesetsStore.clear();
   catalogueStore.clear();
+  releasesStore.clear();
+  announcementsStore.clear();
+  updateStatusStore.clear();
   moduleListStore.clear();
   categoryStore.clear();
   statsStore.clear();

@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Check, Copy, ExternalLink, ListTree } from 'lucide-react';
+import { useMemo, useRef, useState } from 'react';
+import { Check, ChevronLeft, ChevronRight, Copy, ExternalLink, ListTree } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 import { Badge } from '@/components/common/Badge';
 import { SearchInput } from '@/components/common/SearchInput';
@@ -19,6 +19,8 @@ import { searchTokens } from '@/lib/searchAliases';
 
 /** Pill-shaped action buttons on each card — the label is the point, so it is
  *  always shown (icon-only buttons read as mystery meat on a phone). */
+const PAGE_SIZE = 30;
+
 const PILL =
   'inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 ' +
   'text-[11.5px] font-medium leading-none transition-colors active:scale-[0.97]';
@@ -48,6 +50,8 @@ export function RulesPage() {
   );
   const [query, setQuery] = useState('');
   const [source, setSource] = useState('all');
+  const [page, setPage] = useState(1);
+  const listTopRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState<string | null>(null);
 
   const loading = status === 'loading' || status === 'idle';
@@ -62,6 +66,15 @@ export function RulesPage() {
       return terms.some((term) => hay.includes(term));
     });
   }, [items, query, source]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const visibleItems = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
+  function changePage(next: number) {
+    setPage(Math.max(1, Math.min(next, totalPages)));
+    listTopRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
 
   const chips = useMemo(() => {
     const base = [{ id: 'all', name: t('全部'), count: items.length }];
@@ -100,7 +113,10 @@ export function RulesPage() {
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
         <SearchInput
           value={query}
-          onChange={setQuery}
+          onChange={(value) => {
+            setQuery(value);
+            setPage(1);
+          }}
           placeholder={t('搜索规则集名称或文件名')}
           size="lg"
           className="flex-1"
@@ -113,7 +129,10 @@ export function RulesPage() {
           <button
             key={chip.id}
             type="button"
-            onClick={() => setSource(chip.id)}
+            onClick={() => {
+              setSource(chip.id);
+              setPage(1);
+            }}
             aria-pressed={source === chip.id}
             className={cn(
               'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] transition-colors',
@@ -131,7 +150,7 @@ export function RulesPage() {
         </span>
       </div>
 
-      <div className="mt-5">
+      <div ref={listTopRef} className="mt-5 scroll-mt-24">
         {error && !loading ? (
           <ErrorState title={t('规则集加载失败')} error={error} onRetry={reload} compact />
         ) : loading ? (
@@ -150,8 +169,9 @@ export function RulesPage() {
             description={items.length === 0 ? t('同步脚本运行后这里会出现数据。') : t('换个关键词或筛选条件试试。')}
           />
         ) : (
+          <>
           <ul className="grid gap-2">
-            {filtered.map((item) => {
+            {visibleItems.map((item) => {
               const urlKey = `${item.id}:url`;
               const stmtKey = `${item.id}:stmt`;
               return (
@@ -218,6 +238,38 @@ export function RulesPage() {
               );
             })}
           </ul>
+          {totalPages > 1 && (
+            <nav className="mt-5 flex flex-wrap items-center justify-between gap-3" aria-label={t('分页')}>
+              <span className="text-[11.5px] text-faint">
+                {t('共 {n} 个规则集 · 第 {page}/{pages} 页', {
+                  n: filtered.length, page: currentPage, pages: totalPages,
+                })}
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => changePage(currentPage - 1)}
+                  disabled={currentPage === 1}
+                  aria-label={t('上一页')}
+                  className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-fg disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <ChevronLeft className="size-3.5" aria-hidden="true" />
+                  {t('上一页')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => changePage(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                  aria-label={t('下一页')}
+                  className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-fg disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  {t('下一页')}
+                  <ChevronRight className="size-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </nav>
+          )}
+          </>
         )}
       </div>
     </Container>

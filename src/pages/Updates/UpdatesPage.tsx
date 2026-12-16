@@ -8,6 +8,7 @@ import { Skeleton } from '@/components/common/Skeleton';
 import { EmptyState } from '@/components/common/EmptyState';
 import { useAsync } from '@/hooks/useAsync';
 import { moduleService } from '@/services/moduleService';
+import { snapshots } from '@/lib/publicSnapshots';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { formatDate, formatRelative, toIsoDate } from '@/lib/format';
 import { siteConfig } from '@/config/site';
@@ -43,13 +44,18 @@ export function UpdatesPage() {
     path: '/updates',
   });
 
-  const announcements = useAsync(() => moduleService.getAnnouncements(), []);
+  const announcements = useAsync(
+    () => moduleService.getAnnouncements(),
+    [],
+    snapshots.announcements(),
+  );
   // Growing window instead of one fixed slice: the catalogue has 1500+ modules,
   // rendering all of them at once makes the page hundreds of screens long.
   const [limit, setLimit] = useState(PAGE_STEP);
   const releases = useAsync(
     () => moduleService.getModules({ perPage: limit, sort: 'updated' }),
     [limit],
+    snapshots.releases(limit),
   );
 
   const items = releases.data?.items ?? [];
@@ -91,7 +97,7 @@ export function UpdatesPage() {
               onRetry={releases.reload}
               compact
             />
-          ) : releases.status === 'loading' && !releases.data ? (
+          ) : (releases.status === 'idle' || releases.status === 'loading') && !releases.data ? (
             <ul className="space-y-3">
               {Array.from({ length: 5 }).map((_, i) => (
                 <li
@@ -172,7 +178,7 @@ export function UpdatesPage() {
               onRetry={announcements.reload}
               compact
             />
-          ) : announcements.status === 'loading' && !announcements.data ? (
+          ) : (announcements.status === 'idle' || announcements.status === 'loading') && !announcements.data ? (
             <div className="space-y-3">
               {Array.from({ length: 2 }).map((_, i) => (
                 <div key={i} className="rounded-[var(--radius-lg)] border border-line bg-raised card-spotlight p-4">
