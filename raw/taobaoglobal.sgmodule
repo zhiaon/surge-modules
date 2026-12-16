@@ -1,12 +1,10 @@
 #!name=Hey淘宝Global！
-#!desc=v2：支持淘宝 10.69.16（地区选「全球」的国际版界面）。主要功能：首页顶栏「推荐」后面加「闪购」频道，首页图标排最前面加「淘宝闪购」入口。自定义：模块参数「顶栏闪购」「图标闪购」。
+#!desc=v4：支持淘宝 10.69.16（地区选「全球」的国际版界面）。主要功能：首页顶栏加「闪购」频道，去掉首页活动横幅、秒杀直播新品栏，去掉购物车、订单列表、我的淘宝底部商品推荐和闪购频道的红包条、悬浮红包，顶栏频道和图标栏可自选。自定义：淘宝「我的淘宝 → 设置 → 通用设置 → 去广告设置」。
 #!author=Hey-sayiwanna
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
 #!category=Surge去广告
 #!date=2026-12-16
-#!version=2
-#!arguments=顶栏闪购:1,图标闪购:1
-#!arguments-desc=1. 顶栏闪购：1=首页顶栏「推荐」后面加「闪购」频道（默认），0=不加\n2. 图标闪购：1=首页图标排最前面加「淘宝闪购」（默认），0=不加\n只对淘宝地区选「全球」时的首页生效，国内版首页不动
+#!version=4
 
 [Rule]
 # 逼淘宝首页接口走 HTTPS（QUIC、私有协议的连接脚本碰不到）
@@ -18,7 +16,12 @@ DOMAIN,amdc.m.taobao.com,REJECT-NO-DROP,extended-matching,pre-matching
 URL-REGEX,^http:\/\/\d+\.\d+\.\d+\.\d+(?::\d+)?\/amdc\/mobileDispatch,REJECT-NO-DROP
 
 [Script]
-TaobaoGlobal-Home = type=http-response,pattern=^https?:\/\/(?:guide-)?acs\.m\.taobao\.com(?:\.[\w.-]+)?\/gw\/mtop\.taobao\.wireless\.home\.newface\.awesome\.(?:get|newget)\/,requires-body=1,max-size=3145728,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.v2.js,script-update-interval=86400,argument=shangou_tab={{{顶栏闪购}}}&shangou_icon={{{图标闪购}}}
+# 去广告设置页（我的淘宝 → 设置 → 通用设置 → 去广告设置）
+TaobaoGlobal-Settings = type=http-request,pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/heyglobal\/,requires-body=0,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.v4.js,script-update-interval=86400
+# 购物车 / 订单列表 / 我的淘宝底部商品推荐、闪购频道红包条与悬浮红包：请求阶段本地回空，不下载
+TaobaoGlobal-Feeds = type=http-request,pattern=^https?:\/\/(?:(?:guide-)?acs\.m\.taobao\.com(?:\.[\w.-]+)?\/gw\/mtop\.(?:ovs\.compass\.cn\.page\.ultron\.get|taobao\.wireless\.home\.awesome\.recommend)|waimai-guide\.ele\.me\/gw\/mtop\.alsc\.upp\.tbet\.floatrodassetquery)\/,requires-body=1,max-size=262144,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.v4.js,script-update-interval=86400
+# 首页（全球版）与设置页入口
+TaobaoGlobal-Home = type=http-response,pattern=^https?:\/\/(?:guide-)?acs\.m\.taobao\.com(?:\.[\w.-]+)?\/gw\/mtop\.taobao\.(?:wireless\.home\.newface\.awesome\.(?:get|newget)|reborn\.mclaren\.general\.setting\.get)\/,requires-body=1,max-size=3145728,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.v4.js,script-update-interval=86400
 
 [MITM]
-hostname = %APPEND% guide-acs.m.taobao.com, acs.m.taobao.com
+hostname = %APPEND% guide-acs.m.taobao.com, acs.m.taobao.com, waimai-guide.ele.me

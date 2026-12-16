@@ -20206,12 +20206,12 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TaobaoGlobal/TaobaoGlobal.sgmodule",
-  "sha": "ee80559df0046e65d76b751a91b188ccfb595bc6",
+  "sha": "b9ba7ce6c1f4ec77bff21ef73bee645a6dc89050",
   "name": "Hey淘宝Global！",
-  "description": "v2：支持淘宝 10.69.16（地区选「全球」的国际版界面）。主要功能：首页顶栏「推荐」后面加「闪购」频道，首页图标排最前面加「淘宝闪购」入口。自定义：模块参数「顶栏闪购」「图标闪购」。",
+  "description": "v4：支持淘宝 10.69.16（地区选「全球」的国际版界面）。主要功能：首页顶栏加「闪购」频道，去掉首页活动横幅、秒杀直播新品栏，去掉购物车、订单列表、我的淘宝底部商品推荐和闪购频道的红包条、悬浮红包，顶栏频道和图标栏可自选。自定义：淘宝「我的淘宝 → 设置 → 通用设置 → 去广告设置」。",
   "author": "Hey-sayiwanna",
-  "version": "2",
+  "version": "4",
   "category": "adblock",
-  "updatedAt": "2026-12-16T09:01:41Z"
+  "updatedAt": "2026-12-16T10:01:44Z"
  }
 }
