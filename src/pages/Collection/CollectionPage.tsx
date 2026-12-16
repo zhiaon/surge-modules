@@ -9,6 +9,7 @@ import { mergeModules, type MergeSource } from '@/lib/mergeModules';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useI18n } from '@/i18n';
 import { copyText } from '@/lib/format';
+import { searchTokens } from '@/lib/searchAliases';
 import { toast } from '@/components/feedback/Toast';
 import { cn } from '@/lib/cn';
 import type { ModuleWithMeta } from '@/types';
@@ -60,14 +61,23 @@ export function CollectionPage() {
 
   const matches = useMemo(() => {
     const items = catalogue.data?.items ?? [];
-    const query = q.trim().toLowerCase();
-    const pool = query
-      ? items.filter(
-          (m) =>
-            m.name.toLowerCase().includes(query) ||
-            m.author.toLowerCase().includes(query) ||
-            (m.category?.name ?? '').toLowerCase().includes(query),
-        )
+    const terms = searchTokens(q);
+    const pool = terms.length
+      ? items.filter((m) => {
+          const name = m.name.toLowerCase();
+          const author = m.author.toLowerCase();
+          const category = (m.category?.name ?? '').toLowerCase();
+          const description = (m.description ?? '').toLowerCase();
+          const tags = (m.tags ?? []).map((t) => t.toLowerCase());
+          return terms.some(
+            (term) =>
+              name.includes(term) ||
+              author.includes(term) ||
+              category.includes(term) ||
+              description.includes(term) ||
+              tags.some((tag) => tag.includes(term)),
+          );
+        })
       : items;
     return pool.slice(0, 40);
   }, [catalogue.data, q]);

@@ -22,6 +22,7 @@ import { snapshots } from '@/lib/publicSnapshots';
 import { copyText } from '@/lib/format';
 import { toast } from '@/components/feedback/Toast';
 import { RULESET_KIND_LABEL, RULESET_SOURCE_LABEL } from '@/lib/ruleset';
+import { searchTokens } from '@/lib/searchAliases';
 import type { ListResult, ModuleWithMeta, RuleSetItem } from '@/types';
 import { cn } from '@/lib/cn';
 import { useI18n } from '@/i18n';
@@ -116,14 +117,21 @@ function ModulesList({ modules }: { modules: ModuleWithMeta[] }) {
   const PER = 20;
 
   const filtered = useMemo(() => {
-    const query = q.trim().toLowerCase();
-    if (!query) return modules;
-    return modules.filter(
-      (m) =>
-        m.name.toLowerCase().includes(query) ||
-        m.author.toLowerCase().includes(query) ||
-        m.description.toLowerCase().includes(q),
-    );
+    const terms = searchTokens(q);
+    if (terms.length === 0) return modules;
+    return modules.filter((m) => {
+      const name = m.name.toLowerCase();
+      const author = m.author.toLowerCase();
+      const description = m.description.toLowerCase();
+      const tags = (m.tags ?? []).map((t) => t.toLowerCase());
+      return terms.some(
+        (term) =>
+          name.includes(term) ||
+          author.includes(term) ||
+          description.includes(term) ||
+          tags.some((tag) => tag.includes(term)),
+      );
+    });
   }, [modules, q]);
 
   useEffect(() => setPage(1), [q]);

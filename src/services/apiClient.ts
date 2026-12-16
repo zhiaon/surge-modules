@@ -24,6 +24,7 @@ import type {
 } from '../../packages/shared/src/contract';
 import type { ModuleStats, RuleSetStats, RuleSetsPayload } from '@/types';
 import { i18n } from '@/i18n';
+import { searchTokens } from '@/lib/searchAliases';
 
 const DATA = '/data';
 
@@ -142,14 +143,16 @@ function filterAndPage(items: PublicModule[], params: ModuleListParams): ModuleL
     rows = rows.filter((m) => m.isFeatured);
   }
   if (params.q) {
-    const q = params.q.trim().toLowerCase();
-    if (q) {
-      rows = rows.filter(
-        (m) =>
-          m.name.toLowerCase().includes(q) ||
-          m.author.toLowerCase().includes(q) ||
-          m.description.toLowerCase().includes(q) ||
-          m.tags.some((t) => t.toLowerCase().includes(q)),
+    const terms = searchTokens(params.q);
+    if (terms.length > 0) {
+      rows = rows.filter((m) =>
+        terms.some(
+          (t) =>
+            m.name.toLowerCase().includes(t) ||
+            m.author.toLowerCase().includes(t) ||
+            m.description.toLowerCase().includes(t) ||
+            m.tags.some((tag) => tag.toLowerCase().includes(t)),
+        ),
       );
     }
   }

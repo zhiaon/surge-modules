@@ -1,5 +1,5 @@
 import { moduleService } from './moduleService';
-import { tokenize } from '@/lib/format';
+import { searchTokens } from '@/lib/searchAliases';
 import type { ListResult, ModuleQuery, ModuleWithMeta, ModuleSort } from '@/types';
 
 /**
@@ -45,7 +45,7 @@ export const moduleQuery = {
     modules: ModuleWithMeta[],
     { search = '', categorySlug, tag, panelOnly, featuredOnly, sort = 'recommended', limit }: ModuleQuery,
   ): ListResult<ModuleWithMeta> {
-    const tokens = tokenize(search);
+    const tokens = searchTokens(search);
     let items = modules.filter((m) => {
       if (!m.isPublished) return false;
       if (featuredOnly && !m.isFeatured) return false;
