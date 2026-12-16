@@ -155,10 +155,20 @@ jobs:
           echo "checkout 与 origin/main 一致"
 
       # 每个规则集卡片都带一句中文说明（scripts/ruleset_desc.py）。上游新增规则集时
-      # 构建会先用占位说明顶上，这里把还欠说明的 id 打出来提醒补上。
-      - name: Check rule set Chinese notes
+      # 先用 Workers AI 自动写一句中文说明（存 state/ruleset_desc_auto.json，随 state
+      # 一起提交）；模型写不成的才退回占位说明并告警。
+      - name: Rule set Chinese notes
+        env:
+          CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
+          CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           python3 scripts/check_ruleset_desc.py --warn --out /tmp/ruleset-missing-desc.json
+          if python3 -c "import json,sys; sys.exit(0 if json.load(open('/tmp/ruleset-missing-desc.json')) else 1)"; then
+            echo "有规则集缺中文注释，尝试自动生成…"
+            python3 scripts/fill_ruleset_desc.py || echo "::warning::自动生成中文注释失败，本轮先用占位说明"
+            python3 scripts/check_ruleset_desc.py --warn --out /tmp/ruleset-missing-desc.json
+          fi
           python3 - <<'EOF'
           import json
           try:
