@@ -19803,13 +19803,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "PDDPure.sgmodule",
-  "sha": "9c12c9136c965bbcb5669ab1980f8cd37e09d2c6",
+  "sha": "8186558068b2c658bd301fae7ec562b27906250c",
   "name": "Hey拼多多！",
   "description": "v16：支持拼多多 8.34.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。",
   "author": "Hey-sayiwanna",
   "version": "16",
   "category": "clean",
-  "updatedAt": "2026-12-13T07:00:50Z"
+  "updatedAt": "2026-12-16T03:01:41Z"
  },
  "tencentvideoadblock": {
   "slug": "tencentvideoadblock",
