@@ -438,6 +438,11 @@ SOURCE_LABELS = {
     'aegis': 'Aegis',
     'vpsdance': 'VPSDance AI',
     'tickmao': 'tickmao',
+    'repcz': 'Repcz',
+    'hotkids': 'HotKids',
+    'geekdada': 'geekdada',
+    'nyora': 'Vaerios Nyora',
+    'deezertidal': 'deezertidal',
 }
 
 

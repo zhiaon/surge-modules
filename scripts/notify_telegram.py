@@ -32,6 +32,8 @@ MAX_LINES = 12  # keep the message readable; the rest is summarised
 RULESET_SOURCE = {
     'matrix': 'Matrix-io', 'loyalsoldier': 'Loyalsoldier', 'sukka': 'Sukka',
     'aegis': 'Aegis', 'vpsdance': 'VPSDance AI', 'tickmao': 'tickmao',
+    'repcz': 'Repcz', 'hotkids': 'HotKids', 'geekdada': 'geekdada',
+    'nyora': 'Vaerios Nyora', 'deezertidal': 'deezertidal',
 }
 
 

@@ -7,6 +7,11 @@ export const RULESET_SOURCE_LABEL: Record<string, string> = {
   aegis: 'Aegis',
   vpsdance: 'VPSDance AI',
   tickmao: 'tickmao',
+  repcz: 'Repcz',
+  hotkids: 'HotKids',
+  geekdada: 'geekdada',
+  nyora: 'Vaerios Nyora',
+  deezertidal: 'deezertidal',
 };
 
 export const RULESET_KIND_LABEL: Record<RuleSetItem['kind'], string> = {

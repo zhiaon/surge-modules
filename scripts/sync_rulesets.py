@@ -301,6 +301,160 @@ def sync_tickmao(previous):
     return items
 
 
+
+def sync_repcz(previous):
+    owner, repo, ref = 'Repcz', 'Tool', 'X'
+    items = []
+    for sub in ('Rules', 'Custom'):
+        path = f'Surge/{sub}'
+        for f in sorted(gh_list(owner, repo, path, ref), key=lambda x: x['name']):
+            if not f['name'].endswith('.list'):
+                continue
+            item_id = f"repcz:{sub.lower()}:{f['name']}"
+            url = f'https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{path}/{f["name"]}'
+            old = previous.get(item_id)
+            if old and old.get('sha') == f['sha']:
+                items.append(old)
+                continue
+            head = head_text(url)
+            m_name = re.search(r'规则名称[:：]\s*(\S+)', head)
+            m_count = re.search(r'规则统计[:：]\s*(\d+)', head)
+            if m_count:
+                count = int(m_count.group(1))
+            else:
+                text = get(url).decode('utf-8', errors='ignore')
+                count = count_rules(text)
+            items.append({
+                'id': item_id,
+                'name': m_name.group(1) if m_name else f['name'][:-5],
+                'source': 'repcz',
+                'kind': 'ruleset',
+                'url': url,
+                'count': count,
+                'updatedAt': None,
+                'file': f['name'],
+                'sha': f['sha'],
+            })
+    return items
+
+
+def sync_hotkids(previous):
+    owner, repo, ref = 'HotKids', 'Rules', 'master'
+    items = []
+    for path, prefix in (('Surge/RULE-SET', 'hotkids'), ('Surge/RULE-SET/Apple', 'hotkids:apple')):
+        for f in sorted(gh_list(owner, repo, path, ref), key=lambda x: x['name']):
+            if not f['name'].endswith('.list'):
+                continue
+            item_id = f"{prefix}:{f['name']}"
+            url = f'https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{path}/{urllib.parse.quote(f["name"])}'
+            old = previous.get(item_id)
+            if old and old.get('sha') == f['sha']:
+                items.append(old)
+                continue
+            text = get(url).decode('utf-8', errors='ignore')
+            items.append({
+                'id': item_id,
+                'name': f['name'][:-5],
+                'source': 'hotkids',
+                'kind': 'ruleset',
+                'url': url,
+                'count': count_rules(text),
+                'updatedAt': None,
+                'file': f['name'],
+                'sha': f['sha'],
+            })
+    return items
+
+
+def sync_geekdada(previous):
+    owner, repo, ref = 'geekdada', 'surge-list', 'master'
+    items = []
+    for path, kind, prefix in (('', 'ruleset', 'geekdada'), ('domain-set', 'domainset', 'geekdada:domainset')):
+        for f in sorted(gh_list(owner, repo, path, ref), key=lambda x: x['name']):
+            name = f['name']
+            if kind == 'ruleset' and not name.endswith('.list'):
+                continue
+            if kind == 'domainset' and not name.endswith('.txt'):
+                continue
+            item_id = f"{prefix}:{name}"
+            url = f'https://raw.githubusercontent.com/{owner}/{repo}/{ref}/' + (f'{path}/{name}' if path else name)
+            old = previous.get(item_id)
+            if old and old.get('sha') == f['sha']:
+                items.append(old)
+                continue
+            text = get(url).decode('utf-8', errors='ignore')
+            items.append({
+                'id': item_id,
+                'name': name.rsplit('.', 1)[0],
+                'source': 'geekdada',
+                'kind': kind,
+                'url': url,
+                'count': count_rules(text),
+                'updatedAt': None,
+                'file': name,
+                'sha': f['sha'],
+            })
+    return items
+
+
+def sync_nyora(previous):
+    owner, repo, ref = 'Vaerios', 'Nyora', 'Surge'
+    items = []
+    groups = (('Rules', 'ruleset', 'rules'), ('Rules/domainset', 'domainset', 'domainset'),
+              ('Rules/non_ip', 'non_ip', 'non_ip'), ('Rules/ip', 'ip', 'ip'))
+    for path, kind, group in groups:
+        for f in sorted(gh_list(owner, repo, path, ref), key=lambda x: x['name']):
+            if not f['name'].endswith('.list'):
+                continue
+            item_id = f"nyora:{group}:{f['name']}"
+            url = f'https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{path}/{f["name"]}'
+            old = previous.get(item_id)
+            if old and old.get('sha') == f['sha']:
+                items.append(old)
+                continue
+            text = get(url).decode('utf-8', errors='ignore')
+            items.append({
+                'id': item_id,
+                'name': f['name'][:-5],
+                'source': 'nyora',
+                'kind': kind,
+                'url': url,
+                'count': count_rules(text),
+                'updatedAt': None,
+                'file': f['name'],
+                'sha': f['sha'],
+            })
+    return items
+
+
+def sync_deezertidal(previous):
+    owner, repo, ref, path = 'deezertidal', 'Surge_Module', 'master', 'rule'
+    items = []
+    for f in sorted(gh_list(owner, repo, path, ref), key=lambda x: x['name']):
+        if not f['name'].endswith('.list'):
+            continue
+        item_id = f"deezertidal:{f['name']}"
+        url = f'https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{path}/{f["name"]}'
+        old = previous.get(item_id)
+        if old and old.get('sha') == f['sha']:
+            items.append(old)
+            continue
+        text = get(url).decode('utf-8', errors='ignore')
+        m_dt = re.search(r'自动维护\s*(\d{4})(\d{2})(\d{2})', text[:400])
+        items.append({
+            'id': item_id,
+            'name': f['name'][:-5],
+            'source': 'deezertidal',
+            'kind': 'ruleset',
+            'url': url,
+            'count': count_rules(text),
+            'updatedAt': f'{m_dt.group(1)}-{m_dt.group(2)}-{m_dt.group(3)}' if m_dt else None,
+            'file': f['name'],
+            'sha': f['sha'],
+        })
+    return items
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
@@ -316,7 +470,7 @@ def main(argv=None):
 
     items = []
     errors = []
-    for name, fn in (('matrix', sync_matrix), ('loyalsoldier', sync_loyalsoldier), ('sukka', sync_sukka), ('aegis', sync_aegis), ('vpsdance', sync_vpsdance), ('tickmao', sync_tickmao)):
+    for name, fn in (('matrix', sync_matrix), ('loyalsoldier', sync_loyalsoldier), ('sukka', sync_sukka), ('aegis', sync_aegis), ('vpsdance', sync_vpsdance), ('tickmao', sync_tickmao), ('repcz', sync_repcz), ('hotkids', sync_hotkids), ('geekdada', sync_geekdada), ('nyora', sync_nyora), ('deezertidal', sync_deezertidal)):
         try:
             items.extend(fn(previous))
         except Exception as exc:  # one broken source must not lose the others
@@ -331,6 +485,11 @@ def main(argv=None):
         {'id': 'aegis', 'name': 'Aegis', 'url': 'https://github.com/Thoseyearsbrian/Aegis', 'count': sum(1 for x in items if x['source'] == 'aegis')},
         {'id': 'vpsdance', 'name': 'VPSDance AI', 'url': 'https://github.com/VPSDance/ai-proxy-rules', 'count': sum(1 for x in items if x['source'] == 'vpsdance')},
         {'id': 'tickmao', 'name': 'tickmao', 'url': 'https://github.com/tickmao/Rules', 'count': sum(1 for x in items if x['source'] == 'tickmao')},
+        {'id': 'repcz', 'name': 'Repcz', 'url': 'https://github.com/Repcz/Tool', 'count': sum(1 for x in items if x['source'] == 'repcz')},
+        {'id': 'hotkids', 'name': 'HotKids', 'url': 'https://github.com/HotKids/Rules', 'count': sum(1 for x in items if x['source'] == 'hotkids')},
+        {'id': 'geekdada', 'name': 'geekdada', 'url': 'https://github.com/geekdada/surge-list', 'count': sum(1 for x in items if x['source'] == 'geekdada')},
+        {'id': 'nyora', 'name': 'Vaerios Nyora', 'url': 'https://github.com/Vaerios/Nyora', 'count': sum(1 for x in items if x['source'] == 'nyora')},
+        {'id': 'deezertidal', 'name': 'deezertidal', 'url': 'https://github.com/deezertidal/Surge_Module', 'count': sum(1 for x in items if x['source'] == 'deezertidal')},
     ]
 
     payload = {'generatedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'sources': sources, 'items': items}
