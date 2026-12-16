@@ -19855,13 +19855,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TaobaoFlash/TaobaoFlashPure.sgmodule",
-  "sha": "6171bd11979175c050cb5a68c2785144a859b7e6",
+  "sha": "039c455c1f28faabef985c5d699ef2929d1e46e8",
   "name": "Hey淘宝闪购！",
-  "description": "v25：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。",
+  "description": "v26：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。",
   "author": "Hey-sayiwanna",
-  "version": "25",
+  "version": "26",
   "category": "adblock",
-  "updatedAt": "2026-12-16T16:01:47Z"
+  "updatedAt": "2026-12-16T17:01:31Z"
  },
  "kill-active-mcp-v10": {
   "slug": "kill-active-mcp-v10",
@@ -20206,12 +20206,12 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TaobaoGlobal/TaobaoGlobal.sgmodule",
-  "sha": "b9ba7ce6c1f4ec77bff21ef73bee645a6dc89050",
+  "sha": "4c0b0032ab7602f322ac04db69b2b92713ccdc50",
   "name": "Hey淘宝Global！",
-  "description": "v4：支持淘宝 10.69.16（地区选「全球」的国际版界面）。主要功能：首页顶栏加「闪购」频道，去掉首页活动横幅、秒杀直播新品栏，去掉购物车、订单列表、我的淘宝底部商品推荐和闪购频道的红包条、悬浮红包，顶栏频道和图标栏可自选。自定义：淘宝「我的淘宝 → 设置 → 通用设置 → 去广告设置」。",
+  "description": "v6：支持淘宝 10.69.16（地区选「全球」的国际版界面）。主要功能：首页顶栏加「闪购」频道，去掉首页活动横幅、秒杀直播新品栏；去掉我的淘宝「双旦礼遇季」这类促销卡，那排图标可自选；去掉购物车顶部优惠筛选条和底部降价条；去掉购物车、订单列表、我的淘宝底部商品推荐和闪购频道的红包条、悬浮红包，首页顶栏频道和图标栏可自选。自定义：淘宝「我的淘宝」那排图标里的「去广告设置」，或「设置」最上面。",
   "author": "Hey-sayiwanna",
-  "version": "4",
+  "version": "6",
   "category": "adblock",
-  "updatedAt": "2026-12-16T10:01:44Z"
+  "updatedAt": "2026-12-16T17:01:32Z"
  }
 }
