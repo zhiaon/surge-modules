@@ -58,7 +58,17 @@ export function UpdatesPage() {
     snapshots.releases(limit),
   );
 
-  const items = releases.data?.items ?? [];
+  // A growing window is still the same visible timeline. Keep its last result
+  // locally while a new exact snapshot key loads; never save that fallback to
+  // the larger key (useAsync alone owns snapshot writes).
+  const [lastReleases, setLastReleases] = useState(releases.data);
+  if (releases.data && releases.data !== lastReleases) {
+    setLastReleases(releases.data);
+  }
+  const releaseData = releases.data ?? lastReleases;
+  const releaseError = releases.error ?? ('refreshError' in releases ? releases.refreshError : undefined);
+  const releasePending = releases.status === 'idle' || releases.status === 'loading' || releases.refreshing;
+  const items = releaseData?.items ?? [];
   const groups = groupByDay(items);
 
   return (
@@ -81,23 +91,23 @@ export function UpdatesPage() {
             <h2 id="module-versions" className="text-[13px] font-semibold uppercase tracking-[0.08em] text-faint">
               {t('模块更新')}
             </h2>
-            {releases.data && (
+            {releaseData && (
               <span className="font-mono text-[11px] tabular-nums text-faint">
-                {items.length < releases.data.total
-                  ? t('{n} / {total} 条', { n: items.length, total: releases.data.total })
+                {items.length < releaseData.total
+                  ? t('{n} / {total} 条', { n: items.length, total: releaseData.total })
                   : t('{n} 条', { n: items.length })}
               </span>
             )}
           </div>
 
-          {releases.status === 'error' ? (
+          {releases.status === 'error' && !releaseData ? (
             <ErrorState
               title={t('更新记录加载失败')}
               error={releases.error}
               onRetry={releases.reload}
               compact
             />
-          ) : (releases.status === 'idle' || releases.status === 'loading') && !releases.data ? (
+          ) : releasePending && !releaseData ? (
             <ul className="space-y-3">
               {Array.from({ length: 5 }).map((_, i) => (
                 <li
@@ -148,13 +158,23 @@ export function UpdatesPage() {
             </div>
           )}
 
+          {releaseData && releaseError && (
+            <ErrorState
+              title={t('更新记录加载失败')}
+              error={releaseError}
+              onRetry={releases.reload}
+              compact
+            />
+          )}
+
           <AdSlot placement="content" className="mt-6" />
 
-          {releases.data && items.length < releases.data.total && (
+          {releaseData && items.length < releaseData.total && (
             <div className="mt-6 flex justify-center">
               <Button
                 size="sm"
                 variant="ghost"
+                disabled={releasePending || Boolean(releaseError)}
                 onClick={() => setLimit((n) => n + PAGE_STEP)}
               >
                 {t('加载更多')}
