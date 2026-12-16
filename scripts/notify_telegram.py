@@ -78,11 +78,13 @@ def build_ruleset_lines(ruleset):
 
 
 def build_message(report, total_modules=None, ruleset=None, total_rulesets=None):
-    """Only brand-new modules and newly added rule sets earn a bot post."""
+    """New modules/rule sets and removals get a post; updates stay quiet."""
     new = report.get('new', [])
+    removed = report.get('removed', [])
     added_rulesets = (ruleset or {}).get('added') or []
+    removed_rulesets = (ruleset or {}).get('removed') or []
     errors = report.get('errors', [])
-    if not (new or added_rulesets):
+    if not (new or removed or added_rulesets or removed_rulesets):
         return None
 
     lines = []
@@ -97,7 +99,19 @@ def build_message(report, total_modules=None, ruleset=None, total_rulesets=None)
             lines.append(f'  …另有 {len(new) - MAX_LINES} 个')
         lines.append('')
 
-    lines.extend(build_ruleset_lines({'added': added_rulesets}))
+    if removed:
+        lines.append(f'🗑 <b>已下架 {len(removed)} 个</b>')
+        REASON = {'upstream-removed': '上游已删除', 'denylisted': '站点黑名单'}
+        for m in removed[:6]:
+            why = REASON.get(m.get('reason'))
+            repo = f' · <code>{esc(m["repo"])}</code>' if m.get('repo') else ''
+            suffix = f' · {why}' if why else ''
+            lines.append(f'· {esc(m.get("name") or m["slug"])}{suffix}{repo}')
+        if len(removed) > 6:
+            lines.append(f'  …另有 {len(removed) - 6} 个')
+        lines.append('')
+
+    lines.extend(build_ruleset_lines({'added': added_rulesets, 'removed': removed_rulesets}))
 
     fixed = report.get('fixed') or {}
     if fixed:

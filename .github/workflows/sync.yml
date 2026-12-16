@@ -102,10 +102,12 @@ jobs:
           r = json.load(open('/tmp/sync-report.json'))
           ruleset_changed = 0
           ruleset_added = 0
+          ruleset_removed = 0
           try:
               rr = json.load(open('/tmp/ruleset-report.json'))
               ruleset_changed = rr.get('changed', 0)
               ruleset_added = len(rr.get('added') or [])
+              ruleset_removed = len(rr.get('removed') or [])
           except Exception:
               pass
           changed = len(r['new']) + len(r['updated']) + len(r['removed']) + ruleset_changed
@@ -119,6 +121,7 @@ jobs:
                   f.write(f"removed={len(r['removed'])}\n")
                   f.write(f"ruleset={ruleset_changed}\n")
                   f.write(f"ruleset_added={ruleset_added}\n")
+                  f.write(f"ruleset_removed={ruleset_removed}\n")
           EOF
 
       # Upstream keeps shipping modules that break on load or, worse, quietly
@@ -246,9 +249,9 @@ jobs:
       # 通知放在发布成功之后：state 没落盘或 Pages 没发出去时都不该对外说
       # 「有新模块」。通知本身失败不影响已经发布的结果。
       - name: Notify Telegram
-        # Updates/removals still deploy and commit state. The bot only hears
-        # about newly added modules and newly added rule sets.
-        if: steps.sync.outputs.new != '0' || steps.sync.outputs.ruleset_added != '0' || inputs.force_notify
+        # Updates still deploy and commit state quietly. New and removed
+        # modules/rule sets are announced.
+        if: steps.sync.outputs.new != '0' || steps.sync.outputs.removed != '0' || steps.sync.outputs.ruleset_added != '0' || steps.sync.outputs.ruleset_removed != '0' || inputs.force_notify
         continue-on-error: true
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
