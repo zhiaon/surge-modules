@@ -19764,13 +19764,13 @@
   "repo": "vfelix7/rule_module_script",
   "branch": "master",
   "path": "surge/module/po0-firewall-offset.sgmodule",
-  "sha": "98d65c3bba24a10ce49a65728f339b7518ab82cf",
+  "sha": "3b26d70e55acd45d7c696885f979657e6c5acd3a",
   "name": "po0 防火墙自动加白",
   "description": "调用 po0 防火墙 API 将本机当前出口 IP 加入白名单。支持多 token（英文逗号分割，对应多台机器），network-changed 事件与每 10 分钟 cron 自动触发，附带手动刷新面板。",
   "author": "reallinzc",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-06T11:01:02Z"
+  "updatedAt": "2026-12-17T14:10:01Z"
  },
  "appledirect": {
   "slug": "appledirect",
