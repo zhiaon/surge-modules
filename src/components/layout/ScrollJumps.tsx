@@ -16,6 +16,8 @@ import { useKeyboardOpen } from '@/hooks/useKeyboardOpen';
  * Both buttons are hidden until there is something to scroll: a page that fits
  * the viewport shows nothing. The top button also disappears at the very top
  * and the bottom button at the very bottom, so a click always does something.
+ * The top button carries an inner progress ring: it fills clockwise with the
+ * scroll position and closes a full circle at the bottom of the page.
  * Scrolls are smooth, and fall back to an instant jump for readers who asked
  * for reduced motion.
  */
@@ -42,6 +44,23 @@ export function jumpAvailability(
   };
 }
 
+/**
+ * How far the page has been scrolled, 0..1, for the progress ring on the
+ * back-to-top button. A full ring means the reader has reached the bottom;
+ * the same edge slack as `jumpAvailability` snaps the last few pixels to 1 so
+ * the ring closes exactly when "jump down" disappears.
+ */
+export function scrollProgress(
+  scrollY: number,
+  scrollHeight: number,
+  innerHeight: number,
+): number {
+  const max = scrollHeight - innerHeight;
+  if (max <= 0) return 0;
+  if (scrollY >= max - EDGE_SLACK) return 1;
+  return Math.min(1, Math.max(0, scrollY / max));
+}
+
 function scrollToEdge(target: 'top' | 'bottom'): void {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const top = target === 'top' ? 0 : document.documentElement.scrollHeight;
@@ -53,11 +72,14 @@ export function ScrollJumps() {
   // The floating bar hides while typing; the buttons follow it so neither one
   // hovers over the keyboard.
   const keyboardOpen = useKeyboardOpen();
-  const [state, setState] = useState({ canUp: false, canDown: false });
+  const [state, setState] = useState({ canUp: false, canDown: false, progress: 0 });
 
   const measure = useCallback(() => {
     const doc = document.documentElement;
-    setState(jumpAvailability(window.scrollY, doc.scrollHeight, window.innerHeight));
+    setState({
+      ...jumpAvailability(window.scrollY, doc.scrollHeight, window.innerHeight),
+      progress: scrollProgress(window.scrollY, doc.scrollHeight, window.innerHeight),
+    });
   }, []);
 
   useEffect(() => {
@@ -116,6 +138,7 @@ export function ScrollJumps() {
           label={t('回到顶部')}
           icon={<ArrowUpToLine className="size-[18px]" strokeWidth={1.8} aria-hidden="true" />}
           shown={state.canUp && !keyboardOpen}
+          progress={state.progress}
           onClick={() => scrollToEdge('top')}
         />
         <JumpButton
@@ -133,11 +156,13 @@ function JumpButton({
   label,
   icon,
   shown,
+  progress,
   onClick,
 }: {
   label: string;
   icon: React.ReactNode;
   shown: boolean;
+  progress?: number;
   onClick: () => void;
 }) {
   return (
@@ -148,7 +173,7 @@ function JumpButton({
       title={label}
       tabIndex={shown ? 0 : -1}
       className={cn(
-        'flex size-10 items-center justify-center rounded-full',
+        'relative flex size-10 items-center justify-center rounded-full',
         'border border-[var(--line-soft)] bg-[var(--glass-bg)] text-muted',
         'backdrop-blur-[20px] backdrop-saturate-150',
         'shadow-[0_1px_0_0_var(--glass-highlight)_inset,0_4px_16px_-6px_rgba(0,0,0,0.18)]',
@@ -157,7 +182,45 @@ function JumpButton({
         shown ? 'opacity-100' : 'pointer-events-none opacity-0',
       )}
     >
+      {typeof progress === 'number' && <ProgressRing progress={progress} />}
       {icon}
     </button>
+  );
+}
+
+/** Inner ring on the back-to-top button: a blue arc that fills as the page scrolls. */
+function ProgressRing({ progress }: { progress: number }) {
+  const size = 36;
+  const radius = 16;
+  const circumference = 2 * Math.PI * radius;
+  const filled = Math.min(1, Math.max(0, progress));
+  return (
+    <svg
+      viewBox={`0 0 ${size} ${size}`}
+      className="pointer-events-none absolute inset-[2px] size-[36px]"
+      aria-hidden="true"
+    >
+      <circle
+        cx={size / 2}
+        cy={size / 2}
+        r={radius}
+        fill="none"
+        stroke="var(--tint-accent-16)"
+        strokeWidth={2.4}
+      />
+      {filled > 0 && (
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke="var(--color-accent)"
+          strokeWidth={2.4}
+          strokeLinecap="round"
+          strokeDasharray={`${circumference * filled} ${circumference}`}
+          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+        />
+      )}
+    </svg>
   );
 }
