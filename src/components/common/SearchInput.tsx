@@ -60,21 +60,28 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
   return (
     <div
       className={cn(
-        'group relative flex items-center border border-line',
-        'transition-colors duration-200 hover:border-line-strong focus-within:border-[var(--color-accent)]',
+        'group relative flex items-center transition-[border-color,box-shadow,background-color] duration-200',
         size === 'lg'
-          ? // 大号：明显的胶囊搜索框 —— 更高、圆角更大、浮起来一层
-            'h-[3.5rem] rounded-[18px] bg-[var(--color-raised)] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]'
-          : 'h-11 rounded-[var(--radius-md)] bg-inset',
+          ? // 大号：悬浮玻璃胶囊 —— 圆形搜索徽章 + 聚焦时的蓝色描边与光晕
+            cn(
+              'h-[3.5rem] rounded-full border border-[var(--line-soft)] bg-[var(--glass-bg)] pr-2',
+              'backdrop-blur-[20px] backdrop-saturate-150',
+              'shadow-[0_1px_0_0_var(--glass-highlight)_inset,0_10px_24px_-18px_rgba(0,0,0,0.45)]',
+              'hover:border-line-strong focus-within:border-[var(--color-accent)]',
+              'focus-within:shadow-[0_0_0_4px_var(--tint-accent-16),0_1px_0_0_var(--glass-highlight)_inset]',
+            )
+          : 'h-11 rounded-[var(--radius-md)] border border-line bg-inset hover:border-line-strong focus-within:border-[var(--color-accent)]',
         className,
       )}
     >
       <Search
         className={cn(
-          'pointer-events-none shrink-0 text-faint transition-colors group-focus-within:text-muted',
-          size === 'lg' ? 'ml-4 size-[1.15rem]' : 'ml-3.5 size-4',
+          'pointer-events-none shrink-0 transition-colors',
+          size === 'lg'
+            ? 'ml-2 size-9 rounded-full bg-[var(--tint-accent-12)] p-2 text-[var(--color-accent)] group-focus-within:bg-[var(--tint-accent-28)]'
+            : 'ml-3.5 size-4 text-faint group-focus-within:text-muted',
         )}
-        strokeWidth={1.75}
+        strokeWidth={size === 'lg' ? 2 : 1.75}
         aria-hidden="true"
       />
       <input
