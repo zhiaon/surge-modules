@@ -20180,13 +20180,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Gongkaoleida/GongkaoleidaPure.sgmodule",
-  "sha": "43fca374bcba24306c56c09db0d8dac35ec5f33e",
+  "sha": "3c7d82800d860498d157ccd1738f9a05e5a41899",
   "name": "Hey公考雷达！",
-  "description": "v1：支持公考雷达 6.8.0。主要功能：去除开屏、弹窗和右下角浮窗广告，去掉首页和我的页面的角标，精简我的页面（去掉活动、帮助中心和省考横条）；精选考试、推荐公告等内容不动。",
+  "description": "v3：支持公考雷达 6.8.0。主要功能：去除开屏、弹窗、右下角浮窗和我的页省考横条广告，去掉首页和我的页面的图标角标，去除消息页底部推荐公告及新考试提醒红点；精选考试、首页推荐公告和我的页板块布局不动。",
   "author": "Hey-sayiwanna",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-13T14:18:36Z"
+  "updatedAt": "2026-12-17T09:01:57Z"
  },
  "siri-llm": {
   "slug": "siri-llm",

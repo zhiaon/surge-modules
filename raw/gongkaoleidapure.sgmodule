@@ -1,12 +1,12 @@
 #!name=Hey公考雷达！
-#!desc=v1：支持公考雷达 6.8.0。主要功能：去除开屏、弹窗和右下角浮窗广告，去掉首页和我的页面的角标，精简我的页面（去掉活动、帮助中心和省考横条）；精选考试、推荐公告等内容不动。
+#!desc=v3：支持公考雷达 6.8.0。主要功能：去除开屏、弹窗、右下角浮窗和我的页省考横条广告，去掉首页和我的页面的图标角标，去除消息页底部推荐公告及新考试提醒红点；精选考试、首页推荐公告和我的页板块布局不动。
 #!author=Hey-sayiwanna
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
 #!category=Surge去广告
-#!date=2026-12-13
+#!date=2026-12-17
 
 [Script]
-GKLD-Clean = type=http-response,pattern=^https?:\/\/api\.gongkaoleida\.com\/api\/(?:v2\/ad\/info|v5\/getGlobalPopupInfo|v1\/getUserOpenCreenAdStatus|home\/v6\/index|v5\/my\/index)\?,requires-body=1,max-size=1048576,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Gongkaoleida/GongkaoleidaPure.v1.js,script-update-interval=86400
+GKLD-Clean = type=http-response,pattern=^https?:\/\/api\.gongkaoleida\.com\/api\/(?:v2\/ad\/info|v5\/getGlobalPopupInfo|v1\/getUserOpenCreenAdStatus|home\/v6\/index|v5\/my\/index|v[\d_]+\/faq\/remind\/index|v6\/remind\/examDynamic)\?,requires-body=1,max-size=1048576,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Gongkaoleida/GongkaoleidaPure.v3.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% api.gongkaoleida.com
