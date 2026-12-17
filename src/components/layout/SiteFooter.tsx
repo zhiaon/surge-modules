@@ -5,6 +5,7 @@ import { Logo } from '@/components/navigation/Logo';
 import { DonateButton } from '@/components/navigation/DonateButton';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { Divider } from '@/components/common/Divider';
+import { VisitCounter } from './VisitCounter';
 import { useI18n } from '@/i18n';
 
 /**
@@ -63,11 +64,11 @@ export function SiteFooter() {
             page that has a footer. Renders nothing unless ads are configured. */}
         <AdSlot placement="footer" className="mt-6" />
 
-        {/* Two tiers. The left column carries the legal text (affiliation, then
-            who owns what), the right one is the identity/version stamp. It used
-            to be four copyright lines wrapping around a © + version pair, which
-            read as one blob on a phone. */}
-        <div className="mt-6 flex flex-col gap-3 text-[11px] leading-relaxed text-faint sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+        {/* Two tiers. The upper one carries the legal text (affiliation, then
+            who owns what) and the help links; the lower one is the centred
+            copyright bar: copyright line, source notice and the busuanzi visit
+            counter, mirroring the reference site's footer. */}
+        <div className="mt-6 text-[11px] leading-relaxed text-faint">
           <div className="max-w-xl space-y-1.5">
             <p className="text-pretty">{t(siteConfig.footer.disclaimer)}</p>
             <p className="text-pretty">{t(siteConfig.footer.contentLicense)}</p>
@@ -79,14 +80,13 @@ export function SiteFooter() {
               )}
             </div>
           </div>
-          <div className="shrink-0 space-y-1 sm:text-right">
-            <p className="tabular-nums">
-              © {year} {siteConfig.name}
-              <span className="mx-2 text-line-strong" aria-hidden="true">
-                ·
-              </span>
-              {t('保留所有权利')}
+
+          <div className="mt-8 space-y-1.5 border-t border-line/70 pt-6 text-center">
+            <p className="text-pretty tabular-nums">
+              {t('版权所有')} © {year} {siteConfig.name} All rights reserved.
             </p>
+            <p className="text-pretty">{t('内容来源于互联网，如有侵权，请联系删除。')}</p>
+            <VisitCounter />
             <p className="tabular-nums text-faint/70">
               {siteConfig.name} v{siteConfig.version}
             </p>
