@@ -29,6 +29,17 @@ export const EN: Record<string, DictValue> = {
   '页脚导航': 'Footer navigation',
   '回到顶部': 'Back to top',
   '跳到底部': 'Jump to bottom',
+  '站点公告': 'Site notices',
+  '欢迎访问 {name}：模块与规则集数据随同步更新。':
+    'Welcome to {name} — module and rule set data refresh with each sync.',
+  '通过搜索按名称、作者或标签查找模块。': 'Search modules by name, author or tag.',
+  '复制安装链接，可在 Surge 里直接安装模块。':
+    'Copy an install link to install a module directly in Surge.',
+  '规则集页可复制引用语句，粘贴进配置的 [Rule] 段。':
+    'On the rule sets page, copy a rule line into the [Rule] section of your config.',
+  '模块与规则集更新记录都在「更新」页。':
+    'Module and rule set updates both live on the Updates page.',
+  '发现失效链接？欢迎到 GitHub 仓库反馈。': 'Found a dead link? Report it on the GitHub repository.',
   '导航': 'Navigation',
   '{name} 首页': '{name} home',
   'GitHub 仓库': 'GitHub repository',

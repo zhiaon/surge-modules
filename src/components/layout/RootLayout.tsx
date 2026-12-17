@@ -7,6 +7,7 @@ import { closeModuleSheet, useModuleSheet } from '@/stores/moduleSheet';
 import { analyticsService } from '@/services/analyticsService';
 import { ScrollToTop } from './ScrollToTop';
 import { ScrollJumps } from './ScrollJumps';
+import { NoticeTicker } from './NoticeTicker';
 import { useI18n } from '@/i18n';
 import { useScrollGlass } from '@/hooks/useScrollGlass';
 import { useRoutePrefetch } from '@/hooks/useRoutePrefetch';
@@ -77,6 +78,7 @@ export function RootLayout() {
       <SiteHeader />
 
       <main id="main" className="flex-1">
+        <NoticeTicker />
         <Suspense fallback={<PageFallback />}>
           <Outlet />
         </Suspense>

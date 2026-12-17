@@ -1,0 +1,145 @@
+/** DOM test: the bell notice ticker renders, rotates, pauses and respects reduced motion. */
+import assert from 'node:assert/strict';
+import { Window } from 'happy-dom';
+
+const dom = new Window({ url: 'https://example.test/' });
+for (const key of ['window', 'document', 'navigator', 'HTMLElement', 'Element', 'Node', 'MutationObserver', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame']) {
+  Object.defineProperty(globalThis, key, { configurable: true, value: key === 'window' ? dom : (dom as any)[key] });
+}
+Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', { configurable: true, value: true });
+window.localStorage.setItem('surge-modules:lang:v1', 'zh');
+
+const React = await import('react');
+const { createRoot } = await import('react-dom/client');
+const { MemoryRouter } = await import('react-router-dom');
+const { NoticeTicker } = await import('../src/components/layout/NoticeTicker');
+const { act } = React;
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function mount(interval = 200) {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  await act(async () => {
+    root.render(
+      React.createElement(
+        MemoryRouter,
+        null,
+        React.createElement(NoticeTicker, { interval }),
+      ),
+    );
+  });
+  return {
+    host,
+    async unmount() {
+      await act(async () => root.unmount());
+      host.remove();
+    },
+  };
+}
+
+function rows(host: HTMLElement): HTMLElement[] {
+  return Array.from(host.querySelectorAll<HTMLElement>('[role="region"] ul > li'));
+}
+function list(host: HTMLElement): HTMLElement {
+  const el = host.querySelector<HTMLElement>('[role="region"] ul');
+  assert.ok(el);
+  return el;
+}
+function activeText(host: HTMLElement): string {
+  return host.querySelector<HTMLElement>('[role="region"] li[aria-hidden="false"]')?.textContent ?? '';
+}
+
+let passed = 0;
+const failures: string[] = [];
+async function test(name: string, fn: () => Promise<void>) {
+  try { await fn(); passed++; console.log(`  ✓ ${name}`); }
+  catch (error) { failures.push(`${name}: ${error}`); console.error(`  ✗ ${name}: ${error}`); }
+}
+
+await test('renders a bell and a glass box with the first notice active', async () => {
+  const { host, unmount } = await mount();
+  try {
+    const bar = host.querySelector<HTMLElement>('[role="region"]');
+    assert.ok(bar);
+    assert.equal(bar.getAttribute('aria-label'), '站点公告');
+    assert.ok(bar.querySelector('.notice-bell'), 'bell icon is rendered');
+    assert.match(bar.className, /rounded-full/);
+    assert.match(bar.className, /bg-\[var\(--glass-bg\)\]/);
+    const items = rows(host);
+    assert.ok(items.length >= 4, 'several notices exist');
+    assert.equal(items.length, items.length);
+    assert.equal(items[items.length - 1].textContent, items[0].textContent, 'first notice is duplicated for the loop');
+    assert.equal(items[0].textContent, '欢迎访问 Surge Modules：模块与规则集数据随同步更新。');
+    assert.equal(items[0].getAttribute('aria-hidden'), 'false');
+    assert.equal(items[1].getAttribute('aria-hidden'), 'true');
+    assert.equal(items[1].querySelector('a')?.getAttribute('tabindex'), '-1');
+    assert.equal(list(host).style.transform, 'translateY(-0px)');
+  } finally {
+    await unmount();
+  }
+});
+
+await test('slides up one notice per interval', async () => {
+  const { host, unmount } = await mount(200);
+  try {
+    const first = rows(host)[1].textContent;
+    await act(async () => { await wait(260); });
+    assert.equal(list(host).style.transform, 'translateY(-36px)');
+    assert.equal(activeText(host), first);
+    assert.equal(rows(host)[1].getAttribute('aria-hidden'), 'false');
+    assert.equal(rows(host)[0].getAttribute('aria-hidden'), 'true');
+    assert.equal(rows(host)[1].querySelector('a')?.getAttribute('tabindex'), '0');
+  } finally {
+    await unmount();
+  }
+});
+
+await test('pauses while a notice link has focus and resumes on blur', async () => {
+  const { host, unmount } = await mount(200);
+  try {
+    const link = rows(host)[0].querySelector<HTMLAnchorElement>('a');
+    assert.ok(link);
+    await act(async () => {
+      link.focus();
+      await wait(260);
+    });
+    assert.equal(list(host).style.transform, 'translateY(-0px)', 'no rotation while focused');
+    await act(async () => {
+      link.blur();
+      await wait(260);
+    });
+    assert.equal(list(host).style.transform, 'translateY(-36px)', 'rotation resumes after blur');
+  } finally {
+    await unmount();
+  }
+});
+
+await test('stays static when the reader prefers reduced motion', async () => {
+  const original = window.matchMedia.bind(window);
+  const hadOwn = Object.getOwnPropertyDescriptor(window, 'matchMedia');
+  Object.defineProperty(window, 'matchMedia', {
+    configurable: true,
+    writable: true,
+    value: (query: string) =>
+      query.includes('prefers-reduced-motion')
+        ? ({ matches: true, media: query, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} } as any)
+        : original(query),
+  });
+  assert.equal(window.matchMedia('(prefers-reduced-motion: reduce)').matches, true, 'stub active');
+  const { host, unmount } = await mount(80);
+  try {
+    await act(async () => { await wait(260); });
+    assert.equal(list(host).style.transform, 'translateY(-0px)');
+    assert.equal(activeText(host), '欢迎访问 Surge Modules：模块与规则集数据随同步更新。');
+  } finally {
+    await unmount();
+    if (hadOwn) Object.defineProperty(window, 'matchMedia', hadOwn);
+    else delete (window as any).matchMedia;
+  }
+});
+
+await dom.happyDOM.close();
+console.log(`\nnotice-ticker: ${passed} passed, ${failures.length} failed`);
+process.exit(failures.length ? 1 : 0);
