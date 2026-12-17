@@ -1,4 +1,4 @@
-/** Real page + controllable service promises: pagination must not remount rows. */
+/** Real page + controllable service promises: module update paging (10 per page). */
 import assert from 'node:assert/strict';
 import { Window } from 'happy-dom';
 import type { ListResult, ModuleVersion, ModuleWithMeta } from '../src/types';
@@ -77,23 +77,11 @@ function button(host: HTMLElement, label: string): HTMLButtonElement {
 async function click(host: HTMLElement, label: string) {
   await act(async () => button(host, label).click());
 }
-async function expand(host: HTMLElement) {
-  await click(rows(host)[0], '查看以往版本');
-  const history = host.querySelector<HTMLElement>('#release-release-1');
-  assert.ok(history);
-  assert.match(history.textContent ?? '', /历史版本保留标记/);
-  return history;
+async function nextPage(host: HTMLElement, times = 1) {
+  for (let i = 0; i < times; i++) await click(host, '下一页');
 }
-function retained(host: HTMLElement, original: HTMLElement[], history: HTMLElement, count: number) {
-  const current = rows(host);
-  assert.equal(current.length, count);
-  original.forEach((row, i) => {
-    assert.equal(current[i], row, `existing row ${i + 1} must keep its DOM node`);
-    assert.equal(row.isConnected, true);
-  });
-  assert.equal(host.querySelector('#release-release-1'), history, 'expanded history is not remounted');
-  assert.equal(button(current[0], '收起').getAttribute('aria-expanded'), 'true');
-  assert.equal(versionRequests.length, 1, 'retained history must not be refetched');
+function firstName(host: HTMLElement): string {
+  return rows(host)[0]?.querySelector('a')?.textContent?.trim() ?? '';
 }
 async function withPage(run: (host: HTMLElement) => Promise<void>, clear = true, clearView = true) {
   if (clear) clearPublicSnapshots();
@@ -118,60 +106,84 @@ async function test(name: string, run: () => Promise<void>) {
   catch (error) { failures.push(`${name}: ${error}`); console.error(`  ✗ ${name}: ${error}`); }
 }
 
-await test('pending/failed larger windows keep row identity and expansion; retry appends without polluting exact snapshots', () => withPage(async (host) => {
-  assert.equal(rows(host).length, 0, 'cold request still shows the normal initial loading state');
+await test('shows 10 releases per page with previous/next within the 80-row window', () => withPage(async (host) => {
   assert.deepEqual(requests.map((r) => r.limit), [80]);
-  const first = result(80);
-  await act(async () => requests[0].resolve(first));
-  const original = rows(host);
-  assert.equal(original.length, 80);
-  const history = await expand(host);
-  assert.equal(snapshots.releases(80).peek(), first);
+  assert.equal(rows(host).length, 0, 'initial load shows the normal skeleton state');
+  await act(async () => requests[0].resolve(result(80)));
+  assert.equal(rows(host).length, 10);
+  assert.equal(firstName(host), '回归更新 1');
+  assert.match(section(host).textContent ?? '', /共 200 条 · 第 1\/20 页/);
+  assert.equal(button(host, '上一页').disabled, true);
+  assert.equal(button(host, '下一页').disabled, false);
+
+  await click(host, '下一页');
+  assert.equal(requests.length, 1, 'pages inside the loaded window never refetch');
+  assert.equal(rows(host).length, 10);
+  assert.equal(firstName(host), '回归更新 11');
+  assert.match(section(host).textContent ?? '', /共 200 条 · 第 2\/20 页/);
+  assert.equal(button(host, '上一页').disabled, false);
+
+  await click(host, '上一页');
+  assert.equal(firstName(host), '回归更新 1');
+  assert.equal(button(host, '上一页').disabled, true);
+  assert.equal(requests.length, 1);
+}));
+
+await test('expanded release stays expanded across page turns', () => withPage(async (host) => {
+  await act(async () => requests[0].resolve(result(80)));
+  await click(rows(host)[0], '查看以往版本');
+  assert.ok(host.querySelector('#release-release-1'));
+  assert.equal(versionRequests.length, 1);
+
+  await click(host, '下一页');
+  assert.equal(rows(host).length, 10);
+  assert.equal(host.querySelector('#release-release-1'), null);
+
+  await click(host, '上一页');
+  await act(async () => {});
+  const history = host.querySelector('#release-release-1');
+  assert.ok(history, 'page return restores the remembered open row');
+  assert.match(history.textContent ?? '', /历史版本保留标记/);
+  assert.equal(button(rows(host)[0], '收起').getAttribute('aria-expanded'), 'true');
+}));
+
+await test('a page past the window loads the next 80-row window; failure retries the same key', () => withPage(async (host) => {
+  await act(async () => requests[0].resolve(result(80)));
+  await nextPage(host, 7);
+  assert.equal(firstName(host), '回归更新 71');
+  assert.match(section(host).textContent ?? '', /第 8\/20 页/);
+  assert.equal(requests.length, 1, 'pages 1-8 all ride on the 80-row window');
+
+  await click(host, '下一页');
+  assert.deepEqual(requests.map((r) => r.limit), [80, 160]);
+  assert.equal(rows(host).length, 0, 'unloaded page shows skeletons, not an empty state');
+  assert.equal(button(host, '下一页').disabled, true, 'next waits for the window to arrive');
+  assert.equal(button(host, '上一页').disabled, false);
+  await click(host, '下一页');
+  assert.equal(requests.length, 2, 'disabled next cannot skip another page');
   assert.equal(snapshots.releases(160).peek(), undefined);
 
-  await click(host, '加载更多');
-  assert.deepEqual(requests.map((r) => r.limit), [80, 160]);
-  retained(host, original, history, 80);
-  assert.equal(button(host, '加载更多').disabled, true);
-  await click(host, '加载更多');
-  assert.equal(requests.length, 2, 'disabled button cannot skip to another window');
-  assert.equal(snapshots.releases(160).peek(), undefined, '80-row display fallback is not a 160 snapshot');
-  await act(async () => requests[1].reject(new Error('larger window offline')));
-  retained(host, original, history, 80);
-  assert.match(section(host).querySelector('[role="alert"]')?.textContent ?? '', /larger window offline/);
-  assert.equal(button(host, '加载更多').disabled, true, 'failed window must retry, not skip ahead');
+  await act(async () => requests[1].reject(new Error('window offline')));
+  assert.match(section(host).textContent ?? '', /更新记录加载失败/);
+  assert.match(section(host).textContent ?? '', /window offline/);
   assert.equal(snapshots.releases(160).peek(), undefined);
-  assert.equal(snapshots.releases(80).peek(), first);
+  assert.equal(requests.length, 2);
 
   await click(host, '重试');
   assert.deepEqual(requests.map((r) => r.limit), [80, 160, 160]);
-  retained(host, original, history, 80);
-  assert.equal(section(host).querySelector('[role="alert"]'), null);
-  assert.equal(button(host, '加载更多').disabled, true);
+  assert.equal(rows(host).length, 0);
   const second = result(160);
   await act(async () => requests[2].resolve(second));
-  retained(host, original, history, 160);
-  assert.equal(button(host, '加载更多').disabled, false);
-  assert.equal(snapshots.releases(80).peek(), first, '80 key retains the exact smaller result');
-  assert.equal(snapshots.releases(160).peek(), second, '160 key receives only its successful result');
+  assert.equal(rows(host).length, 10);
+  assert.equal(firstName(host), '回归更新 81');
+  assert.match(section(host).textContent ?? '', /共 200 条 · 第 9\/20 页/);
+  assert.equal(button(host, '下一页').disabled, false);
+  assert.equal(snapshots.releases(160).peek(), second, 'only successful windows are saved');
+  assert.ok(snapshots.releases(80).peek(), 'smaller window snapshot is untouched');
 
-  // A subsequent window must retain 160, not the original 80-row fallback.
-  const largerRows = rows(host);
-  await click(host, '加载更多');
-  assert.equal(requests[3].limit, 240);
-  retained(host, largerRows, history, 160);
-  await act(async () => requests[3].reject(new Error('last window offline')));
-  retained(host, largerRows, history, 160);
-  assert.equal(snapshots.releases(240).peek(), undefined);
-  await click(host, '重试');
-  assert.equal(requests[4].limit, 240);
-  const final = result(200);
-  await act(async () => requests[4].resolve(final));
-  retained(host, largerRows, history, 200);
-  assert.equal(snapshots.releases(80).peek(), first);
-  assert.equal(snapshots.releases(160).peek(), second);
-  assert.equal(snapshots.releases(240).peek(), final);
-  assert.ok(!Array.from(host.querySelectorAll('button')).some((node) => node.textContent?.trim() === '加载更多'));
+  await click(host, '上一页');
+  assert.equal(firstName(host), '回归更新 71');
+  assert.equal(requests.length, 3, 'going back never refetches the kept window');
 }));
 
 await test('cold failure keeps the normal retry path without fabricating snapshots', () => withPage(async (host) => {
@@ -183,60 +195,28 @@ await test('cold failure keeps the normal retry path without fabricating snapsho
   assert.deepEqual(requests.map((r) => r.limit), [80, 80]);
   assert.equal(rows(host).length, 0);
   await act(async () => requests[1].resolve(result(80)));
-  assert.equal(rows(host).length, 80);
+  assert.equal(rows(host).length, 10);
   assert.equal(section(host).querySelector('[role="alert"]'), null);
-  assert.equal(snapshots.releases(160).peek(), undefined);
 }));
 
-await test('revisit uses only the 80 snapshot; failed background refresh preserves rows and retries the same key', async () => {
+await test('revisit restores the remembered page from the 80-row snapshot', async () => {
   clearPublicSnapshots();
   const first = result(80);
-  const second = result(160);
   snapshots.releases(80).save(first);
-  snapshots.releases(160).save(second);
   await withPage(async (host) => {
     assert.deepEqual(requests.map((r) => r.limit), [80]);
-    assert.equal(rows(host).length, 80, 'a cached larger window cannot replace the 80-row initial request');
-    const original = rows(host);
-    const history = await expand(host);
-    assert.equal(button(host, '加载更多').disabled, true);
-    await act(async () => requests[0].reject(new Error('refresh offline')));
-    retained(host, original, history, 80);
-    assert.match(section(host).querySelector('[role="alert"]')?.textContent ?? '', /refresh offline/);
-    await click(host, '重试');
-    retained(host, original, history, 80);
-    assert.deepEqual(requests.map((r) => r.limit), [80, 80]);
-    await act(async () => requests[1].resolve(first));
-    retained(host, original, history, 80);
-    assert.equal(button(host, '加载更多').disabled, false);
-    assert.equal(snapshots.releases(160).peek(), second);
+    assert.equal(rows(host).length, 10);
+    assert.equal(firstName(host), '回归更新 1');
+    await click(host, '下一页');
+    assert.equal(firstName(host), '回归更新 11');
   }, false);
-});
-
-await test('expanded rows and the larger window survive a tab round trip', async () => {
   await withPage(async (host) => {
-    await act(async () => requests[0].resolve(result(80)));
-    const history = await expand(host);
-    await click(host, '加载更多');
-    assert.equal(requests[1].limit, 160);
-    await act(async () => requests[1].resolve(result(160)));
-    assert.equal(rows(host).length, 160);
-    assert.equal(host.querySelector('#release-release-1'), history);
-  });
-
-  await withPage(async (host) => {
-    assert.equal(rows(host).length, 160, 'returning shows the larger window immediately');
-    assert.deepEqual(requests.map((r) => r.limit), [160], 'refresh uses the remembered window');
-    const row = rows(host)[0];
-    assert.equal(button(row, '收起').getAttribute('aria-expanded'), 'true');
-    await act(async () => {});
-    assert.match(row.textContent ?? '', /历史版本保留标记/);
-    assert.deepEqual(versionRequests, ['release-1']);
-
-    await act(async () => requests[0].resolve(result(160)));
-    assert.equal(button(host, '加载更多').disabled, false);
-    await click(host, '加载更多');
-    assert.equal(requests.at(-1)?.limit, 240);
+    assert.deepEqual(requests.map((r) => r.limit), [80], 'refresh uses the remembered window');
+    assert.equal(rows(host).length, 10, 'remembered page renders from the snapshot immediately');
+    assert.equal(firstName(host), '回归更新 11');
+    assert.match(section(host).textContent ?? '', /共 200 条 · 第 2\/20 页/);
+    await act(async () => requests[0].resolve(first));
+    assert.equal(firstName(host), '回归更新 11');
   }, false, false);
 });
 

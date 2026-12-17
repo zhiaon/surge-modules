@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { ListTree, RotateCw } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ListTree, RotateCw } from 'lucide-react';
 import { Badge } from '@/components/common/Badge';
 import { Button } from '@/components/common/Button';
 import { EmptyState } from '@/components/common/EmptyState';
@@ -14,7 +14,7 @@ import { formatDate, formatTime, toIsoDate } from '@/lib/format';
 import { RULESET_SOURCE_LABEL } from '@/lib/ruleset';
 import type { RuleSetUpdateRow, RuleSetUpdatesPayload } from '@/types';
 
-const PAGE_STEP = 50;
+const PAGE_SIZE = 10;
 
 export type RuleSetChangeKind = 'added' | 'updated' | 'removed';
 
@@ -54,9 +54,12 @@ export function RulesetUpdates() {
     [],
     snapshots.rulesetUpdates(),
   );
-  const [limit, setLimit] = usePageState('updates:rulesetLimit', () => PAGE_STEP);
+  const [page, setPage] = usePageState('updates:rulesetPage', () => 1);
   const entries = useMemo(() => flattenRulesetUpdates(updates.data?.events ?? []), [updates.data]);
-  const shown = entries.slice(0, Math.max(PAGE_STEP, limit));
+  const totalPages = Math.max(1, Math.ceil(entries.length / PAGE_SIZE));
+  const currentPage = Math.min(Math.max(1, page || 1), totalPages);
+  const pageStart = (currentPage - 1) * PAGE_SIZE;
+  const shown = entries.slice(pageStart, pageStart + PAGE_SIZE);
   const groups = groupRuleSetChanges(shown);
   const loading = updates.status === 'idle' || updates.status === 'loading';
   const error = updates.error ?? ('refreshError' in updates ? updates.refreshError : undefined);
@@ -72,9 +75,7 @@ export function RulesetUpdates() {
         </h2>
         {entries.length > 0 && (
           <span className="font-mono text-[11px] tabular-nums text-faint">
-            {shown.length < entries.length
-              ? t('{n} / {total} 条', { n: shown.length, total: entries.length })
-              : t('{n} 条', { n: entries.length })}
+            {t('{n} 条', { n: entries.length })}
           </span>
         )}
       </div>
@@ -160,17 +161,41 @@ export function RulesetUpdates() {
               </div>
             ))}
           </div>
-          {shown.length < entries.length && (
-            <div className="mt-6 flex justify-center">
-              <Button
-                size="sm"
-                variant="ghost"
-                disabled={loading}
-                onClick={() => setLimit((n) => Math.max(PAGE_STEP, n) + PAGE_STEP)}
-              >
-                {t('加载更多规则集更新')}
-              </Button>
-            </div>
+          {entries.length > 0 && (
+            <nav
+              className="mt-6 flex flex-wrap items-center justify-between gap-3"
+              aria-label={t('分页')}
+            >
+              <span className="text-[11.5px] text-faint">
+                {t('共 {n} 条 · 第 {page}/{pages} 页', {
+                  n: entries.length,
+                  page: currentPage,
+                  pages: totalPages,
+                })}
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPage(Math.max(1, currentPage - 1))}
+                  disabled={currentPage <= 1}
+                  aria-label={t('上一页')}
+                  className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-fg disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <ChevronLeft className="size-3.5" aria-hidden="true" />
+                  {t('上一页')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPage(Math.min(totalPages, currentPage + 1))}
+                  disabled={currentPage >= totalPages}
+                  aria-label={t('下一页')}
+                  className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-fg disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  {t('下一页')}
+                  <ChevronRight className="size-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </nav>
           )}
           {error && updates.data && (
             <ErrorState

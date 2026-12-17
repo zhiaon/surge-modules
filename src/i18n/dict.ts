@@ -427,6 +427,8 @@ export const EN: Record<string, DictValue> = {
   '按更新时间倒序 · 共 {n} 个模块 · 第 {page}/{pages} 页':
     'Newest first · {n} modules · page {page} of {pages}',
   '共 {n} 个模块 · 第 {page}/{pages} 页': '{n} modules · page {page} of {pages}',
+  '共 {n} 条 · 第 {page}/{pages} 页': '{n} entries · page {page} of {pages}',
+  '分页': 'Pagination',
   '未分类': 'Uncategorised',
 
   // ---- health ----------------------------------------------------------

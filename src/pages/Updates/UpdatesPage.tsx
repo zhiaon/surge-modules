@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronDown, Megaphone, Pin, RotateCw } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Megaphone, Pin, RotateCw } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 import { Badge, VersionBadge } from '@/components/common/Badge';
 import { Button } from '@/components/common/Button';
@@ -36,10 +36,12 @@ import type { ModuleVersion, ModuleWithMeta, ReleaseChange } from '@/types';
  * retry button calls the real loader.
  */
 
-const PAGE_STEP = 80;
+const PAGE_SIZE = 10;
+const WINDOW_STEP = 80;
 
 interface UpdatesViewState {
   limit: number;
+  page: number;
   openSlugs: string[];
 }
 
@@ -56,13 +58,20 @@ export function UpdatesPage() {
     [],
     snapshots.announcements(),
   );
-  // Growing window instead of one fixed slice: the catalogue has 1500+ modules,
-  // rendering all of them at once makes the page hundreds of screens long.
+  // Ten releases per page. The fetched window still grows in 80-row steps so
+  // pages 1–8 ride on the prefetched `releases:80` snapshot, and only a page
+  // past the loaded window asks the API for the next window.
   const [view, setView] = usePageState<UpdatesViewState>('updates:view', () => ({
-    limit: PAGE_STEP,
+    limit: WINDOW_STEP,
+    page: 1,
     openSlugs: [],
   }));
-  const limit = Math.max(PAGE_STEP, view.limit);
+  const page = Math.max(1, view.page || 1);
+  const neededLimit = Math.max(
+    WINDOW_STEP,
+    Math.ceil((page * PAGE_SIZE) / WINDOW_STEP) * WINDOW_STEP,
+  );
+  const limit = Math.max(neededLimit, view.limit || WINDOW_STEP);
   const releases = useAsync(
     () => moduleService.getModules({ perPage: limit, sort: 'updated' }),
     [limit],
@@ -80,7 +89,27 @@ export function UpdatesPage() {
   const releaseError = releases.error ?? ('refreshError' in releases ? releases.refreshError : undefined);
   const releasePending = releases.status === 'idle' || releases.status === 'loading' || releases.refreshing;
   const items = releaseData?.items ?? [];
-  const groups = groupByDay(items);
+  const total = releaseData?.total ?? items.length;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pageStart = (currentPage - 1) * PAGE_SIZE;
+  const pageItems = items.slice(pageStart, pageStart + PAGE_SIZE);
+  const groups = groupByDay(pageItems);
+  const nextBlocked =
+    pageStart + PAGE_SIZE >= items.length && (releasePending || Boolean(releaseError));
+
+  const goToPage = (next: number) => {
+    const target = Math.max(1, Math.min(next, totalPages));
+    const windowSize = Math.max(
+      WINDOW_STEP,
+      Math.ceil((target * PAGE_SIZE) / WINDOW_STEP) * WINDOW_STEP,
+    );
+    setView((prev) => ({
+      ...prev,
+      page: target,
+      limit: Math.max(prev.limit || WINDOW_STEP, windowSize),
+    }));
+  };
 
   return (
     <Container size="wide" className="py-8 sm:py-12">
@@ -105,9 +134,7 @@ export function UpdatesPage() {
             </h2>
             {releaseData && (
               <span className="font-mono text-[11px] tabular-nums text-faint">
-                {items.length < releaseData.total
-                  ? t('{n} / {total} 条', { n: items.length, total: releaseData.total })
-                  : t('{n} 条', { n: items.length })}
+                {t('{n} 条', { n: total })}
               </span>
             )}
           </div>
@@ -119,7 +146,7 @@ export function UpdatesPage() {
               onRetry={releases.reload}
               compact
             />
-          ) : releasePending && !releaseData ? (
+          ) : releasePending && pageItems.length === 0 ? (
             <ul className="space-y-3">
               {Array.from({ length: 5 }).map((_, i) => (
                 <li
@@ -135,7 +162,14 @@ export function UpdatesPage() {
                 </li>
               ))}
             </ul>
-          ) : groups.length === 0 ? (
+          ) : releaseError && pageItems.length === 0 ? (
+            <ErrorState
+              title={t('更新记录加载失败')}
+              error={releaseError}
+              onRetry={releases.reload}
+              compact
+            />
+          ) : pageItems.length === 0 ? (
             <EmptyState
               title={t('暂无模块更新')}
               description={t('模块同步并发布新版本后，记录会出现在这里。')}
@@ -187,7 +221,7 @@ export function UpdatesPage() {
             </div>
           )}
 
-          {releaseData && releaseError && (
+          {releaseData && releaseError && pageItems.length > 0 && (
             <ErrorState
               title={t('更新记录加载失败')}
               error={releaseError}
@@ -198,17 +232,41 @@ export function UpdatesPage() {
 
           <AdSlot placement="content" className="mt-6" />
 
-          {releaseData && items.length < releaseData.total && (
-            <div className="mt-6 flex justify-center">
-              <Button
-                size="sm"
-                variant="ghost"
-                disabled={releasePending || Boolean(releaseError)}
-                onClick={() => setView((prev) => ({ ...prev, limit: prev.limit + PAGE_STEP }))}
-              >
-                {t('加载更多')}
-              </Button>
-            </div>
+          {releaseData && total > 0 && (
+            <nav
+              className="mt-6 flex flex-wrap items-center justify-between gap-3"
+              aria-label={t('分页')}
+            >
+              <span className="text-[11.5px] text-faint">
+                {t('共 {n} 条 · 第 {page}/{pages} 页', {
+                  n: total,
+                  page: currentPage,
+                  pages: totalPages,
+                })}
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => goToPage(currentPage - 1)}
+                  disabled={currentPage <= 1}
+                  aria-label={t('上一页')}
+                  className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-fg disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <ChevronLeft className="size-3.5" aria-hidden="true" />
+                  {t('上一页')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => goToPage(currentPage + 1)}
+                  disabled={currentPage >= totalPages || nextBlocked}
+                  aria-label={t('下一页')}
+                  className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-fg disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  {t('下一页')}
+                  <ChevronRight className="size-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </nav>
           )}
           </section>
 

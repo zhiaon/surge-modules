@@ -39,9 +39,11 @@ rulesetService.getUpdates = async () => basePayload;
 function rows(host: HTMLElement): HTMLElement[] {
   return Array.from(host.querySelectorAll<HTMLElement>('section[aria-labelledby="ruleset-updates"] ol > li'));
 }
-async function withView(run: (host: HTMLElement) => Promise<void>) {
-  clearPublicSnapshots();
-  clearPageStates();
+async function withView(run: (host: HTMLElement) => Promise<void>, clear = true) {
+  if (clear) {
+    clearPublicSnapshots();
+    clearPageStates();
+  }
   const host = document.createElement('div');
   document.body.append(host);
   const root = createRoot(host);
@@ -84,20 +86,53 @@ await test('shows added, updated and removed rule sets with source and counts', 
   assert.equal(section.querySelectorAll('time').length, 4);
 }));
 
-await test('shows 50 changes first and loads the rest', async () => {
+function button(host: HTMLElement, label: string): HTMLButtonElement {
+  const found = Array.from(host.querySelectorAll<HTMLButtonElement>('button')).find(
+    (b) => b.getAttribute('aria-label') === label || b.textContent?.trim() === label,
+  );
+  assert.ok(found, `Missing button: ${label}`);
+  return found;
+}
+async function click(host: HTMLElement, label: string) {
+  await act(async () => button(host, label).click());
+}
+
+await test('shows 10 changes per page with previous/next buttons', async () => {
   const added = Array.from({ length: 55 }, (_, i) => ({
     id: `repcz:rules:set-${i}.list`, name: `规则集 ${i}`, source: 'repcz', file: `set-${i}.list`, count: i + 1,
   }));
   rulesetService.getUpdates = async () => ({ events: [{ at: '2026-12-17T01:00:00Z', added, updated: [], removed: [] }] });
   await withView(async (host) => {
-    assert.equal(rows(host).length, 50);
-    const more = Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.trim() === '加载更多规则集更新');
-    assert.ok(more);
-    assert.match(host.textContent ?? '', /50 \/ 55 条/);
-    await act(async () => more.click());
-    assert.equal(rows(host).length, 55);
-    assert.equal(Array.from(host.querySelectorAll('button')).some((b) => b.textContent?.trim() === '加载更多规则集更新'), false);
+    assert.equal(rows(host).length, 10);
+    assert.match(host.textContent ?? '', /共 55 条 · 第 1\/6 页/);
+    assert.equal(button(host, '上一页').disabled, true);
+    assert.equal(button(host, '下一页').disabled, false);
+
+    await click(host, '下一页');
+    assert.equal(rows(host).length, 10);
+    assert.match(rows(host)[0].textContent ?? '', /规则集 10/);
+    assert.match(host.textContent ?? '', /共 55 条 · 第 2\/6 页/);
+    assert.equal(button(host, '上一页').disabled, false);
+
+    for (let i = 0; i < 4; i++) await click(host, '下一页');
+    assert.equal(rows(host).length, 5, 'last page holds the remaining 5 rows');
+    assert.match(rows(host)[0].textContent ?? '', /规则集 50/);
+    assert.match(host.textContent ?? '', /共 55 条 · 第 6\/6 页/);
+    assert.equal(button(host, '下一页').disabled, true);
+
+    await click(host, '上一页');
+    assert.equal(rows(host).length, 10);
+    assert.match(host.textContent ?? '', /共 55 条 · 第 5\/6 页/);
+    assert.equal(button(host, '下一页').disabled, false);
+
+    // The remembered page survives a tab round trip.
+    await click(host, '下一页');
+    assert.match(host.textContent ?? '', /第 6\/6 页/);
   });
+  await withView(async (host) => {
+    assert.equal(rows(host).length, 5, 'revisit returns to the remembered page');
+    assert.match(host.textContent ?? '', /共 55 条 · 第 6\/6 页/);
+  }, false);
 });
 
 await test('shows an empty state when no rule set has changed yet', async () => {
