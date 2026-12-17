@@ -123,7 +123,7 @@ export function RulesPage() {
           }}
           placeholder={t('搜索规则集名称或文件名')}
           size="lg"
-          className="flex-1"
+          className="w-full sm:flex-1"
           aria-label={t('搜索规则集')}
         />
       </div>

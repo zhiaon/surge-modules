@@ -196,7 +196,7 @@ export function DiscoverPage() {
             onChange={commitSearch}
             placeholder={t('搜索模块、描述、作者或标签')}
             size="lg"
-            className="flex-1 lg:min-w-0"
+            className="w-full sm:flex-1 lg:min-w-0"
             aria-label={t('筛选模块')}
           />
           <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap lg:gap-3">
