@@ -83,7 +83,7 @@ export function NoticeTicker({ interval = 3600 }: { interval?: number }) {
   if (count === 0) return null;
 
   return (
-    <Container size="wide" className="pt-3 sm:pt-4">
+    <Container size="wide" className="pt-5 sm:pt-6">
       <div
         role="region"
         aria-label={t('站点公告')}
