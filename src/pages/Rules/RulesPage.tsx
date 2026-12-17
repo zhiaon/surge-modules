@@ -111,12 +111,7 @@ export function RulesPage() {
           {t('分流规则集')}
         </h1>
         <p className="mt-3 text-[14px] leading-relaxed text-muted">
-          {data
-            ? t(
-                '来自 {n} 个上游仓库的 Surge 规则集。复制链接，或复制引用语句后在 Surge 配置的 [Rule] 段里使用——把「策略组」换成你自己的策略组名。',
-                { n: data.sources.length },
-              )
-            : t('浏览 Surge 分流规则集，复制链接或引用语句即可使用。')}
+          {t('浏览 Surge 分流规则集。复制链接，或复制引用语句后在 Surge 配置的 [Rule] 段里使用——把「策略组」换成你自己的策略组名。')}
         </p>
       </header>
 

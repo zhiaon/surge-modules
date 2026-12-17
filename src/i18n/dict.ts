@@ -535,5 +535,5 @@ export const EN: Record<string, DictValue> = {
   '来自 {n} 个上游仓库': 'From {n} upstream repos',
   '搜索规则集名称、文件名或来源': 'Search rule sets, files or sources',
   '共 {n} 个规则集 · 第 {page}/{pages} 页': '{n} rule sets · page {page}/{pages}',
-  '来自 {n} 个上游仓库的 Surge 规则集。复制链接，或复制引用语句后在 Surge 配置的 [Rule] 段里使用——把「策略组」换成你自己的策略组名。': 'Surge rule sets from {n} upstream repositories. Copy the URL, or copy the rule line into the [Rule] section of your Surge config — replace 策略组 with your own policy name.',
+  '浏览 Surge 分流规则集。复制链接，或复制引用语句后在 Surge 配置的 [Rule] 段里使用——把「策略组」换成你自己的策略组名。': 'Browse Surge rule sets. Copy the URL, or copy the rule line into the [Rule] section of your Surge config — replace 策略组 with your own policy name.',
 };
