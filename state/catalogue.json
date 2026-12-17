@@ -19803,13 +19803,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "PDDPure.sgmodule",
-  "sha": "f84afabc0f53b7b85d42f555b3f12797514f359a",
+  "sha": "e8da2c7b7d29e750c4dbe8d7679e9466e8e39510",
   "name": "Hey拼多多！",
-  "description": "v17：支持拼多多 8.34.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。",
+  "description": "v19：支持拼多多 8.36.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。",
   "author": "Hey-sayiwanna",
-  "version": "17",
+  "version": "19",
   "category": "clean",
-  "updatedAt": "2026-12-16T06:01:42Z"
+  "updatedAt": "2026-12-17T04:01:44Z"
  },
  "tencentvideoadblock": {
   "slug": "tencentvideoadblock",
@@ -19855,13 +19855,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TaobaoFlash/TaobaoFlashPure.sgmodule",
-  "sha": "039c455c1f28faabef985c5d699ef2929d1e46e8",
+  "sha": "4da5b8ebe119ac82d882084253f4fd7383a1c704",
   "name": "Hey淘宝闪购！",
-  "description": "v26：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。",
+  "description": "v28：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。",
   "author": "Hey-sayiwanna",
-  "version": "26",
+  "version": "28",
   "category": "adblock",
-  "updatedAt": "2026-12-16T17:01:31Z"
+  "updatedAt": "2026-12-17T04:01:44Z"
  },
  "kill-active-mcp-v10": {
   "slug": "kill-active-mcp-v10",
