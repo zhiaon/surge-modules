@@ -84,6 +84,11 @@ await test('shows added, updated and removed rule sets with source and counts', 
   assert.match(text, /AIGC/);
   assert.match(text, /100 → 100 条/);
   assert.equal(section.querySelectorAll('time').length, 4);
+  assert.deepEqual(
+    rows(host).map((row) => /最新/.test(row.textContent ?? '')),
+    [true, false, false, false],
+    'only the newest change card carries the latest badge',
+  );
 }));
 
 function button(host: HTMLElement, label: string): HTMLButtonElement {
@@ -107,10 +112,12 @@ await test('shows 10 changes per page with previous/next buttons', async () => {
     assert.match(host.textContent ?? '', /共 55 条 · 第 1\/6 页/);
     assert.equal(button(host, '上一页').disabled, true);
     assert.equal(button(host, '下一页').disabled, false);
+    assert.match(rows(host)[0].textContent ?? '', /最新/);
 
     await click(host, '下一页');
     assert.equal(rows(host).length, 10);
     assert.match(rows(host)[0].textContent ?? '', /规则集 10/);
+    assert.equal(rows(host).some((row) => /最新/.test(row.textContent ?? '')), false);
     assert.match(host.textContent ?? '', /共 55 条 · 第 2\/6 页/);
     assert.equal(button(host, '上一页').disabled, false);
 

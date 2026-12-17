@@ -124,6 +124,7 @@ export function RulesetUpdates() {
                 <ol className="space-y-2.5">
                   {group.items.map((entry) => {
                     const { row, kind, at } = entry;
+                    const isLatest = entry === entries[0];
                     const detail =
                       kind === 'added'
                         ? t('{n} 条', { n: row.count ?? 0 })
@@ -143,6 +144,12 @@ export function RulesetUpdates() {
                             {row.name || row.id}
                           </span>
                           <Badge tone="neutral">{RULESET_SOURCE_LABEL[row.source] ?? row.source}</Badge>
+                          {isLatest && (
+                            <Badge tone="success">
+                              <span className="size-1 rounded-full bg-ok" aria-hidden="true" />
+                              {t('最新')}
+                            </Badge>
+                          )}
                           <time
                             dateTime={toIsoDate(at)}
                             className="ml-auto shrink-0 font-mono text-[10.5px] tabular-nums text-faint"
