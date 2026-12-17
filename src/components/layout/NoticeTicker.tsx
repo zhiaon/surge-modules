@@ -32,17 +32,15 @@ const SLIDE_MS = 500;
 export function NoticeTicker({ interval = 3600 }: { interval?: number }) {
   const { t } = useI18n();
   const notices = useMemo<Notice[]>(() => {
-    const items: Notice[] = [
-      { text: t('欢迎访问 {name}：模块与规则集数据随同步更新。', { name: siteConfig.name }), to: '/' },
-      { text: t('通过搜索按名称、作者或标签查找模块。'), to: '/discover' },
-      { text: t('复制安装链接，可在 Surge 里直接安装模块。') },
-      { text: t('规则集页可复制引用语句，粘贴进配置的 [Rule] 段。'), to: '/rules' },
-      { text: t('模块与规则集更新记录都在「更新」页。'), to: '/updates' },
+    const feedback = t('如发现失效链接或其他问题，欢迎前往 作者GitHub 仓库反馈。');
+    return [
+      { text: t('欢迎访问 {name}。', { name: siteConfig.name }), to: '/' },
+      { text: t('支持按名称、作者或标签搜索，快速查找资源。'), to: '/discover' },
+      { text: t('复制安装链接，即可在 Surge 中直接安装。') },
+      hasLink(siteConfig.issuesUrl)
+        ? { text: feedback, href: siteConfig.issuesUrl }
+        : { text: feedback },
     ];
-    if (hasLink(siteConfig.issuesUrl)) {
-      items.push({ text: t('发现失效链接？欢迎到 GitHub 仓库反馈。'), href: siteConfig.issuesUrl });
-    }
-    return items;
   }, [t]);
 
   const count = notices.length;

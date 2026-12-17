@@ -68,10 +68,9 @@ await test('renders a bell and a glass box with the first notice active', async 
     assert.match(bar.className, /rounded-full/);
     assert.match(bar.className, /bg-\[var\(--glass-bg\)\]/);
     const items = rows(host);
-    assert.ok(items.length >= 4, 'several notices exist');
-    assert.equal(items.length, items.length);
+    assert.equal(items.length, 5, 'four notices plus the duplicated first row');
     assert.equal(items[items.length - 1].textContent, items[0].textContent, 'first notice is duplicated for the loop');
-    assert.equal(items[0].textContent, '欢迎访问 Surge Modules：模块与规则集数据随同步更新。');
+    assert.equal(items[0].textContent, '欢迎访问 Surge Modules。');
     assert.equal(items[0].getAttribute('aria-hidden'), 'false');
     assert.equal(items[1].getAttribute('aria-hidden'), 'true');
     assert.equal(items[1].querySelector('a')?.getAttribute('tabindex'), '-1');
@@ -103,12 +102,12 @@ await test('pauses while a notice link has focus and resumes on blur', async () 
     assert.ok(link);
     await act(async () => {
       link.focus();
-      await wait(260);
+      await wait(320);
     });
     assert.equal(list(host).style.transform, 'translateY(-0px)', 'no rotation while focused');
     await act(async () => {
       link.blur();
-      await wait(260);
+      await wait(420);
     });
     assert.equal(list(host).style.transform, 'translateY(-36px)', 'rotation resumes after blur');
   } finally {
@@ -132,7 +131,7 @@ await test('stays static when the reader prefers reduced motion', async () => {
   try {
     await act(async () => { await wait(260); });
     assert.equal(list(host).style.transform, 'translateY(-0px)');
-    assert.equal(activeText(host), '欢迎访问 Surge Modules：模块与规则集数据随同步更新。');
+    assert.equal(activeText(host), '欢迎访问 Surge Modules。');
   } finally {
     await unmount();
     if (hadOwn) Object.defineProperty(window, 'matchMedia', hadOwn);
