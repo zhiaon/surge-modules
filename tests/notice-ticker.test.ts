@@ -71,7 +71,7 @@ await test('renders a bell and a glass box with the first notice active', async 
     assert.equal(items.length, 5, 'four notices plus the duplicated first row');
     assert.equal(items[items.length - 1].textContent, items[0].textContent, 'first notice is duplicated for the loop');
     assert.equal(items[0].textContent, '欢迎访问 Surge Modules。');
-    assert.equal(items[3].textContent, '如发现失效链接或问题，欢迎到 GitHub 仓库反馈。');
+    assert.equal(items[3].textContent, '如发现失效链接，欢迎到 GitHub 仓库反馈。');
     const link = items[0].querySelector('a')!;
     assert.match(link.className, /leading-\[1\.45\]/, 'line box leaves room for descenders like the g in Surge');
     assert.doesNotMatch(link.className, /leading-none/);
