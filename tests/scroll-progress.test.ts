@@ -1,4 +1,4 @@
-/** DOM test: the back-to-top button draws its progress ring from the scroll position. */
+/** DOM test: the back-to-top button's outline draws its progress ring from the scroll position. */
 import assert from 'node:assert/strict';
 import { Window } from 'happy-dom';
 
@@ -33,7 +33,7 @@ await act(async () => root.render(React.createElement(ScrollJumps)));
 const up = () => host.querySelector<HTMLElement>('button[aria-label="回到顶部"]')!;
 const down = () => host.querySelector<HTMLElement>('button[aria-label="跳到底部"]')!;
 const circles = (button: HTMLElement) => Array.from(button.querySelectorAll('circle'));
-const circumference = 2 * Math.PI * 16;
+const circumference = 2 * Math.PI * 18.4;
 
 async function scrollTo(y: number) {
   scrollY = y;
@@ -51,27 +51,30 @@ async function test(name: string, fn: () => Promise<void>) {
 }
 
 try {
-  await test('top of the page: no arc yet, the top button is hidden', async () => {
+  await test('top of the page: both outlines are hairline tracks, no arc', async () => {
     const track = circles(up());
-    assert.equal(track.length, 1, 'only the faint track circle is drawn at 0%');
-    assert.equal(track[0].getAttribute('stroke'), 'var(--tint-accent-16)');
+    assert.equal(track.length, 1, 'only the hairline outline is drawn at 0%');
+    assert.equal(track[0].getAttribute('stroke'), 'var(--line-soft)');
+    assert.equal(track[0].getAttribute('stroke-width'), '1.5');
+    assert.equal(track[0].getAttribute('r'), '18.4');
+    assert.equal(circles(down()).length, 1, 'the bottom button keeps the same plain outline');
     assert.match(up().className, /opacity-0/);
     assert.match(down().className, /opacity-100/);
   });
 
-  await test('halfway down: the blue arc fills half the inner ring', async () => {
+  await test('halfway down: the accent arc fills half the outline', async () => {
     await scrollTo(MAX / 2);
     const list = circles(up());
-    assert.equal(list.length, 2, 'the progress arc is drawn once there is progress');
+    assert.equal(list.length, 2, 'the progress arc is drawn over the outline once there is progress');
     assert.equal(list[1].getAttribute('stroke'), 'var(--color-accent)');
-    assert.equal(list[1].getAttribute('stroke-width'), '2.4');
-    assert.match(list[1].getAttribute('transform') ?? '', /rotate\(-90 18 18\)/);
+    assert.equal(list[1].getAttribute('stroke-width'), '2.2');
+    assert.match(list[1].getAttribute('transform') ?? '', /rotate\(-90 20 20\)/);
     const [filled] = (list[1].getAttribute('stroke-dasharray') ?? '').split(' ').map(Number);
     assert.ok(Math.abs(filled - circumference / 2) < 0.01, `expected half arc, got ${filled}`);
     assert.match(up().className, /opacity-100/);
   });
 
-  await test('bottom: the arc closes a full circle and jump-down hides', async () => {
+  await test('bottom: the arc closes the full circle and jump-down hides', async () => {
     await scrollTo(MAX);
     const list = circles(up());
     assert.equal(list.length, 2);

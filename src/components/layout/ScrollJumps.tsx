@@ -16,8 +16,8 @@ import { useKeyboardOpen } from '@/hooks/useKeyboardOpen';
  * Both buttons are hidden until there is something to scroll: a page that fits
  * the viewport shows nothing. The top button also disappears at the very top
  * and the bottom button at the very bottom, so a click always does something.
- * The top button carries an inner progress ring: it fills clockwise with the
- * scroll position and closes a full circle at the bottom of the page.
+ * The top button's outline is a progress ring: a blue arc fills clockwise with
+ * the scroll position and closes a full circle at the bottom of the page.
  * Scrolls are smooth, and fall back to an instant jump for readers who asked
  * for reduced motion.
  */
@@ -174,7 +174,7 @@ function JumpButton({
       tabIndex={shown ? 0 : -1}
       className={cn(
         'relative flex size-10 items-center justify-center rounded-full',
-        'border border-[var(--line-soft)] bg-[var(--glass-bg)] text-muted',
+        'bg-[var(--glass-bg)] text-muted',
         'backdrop-blur-[20px] backdrop-saturate-150',
         'shadow-[0_1px_0_0_var(--glass-highlight)_inset,0_4px_16px_-6px_rgba(0,0,0,0.18)]',
         'transition-[opacity,transform,color] duration-200 ease-out',
@@ -182,22 +182,27 @@ function JumpButton({
         shown ? 'opacity-100' : 'pointer-events-none opacity-0',
       )}
     >
-      {typeof progress === 'number' && <ProgressRing progress={progress} />}
+      <ButtonRing progress={progress} />
       {icon}
     </button>
   );
 }
 
-/** Inner ring on the back-to-top button: a blue arc that fills as the page scrolls. */
-function ProgressRing({ progress }: { progress: number }) {
-  const size = 36;
-  const radius = 16;
+/**
+ * The button's outline is the progress ring: a thin hairline track with the
+ * accent arc drawn over it, so the edge itself fills instead of stacking a
+ * second circle inside the button.
+ */
+function ButtonRing({ progress }: { progress?: number }) {
+  const size = 40;
+  const radius = 18.4;
   const circumference = 2 * Math.PI * radius;
-  const filled = Math.min(1, Math.max(0, progress));
+  const filled =
+    typeof progress === 'number' ? Math.min(1, Math.max(0, progress)) : 0;
   return (
     <svg
       viewBox={`0 0 ${size} ${size}`}
-      className="pointer-events-none absolute inset-[2px] size-[36px]"
+      className="pointer-events-none absolute inset-0 size-10"
       aria-hidden="true"
     >
       <circle
@@ -205,8 +210,8 @@ function ProgressRing({ progress }: { progress: number }) {
         cy={size / 2}
         r={radius}
         fill="none"
-        stroke="var(--tint-accent-16)"
-        strokeWidth={2.4}
+        stroke="var(--line-soft)"
+        strokeWidth={1.5}
       />
       {filled > 0 && (
         <circle
@@ -215,7 +220,7 @@ function ProgressRing({ progress }: { progress: number }) {
           r={radius}
           fill="none"
           stroke="var(--color-accent)"
-          strokeWidth={2.4}
+          strokeWidth={2.2}
           strokeLinecap="round"
           strokeDasharray={`${circumference * filled} ${circumference}`}
           transform={`rotate(-90 ${size / 2} ${size / 2})`}
