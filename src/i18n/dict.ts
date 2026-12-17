@@ -35,8 +35,8 @@ export const EN: Record<string, DictValue> = {
     'Search by name, author or tag to find resources quickly.',
   '复制安装链接，即可在 Surge 中直接安装。':
     'Copy the install link to install directly in Surge.',
-  '如发现失效链接或其他问题，欢迎前往 作者GitHub 仓库反馈。':
-    'Found a dead link or another issue? Report it in the author’s GitHub repository.',
+  '如发现失效链接或问题，欢迎到 GitHub 仓库反馈。':
+    'Found a dead link or other issue? Report it in the GitHub repository.',
   '导航': 'Navigation',
   '{name} 首页': '{name} home',
   'GitHub 仓库': 'GitHub repository',

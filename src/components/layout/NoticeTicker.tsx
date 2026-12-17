@@ -33,7 +33,7 @@ const SLIDE_MS = 500;
 export function NoticeTicker({ interval = 3600 }: { interval?: number }) {
   const { t } = useI18n();
   const notices = useMemo<Notice[]>(() => {
-    const feedback = t('如发现失效链接或其他问题，欢迎前往 作者GitHub 仓库反馈。');
+    const feedback = t('如发现失效链接或问题，欢迎到 GitHub 仓库反馈。');
     return [
       { text: t('欢迎访问 {name}。', { name: siteConfig.name }), to: '/' },
       { text: t('支持按名称、作者或标签搜索，快速查找资源。'), to: '/discover' },
