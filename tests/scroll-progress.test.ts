@@ -57,6 +57,8 @@ try {
     assert.equal(track[0].getAttribute('stroke'), 'var(--line-soft)');
     assert.equal(track[0].getAttribute('stroke-width'), '1.5');
     assert.equal(track[0].getAttribute('r'), '18.4');
+    // The ring fills the button box, so a touch-floor min-size cannot offset it.
+    assert.match(up().querySelector('svg')!.getAttribute('class') ?? '', /size-full/);
     assert.equal(circles(down()).length, 1, 'the bottom button keeps the same plain outline');
     assert.match(up().className, /opacity-0/);
     assert.match(down().className, /opacity-100/);

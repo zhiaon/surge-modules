@@ -202,7 +202,7 @@ function ButtonRing({ progress }: { progress?: number }) {
   return (
     <svg
       viewBox={`0 0 ${size} ${size}`}
-      className="pointer-events-none absolute inset-0 size-10"
+      className="pointer-events-none absolute inset-0 size-full"
       aria-hidden="true"
     >
       <circle
