@@ -71,6 +71,9 @@ await test('renders a bell and a glass box with the first notice active', async 
     assert.equal(items.length, 5, 'four notices plus the duplicated first row');
     assert.equal(items[items.length - 1].textContent, items[0].textContent, 'first notice is duplicated for the loop');
     assert.equal(items[0].textContent, '欢迎访问 Surge Modules。');
+    const link = items[0].querySelector('a')!;
+    assert.match(link.className, /leading-\[1\.45\]/, 'line box leaves room for descenders like the g in Surge');
+    assert.doesNotMatch(link.className, /leading-none/);
     assert.equal(items[0].getAttribute('aria-hidden'), 'false');
     assert.equal(items[1].getAttribute('aria-hidden'), 'true');
     assert.equal(items[1].querySelector('a')?.getAttribute('tabindex'), '-1');
@@ -95,28 +98,45 @@ await test('slides up one notice per interval', async () => {
   }
 });
 
-await test('pauses while a notice link has focus and resumes on blur', async () => {
+await test('pauses for a hovering mouse and resumes when it leaves', async () => {
+  const original = window.matchMedia.bind(window);
+  const hadOwn = Object.getOwnPropertyDescriptor(window, 'matchMedia');
+  Object.defineProperty(window, 'matchMedia', {
+    configurable: true,
+    writable: true,
+    value: (query: string) =>
+      ({
+        matches: query.includes('hover: hover'),
+        media: query,
+        addEventListener() {},
+        removeEventListener() {},
+        addListener() {},
+        removeListener() {},
+      }) as any,
+  });
   const { host, unmount } = await mount(400);
   try {
-    const link = rows(host)[0].querySelector<HTMLAnchorElement>('a');
-    assert.ok(link);
+    const bar = host.querySelector<HTMLElement>('[role="region"]')!;
     await act(async () => {
-      link.focus();
-      await wait(600);
+      bar.dispatchEvent(new window.MouseEvent('mouseover', { bubbles: true }));
     });
-    assert.equal(list(host).style.transform, 'translateY(-0px)', 'no rotation while focused');
+    await act(async () => { await wait(620); });
+    assert.equal(list(host).style.transform, 'translateY(-0px)', 'no rotation while a mouse hovers');
     await act(async () => {
-      link.blur();
-      await wait(520);
+      bar.dispatchEvent(new window.MouseEvent('mouseout', { bubbles: true }));
     });
-    assert.notEqual(list(host).style.transform, 'translateY(-0px)', 'rotation resumes after blur');
+    await act(async () => { await wait(620); });
+    assert.notEqual(list(host).style.transform, 'translateY(-0px)', 'rotation resumes when the mouse leaves');
     assert.match(list(host).style.transform, /^translateY\(-\d+px\)$/);
   } finally {
     await unmount();
+    if (hadOwn) Object.defineProperty(window, 'matchMedia', hadOwn);
+    else delete (window as any).matchMedia;
+    void original;
   }
 });
 
-await test('stays static when the reader prefers reduced motion', async () => {
+await test('still cycles every notice, without sliding, for reduced motion', async () => {
   const original = window.matchMedia.bind(window);
   const hadOwn = Object.getOwnPropertyDescriptor(window, 'matchMedia');
   Object.defineProperty(window, 'matchMedia', {
@@ -130,9 +150,9 @@ await test('stays static when the reader prefers reduced motion', async () => {
   assert.equal(window.matchMedia('(prefers-reduced-motion: reduce)').matches, true, 'stub active');
   const { host, unmount } = await mount(80);
   try {
-    await act(async () => { await wait(260); });
-    assert.equal(list(host).style.transform, 'translateY(-0px)');
-    assert.equal(activeText(host), '欢迎访问 Surge Modules。');
+    await act(async () => { await wait(180); });
+    assert.notEqual(list(host).style.transform, 'translateY(-0px)', 'notices keep cycling');
+    assert.equal(list(host).className.includes('transition-transform'), false, 'switches without the slide animation');
   } finally {
     await unmount();
     if (hadOwn) Object.defineProperty(window, 'matchMedia', hadOwn);

@@ -12,8 +12,9 @@ import { cn } from '@/lib/cn';
  *
  * The list is duplicated with its first item so the wrap-around slides
  * upward into the copy, then snaps back to index 0 without a transition.
- * Rotation pauses while the reader hovers or focuses the bar, and stays put
- * entirely for readers who asked for reduced motion.
+ * The rotation never stops: a mouse hovering (or keyboard focus) pauses it,
+ * touch never does, and readers who asked for reduced motion still get every
+ * notice — just switched without the slide animation.
  */
 
 interface Notice {
@@ -54,14 +55,20 @@ export function NoticeTicker({ interval = 3600 }: { interval?: number }) {
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
+  const [canHover] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(hover: hover)').matches,
+  );
 
   useEffect(() => {
-    if (count <= 1 || paused || reduced || interval <= 0) return;
+    if (count <= 1 || paused || interval <= 0) return;
     const id = window.setInterval(() => {
       setPos((prev) => (prev < count ? prev + 1 : 0));
     }, interval);
     return () => window.clearInterval(id);
-  }, [count, paused, reduced, interval]);
+  }, [count, paused, interval]);
 
   // After sliding onto the duplicated first row, snap back to the real one.
   useEffect(() => {
@@ -87,9 +94,30 @@ export function NoticeTicker({ interval = 3600 }: { interval?: number }) {
       <div
         role="region"
         aria-label={t('站点公告')}
-        onPointerEnter={() => setPaused(true)}
-        onPointerLeave={() => setPaused(false)}
-        onFocusCapture={() => setPaused(true)}
+        onMouseOver={
+          canHover
+            ? (e) => {
+                // Only hover-capable pointers (a real mouse) pause the loop:
+                // iOS turns taps into hover events that may never "leave".
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(true);
+              }
+            : undefined
+        }
+        onMouseOut={
+          canHover
+            ? (e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false);
+              }
+            : undefined
+        }
+        onFocusCapture={(e) => {
+          // Keyboard focus pauses; a tap that merely focuses a link does not.
+          try {
+            if ((e.target as HTMLElement).matches(':focus-visible')) setPaused(true);
+          } catch {
+            /* :focus-visible unsupported — keep cycling */
+          }
+        }}
         onBlurCapture={() => setPaused(false)}
         className={cn(
           'flex h-9 items-center gap-2 rounded-full px-3',
@@ -124,7 +152,9 @@ export function NoticeTicker({ interval = 3600 }: { interval?: number }) {
 
 function NoticeLink({ notice, active }: { notice: Notice; active: boolean }) {
   const tabIndex = active ? 0 : -1;
-  const cls = 'block w-full truncate text-[12.5px] leading-none transition-colors hover:text-fg';
+  // leading must leave room for descenders: `truncate` clips to the line box,
+  // and leading-none cut the bottom off "g" / "y" in the notices.
+  const cls = 'block w-full truncate text-[12.5px] leading-[1.45] transition-colors hover:text-fg';
   if (notice.to) {
     return (
       <Link to={notice.to} tabIndex={tabIndex} className={cls}>
