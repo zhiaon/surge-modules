@@ -190,13 +190,24 @@ def sync_sukka(previous):
                 items.append(old)
                 continue
             head = head_text(url)
-            # Sukka 把并入其他文件的规则集留下一个空壳，头部写着 Deprecated。
-            # 它们只有注释、count 为 0，摆到规则集列表里是一条没用的行。
+            if not head.strip():
+                # Empty reply = the range request failed; keep the old row
+                # rather than dropping a healthy file for one bad fetch.
+                if old:
+                    items.append(old)
+                continue
+            # Sukka 把并入其他文件的规则集留下一个空壳：旧格式头部写着
+            # Deprecated，新格式只写 `# Size: 0`。两种都要跳过 —— 只在
+            # 「缓存的旧行」里剔除会让下一轮冷启动又把它加回来，
+            # 结果就是每小时新增、下一小时移除的反复横跳。
             if re.search(r'^#.*Deprecated', head, re.M):
+                continue
+            m_size = re.search(r'^#\s*Size:\s*(\d+)', head, re.M)
+            count = int(m_size.group(1)) if m_size else 0
+            if count <= 0:
                 continue
             m_title = re.search(r'^#\s*Sukka[^\n]*?-\s*(.+?)\s*$', head, re.M)
             m_updated = re.search(r'^#\s*Last Updated:\s*(\S+)', head, re.M)
-            m_size = re.search(r'^#\s*Size:\s*(\d+)', head, re.M)
             title = m_title.group(1) if m_title else name[:-5]
             items.append({
                 'id': item_id,
@@ -204,7 +215,7 @@ def sync_sukka(previous):
                 'source': 'sukka',
                 'kind': kind,
                 'url': url,
-                'count': int(m_size.group(1)) if m_size else 0,
+                'count': count,
                 'updatedAt': m_updated.group(1) if m_updated else None,
                 'file': name,
                 'sha': f['sha'],
