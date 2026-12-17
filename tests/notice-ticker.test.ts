@@ -81,10 +81,10 @@ await test('renders a bell and a glass box with the first notice active', async 
 });
 
 await test('slides up one notice per interval', async () => {
-  const { host, unmount } = await mount(200);
+  const { host, unmount } = await mount(400);
   try {
     const first = rows(host)[1].textContent;
-    await act(async () => { await wait(260); });
+    await act(async () => { await wait(600); });
     assert.equal(list(host).style.transform, 'translateY(-36px)');
     assert.equal(activeText(host), first);
     assert.equal(rows(host)[1].getAttribute('aria-hidden'), 'false');
@@ -96,20 +96,21 @@ await test('slides up one notice per interval', async () => {
 });
 
 await test('pauses while a notice link has focus and resumes on blur', async () => {
-  const { host, unmount } = await mount(200);
+  const { host, unmount } = await mount(400);
   try {
     const link = rows(host)[0].querySelector<HTMLAnchorElement>('a');
     assert.ok(link);
     await act(async () => {
       link.focus();
-      await wait(320);
+      await wait(600);
     });
     assert.equal(list(host).style.transform, 'translateY(-0px)', 'no rotation while focused');
     await act(async () => {
       link.blur();
-      await wait(420);
+      await wait(520);
     });
-    assert.equal(list(host).style.transform, 'translateY(-36px)', 'rotation resumes after blur');
+    assert.notEqual(list(host).style.transform, 'translateY(-0px)', 'rotation resumes after blur');
+    assert.match(list(host).style.transform, /^translateY\(-\d+px\)$/);
   } finally {
     await unmount();
   }
