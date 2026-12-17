@@ -27,7 +27,9 @@ import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, 'state', 'rulesets.json')
+HISTORY = os.path.join(ROOT, 'state', 'ruleset-history.json')
 REPORT = '/tmp/ruleset-report.json'
+MAX_HISTORY = 100
 
 TOKEN = os.environ.get('GITHUB_TOKEN', '').strip()
 API = 'https://api.github.com'
@@ -513,6 +515,7 @@ def main(argv=None):
             removed.append({
                 'id': old_id, 'name': old.get('name'),
                 'source': old.get('source'), 'file': old.get('file'),
+                'count': old.get('count', 0),
             })
 
     changed = len(added) + len(updated) + len(removed)
@@ -528,6 +531,22 @@ def main(argv=None):
     }
     if not args.dry_run:
         json.dump(report, open(REPORT, 'w'), ensure_ascii=False)
+        if changed:
+            history = []
+            try:
+                loaded = json.load(open(HISTORY))
+                if isinstance(loaded, list):
+                    history = loaded
+            except Exception:
+                history = []
+            history.insert(0, {
+                'at': payload['generatedAt'],
+                'added': added,
+                'updated': updated,
+                'removed': removed,
+            })
+            json.dump(history[:MAX_HISTORY], open(HISTORY, 'w'),
+                      ensure_ascii=False, separators=(',', ':'))
     print(f'规则集 {len(items)} 条（新增 {len(added)} · 更新 {len(updated)} · 移除 {len(removed)}，错误 {len(errors)}）')
     return 0
 

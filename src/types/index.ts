@@ -164,6 +164,29 @@ export interface RuleSetsPayload {
   items: RuleSetItem[];
 }
 
+/** One rule set touched by a sync batch, as stored in ruleset-history.json. */
+export interface RuleSetUpdateRow {
+  id: string;
+  name: string | null;
+  source: string;
+  file?: string | null;
+  count?: number;
+  /** Previous line count, only present on updated rows. */
+  old_count?: number;
+}
+
+/** One sync batch: changes that landed together at `at`. */
+export interface RuleSetUpdateEvent {
+  at: string;
+  added: RuleSetUpdateRow[];
+  updated: RuleSetUpdateRow[];
+  removed: RuleSetUpdateRow[];
+}
+
+export interface RuleSetUpdatesPayload {
+  events: RuleSetUpdateEvent[];
+}
+
 export interface Announcement {
   id: string;
   title: string;

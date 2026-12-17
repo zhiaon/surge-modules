@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { Window } from 'happy-dom';
-import type { ListResult, ModuleWithMeta, RuleSetsPayload, Announcement } from '../src/types';
+import type { ListResult, ModuleWithMeta, RuleSetsPayload, RuleSetUpdatesPayload, Announcement } from '../src/types';
 import type { CategoryWithCount } from '../src/services/categoryService';
 
 const dom = new Window({ url: 'https://example.test/' });
@@ -82,6 +82,7 @@ await test('tab prefetch fills each bottom tab snapshot from the same loaders', 
   let categories = 0;
   let rules = 0;
   let announcements = 0;
+  let ruleSetUpdates = 0;
   let statuses = 0;
 
   const catalogue: ListResult<ModuleWithMeta> = { items: [], total: 0 };
@@ -104,6 +105,11 @@ await test('tab prefetch fills each bottom tab snapshot from the same loaders', 
     rules++;
     return rulePayload;
   };
+  const updatePayload: RuleSetUpdatesPayload = { events: [] };
+  rulesetService.getUpdates = async () => {
+    ruleSetUpdates++;
+    return updatePayload;
+  };
   moduleService.getAnnouncements = async () => {
     announcements++;
     return announcementRows;
@@ -125,11 +131,13 @@ await test('tab prefetch fills each bottom tab snapshot from the same loaders', 
   assert.equal(modules, 2);
   assert.equal(categories, 1);
   assert.equal(rules, 1);
+  assert.equal(ruleSetUpdates, 1);
   assert.equal(announcements, 1);
   assert.equal(statuses, 1);
   assert.equal(snapshots.catalogue().peek(), catalogue);
   assert.equal(snapshots.categories().peek(), categoryRows);
   assert.equal(snapshots.rulesets().peek(), rulePayload);
+  assert.equal(snapshots.rulesetUpdates().peek(), updatePayload);
   assert.equal(snapshots.releases(80).peek(), releases);
   assert.equal(snapshots.announcements().peek(), announcementRows);
   assert.deepEqual(snapshots.updateStatus().peek(), { upstream: null, links: null });

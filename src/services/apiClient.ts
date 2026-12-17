@@ -22,7 +22,7 @@ import type {
   PublicModuleDetail,
   PublicSettings,
 } from '../../packages/shared/src/contract';
-import type { ModuleStats, RuleSetStats, RuleSetsPayload } from '@/types';
+import type { ModuleStats, RuleSetStats, RuleSetsPayload, RuleSetUpdatesPayload } from '@/types';
 import { i18n } from '@/i18n';
 import { searchTokens } from '@/lib/searchAliases';
 
@@ -85,6 +85,18 @@ function rulesetData(): Promise<RuleSetsPayload> {
     });
   }
   return rulesets;
+}
+
+let rulesetUpdates: Promise<RuleSetUpdatesPayload> | null = null;
+
+function rulesetUpdatesData(): Promise<RuleSetUpdatesPayload> {
+  if (!rulesetUpdates) {
+    rulesetUpdates = loadJson<RuleSetUpdatesPayload>('/ruleset-updates.json').catch((err) => {
+      rulesetUpdates = null;
+      throw err;
+    });
+  }
+  return rulesetUpdates;
 }
 
 /* -------------------------------------------------------------------- home */
@@ -201,9 +213,14 @@ function filterAndPage(items: PublicModule[], params: ModuleListParams): ModuleL
 }
 
 export const api = {
-  /** Rule sets synced from the three upstream repositories. */
+  /** Rule sets synced from the upstream repositories. */
   getRuleSets(): Promise<RuleSetsPayload> {
     return rulesetData();
+  },
+
+  /** Recent rule set sync batches (for the Updates page). */
+  getRuleSetUpdates(): Promise<RuleSetUpdatesPayload> {
+    return rulesetUpdatesData();
   },
 
   /** Landing page payload: counters + newest rows, no catalogue. */

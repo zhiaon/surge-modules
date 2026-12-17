@@ -20,6 +20,7 @@ const React = await import('react');
 const { createRoot } = await import('react-dom/client');
 const { MemoryRouter } = await import('react-router-dom');
 const { moduleService } = await import('../src/services/moduleService');
+const { rulesetService } = await import('../src/services/rulesetService');
 const { clearPublicSnapshots, snapshots } = await import('../src/lib/publicSnapshots');
 const { clearPageStates } = await import('../src/hooks/usePageState');
 const { UpdatesPage } = await import('../src/pages/Updates/UpdatesPage');
@@ -41,6 +42,7 @@ moduleService.getModules = (params = {}) => {
   return request.promise;
 };
 moduleService.getAnnouncements = async () => [];
+rulesetService.getUpdates = async () => ({ events: [] });
 moduleService.getVersions = async (slug) => {
   versionRequests.push(slug);
   return [{

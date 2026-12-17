@@ -21,6 +21,19 @@ export function formatDate(input: string | Date | null | undefined): string {
   return `${get('year')}.${get('month')}.${get('day')}`;
 }
 
+const TIME_FMT = new Intl.DateTimeFormat('zh-CN', {
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+});
+
+/** 09:42 — wall clock for sync batches. */
+export function formatTime(input: string | Date | null | undefined): string {
+  if (!input) return '—';
+  const d = toDate(input);
+  return d ? TIME_FMT.format(d) : '—';
+}
+
 /** 11月2日 / "Nov 2" — compact, used inside dense lists. */
 export function formatMonthDay(input: string | Date | null | undefined): string {
   if (!input) return '—';

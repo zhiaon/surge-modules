@@ -17,7 +17,7 @@
  *    list produced before an add/remove can never be served again.
  */
 
-import type { Announcement, Category, HomePayload, ListResult, ModuleStats, ModuleWithMeta, RuleSetsPayload } from '@/types';
+import type { Announcement, Category, HomePayload, ListResult, ModuleStats, ModuleWithMeta, RuleSetsPayload, RuleSetUpdatesPayload } from '@/types';
 import type { UpdateStatus } from '@/pages/Updates/updateStatus';
 
 /**
@@ -103,6 +103,7 @@ export const CATALOGUE_KEY = 'modules:catalogue';
 
 const homeStore = createSnapshotStore<HomePayload>(1);
 const rulesetsStore = createSnapshotStore<RuleSetsPayload>(1);
+const rulesetUpdatesStore = createSnapshotStore<RuleSetUpdatesPayload>(1);
 const catalogueStore = createSnapshotStore<ListResult<ModuleWithMeta>>(2);
 const releasesStore = createSnapshotStore<ListResult<ModuleWithMeta>>(8);
 const announcementsStore = createSnapshotStore<Announcement[]>(1);
@@ -115,6 +116,8 @@ const favoriteStore = createSnapshotStore<Array<{ module: ModuleWithMeta; addedA
 export const snapshots = {
   /** `getRuleSets()` — the rule set index page. */
   rulesets: (): SnapshotBinding<RuleSetsPayload> => binding(rulesetsStore, 'rulesets'),
+  /** `getUpdates()` — recent rule set sync batches on the Updates page. */
+  rulesetUpdates: (): SnapshotBinding<RuleSetUpdatesPayload> => binding(rulesetUpdatesStore, 'ruleset-updates'),
   /** `getHome()` — the landing page's counters and newest rows. */
   home: (): SnapshotBinding<HomePayload> => binding(homeStore, HOME_KEY),
   /** `getModules({ perPage: 9999 })` — Home preview, Discover, Collection. */
@@ -157,6 +160,7 @@ export function favoriteSignature(
 export function clearPublicSnapshots(): void {
   homeStore.clear();
   rulesetsStore.clear();
+  rulesetUpdatesStore.clear();
   catalogueStore.clear();
   releasesStore.clear();
   announcementsStore.clear();

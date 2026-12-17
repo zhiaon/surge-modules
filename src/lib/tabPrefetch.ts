@@ -9,6 +9,7 @@ import type {
   ListResult,
   ModuleWithMeta,
   RuleSetsPayload,
+  RuleSetUpdatesPayload,
 } from '@/types';
 
 /**
@@ -78,6 +79,9 @@ function updatesData(): Promise<void> {
     ),
     warm<Announcement[]>('announcements', snapshots.announcements(), () =>
       moduleService.getAnnouncements(),
+    ),
+    warm<RuleSetUpdatesPayload>('rulesetUpdates', snapshots.rulesetUpdates(), () =>
+      rulesetService.getUpdates(),
     ),
     warm<UpdateStatus>('updateStatus', snapshots.updateStatus(), () =>
       loadUpdateStatus(),

@@ -20,6 +20,7 @@ import { changeKind, parts, type ChangeLike } from '@/lib/releaseChange';
 import { ScriptDiffList } from '@/components/modules/ScriptDiffList';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { UpdateStatusPanel } from './UpdateStatusPanel';
+import { RulesetUpdates } from './RulesetUpdates';
 import type { ModuleVersion, ModuleWithMeta, ReleaseChange } from '@/types';
 
 /**
@@ -46,7 +47,7 @@ export function UpdatesPage() {
   const { t } = useI18n();
   usePageMeta({
     title: t('更新日志'),
-    description: t('平台公告与模块版本更新记录。'),
+    description: t('平台公告、模块与规则集更新记录。'),
     path: '/updates',
   });
 
@@ -89,14 +90,15 @@ export function UpdatesPage() {
           {t('更新日志')}
         </h1>
         <p className="mt-3 text-[14px] leading-relaxed text-muted">
-          {t('平台公告与模块版本记录。当前版本 v{version}。', { version: siteConfig.version })}
+          {t('平台公告、模块与规则集更新记录。当前版本 v{version}。', { version: siteConfig.version })}
         </p>
       </header>
 
       <UpdateStatusPanel />
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
-        <section aria-labelledby="module-versions" className="min-w-0">
+        <div className="min-w-0 space-y-10">
+          <section aria-labelledby="module-versions" className="min-w-0">
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 id="module-versions" className="text-[13px] font-semibold uppercase tracking-[0.08em] text-faint">
               {t('模块更新')}
@@ -208,7 +210,10 @@ export function UpdatesPage() {
               </Button>
             </div>
           )}
-        </section>
+          </section>
+
+          <RulesetUpdates />
+        </div>
 
         <aside aria-labelledby="announcements" className="min-w-0">
           <h2
