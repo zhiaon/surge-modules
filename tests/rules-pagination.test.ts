@@ -30,12 +30,16 @@ const items: RuleSetItem[] = Array.from({ length: 618 }, (_, index) => {
 const payload: RuleSetsPayload = {
   generatedAt: '2026-01-01T00:00:00Z', items,
   sources: [
-    { id: 'matrix', name: 'Matrix-io', url: 'https://matrix.example.test', count: 309 },
-    { id: 'sukka', name: 'Sukka', url: 'https://sukka.example.test', count: 309 },
+    { id: 'matrix', name: 'Matrix-io', url: 'https://github.com/Centralmatrix3/Matrix-io', count: 309 },
+    { id: 'sukka', name: 'Sukka', url: 'https://github.com/SukkaW/Surge', count: 309 },
   ],
 };
 globalThis.fetch = async (input) => {
-  assert.equal(String(input), '/data/rulesets.json', 'the fixture must not reach the network');
+  const url = String(input);
+  if (url === '/data/avatars.json') {
+    return new Response('{}', { headers: { 'content-type': 'application/json' } });
+  }
+  assert.equal(url, '/data/rulesets.json', 'the fixture must not reach the network');
   return new Response(JSON.stringify(payload), { headers: { 'content-type': 'application/json' } });
 };
 
@@ -113,15 +117,25 @@ await test('618 rules render 30 at a time; both pages retain Chinese description
     if (page === 2) await next(host);
     expectPage(host, page, 21, items.slice((page - 1) * 30, page * 30));
     const rows = cards(host);
-    for (const row of rows) {
+    rows.forEach((row, i) => {
       assert.match(row.textContent ?? '', /中文注释：安全分流规则。/);
+      // Lead column like a module card: avatar then the source's display name.
+      const header = row.querySelector('header');
+      assert.ok(header, 'rule set card has a header');
+      const author = ((page - 1) * 30 + i) % 2 === 0 ? 'Matrix-io' : 'Sukka';
+      const lead = header.firstElementChild as HTMLElement;
+      assert.equal(lead.getAttribute('class')?.includes('w-14'), true, 'lead column matches the module card width');
+      assert.equal(lead.firstElementChild?.getAttribute('aria-hidden'), 'true', 'avatar/fallback tile comes first');
+      assert.equal(lead.lastElementChild?.textContent?.trim(), author, 'author name sits under the avatar');
+      assert.equal((lead.lastElementChild?.getAttribute('title') ?? ''), author);
+      assert.equal(header.children[1]?.textContent?.includes('回归规则'), true, 'title follows the avatar column');
       button(row, '复制链接');
       button(row, '复制语句');
       const original = row.querySelector('a');
       assert.equal(original?.textContent?.trim(), '原文');
       assert.equal(original?.getAttribute('target'), '_blank');
       assert.ok(original?.rel.includes('noopener'));
-    }
+    });
     const first = items[(page - 1) * 30];
     await act(async () => button(rows[0], '复制链接').click());
     await act(async () => button(rows[0], '复制语句').click());

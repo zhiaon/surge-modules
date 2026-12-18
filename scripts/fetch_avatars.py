@@ -34,7 +34,21 @@ def resolve(owner):
 
 def main():
     catalogue = json.load(open(os.path.join(STATE, 'catalogue.json'), encoding='utf-8'))
-    owners = sorted({(rec.get('repo') or '').split('/')[0] for rec in catalogue.values()} - {''})
+    owners = {(rec.get('repo') or '').split('/')[0] for rec in catalogue.values()}
+    # Rule set cards show their upstream source's GitHub avatar too.
+    rulesets_path = os.path.join(STATE, 'rulesets.json')
+    if os.path.exists(rulesets_path):
+        try:
+            rulesets = json.load(open(rulesets_path, encoding='utf-8'))
+            for source in rulesets.get('sources') or []:
+                url = source.get('url') or ''
+                if 'github.com/' in url:
+                    owner = url.split('github.com/', 1)[1].split('/', 1)[0]
+                    if owner:
+                        owners.add(owner)
+        except (ValueError, AttributeError):
+            pass
+    owners = sorted(owners - {''})
 
     cache = {}
     if os.path.exists(CACHE):

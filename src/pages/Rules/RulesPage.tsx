@@ -3,6 +3,7 @@ import { Check, ChevronLeft, ChevronRight, Copy, ExternalLink, ListTree } from '
 import { Container } from '@/components/common/Container';
 import { Badge } from '@/components/common/Badge';
 import { SearchInput } from '@/components/common/SearchInput';
+import { GithubAvatar } from '@/components/home/StatSheetShared';
 import { EmptyState } from '@/components/common/EmptyState';
 import { Skeleton } from '@/components/common/Skeleton';
 import { ErrorState } from '@/components/feedback/ErrorState';
@@ -66,6 +67,10 @@ export function RulesPage() {
 
   const loading = status === 'loading' || status === 'idle';
   const items = data?.items ?? [];
+  const sourceMap = useMemo(
+    () => new Map((data?.sources ?? []).map((s) => [s.id, s])),
+    [data],
+  );
 
   const filtered = useMemo(() => {
     const terms = searchTokens(query);
@@ -177,27 +182,51 @@ export function RulesPage() {
             {visibleItems.map((item) => {
               const urlKey = `${item.id}:url`;
               const stmtKey = `${item.id}:stmt`;
+              const source = sourceMap.get(item.source);
+              const owner = source?.url
+                ? /^https?:\/\/github\.com\/([^/?#]+)/i.exec(source.url)?.[1] ?? null
+                : null;
+              const author = source?.name || RULESET_SOURCE_LABEL[item.source] || item.source;
               return (
                 <li
                   key={item.id}
                   className="rounded-[var(--radius-md)] border border-line bg-raised/40 px-3.5 py-3 sm:px-4"
                 >
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="break-words text-[14px] font-medium leading-snug">{item.name}</span>
-                      <Badge tone="outline" mono>
-                        {RULESET_KIND_LABEL[item.kind]}
-                      </Badge>
-                      <Badge tone="neutral">{RULESET_SOURCE_LABEL[item.source] ?? item.source}</Badge>
+                  <header className="flex items-start gap-3">
+                    {/* Same lead column as a module card: avatar above, author name below. */}
+                    <div className="mt-0.5 flex w-14 shrink-0 flex-col items-center gap-1">
+                      <span aria-hidden="true">
+                        {owner ? (
+                          <GithubAvatar owner={owner} size={36} />
+                        ) : (
+                          <span className="flex size-9 items-center justify-center rounded-[var(--radius-sm)] border border-line bg-inset text-muted">
+                            <ListTree className="size-[17px]" strokeWidth={1.7} aria-hidden="true" />
+                          </span>
+                        )}
+                      </span>
+                      <span
+                        className="line-clamp-2 w-full break-words text-center text-[8.5px] leading-[1.15] text-faint"
+                        title={author}
+                      >
+                        {author}
+                      </span>
                     </div>
-                    {item.desc && (
-                      <p className="mt-1.5 break-words text-[12.5px] leading-relaxed text-muted">{item.desc}</p>
-                    )}
-                    <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-faint">
-                      <span className="font-mono">{item.file}</span>
-                      <span className="tabular-nums">{t('{n} 条', { n: item.count.toLocaleString() })}</span>
-                      {item.updatedAt && <span>{t('更新于 {d}', { d: item.updatedAt.slice(0, 10) })}</span>}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="break-words text-[14px] font-medium leading-snug">{item.name}</span>
+                        <Badge tone="outline" mono>
+                          {RULESET_KIND_LABEL[item.kind]}
+                        </Badge>
+                      </div>
                     </div>
+                  </header>
+                  {item.desc && (
+                    <p className="mt-1.5 break-words text-[12.5px] leading-relaxed text-muted">{item.desc}</p>
+                  )}
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-faint">
+                    <span className="font-mono">{item.file}</span>
+                    <span className="tabular-nums">{t('{n} 条', { n: item.count.toLocaleString() })}</span>
+                    {item.updatedAt && <span>{t('更新于 {d}', { d: item.updatedAt.slice(0, 10) })}</span>}
                   </div>
 
                   <div className="mt-2.5 flex flex-wrap items-center justify-end gap-1.5">
