@@ -9,7 +9,13 @@ const linkClass = 'text-fg underline decoration-line-strong underline-offset-4 h
 export function SiteHelpPage({ privacy = false }: { privacy?: boolean }) {
   const { t } = useI18n();
   const title = t(privacy ? '隐私说明' : '使用说明');
-  usePageMeta({ title });
+  usePageMeta({
+    title,
+    description: privacy
+      ? t('收藏与偏好保存在浏览器、第三方服务使用情况说明。')
+      : t('导入模块、使用规则集、生成合集和收藏的使用说明。'),
+    path: privacy ? '/privacy' : '/help',
+  });
 
   return (
     <Container size="wide" className="py-10 sm:py-14">
@@ -47,6 +53,18 @@ export function SiteHelpPage({ privacy = false }: { privacy?: boolean }) {
                   <li><Link className={linkClass} to="/discover">{t('发现模块')}</Link>：{t('搜索模块，再打开详情核对用途、来源和适用版本。')}</li>
                   <li>{t('在装有 Surge 的设备上点「导入 Surge」，到 Surge 中确认安装和启用。')}</li>
                 </ol>
+              </section>
+              <section>
+                <h2>{t('使用规则集')}</h2>
+                <p>{t('打开规则集页，搜索或按来源筛选；每一行可以复制规则集链接，或复制一条现成的 RULE-SET / DOMAIN-SET 语句，粘贴到 Surge 配置的 [Rule] 段里，把策略组换成你自己的策略组名。')}</p>
+              </section>
+              <section>
+                <h2>{t('生成合集')}</h2>
+                <p>{t('在合集页搜索并添加多个模块，点击生成合集会合并成一个 .sgmodule；可以下载文件、复制安装链接，或分享当前选择。')}</p>
+              </section>
+              <section>
+                <h2>{t('收藏模块和规则集')}</h2>
+                <p>{t('在模块卡片、模块详情或规则集卡片上点击收藏，收藏只保存在当前浏览器；在收藏页可以查看、取消收藏，并导出或导入 JSON 备份（包含规则集收藏）。')}</p>
               </section>
               <section>
                 <h2>{t('查看和安装更新')}</h2>

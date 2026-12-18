@@ -112,7 +112,7 @@ export function PlatformIntro() {
                 {t('不做社区，不做商店。只负责把模块整理清楚，让你更快找到需要的那一个。')}
               </p>
               <Link
-                to="/about"
+                to="/help"
                 className="tap-target group mt-5 inline-flex items-center gap-1.5 text-[12.5px] text-muted transition-colors hover:text-fg"
               >
                 <span className="border-b border-transparent pb-0.5 group-hover:border-line-strong">

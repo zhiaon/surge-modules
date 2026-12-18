@@ -404,6 +404,16 @@ export const EN: Record<string, DictValue> = {
   '查看和安装更新': 'Checking for and installing updates',
   '查看版本、日期和已记录的变化，点开条目可查看历史。已安装的模块可以在 Surge 的模块管理中检查更新。':
     'Review versions, dates and changes. Open an entry to see its history. Check for updates to installed modules in Surge’s module manager.',
+  '使用规则集': 'Using rule sets',
+  '打开规则集页，搜索或按来源筛选；每一行可以复制规则集链接，或复制一条现成的 RULE-SET / DOMAIN-SET 语句，粘贴到 Surge 配置的 [Rule] 段里，把策略组换成你自己的策略组名。':
+    'Open the rule sets page, search or filter by source; each row can copy the rule set URL or a ready-made RULE-SET / DOMAIN-SET line for the [Rule] section of your Surge config — replace the policy name with your own.',
+  '在合集页搜索并添加多个模块，点击生成合集会合并成一个 .sgmodule；可以下载文件、复制安装链接，或分享当前选择。':
+    'Search and add several modules on the collection page, then generate a merged .sgmodule — download it, copy the install link, or share the current selection.',
+  '收藏模块和规则集': 'Favorites for modules and rule sets',
+  '在模块卡片、模块详情或规则集卡片上点击收藏，收藏只保存在当前浏览器；在收藏页可以查看、取消收藏，并导出或导入 JSON 备份（包含规则集收藏）。':
+    'Tap the bookmark on a module card, a module’s details or a rule set card. Favorites stay in this browser; manage them on the favorites page and export or import a JSON backup (rule set favorites included).',
+  '收藏与偏好保存在浏览器、第三方服务使用情况说明。': 'How favorites and preferences stay in your browser, and which third-party services the site uses.',
+  '导入模块、使用规则集、生成合集和收藏的使用说明。': 'How to import modules, use rule sets, build collections and keep favorites.',
   '导入失败或启用后无效': 'If a module fails to import or does not work',
   '先确认设备已安装 Surge，再核对模块是否已启用、所需参数是否已填写。站点的链接检查只说明相关文件能否访问，不保证模块在你的设备上正常运行。':
     'Check that Surge is installed, the module is enabled and all required parameters are set. Link checks only verify file access. They cannot guarantee the module will work on your device.',
