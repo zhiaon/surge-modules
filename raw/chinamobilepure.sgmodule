@@ -1,0 +1,37 @@
+#!name=Hey中国移动！
+#!desc=v1：支持中国移动 12.5.9。主要功能：去除首页弹窗、挽留弹窗、直播浮窗、顶部元宇宙/搜索热词、灵犀AI迎客弹窗及底部推荐流广告，核心查话费/流量/账单功能不动。自定义：模块参数。
+#!author=Hey-sayiwanna
+#!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+#!category=Surge去广告
+#!date=2026-12-18
+#!version=1
+#!arguments=去灵犀AI:1,去底部推荐:1
+#!arguments-desc=1=开启（默认），0=关闭\n去灵犀AI：清空灵犀底部推荐词与云盘 AI 开关（灵犀迎客弹窗与 H5 AI 组件默认拦截）\n去底部推荐：清空商城热榜与咪咕音乐/视频彩铃推荐流（我的页底部瀑布流与首页/发现页广告弹窗默认拦截）
+
+[Rule]
+# 拦广告上报、埋点统计、云盘广告上报
+DOMAIN,app.log.nf.migu.cn,REJECT-NO-DROP,pre-matching
+DOMAIN,da.mmarket.com,REJECT-NO-DROP,pre-matching
+# 中国移动自有域名直连，跳过末尾 GEOIP CN 解析
+DOMAIN-SUFFIX,10086.cn,DIRECT
+DOMAIN-SUFFIX,cmcc-cs.cn,DIRECT
+
+[Map Local]
+# 一、全局弹窗、活动气泡、挽留弹窗、直播悬浮窗、发现页广告列表（独立接口 0ms 拦截，不碰首页/我的页主框架与查话费接口）
+^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(?:DN\/homepagePopup\/getSortInfo|DH\/toast\/august\/(?:getPages|getToast)|DN\/toast\/getToastRule|DN\/detainment\/august\/getPages|DA\/liveSuspension\/getPageCode|DN\/explorePage\/getAdverListNew)(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+# 二、顶部元宇宙/AI 标题栏、顶部搜索轮播广告词、直播状态角标、我的页底部瀑布流推广、埋点上报
+^https?:\/\/apm\.app\.coc\.10086\.cn\/biz-orange\/DN\/(?:titleBar\/getMetaverse|dataSeries\/)(?:.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(?:DN\/searchWord\/getSearchWordInfo|SHS\/livingInfo\/query|DN\/mypage\/getMyPageWaterFall)(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+# 三、灵犀 AI 迎客弹窗流、权益页 H5 灵犀/悬浮挂件/AI 大模型组件、云盘广告曝光上报
+^https?:\/\/h\.app\.coc\.10086\.cn\/lingxi\/api\/v1\/chat(?:\?|$) data-type=text data="" status-code=200 header="Content-Type:text/event-stream"
+^https?:\/\/cmkf\.cmcc-cs\.cn\/xiaohe\/internet\/lingxiChatLog(?:\?|$) data-type=text data="{\"rtnCode\":\"0\",\"rtnMsg\":\"成功\",\"total\":null,\"object\":null,\"ok\":true}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/res\.coc\.10086\.cn\/.*\/Rights-(?:LingxiComp|FloatComp|AIModelComp)\/ data-type=text data="" status-code=200 header="Content-Type:application/javascript"
+^https?:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-filter\/advertReported\/reported(?:\?|$) data-type=text data="{\"returnCode\":\"0\",\"returnMsg\":\"操作成功\",\"body\":\"\"}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+ChinaMobilePure-Core = type=http-response,pattern=^https?:\/\/(?:dev\.coc\.10086\.cn\/coc3\/(?:coc3-recommend\/(?:ctop\/bid|linxi\/bottomText)|coc3-market\/arrange\/getRankList)|ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-filter\/AdInfoFilter\/getAdInfos|album-njs\.yun\.139\.com\/album\/timeline\/intelligent\/user\/ai\/get|c\.musicapp\.migu\.cn\/(?:resource-dataloader\/cube\/index\/recommend|bmw\/cube\/host-recommend)),requires-body=1,max-size=1048576,timeout=10,engine=jsc,argument="clean_ai={{{去灵犀AI}}}&clean_bottom={{{去底部推荐}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/ChinaMobile/ChinaMobilePure.v1.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% client.app.coc.10086.cn, apm.app.coc.10086.cn, h.app.coc.10086.cn, dev.coc.10086.cn, res.coc.10086.cn, cmkf.cmcc-cs.cn, ad.mcloud.139.com, album-njs.yun.139.com, c.musicapp.migu.cn

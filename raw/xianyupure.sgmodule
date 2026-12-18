@@ -1,0 +1,30 @@
+#!name=Hey闲鱼！
+#!desc=v1：支持闲鱼 7.29.60。主要功能：去除开屏广告、各类弹窗浮层及信息流广告，精简首页、搜索页、消息页和我的页面。自定义：模块参数。
+#!author=Hey-sayiwanna
+#!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+#!category=Surge去广告
+#!date=2026-12-18
+#!version=1
+#!arguments=去首页金刚区:1,精简搜索页:1,精简消息页:1,精简我的页面:1,精简发布面板:1
+#!arguments-desc=1=开启（默认），0=关闭\n去首页金刚区：隐藏首页顶部「吃喝玩乐/手机数码/上门回收/租房/二手车」\n精简搜索页：清空搜索底纹、AI搜索入口、热搜榜与搜索发现\n精简消息页：关闭买家AI助手、置顶推广会话与「闲鱼精选」，保留真实交易聊天与系统/留言消息\n精简我的页面：移除红包卡券、等级横幅、回收、借钱/擦亮、鱼塘游戏短剧及底部猜你喜欢\n精简发布面板：点底部「+」去掉旧书/手机/卡券/废品回收等营销入口
+
+[Rule]
+# 拦阿里 HTTPDNS 调度，逼闲鱼走系统 DNS 与 HTTPS，确保 MITM 稳定命中
+DOMAIN,amdc.m.taobao.com,REJECT-NO-DROP,pre-matching
+# 闲鱼网关走 QUIC 时 MITM 接不住，逼回 HTTPS
+AND,((DOMAIN-SUFFIX,goofish.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+# 闲鱼自有域名直连，跳过末尾 GEOIP CN 解析
+DOMAIN-SUFFIX,goofish.com,DIRECT
+
+[Map Local]
+# 广告曝光与启动上报、回收领券悬浮挂件、小游戏推荐、红包弹窗快照：0ms 本地回空
+^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.idle\.(?:ad\.expose|idleadv\.(?:app\.launch\.report|scene\.restore))\/ data-type=text data="{\"api\":\"mtop.idle.ad\",\"data\":{},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.idle\.recycle\.customer\.coupon\.pendant2?\/ data-type=text data="{\"api\":\"mtop.idle.recycle.customer.coupon.pendant\",\"data\":{\"isValid\":false},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.idle\.mini\.game\.recommend\.(?:activity\.query|user\.profile)\/ data-type=text data="{\"api\":\"mtop.idle.mini.game.recommend\",\"data\":{\"items\":[]},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.market\.redpacket\.pop\.snapshot\.delete\/ data-type=text data="{\"api\":\"mtop.taobao.idle.market.redpacket.pop\",\"data\":{},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+XianyuPure-Core = type=http-response,pattern=^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/(?:mtop\.taobao\.idlecommerce\.splash\.(?:async\.)?ads|mtop\.taobao\.idle\.user\.strategy\.(?:list|get)|mtop\.taobao\.idlehome\.home\.nextfresh|mtop\.taobao\.idle\.local\.home|mtop\.idle\.user\.page\.my\.adapter|mtop\.taobao\.idle\.item\.buy\.feeds|mtop\.taobao\.idlemtopsearch\.(?:search\.shade|item\.search\.activate|search\.activate\.(?:tablist|trendlist)|search\.discover)|mtop\.taobao\.idle\.ai\.apps\.(?:buyer\.agent\.gray|abtest\.buyer\.assistant\.hit\.check)|mtop\.taobao\.idlemessage\.(?:super\.top\.session\.query|session\.sync|profile\.notice\.list)|mtop\.taobao\.idle\.publish\.button\.list)\/,requires-body=1,max-size=2097152,timeout=10,engine=jsc,argument="home_kk={{{去首页金刚区}}}&clean_search={{{精简搜索页}}}&clean_msg={{{精简消息页}}}&clean_my={{{精简我的页面}}}&clean_pub={{{精简发布面板}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v1.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% acs.m.goofish.com, g-acs.m.goofish.com

@@ -20226,5 +20226,31 @@
   "version": "3",
   "category": "adblock",
   "updatedAt": "2026-12-18T05:26:54Z"
+ },
+ "chinamobilepure": {
+  "slug": "chinamobilepure",
+  "repo": "Hey-sayiwanna/Surge-Modules",
+  "branch": "main",
+  "path": "ChinaMobile/ChinaMobilePure.sgmodule",
+  "sha": "83e6eebe784df741a9a26d9db54f958917c28656",
+  "name": "Hey中国移动！",
+  "description": "v1：支持中国移动 12.5.9。主要功能：去除首页弹窗、挽留弹窗、直播浮窗、顶部元宇宙/搜索热词、灵犀AI迎客弹窗及底部推荐流广告，核心查话费/流量/账单功能不动。自定义：模块参数。",
+  "author": "Hey-sayiwanna",
+  "version": "1",
+  "category": "adblock",
+  "updatedAt": "2026-12-18T15:01:56Z"
+ },
+ "xianyupure": {
+  "slug": "xianyupure",
+  "repo": "Hey-sayiwanna/Surge-Modules",
+  "branch": "main",
+  "path": "Xianyu/XianyuPure.sgmodule",
+  "sha": "9db63d63f066db6cc07b8fc779797150daf7d041",
+  "name": "Hey闲鱼！",
+  "description": "v1：支持闲鱼 7.29.60。主要功能：去除开屏广告、各类弹窗浮层及信息流广告，精简首页、搜索页、消息页和我的页面。自定义：模块参数。",
+  "author": "Hey-sayiwanna",
+  "version": "1",
+  "category": "adblock",
+  "updatedAt": "2026-12-18T15:01:57Z"
  }
 }
