@@ -11,7 +11,6 @@ import { GithubAvatar } from '@/components/home/StatSheetShared';
 import { installDeepLink } from '@/lib/credential';
 import { toast } from '@/components/feedback/Toast';
 import { openModuleSheet } from '@/stores/moduleSheet';
-import { FavoriteButton } from '@/components/modules/FavoriteButton';
 import { useI18n } from '@/i18n';
 
 type Variant = 'default' | 'compact' | 'horizontal' | 'featured';
@@ -234,17 +233,6 @@ function ModuleCardImpl({ module, variant = 'default', className, hideTags, prio
         />
       )}
 
-      {/* The bookmark sits at the card's top-right corner, above the stretched
-          title link (z-10) so it keeps its own tap target. */}
-      <div className="absolute right-3 top-3 z-10">
-        <FavoriteButton
-          moduleId={module.id}
-          moduleName={module.name}
-          variant="labelled"
-          compact
-        />
-      </div>
-
       <header className="flex items-start gap-3">
         {/* Author avatar as the card's lead image, with the name underneath so
             the credit is readable without hovering. Falls back to the
@@ -280,7 +268,7 @@ function ModuleCardImpl({ module, variant = 'default', className, hideTags, prio
           </span>
         </div>
 
-        <div className="min-w-0 flex-1 pr-14">
+        <div className="min-w-0 flex-1">
           <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="eyebrow">{t(module.category.name)}</span>
             <VersionBadge version={module.version} />

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useKeyboardOpen } from '@/hooks/useKeyboardOpen';
 import { NavLink } from 'react-router-dom';
-import { Home, Compass, History, ListTree, Bookmark } from 'lucide-react';
+import { Home, Compass, History, ListTree } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { useI18n } from '@/i18n';
 
@@ -9,7 +9,6 @@ const TABS = [
   { to: '/', label: '首页', icon: Home, end: true },
   { to: '/discover', label: '发现', icon: Compass, end: false },
   { to: '/rules', label: '规则集', icon: ListTree, end: false },
-  { to: '/favorites', label: '收藏', icon: Bookmark, end: false },
   { to: '/updates', label: '更新', icon: History, end: false },
 ] as const;
 
