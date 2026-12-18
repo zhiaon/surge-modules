@@ -225,7 +225,7 @@ function ModuleCardImpl({ module, variant = 'default', className, hideTags, prio
   return (
     <article
       data-fx-card
-      className={cn(CARD_BASE, featured ? 'gap-5 p-6 sm:p-7' : 'gap-4 p-5', className)}
+      className={cn(CARD_BASE, featured ? 'gap-5 p-6 sm:p-7' : 'gap-4 p-4 sm:p-5', className)}
     >
       {featured && (
         <span

@@ -190,7 +190,7 @@ export function RulesPage() {
               return (
                 <li
                   key={item.id}
-                  className="rounded-[var(--radius-md)] border border-line bg-raised/40 px-3.5 py-3 sm:px-4"
+                  className="rounded-[var(--radius-lg)] border border-line bg-raised/40 p-4 sm:p-5"
                 >
                   <header className="flex items-start gap-3">
                     {/* Same lead column as a module card: avatar above, author name below. */}
@@ -213,59 +213,58 @@ export function RulesPage() {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="break-words text-[14px] font-medium leading-snug">{item.name}</span>
+                        <span className="break-words text-[16px] font-semibold leading-[1.28] tracking-[-0.014em]">{item.name}</span>
                         <Badge tone="outline" mono>
                           {RULESET_KIND_LABEL[item.kind]}
                         </Badge>
                       </div>
                       {item.desc && (
-                        <p className="mt-1.5 break-words text-[12.5px] leading-relaxed text-muted">{item.desc}</p>
+                        <p className="mt-1.5 break-words text-[13px] leading-relaxed text-muted">{item.desc}</p>
                       )}
                       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-faint">
                         <span className="font-mono">{item.file}</span>
                         <span className="tabular-nums">{t('{n} 条', { n: item.count.toLocaleString() })}</span>
                         {item.updatedAt && <span>{t('更新于 {d}', { d: item.updatedAt.slice(0, 10) })}</span>}
                       </div>
+                      <div className="mt-2.5 flex flex-wrap items-center justify-start gap-1.5">
+                        <button
+                          type="button"
+                          data-compact
+                          className={PILL_ACCENT}
+                          onClick={() => copy(t('已复制链接'), urlKey, item.url)}
+                        >
+                          {copied === urlKey ? (
+                            <Check className="size-3" strokeWidth={2} aria-hidden="true" />
+                          ) : (
+                            <Copy className="size-3" strokeWidth={1.8} aria-hidden="true" />
+                          )}
+                          {copied === urlKey ? t('已复制') : t('复制链接')}
+                        </button>
+                        <button
+                          type="button"
+                          data-compact
+                          className={PILL_NEUTRAL}
+                          onClick={() => copy(t('已复制引用语句'), stmtKey, rulesetStatement(item))}
+                        >
+                          {copied === stmtKey ? (
+                            <Check className="size-3" strokeWidth={2} aria-hidden="true" />
+                          ) : (
+                            <Copy className="size-3" strokeWidth={1.8} aria-hidden="true" />
+                          )}
+                          {copied === stmtKey ? t('已复制') : t('复制语句')}
+                        </button>
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className={PILL_NEUTRAL}
+                        >
+                          <ExternalLink className="size-3" strokeWidth={1.8} aria-hidden="true" />
+                          {t('原文')}
+                        </a>
+                      </div>
                     </div>
                   </header>
-
-                  <div className="mt-2.5 flex flex-wrap items-center justify-end gap-1.5">
-                    <button
-                      type="button"
-                      data-compact
-                      className={PILL_ACCENT}
-                      onClick={() => copy(t('已复制链接'), urlKey, item.url)}
-                    >
-                      {copied === urlKey ? (
-                        <Check className="size-3" strokeWidth={2} aria-hidden="true" />
-                      ) : (
-                        <Copy className="size-3" strokeWidth={1.8} aria-hidden="true" />
-                      )}
-                      {copied === urlKey ? t('已复制') : t('复制链接')}
-                    </button>
-                    <button
-                      type="button"
-                      data-compact
-                      className={PILL_NEUTRAL}
-                      onClick={() => copy(t('已复制引用语句'), stmtKey, rulesetStatement(item))}
-                    >
-                      {copied === stmtKey ? (
-                        <Check className="size-3" strokeWidth={2} aria-hidden="true" />
-                      ) : (
-                        <Copy className="size-3" strokeWidth={1.8} aria-hidden="true" />
-                      )}
-                      {copied === stmtKey ? t('已复制') : t('复制语句')}
-                    </button>
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className={PILL_NEUTRAL}
-                    >
-                      <ExternalLink className="size-3" strokeWidth={1.8} aria-hidden="true" />
-                      {t('原文')}
-                    </a>
-                  </div>
                 </li>
               );
             })}
