@@ -22,11 +22,13 @@ export function UpdateStatusPanel() {
     return () => window.clearInterval(id);
   }, []);
 
-  const { upstream, links } = status.data ?? {};
+  const { upstream, rulesets, links } = status.data ?? {};
   const success = upstream?.lastSuccess;
   const noData = status.status === 'idle' || status.status === 'loading' ? t('加载中…')
     : status.status === 'error' ? t('状态暂时无法读取') : t('暂无状态记录');
   const scanStale = success && isStatusStale(success.completedAt, SCAN_MAX_AGE, now);
+  const rulesetSuccess = rulesets?.lastSuccess;
+  const rulesetsStale = rulesetSuccess && isStatusStale(rulesetSuccess.completedAt, SCAN_MAX_AGE, now);
   const linksStale = links && isStatusStale(links.completedAt, LINK_MAX_AGE, now);
   const linkIssues = links && (links.missing || links.inconclusive || links.relativeRefs || links.missingFiles);
 
@@ -40,7 +42,7 @@ export function UpdateStatusPanel() {
           </button>
         )}
       </div>
-      <dl className="mt-3 grid gap-3 text-[12.5px] leading-relaxed sm:grid-cols-2" aria-live="polite">
+      <dl className="mt-3 grid gap-3 text-[12.5px] leading-relaxed sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
         <div className="rounded-[var(--radius-sm)] border border-line bg-inset p-3">
           <dt className="flex flex-wrap items-center gap-2 font-medium text-fg">
             {t('上游扫描')}
@@ -60,6 +62,33 @@ export function UpdateStatusPanel() {
             ) : <p>{upstream ? t('暂无成功扫描记录') : noData}</p>}
             {upstream?.hadErrors && (
               <p>{t('最近记录的扫描出现异常')} · <StatusTime at={upstream.attemptedAt} /></p>
+            )}
+          </dd>
+        </div>
+        <div className="rounded-[var(--radius-sm)] border border-line bg-inset p-3">
+          <dt className="flex flex-wrap items-center gap-2 font-medium text-fg">
+            {t('规则集同步')}
+            {rulesets?.hadErrors && <Badge tone="warn">{t('扫描有异常')}</Badge>}
+            {rulesetsStale && <Badge tone="warn">{t('记录已过期')}</Badge>}
+          </dt>
+          <dd className="mt-1.5 text-muted">
+            {rulesetSuccess ? (
+              <>
+                <p>{t('最近一次成功')} · <StatusTime at={rulesetSuccess.completedAt} /></p>
+                <p className="tabular-nums">
+                  {t('新增 {added} · 更新 {updated} · 移除 {removed}', {
+                    added: rulesetSuccess.added, updated: rulesetSuccess.updated, removed: rulesetSuccess.removed,
+                  })}
+                </p>
+                <p className="tabular-nums">
+                  {t('共 {total} 条规则集 · {sources} 个来源', {
+                    total: rulesetSuccess.total, sources: rulesetSuccess.sources,
+                  })}
+                </p>
+              </>
+            ) : <p>{rulesets ? t('暂无成功扫描记录') : noData}</p>}
+            {rulesets?.hadErrors && (
+              <p>{t('最近记录的扫描出现异常')} · <StatusTime at={rulesets.attemptedAt} /></p>
             )}
           </dd>
         </div>

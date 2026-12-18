@@ -25,6 +25,8 @@ import urllib.request
 import urllib.error
 import urllib.parse
 
+from site_status import record_ruleset_scan
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, 'state', 'rulesets.json')
 HISTORY = os.path.join(ROOT, 'state', 'ruleset-history.json')
@@ -471,6 +473,7 @@ def sync_deezertidal(previous):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--record-site-status', action='store_true')
     args = ap.parse_args(argv)
 
     previous = {}
@@ -542,6 +545,9 @@ def main(argv=None):
     }
     if not args.dry_run:
         json.dump(report, open(REPORT, 'w'), ensure_ascii=False)
+        if args.record_site_status:
+            record_ruleset_scan(os.path.dirname(STATE), report, payload['generatedAt'],
+                                total=len(items), sources=len(sources))
         if changed:
             history = []
             try:

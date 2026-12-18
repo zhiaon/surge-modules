@@ -140,7 +140,7 @@ await test('tab prefetch fills each bottom tab snapshot from the same loaders', 
   assert.equal(snapshots.rulesetUpdates().peek(), updatePayload);
   assert.equal(snapshots.releases(80).peek(), releases);
   assert.equal(snapshots.announcements().peek(), announcementRows);
-  assert.deepEqual(snapshots.updateStatus().peek(), { upstream: null, links: null });
+  assert.deepEqual(snapshots.updateStatus().peek(), { upstream: null, rulesets: null, links: null });
 });
 
 await test('data prefetch respects Save-Data and slow connections', async () => {

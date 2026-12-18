@@ -96,7 +96,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.SYNC_TOKEN }}
         run: |
           python3 scripts/sync_upstream.py --record-site-status
-          python3 scripts/sync_rulesets.py || echo "::warning::规则集同步失败，本轮沿用 state/rulesets.json 里已有的数据"
+          python3 scripts/sync_rulesets.py --record-site-status || echo "::warning::规则集同步失败，本轮沿用 state/rulesets.json 里已有的数据"
           python3 - <<'EOF'
           import json, os
           r = json.load(open('/tmp/sync-report.json'))
@@ -198,6 +198,7 @@ jobs:
         run: |
           # 零变化也保存本轮扫描时间，随下一次 Pages 发布展示。
           git add -- state/upstream-scan.json
+          if [ -f state/ruleset-scan.json ]; then git add -- state/ruleset-scan.json; fi
           if [ "$INCLUDE_DATA" = "true" ]; then
             git add -- state/ raw/
           fi

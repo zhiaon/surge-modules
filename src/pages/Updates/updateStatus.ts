@@ -16,6 +16,17 @@ interface UpstreamScan {
   lastSuccess: ScanSuccess | null;
 }
 
+interface RuleSetScanSuccess extends ScanSuccess {
+  total: number;
+  sources: number;
+}
+
+interface RuleSetScan {
+  attemptedAt: string;
+  hadErrors: boolean;
+  lastSuccess: RuleSetScanSuccess | null;
+}
+
 interface ScriptLinkCheck {
   completedAt: string;
   checked: number;
@@ -29,6 +40,7 @@ interface ScriptLinkCheck {
 
 export interface UpdateStatus {
   upstream: UpstreamScan | null;
+  rulesets: RuleSetScan | null;
   links: ScriptLinkCheck | null;
 }
 
@@ -62,6 +74,27 @@ function parseScan(value: unknown, now: number): UpstreamScan | null {
   return { attemptedAt, hadErrors, lastSuccess };
 }
 
+function parseRuleSets(value: unknown, now: number): RuleSetScan | null {
+  if (!value || typeof value !== 'object') return null;
+  const { attemptedAt: rawAttempt, hadErrors, lastSuccess: rawSuccess } = record(value);
+  const attemptedAt = timestamp(rawAttempt, now);
+  if (!attemptedAt || typeof hadErrors !== 'boolean') return null;
+  let lastSuccess: RuleSetScanSuccess | null = null;
+  const success = record(rawSuccess);
+  const completedAt = timestamp(success.completedAt, now);
+  const added = count(success.added);
+  const updated = count(success.updated);
+  const removed = count(success.removed);
+  const total = count(success.total);
+  const sources = count(success.sources);
+  if (completedAt && completedAt <= attemptedAt && added !== null && updated !== null &&
+    removed !== null && total !== null && sources !== null) {
+    lastSuccess = { completedAt, added, updated, removed, total, sources };
+  }
+  if (!hadErrors && lastSuccess?.completedAt !== attemptedAt) return null;
+  return { attemptedAt, hadErrors, lastSuccess };
+}
+
 function parseLinks(value: unknown, now: number): ScriptLinkCheck | null {
   const links = record(value);
   const completedAt = timestamp(links.completedAt, now);
@@ -79,8 +112,12 @@ function parseLinks(value: unknown, now: number): ScriptLinkCheck | null {
 
 export function parseUpdateStatus(value: unknown, now = Date.now()): UpdateStatus {
   const payload = record(value);
-  if (payload.schemaVersion !== 1) return { upstream: null, links: null };
-  return { upstream: parseScan(payload.upstream, now), links: parseLinks(payload.links, now) };
+  if (payload.schemaVersion !== 1) return { upstream: null, rulesets: null, links: null };
+  return {
+    upstream: parseScan(payload.upstream, now),
+    rulesets: parseRuleSets(payload.rulesets, now),
+    links: parseLinks(payload.links, now),
+  };
 }
 
 export function isStatusStale(at: string, maxAge: number, now: number): boolean {
@@ -91,7 +128,7 @@ export async function loadUpdateStatus(): Promise<UpdateStatus> {
   // Optional asset: older deployments may serve a 404 or the SPA's HTML for it.
   const response = await fetch('/data/status.json', { cache: 'no-cache' });
   if (response.status === 404 || (response.ok && response.headers.get('content-type')?.includes('text/html'))) {
-    return { upstream: null, links: null };
+    return { upstream: null, rulesets: null, links: null };
   }
   if (!response.ok) throw new Error('Status snapshot unavailable');
   return parseUpdateStatus(await response.json());

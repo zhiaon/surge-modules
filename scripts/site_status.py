@@ -11,6 +11,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 SCAN_FILE = 'upstream-scan.json'
+RULESET_SCAN_FILE = 'ruleset-scan.json'
 LINK_FILE = 'script-link-check.json'
 STAMP = '%Y-%m-%dT%H:%M:%SZ'
 
@@ -102,6 +103,42 @@ def record_scan(state, report, at):
                      'lastSuccess': (previous or {}).get('lastSuccess') if had_errors else success})
 
 
+def public_ruleset_scan(data):
+    if not isinstance(data, dict):
+        return None
+    at = timestamp(data.get('attemptedAt'))
+    if not at or type(data.get('hadErrors')) is not bool:
+        return None
+    success = data.get('lastSuccess')
+    previous = None
+    if isinstance(success, dict):
+        completed = timestamp(success.get('completedAt'))
+        totals = counts(success, 'added', 'updated', 'removed', 'total', 'sources')
+        if completed and totals is not None and completed <= at:
+            previous = {'completedAt': completed, **totals}
+    if not data['hadErrors'] and (previous is None or previous['completedAt'] != at):
+        return None
+    return {'attemptedAt': at, 'hadErrors': data['hadErrors'], 'lastSuccess': previous}
+
+
+def record_ruleset_scan(state, report, at, *, total, sources):
+    """Ruleset sync snapshot. `report` uses the sync_rulesets.py shape
+    (added/updated/removed/errors lists); same failure semantics as modules."""
+    path = Path(state) / RULESET_SCAN_FILE
+    previous = public_ruleset_scan(read_json(path))
+    success = {
+        'completedAt': at,
+        'added': len(report.get('added') or []),
+        'updated': len(report.get('updated') or []),
+        'removed': len(report.get('removed') or []),
+        'total': total,
+        'sources': sources,
+    }
+    had_errors = bool(report.get('errors'))
+    write_json(path, {'attemptedAt': at, 'hadErrors': had_errors,
+                      'lastSuccess': (previous or {}).get('lastSuccess') if had_errors else success})
+
+
 def record_links(state, verdicts, *, at, relative_refs, missing_files, hidden_missing=0):
     write_json(Path(state) / LINK_FILE, {
         'completedAt': at,
@@ -118,4 +155,5 @@ def write_public_status(state, output):
     state = Path(state)
     write_json(output, {'schemaVersion': 1,
                         'upstream': public_scan(read_json(state / SCAN_FILE)),
+                        'rulesets': public_ruleset_scan(read_json(state / RULESET_SCAN_FILE)),
                         'links': public_links(read_json(state / LINK_FILE))})
