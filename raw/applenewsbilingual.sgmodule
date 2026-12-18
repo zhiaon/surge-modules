@@ -1,11 +1,12 @@
 #!name=Hey News！
-#!desc=v2：支持 Apple News（iOS / iPadOS / macOS，含普通新闻稿与 News+ 杂志）。主要功能：去除信息流与文章内动态广告，默认走微软翻译在原生排版内生成轻字重次级灰中英双语对照（保留超链接与首字下沉）。自定义：模块参数。
+#!desc=v3：支持 Apple News（iOS / iPadOS / macOS，含普通新闻稿与 News+ 杂志）。主要功能：去除信息流与文章内动态广告，默认走微软翻译在原生排版内生成轻字重次级灰中英双语对照（保留超链接与首字下沉）。自定义：模块参数（可切换繁体中文）。
 #!author=Hey-sayiwanna
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
 #!category=Surge去广告
 #!date=2026-12-18
-#!arguments=翻译引擎:microsoft,翻译出口策略:跟随规则,译文样式:双语精排
-#!arguments-desc=1. 翻译引擎：microsoft（默认，微软 Edge 优先失败自动切谷歌）、google（谷歌优先失败自动切微软）\n2. 翻译出口策略：默认「跟随规则」（如需指定策略组如 YouTube 直接填名字，自动兼容大小写）\n3. 译文样式：双语精排（默认，中文自动缩字号配次级灰，标题不傻大黑粗）、双语原样、双语空行、仅译文
+#!version=3
+#!arguments=繁体中文:0,翻译引擎:microsoft,翻译出口策略:跟随规则,译文样式:双语精排
+#!arguments-desc=1. 繁体中文：0=翻译为简体中文（默认），1=翻译为繁体中文\n2. 翻译引擎：microsoft（默认，微软 Edge 优先失败自动切谷歌）、google（谷歌优先失败自动切微软）\n3. 翻译出口策略：默认「跟随规则」（如需指定策略组如 YouTube 直接填名字，自动兼容大小写）\n4. 译文样式：双语精排（默认，中文自动缩字号配次级灰，标题不傻大黑粗）、双语原样、双语空行、仅译文
 
 [Rule]
 # 1. Apple News 核心双广告域名（iadsdk.apple.com 含 news.iadsdk.apple.com + iadcontent.apple.com）及 iAd 配套广告接口秒断
@@ -23,7 +24,7 @@ DOMAIN,banners.itunes.apple.com,REJECT-NO-DROP,pre-matching
 AND,((DOMAIN,c.apple.news),(PROTOCOL,QUIC)),REJECT-NO-DROP
 
 [Script]
-AppleNewsBilingual = type=http-response,pattern=^https?:\/\/c\.apple\.news\/(?:(?!AgEk)AgE[A-Za-z0-9_-]+|P\/1\/[^/?#]+\/imgfile(?:\?(?!.*(?:^|&)p=(?:34|46|49|54|65|69|1[2-9]\d)(?:&|$)).*)?$),requires-body=1,binary-body-mode=1,max-size=131072,timeout=15,engine=webview,argument="翻译引擎={{翻译引擎}}&翻译出口策略={{翻译出口策略}}&译文样式={{译文样式}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/AppleNews/AppleNewsBilingual.v2.js,script-update-interval=86400
+AppleNewsBilingual = type=http-response,pattern=^https?:\/\/c\.apple\.news\/(?:(?!AgEk)AgE[A-Za-z0-9_-]+|P\/1\/[^/?#]+\/imgfile(?:\?|$)),requires-body=1,binary-body-mode=1,max-size=131072,timeout=15,engine=webview,argument="繁体中文={{繁体中文}}&翻译引擎={{翻译引擎}}&翻译出口策略={{翻译出口策略}}&译文样式={{译文样式}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/AppleNews/AppleNewsBilingual.v3.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% c.apple.news
