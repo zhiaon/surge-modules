@@ -99,7 +99,11 @@ export function SiteHeader() {
               >
                 <Search className="size-[18px]" strokeWidth={1.8} aria-hidden="true" />
               </Link>
-              <DonateButton />
+              {/* The hero and footer already carry the donate entry; on very
+                  narrow phones the header row is too tight for all five controls. */}
+              <span className="hidden min-[375px]:inline-flex">
+                <DonateButton />
+              </span>
               <LanguageToggle />
               <ThemeToggle />
 
