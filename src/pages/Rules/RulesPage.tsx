@@ -221,13 +221,13 @@ export function RulesPage() {
                       {item.desc && (
                         <p className="mt-1.5 break-words text-[12.5px] leading-relaxed text-muted">{item.desc}</p>
                       )}
+                      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-faint">
+                        <span className="font-mono">{item.file}</span>
+                        <span className="tabular-nums">{t('{n} 条', { n: item.count.toLocaleString() })}</span>
+                        {item.updatedAt && <span>{t('更新于 {d}', { d: item.updatedAt.slice(0, 10) })}</span>}
+                      </div>
                     </div>
                   </header>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-faint">
-                    <span className="font-mono">{item.file}</span>
-                    <span className="tabular-nums">{t('{n} 条', { n: item.count.toLocaleString() })}</span>
-                    {item.updatedAt && <span>{t('更新于 {d}', { d: item.updatedAt.slice(0, 10) })}</span>}
-                  </div>
 
                   <div className="mt-2.5 flex flex-wrap items-center justify-end gap-1.5">
                     <button
