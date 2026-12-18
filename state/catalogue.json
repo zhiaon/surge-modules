@@ -19777,13 +19777,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "AppleDirect.sgmodule",
-  "sha": "42ad3a10fd862abadc7c2ec8929c684946a2999c",
+  "sha": "ca09b79b7b85739e66883e673a6c55ee8d596d74",
   "name": "Hey苹果直连！",
-  "description": "v8：支持 iPadOS 17.4（只给 iPad 用）。主要功能：App Store、Apple Music、图书和云上贵州 iCloud 直连提速，拦掉苹果搜索广告。",
+  "description": "v9：支持 iPadOS 17.4（只给 iPad 用）。主要功能：App Store、Apple Music、图书和云上贵州 iCloud 纯白名单直连提速。",
   "author": "Hey-sayiwanna",
   "version": "1.0.0",
   "category": "apple",
-  "updatedAt": "2026-12-13T07:00:49Z"
+  "updatedAt": "2026-12-18T06:01:22Z"
  },
  "jdpure": {
   "slug": "jdpure",
