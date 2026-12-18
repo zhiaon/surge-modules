@@ -22,11 +22,9 @@ export function UpdateStatusPanel() {
     return () => window.clearInterval(id);
   }, []);
 
-  const { upstream, rulesets, links } = status.data ?? {};
-  const success = upstream?.lastSuccess;
+  const { rulesets, links } = status.data ?? {};
   const noData = status.status === 'idle' || status.status === 'loading' ? t('加载中…')
     : status.status === 'error' ? t('状态暂时无法读取') : t('暂无状态记录');
-  const scanStale = success && isStatusStale(success.completedAt, SCAN_MAX_AGE, now);
   const rulesetSuccess = rulesets?.lastSuccess;
   const rulesetsStale = rulesetSuccess && isStatusStale(rulesetSuccess.completedAt, SCAN_MAX_AGE, now);
   const linksStale = links && isStatusStale(links.completedAt, LINK_MAX_AGE, now);
@@ -42,29 +40,7 @@ export function UpdateStatusPanel() {
           </button>
         )}
       </div>
-      <dl className="mt-3 grid gap-3 text-[12.5px] leading-relaxed sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
-        <div className="rounded-[var(--radius-sm)] border border-line bg-inset p-3">
-          <dt className="flex flex-wrap items-center gap-2 font-medium text-fg">
-            {t('上游扫描')}
-            {upstream?.hadErrors && <Badge tone="warn">{t('扫描有异常')}</Badge>}
-            {scanStale && <Badge tone="warn">{t('记录已过期')}</Badge>}
-          </dt>
-          <dd className="mt-1.5 text-muted">
-            {success ? (
-              <>
-                <p>{t('最近一次成功')} · <StatusTime at={success.completedAt} /></p>
-                <p className="tabular-nums">
-                  {t('新增 {added} · 更新 {updated} · 下架 {removed}', {
-                    added: success.added, updated: success.updated, removed: success.removed,
-                  })}
-                </p>
-              </>
-            ) : <p>{upstream ? t('暂无成功扫描记录') : noData}</p>}
-            {upstream?.hadErrors && (
-              <p>{t('最近记录的扫描出现异常')} · <StatusTime at={upstream.attemptedAt} /></p>
-            )}
-          </dd>
-        </div>
+      <dl className="mt-3 grid gap-3 text-[12.5px] leading-relaxed sm:grid-cols-2" aria-live="polite">
         <div className="rounded-[var(--radius-sm)] border border-line bg-inset p-3">
           <dt className="flex flex-wrap items-center gap-2 font-medium text-fg">
             {t('规则集同步')}
