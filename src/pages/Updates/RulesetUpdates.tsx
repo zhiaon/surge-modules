@@ -10,7 +10,7 @@ import { usePageState } from '@/hooks/usePageState';
 import { rulesetService } from '@/services/rulesetService';
 import { snapshots } from '@/lib/publicSnapshots';
 import { useI18n } from '@/i18n';
-import { formatDate, formatTime, toIsoDate } from '@/lib/format';
+import { formatDate, formatRelative, toIsoDate } from '@/lib/format';
 import { RULESET_SOURCE_LABEL } from '@/lib/ruleset';
 import type { RuleSetUpdateRow, RuleSetUpdatesPayload } from '@/types';
 
@@ -152,9 +152,10 @@ export function RulesetUpdates() {
                           )}
                           <time
                             dateTime={toIsoDate(at)}
+                            title={formatDate(at)}
                             className="ml-auto shrink-0 font-mono text-[10.5px] tabular-nums text-faint"
                           >
-                            {formatTime(at)}
+                            {formatRelative(at)}
                           </time>
                         </div>
                         <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-faint">
