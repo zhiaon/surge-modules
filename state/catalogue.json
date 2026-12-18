@@ -20219,12 +20219,12 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "AppleNews/AppleNewsBilingual.sgmodule",
-  "sha": "2068e51fccb4007262cd0e4f80d6b9a18985c43d",
-  "name": "HeyApple News！",
-  "description": "v1：支持 Apple News（iOS / iPadOS / macOS，含普通新闻稿与 News+ 杂志）。主要功能：去除信息流与文章内动态广告，在原生排版内实时生成中英双语对照并保留超链接、首字下沉与深浅色样式。自定义：模块参数。",
+  "sha": "b9cc603706214f4080875497ef5c2fbf7eb237f7",
+  "name": "Hey News！",
+  "description": "v2：支持 Apple News（iOS / iPadOS / macOS，含普通新闻稿与 News+ 杂志）。主要功能：去除信息流与文章内动态广告，默认走微软翻译在原生排版内生成轻字重次级灰中英双语对照（保留超链接与首字下沉）。自定义：模块参数。",
   "author": "Hey-sayiwanna",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-18T03:02:00Z"
+  "updatedAt": "2026-12-18T04:01:57Z"
  }
 }
