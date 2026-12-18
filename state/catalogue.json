@@ -19751,13 +19751,13 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "nodeseek-checkin.sgmodule",
-  "sha": "9b4762a5ed5b1c63ade44b55ab9770e00f7572aa",
+  "sha": "eb75537dbd07bb81c75ad4e0b7b6d5669006e7f5",
   "name": "NodeSeek签到",
   "description": "自动抓取或手动填写 Cookie，每日定时领取 NodeSeek 鸡腿；无面板，支持自动签到、Cookie 抓取、失败通知开关及 Telegram Bot 推送。",
   "author": "zhiaon",
-  "version": "v1.0.3",
+  "version": "v1.8.0",
   "category": "adblock",
-  "updatedAt": "2026-12-13T09:31:44Z"
+  "updatedAt": "2026-12-18T22:28:58Z"
  },
  "po0-firewall-offset": {
   "slug": "po0-firewall-offset",
@@ -20227,30 +20227,17 @@
   "category": "adblock",
   "updatedAt": "2026-12-18T05:26:54Z"
  },
- "chinamobilepure": {
-  "slug": "chinamobilepure",
-  "repo": "Hey-sayiwanna/Surge-Modules",
-  "branch": "main",
-  "path": "ChinaMobile/ChinaMobilePure.sgmodule",
-  "sha": "0ffb4641c94c446429ffe0f6c60e1fd47acd925d",
-  "name": "Hey中国移动！",
-  "description": "v2：支持中国移动 12.5.9。主要功能：移除易触发 5G IPv6 证书断连的 client.app.coc.10086.cn MITM 以保障查话费/流量稳定，精准净化明文广告竞价流、灵犀AI迎客流与H5大模型组件、移动云盘广告/AI、商城热榜及咪咕推荐流。自定义：模块参数。",
-  "author": "Hey-sayiwanna",
-  "version": "2",
-  "category": "adblock",
-  "updatedAt": "2026-12-18T16:01:49Z"
- },
  "xianyupure": {
   "slug": "xianyupure",
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Xianyu/XianyuPure.sgmodule",
-  "sha": "bbae31f254bab85892826a5a832007d45893d809",
+  "sha": "4440747518aa20305f136fac7a743d9f2f3dccc8",
   "name": "Hey闲鱼！",
-  "description": "v4：支持闲鱼 7.29.60。主要功能：去除开屏、全局弹窗、首页金刚区、搜索/详情/消息页 AI 及信息流广告，并在「我的」页闲鱼小法庭旁内嵌可视化去广告设置（支持顶栏四栏目与 27 个首页标签自由点选、详情页同类推荐无报错彻底隐藏）。自定义：我的 → 去广告设置。",
+  "description": "v5：支持闲鱼 7.29.60。主要功能：去除开屏、全局弹窗、首页金刚区、搜索/详情/消息页 AI 及信息流广告，并在「我的」页闲鱼小法庭旁内嵌可视化去广告设置（支持顶栏四栏目与 25 个额外首页标签自由点选、详情页同类推荐无报错彻底隐藏）。自定义：我的 → 去广告设置。",
   "author": "Hey-sayiwanna",
-  "version": "4",
+  "version": "5",
   "category": "adblock",
-  "updatedAt": "2026-12-18T16:01:49Z"
+  "updatedAt": "2026-12-18T22:28:39Z"
  }
 }
