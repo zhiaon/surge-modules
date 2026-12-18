@@ -20232,25 +20232,25 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "ChinaMobile/ChinaMobilePure.sgmodule",
-  "sha": "83e6eebe784df741a9a26d9db54f958917c28656",
+  "sha": "0ffb4641c94c446429ffe0f6c60e1fd47acd925d",
   "name": "Hey中国移动！",
-  "description": "v1：支持中国移动 12.5.9。主要功能：去除首页弹窗、挽留弹窗、直播浮窗、顶部元宇宙/搜索热词、灵犀AI迎客弹窗及底部推荐流广告，核心查话费/流量/账单功能不动。自定义：模块参数。",
+  "description": "v2：支持中国移动 12.5.9。主要功能：移除易触发 5G IPv6 证书断连的 client.app.coc.10086.cn MITM 以保障查话费/流量稳定，精准净化明文广告竞价流、灵犀AI迎客流与H5大模型组件、移动云盘广告/AI、商城热榜及咪咕推荐流。自定义：模块参数。",
   "author": "Hey-sayiwanna",
-  "version": "1",
+  "version": "2",
   "category": "adblock",
-  "updatedAt": "2026-12-18T15:01:56Z"
+  "updatedAt": "2026-12-18T16:01:49Z"
  },
  "xianyupure": {
   "slug": "xianyupure",
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Xianyu/XianyuPure.sgmodule",
-  "sha": "9db63d63f066db6cc07b8fc779797150daf7d041",
+  "sha": "bbae31f254bab85892826a5a832007d45893d809",
   "name": "Hey闲鱼！",
-  "description": "v1：支持闲鱼 7.29.60。主要功能：去除开屏广告、各类弹窗浮层及信息流广告，精简首页、搜索页、消息页和我的页面。自定义：模块参数。",
+  "description": "v4：支持闲鱼 7.29.60。主要功能：去除开屏、全局弹窗、首页金刚区、搜索/详情/消息页 AI 及信息流广告，并在「我的」页闲鱼小法庭旁内嵌可视化去广告设置（支持顶栏四栏目与 27 个首页标签自由点选、详情页同类推荐无报错彻底隐藏）。自定义：我的 → 去广告设置。",
   "author": "Hey-sayiwanna",
-  "version": "1",
+  "version": "4",
   "category": "adblock",
-  "updatedAt": "2026-12-18T15:01:57Z"
+  "updatedAt": "2026-12-18T16:01:49Z"
  }
 }
