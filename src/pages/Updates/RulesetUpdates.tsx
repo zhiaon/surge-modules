@@ -90,7 +90,7 @@ export function RulesetUpdates() {
       ) : loading && !updates.data ? (
         <ul className="space-y-2.5">
           {Array.from({ length: 3 }).map((_, i) => (
-            <li key={i} className="rounded-[var(--radius-md)] border border-line bg-raised/40 px-4 py-3">
+            <li key={i} className="rounded-[var(--radius-lg)] border border-line bg-raised card-spotlight p-4">
               <Skeleton className="h-4 w-1/2" />
               <Skeleton className="mt-2 h-3 w-2/3" />
             </li>
@@ -134,16 +134,16 @@ export function RulesetUpdates() {
                     return (
                       <li
                         key={`${at}:${kind}:${row.id}`}
-                        className="rounded-[var(--radius-md)] border border-line bg-raised/40 px-3.5 py-3 sm:px-4"
+                        className="rounded-[var(--radius-lg)] border border-line bg-raised card-spotlight p-4"
                       >
                         <div className="flex items-start gap-2">
                           <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1.5">
+                            <span className="break-words text-[14px] font-medium leading-snug">
+                              {row.name || row.id}
+                            </span>
                             <Badge tone={kind === 'added' ? 'success' : kind === 'updated' ? 'accent' : 'neutral'}>
                               {t(kind === 'added' ? '新增' : kind === 'updated' ? '更新' : '移除')}
                             </Badge>
-                            <span className="break-words text-[13.5px] font-medium leading-snug">
-                              {row.name || row.id}
-                            </span>
                             <Badge tone="neutral">{RULESET_SOURCE_LABEL[row.source] ?? row.source}</Badge>
                             {isLatest && (
                               <Badge tone="success">
