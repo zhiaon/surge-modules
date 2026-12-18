@@ -275,7 +275,7 @@ export const EN: Record<string, DictValue> = {
   '新增 {added} · 更新 {updated} · 下架 {removed}': '{added} added · {updated} updated · {removed} removed',
   '暂无成功扫描记录': 'No successful scans recorded yet',
   '最近记录的扫描出现异常': 'The latest scan encountered errors',
-  '脚本链接检查': 'Script link check',
+  '模块检查': 'Module check',
   '有异常或未确认项': 'Issues or inconclusive results',
   '最近完成': 'Last completed',
   '已探测 {checked} 条 · 失联 {missing} 条 · 未定 {inconclusive} 条':
@@ -552,7 +552,7 @@ export const EN: Record<string, DictValue> = {
   '搜索规则集名称、文件名或来源': 'Search rule sets, files or sources',
   '共 {n} 个规则集 · 第 {page}/{pages} 页': '{n} rule sets · page {page}/{pages}',
   '浏览 Surge 分流规则集。复制链接，或复制引用语句后在 Surge 配置的 [Rule] 段里使用——把「策略组」换成你自己的策略组名。': 'Browse Surge rule sets. Copy the URL, or copy the rule line into the [Rule] section of your Surge config — replace 策略组 with your own policy name.',
-  '规则集同步': 'Rule set sync',
+  '规则集检查': 'Rule set check',
   '新增 {added} · 更新 {updated} · 移除 {removed}': 'Added {added} · Updated {updated} · Removed {removed}',
   '共 {total} 条规则集 · {sources} 个来源': '{total} rule sets · {sources} sources',
   '规则集更新': 'Rule set updates',

@@ -43,7 +43,7 @@ export function UpdateStatusPanel() {
       <dl className="mt-3 grid gap-3 text-[12.5px] leading-relaxed sm:grid-cols-2" aria-live="polite">
         <div className="rounded-[var(--radius-sm)] border border-line bg-inset p-3">
           <dt className="flex flex-wrap items-center gap-2 font-medium text-fg">
-            {t('规则集同步')}
+            {t('规则集检查')}
             {rulesets?.hadErrors && <Badge tone="warn">{t('扫描有异常')}</Badge>}
             {rulesetsStale && <Badge tone="warn">{t('记录已过期')}</Badge>}
           </dt>
@@ -70,7 +70,7 @@ export function UpdateStatusPanel() {
         </div>
         <div className="rounded-[var(--radius-sm)] border border-line bg-inset p-3">
           <dt className="flex flex-wrap items-center gap-2 font-medium text-fg">
-            {t('脚本链接检查')}
+            {t('模块检查')}
             {Boolean(linkIssues) && <Badge tone="warn">{t('有异常或未确认项')}</Badge>}
             {linksStale && <Badge tone="warn">{t('记录已过期')}</Badge>}
           </dt>
