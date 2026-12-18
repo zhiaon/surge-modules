@@ -12,7 +12,6 @@ import { moduleService } from '@/services/moduleService';
 import { snapshots } from '@/lib/publicSnapshots';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { formatDate, formatRelative, toIsoDate } from '@/lib/format';
-import { siteConfig } from '@/config/site';
 import { useI18n } from '@/i18n';
 import { ErrorState } from '@/components/feedback/ErrorState';
 import { cn } from '@/lib/cn';
@@ -119,7 +118,7 @@ export function UpdatesPage() {
           {t('更新日志')}
         </h1>
         <p className="mt-3 text-[14px] leading-relaxed text-muted">
-          {t('平台公告、模块与规则集更新记录。当前版本 v{version}。', { version: siteConfig.version })}
+          {t('平台公告、模块与规则集更新记录。')}
         </p>
       </header>
 

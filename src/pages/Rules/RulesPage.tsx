@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Check, ChevronLeft, ChevronRight, Copy, ExternalLink, ListTree } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 import { Badge } from '@/components/common/Badge';
@@ -10,7 +11,6 @@ import { ErrorState } from '@/components/feedback/ErrorState';
 import { toast } from '@/components/feedback/Toast';
 import { useAsync } from '@/hooks/useAsync';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { usePageState } from '@/hooks/usePageState';
 import { rulesetService } from '@/services/rulesetService';
 import { snapshots } from '@/lib/publicSnapshots';
 import { copyText } from '@/lib/format';
@@ -23,12 +23,6 @@ import { searchTokens } from '@/lib/searchAliases';
 /** Pill-shaped action buttons on each card — the label is the point, so it is
  *  always shown (icon-only buttons read as mystery meat on a phone). */
 const PAGE_SIZE = 30;
-
-interface RulesViewState {
-  query: string;
-  source: string;
-  page: number;
-}
 
 const PILL =
   'inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 ' +
@@ -57,12 +51,12 @@ export function RulesPage() {
     [],
     snapshots.rulesets(),
   );
-  const [view, setView] = usePageState<RulesViewState>('rules:view', () => ({
-    query: '',
-    source: 'all',
-    page: 1,
-  }));
-  const { query, source } = view;
+  // Filters live in the URL (q / source / page) so shared links and the
+  // browser Back button keep the exact rule set view, like the discover page.
+  const [params, setParams] = useSearchParams();
+  const query = params.get('q') ?? '';
+  const source = params.get('source') ?? 'all';
+  const page = Math.max(1, Number(params.get('page') ?? '1') || 1);
   const listTopRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState<string | null>(null);
 
@@ -84,11 +78,37 @@ export function RulesPage() {
   }, [items, query, source]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const currentPage = Math.max(1, Math.min(view.page, totalPages));
+  const currentPage = Math.max(1, Math.min(page, totalPages));
   const visibleItems = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
+  function updateParams(mutate: (next: URLSearchParams) => void, replace = false) {
+    const next = new URLSearchParams(params);
+    mutate(next);
+    setParams(next, { replace });
+  }
+
+  function changeQuery(value: string) {
+    updateParams((next) => {
+      if (value) next.set('q', value);
+      else next.delete('q');
+      next.delete('page');
+    }, true);
+  }
+
+  function changeSource(value: string) {
+    updateParams((next) => {
+      if (value === 'all') next.delete('source');
+      else next.set('source', value);
+      next.delete('page');
+    });
+  }
+
   function changePage(next: number) {
-    setView((prev) => ({ ...prev, page: Math.max(1, Math.min(next, totalPages)) }));
+    const target = Math.max(1, Math.min(next, totalPages));
+    updateParams((p) => {
+      if (target <= 1) p.delete('page');
+      else p.set('page', String(target));
+    });
     listTopRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
@@ -124,9 +144,7 @@ export function RulesPage() {
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
         <SearchInput
           value={query}
-          onChange={(value) => {
-            setView((prev) => ({ ...prev, query: value, page: 1 }));
-          }}
+          onChange={changeQuery}
           placeholder={t('搜索规则集名称或文件名')}
           size="lg"
           className="w-full sm:flex-1"
@@ -139,9 +157,7 @@ export function RulesPage() {
           <button
             key={chip.id}
             type="button"
-            onClick={() => {
-              setView((prev) => ({ ...prev, source: chip.id, page: 1 }));
-            }}
+            onClick={() => changeSource(chip.id)}
             aria-pressed={source === chip.id}
             className={cn(
               'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] transition-colors',
@@ -223,7 +239,11 @@ export function RulesPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5 pr-14">
                         <span className="break-words text-[16px] font-semibold leading-[1.28] tracking-[-0.014em]">{item.name}</span>
-                        <Badge tone="outline" mono>
+                        <Badge
+                          tone="outline"
+                          mono
+                          title={t('RULE-SET 按规则行匹配，DOMAIN-SET 按域名集合匹配。')}
+                        >
                           {RULESET_KIND_LABEL[item.kind]}
                         </Badge>
                       </div>
@@ -286,6 +306,16 @@ export function RulesPage() {
                 })}
               </span>
               <div className="flex items-center gap-2">
+                {currentPage > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => changePage(1)}
+                    aria-label={t('回到第 1 页')}
+                    className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-fg"
+                  >
+                    {t('第 1 页')}
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => changePage(currentPage - 1)}

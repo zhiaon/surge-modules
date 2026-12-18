@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
-import { BookmarkX, Download, Upload } from 'lucide-react';
+import { BookmarkX, Check, Copy, Download, ExternalLink, Upload } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 import { EmptyState } from '@/components/common/EmptyState';
 import { Button, ButtonLink } from '@/components/common/Button';
@@ -13,9 +13,16 @@ import { rulesetService } from '@/services/rulesetService';
 import { favoritesStore, useFavorites } from '@/stores/favorites';
 import { downloadFavoriteBackup, FavoriteBackupError, readFavoriteBackup } from '@/lib/favoriteBackup';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { formatRelative, toIsoDate } from '@/lib/format';
-import { isRulesetFavoriteId, RULESET_FAVORITE_PREFIX, rulesetFavoriteId } from '@/lib/ruleset';
+import { copyText, formatRelative, toIsoDate } from '@/lib/format';
+import { isRulesetFavoriteId, RULESET_FAVORITE_PREFIX, rulesetFavoriteId, rulesetStatement } from '@/lib/ruleset';
 import { useI18n } from '@/i18n';
+
+const PILL =
+  'inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 ' +
+  'text-[11px] font-medium leading-none transition-colors active:scale-[0.97]';
+const PILL_NEUTRAL = `${PILL} border-line text-muted hover:border-line-strong hover:text-fg`;
+const PILL_ACCENT =
+  `${PILL} border-[var(--line-accent-45)] bg-[var(--tint-accent-12)] text-accent-soft hover:bg-[var(--tint-accent-28)]`;
 
 type FavoriteModules = Awaited<ReturnType<typeof favoriteService.getFavoriteModules>>;
 let lastCatalogue: FavoriteModules | undefined;
@@ -60,6 +67,7 @@ export function FavoritesPage() {
   const rulesetError = rulesetCatalogue.status === 'error' ? rulesetCatalogue.error
     : rulesetCatalogue.status === 'success' ? rulesetCatalogue.refreshError : undefined;
   const [importing, setImporting] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const importInProgress = useRef(false);
 
@@ -87,6 +95,17 @@ export function FavoritesPage() {
       toast.show(t('收藏名称未能保存到浏览器'), undefined, 'default');
     }
   }, [rulesetCatalogue.data, rulesetRecords, rulesetItems, t]);
+
+  async function copy(label: string, key: string, text: string) {
+    const ok = await copyText(text);
+    if (!ok) {
+      toast.show(t('复制失败'), t('请手动选择文本复制。'), 'default');
+      return;
+    }
+    setCopied(key);
+    toast.show(label, text.length > 60 ? `${text.slice(0, 60)}…` : text, 'success');
+    window.setTimeout(() => setCopied((current) => (current === key ? null : current)), 1400);
+  }
 
   function exportBackup() {
     try {
@@ -173,9 +192,19 @@ export function FavoritesPage() {
         ) : (
           <>
             <p className="mb-4 text-[12px] text-faint">
-              {t('共 {n} 个收藏', { n: records.length })}
+              {rulesetRecords.length > 0 && moduleRecords.length > 0
+                ? t('共 {n} 个收藏（模块 {modules} · 规则集 {rulesets}）', {
+                    n: records.length, modules: moduleRecords.length, rulesets: rulesetRecords.length,
+                  })
+                : t('共 {n} 个收藏', { n: records.length })}
             </p>
             {moduleRecords.length > 0 && (
+            <>
+            {rulesetRecords.length > 0 && (
+              <h2 id="favorite-modules" className="mb-3 text-[13px] font-semibold text-fg">
+                {t('模块收藏')}
+              </h2>
+            )}
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {moduleRecords.map((record, i) => {
                 const module = data?.get(record.moduleId);
@@ -204,6 +233,7 @@ export function FavoritesPage() {
                 );
               })}
             </ul>
+            </>
             )}
             {rulesetRecords.length > 0 && (
               <section aria-labelledby="favorite-rulesets" className={moduleRecords.length > 0 ? 'mt-8' : undefined}>
@@ -245,6 +275,45 @@ export function FavoritesPage() {
                                   ? t('加载中…')
                                   : rulesetError ? t('状态暂时无法读取') : t('规则集已下架或隐藏')}
                               </p>
+                            )}
+                            {item && (
+                              <div className="mt-2.5 flex flex-wrap items-center justify-start gap-1.5">
+                                <button
+                                  type="button"
+                                  data-compact
+                                  className={PILL_ACCENT}
+                                  onClick={() => copy(t('已复制链接'), `${record.moduleId}:url`, item.url)}
+                                >
+                                  {copied === `${record.moduleId}:url` ? (
+                                    <Check className="size-3" strokeWidth={2} aria-hidden="true" />
+                                  ) : (
+                                    <Copy className="size-3" strokeWidth={1.8} aria-hidden="true" />
+                                  )}
+                                  {copied === `${record.moduleId}:url` ? t('已复制') : t('复制链接')}
+                                </button>
+                                <button
+                                  type="button"
+                                  data-compact
+                                  className={PILL_NEUTRAL}
+                                  onClick={() => copy(t('已复制引用语句'), `${record.moduleId}:stmt`, rulesetStatement(item))}
+                                >
+                                  {copied === `${record.moduleId}:stmt` ? (
+                                    <Check className="size-3" strokeWidth={2} aria-hidden="true" />
+                                  ) : (
+                                    <Copy className="size-3" strokeWidth={1.8} aria-hidden="true" />
+                                  )}
+                                  {copied === `${record.moduleId}:stmt` ? t('已复制') : t('复制语句')}
+                                </button>
+                                <a
+                                  href={item.url}
+                                  target="_blank"
+                                  rel="noreferrer noopener"
+                                  className={PILL_NEUTRAL}
+                                >
+                                  <ExternalLink className="size-3" strokeWidth={1.8} aria-hidden="true" />
+                                  {t('原文')}
+                                </a>
+                              </div>
                             )}
                           </div>
                           <FavoriteButton moduleId={record.moduleId} moduleName={name} />

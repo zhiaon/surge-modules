@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { SearchX, SlidersHorizontal, Users, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 import { DebouncedSearchInput } from '@/components/common/DebouncedSearchInput';
@@ -46,6 +46,8 @@ export function DiscoverPage() {
   });
 
   const [params, setParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
   const q = params.get('q') ?? '';
   const categorySlug = params.get('category') ?? '';
   const tag = params.get('tag') ?? '';
@@ -73,6 +75,16 @@ export function DiscoverPage() {
     else np.set('page', String(value));
     setParams(np, { replace: true });
   };
+
+  useEffect(() => {
+    if (!(location.state as { focusSearch?: boolean } | null)?.focusSearch) return;
+    const input = document.getElementById('discover-search');
+    if (input instanceof HTMLInputElement) {
+      input.scrollIntoView({ block: 'center' });
+      input.focus();
+    }
+    navigate(`${location.pathname}${location.search}`, { replace: true, state: null });
+  }, [location.state, location.pathname, location.search, navigate]);
 
   useEffect(() => {
     // 只接受外部导航带来的 q（前进后退、分享链接）。自己写入地址栏的回声
@@ -192,6 +204,7 @@ export function DiscoverPage() {
         {/* search + sort */}
         <div className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:items-center lg:grid lg:grid-cols-[minmax(0,1fr)_max-content] lg:gap-4 xl:gap-6">
           <DebouncedSearchInput
+            id="discover-search"
             value={search}
             onChange={commitSearch}
             placeholder={t('搜索模块、描述、作者或标签')}

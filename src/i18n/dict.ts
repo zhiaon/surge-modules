@@ -32,11 +32,11 @@ export const EN: Record<string, DictValue> = {
   '站点公告': 'Site notices',
   '欢迎访问 {name}。': 'Welcome to {name}.',
   '支持按名称、作者或标签搜索，快速查找资源。':
-    'Search by name, author or tag to find resources quickly.',
+    'Search by name, author or tag.',
   '复制安装链接，即可在 Surge 中直接安装。':
-    'Copy the install link to install directly in Surge.',
+    'Copy the install link to install in Surge.',
   '如发现失效链接，欢迎到 GitHub 仓库反馈。':
-    'Found a dead link? Report it in the GitHub repository.',
+    'Dead link? Report it on GitHub.',
   '导航': 'Navigation',
   '{name} 首页': '{name} home',
   'GitHub 仓库': 'GitHub repository',
@@ -553,8 +553,16 @@ export const EN: Record<string, DictValue> = {
   '共 {n} 个规则集 · 第 {page}/{pages} 页': '{n} rule sets · page {page}/{pages}',
   '浏览 Surge 分流规则集。复制链接，或复制引用语句后在 Surge 配置的 [Rule] 段里使用——把「策略组」换成你自己的策略组名。': 'Browse Surge rule sets. Copy the URL, or copy the rule line into the [Rule] section of your Surge config — replace 策略组 with your own policy name.',
   '规则集收藏': 'Rule set favorites',
+  '模块收藏': 'Module favorites',
+  '共 {n} 个收藏（模块 {modules} · 规则集 {rulesets}）':
+    '{n} favorites ({modules} modules · {rulesets} rule sets)',
   '规则集已下架或隐藏': 'Rule set removed or hidden',
   '规则集检查': 'Rule set check',
+  '搜索': 'Search',
+  '回到第 1 页': 'Back to page 1',
+  '第 1 页': 'Page 1',
+  'RULE-SET 按规则行匹配，DOMAIN-SET 按域名集合匹配。':
+    'RULE-SET matches rule lines; DOMAIN-SET matches domain sets.',
   '新增 {added} · 更新 {updated} · 移除 {removed}': 'Added {added} · Updated {updated} · Removed {removed}',
   '共 {total} 条规则集 · {sources} 个来源': '{total} rule sets · {sources} sources',
   '规则集更新': 'Rule set updates',

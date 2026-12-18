@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Github } from 'lucide-react';
+import { Github, Search } from 'lucide-react';
 import { siteConfig, hasLink } from '@/config/site';
 import { Container } from '@/components/common/Container';
 import { ThemeToggle } from '@/components/common/ThemeToggle';
@@ -90,6 +90,15 @@ export function SiteHeader() {
             </nav>
 
             <div className="ml-auto flex items-center gap-1">
+              <Link
+                to="/discover"
+                state={{ focusSearch: true }}
+                aria-label={t('搜索')}
+                title={t('搜索')}
+                className="tap-target inline-flex size-10 items-center justify-center rounded-[var(--radius-sm)] text-muted transition-colors hover:bg-raised hover:text-fg"
+              >
+                <Search className="size-[18px]" strokeWidth={1.8} aria-hidden="true" />
+              </Link>
               <DonateButton />
               <LanguageToggle />
               <ThemeToggle />

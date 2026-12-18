@@ -45,6 +45,7 @@ globalThis.fetch = async (input) => {
 
 const React = await import('react');
 const { createRoot } = await import('react-dom/client');
+const { MemoryRouter } = await import('react-router-dom');
 const { RulesPage } = await import('../src/pages/Rules/RulesPage');
 const { clearPublicSnapshots } = await import('../src/lib/publicSnapshots');
 const { clearPageStates } = await import('../src/hooks/usePageState');
@@ -96,7 +97,11 @@ async function source(host: HTMLElement, label: string) {
   await act(async () => chip.click());
   assert.equal(chip.getAttribute('aria-pressed'), 'true');
 }
-async function withPage(run: (host: HTMLElement) => Promise<void>, clearView = true) {
+async function withPage(
+  run: (host: HTMLElement) => Promise<void>,
+  clearView = true,
+  initialEntry = '/rules',
+) {
   clearPublicSnapshots();
   if (clearView) clearPageStates();
   copied.length = 0;
@@ -104,7 +109,9 @@ async function withPage(run: (host: HTMLElement) => Promise<void>, clearView = t
   document.body.append(host);
   const root = createRoot(host);
   try {
-    await act(async () => root.render(React.createElement(RulesPage)));
+    await act(async () => root.render(
+      React.createElement(MemoryRouter, { initialEntries: [initialEntry] }, React.createElement(RulesPage)),
+    ));
     await run(host);
   } finally {
     await act(async () => root.unmount());
@@ -183,7 +190,7 @@ await test('an unmatched search replaces a later page with the empty state, not 
   expectPage(host, 1, 21, items.slice(0, 30));
 }));
 
-await test('search, source and page survive a remount (tab switch)', async () => {
+await test('search, source and page are encoded in the URL and restored from a shared link', async () => {
   const inMatrix = items.filter(
     (item) => item.source === 'matrix' && (item.desc ?? '').includes('回归检索组'),
   );
@@ -202,7 +209,10 @@ await test('search, source and page survive a remount (tab switch)', async () =>
     assert.equal(input?.value, '回归检索组');
     assert.ok(host.querySelector('button[aria-pressed="true"]')?.textContent?.startsWith('Matrix-io'));
     expectPage(host, 2, 2, inMatrix.slice(30, 60));
-  }, false);
+    assert.ok(button(host, '回到第 1 页'), 'later pages offer a quick jump back to page 1');
+    await act(async () => button(host, '回到第 1 页').click());
+    expectPage(host, 1, 2, inMatrix.slice(0, 30));
+  }, true, `/rules?source=matrix&q=${encodeURIComponent('回归检索组')}&page=2`);
 });
 
 await dom.happyDOM.close();
