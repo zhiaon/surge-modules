@@ -114,7 +114,7 @@ function ModuleCardImpl({ module, variant = 'default', className, hideTags, prio
    * targets.
    */
   const actions = () => (
-    <div className="relative z-10 flex w-full items-center gap-1.5">
+    <div className="relative z-10 flex w-full flex-wrap items-center gap-1.5">
       {/* primary: install, left */}
       {(
         <a
@@ -273,14 +273,14 @@ function ModuleCardImpl({ module, variant = 'default', className, hideTags, prio
           {/* Two lines, breaking at the hyphen: GitHub handles are long and a
               single line would clip "Hey-sayiwanna" to "Hey-sayiw…". */}
           <span
-            className="line-clamp-2 w-full break-words text-center text-[8.5px] leading-[1.15] text-faint"
+            className="line-clamp-2 w-full break-words text-center text-[9.5px] leading-[1.2] text-faint"
             title={module.author}
           >
             {authorLabel(module.author)}
           </span>
         </div>
 
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 pr-14">
           <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="eyebrow">{t(module.category.name)}</span>
             <VersionBadge version={module.version} />

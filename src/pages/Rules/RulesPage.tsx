@@ -205,7 +205,7 @@ export function RulesPage() {
                         )}
                       </span>
                       <span
-                        className="line-clamp-2 w-full break-words text-center text-[8.5px] leading-[1.15] text-faint"
+                        className="line-clamp-2 w-full break-words text-center text-[9.5px] leading-[1.2] text-faint"
                         title={author}
                       >
                         {author}
@@ -241,7 +241,7 @@ export function RulesPage() {
                       ) : (
                         <Copy className="size-3" strokeWidth={1.8} aria-hidden="true" />
                       )}
-                      {t('复制链接')}
+                      {copied === urlKey ? t('已复制') : t('复制链接')}
                     </button>
                     <button
                       type="button"
@@ -254,7 +254,7 @@ export function RulesPage() {
                       ) : (
                         <Copy className="size-3" strokeWidth={1.8} aria-hidden="true" />
                       )}
-                      {t('复制语句')}
+                      {copied === stmtKey ? t('已复制') : t('复制语句')}
                     </button>
                     <a
                       href={item.url}
