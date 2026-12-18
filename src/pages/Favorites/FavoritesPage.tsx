@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { BookmarkX, Check, Copy, Download, ExternalLink, Upload } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 import { EmptyState } from '@/components/common/EmptyState';
@@ -257,7 +258,16 @@ export function FavoritesPage() {
                       <li key={record.moduleId} className="flex min-w-0 flex-col gap-1.5">
                         <div className="flex items-start justify-between gap-2 rounded-[var(--radius-lg)] border border-line bg-raised p-4">
                           <div className="min-w-0">
-                            <h2 className="break-words text-[15px] font-semibold leading-snug">{name}</h2>
+                            <h2 className="break-words text-[15px] font-semibold leading-snug">
+                              {item ? (
+                                <Link
+                                  to={`/rules?q=${encodeURIComponent(item.name)}`}
+                                  className="transition-colors hover:text-accent-soft"
+                                >
+                                  {name}
+                                </Link>
+                              ) : name}
+                            </h2>
                             {item?.desc && (
                               <p className="mt-1 line-clamp-2 break-words text-[12.5px] leading-relaxed text-muted">
                                 {item.desc}

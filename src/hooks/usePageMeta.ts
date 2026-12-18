@@ -35,10 +35,16 @@ export function usePageMeta({ title, description, path, noIndex }: PageMeta): vo
     }
     upsertMeta('meta[property="og:title"]', { property: 'og:title', content: fullTitle });
     upsertMeta('meta[property="og:type"]', { property: 'og:type', content: 'website' });
-    upsertMeta('meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary' });
+    upsertMeta('meta[property="og:site_name"]', { property: 'og:site_name', content: siteConfig.name });
+    upsertMeta('meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary_large_image' });
+    upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: fullTitle });
+    if (siteConfig.seo.ogImage) {
+      upsertMeta('meta[property="og:image"]', { property: 'og:image', content: siteConfig.seo.ogImage });
+      upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: siteConfig.seo.ogImage });
+    }
 
     if (path) {
-      const url = `${siteConfig.name}${path}`;
+      const url = `https://son.zhiaon.top${path}`;
       upsertMeta('meta[property="og:url"]', { property: 'og:url', content: url });
     }
     if (noIndex) {

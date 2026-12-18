@@ -59,7 +59,6 @@ export function LibraryPreview({ modules, total, loading, error, onRetry }: Libr
             <EmptyState
               title={t('模块库为空')}
               description={t('导入模块后，最新收录的内容会出现在这里。')}
-              action={<ButtonLink to="/about" size="sm">{t('了解导入计划')}</ButtonLink>}
             />
           ) : (
             <div className="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-3">

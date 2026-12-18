@@ -82,7 +82,7 @@ export function DonateButton({
       )}
     >
       <Heart className="size-3.5 text-[#ff5a7a]" strokeWidth={2.2} aria-hidden="true" />
-      <span className="hidden whitespace-nowrap sm:inline">{label}</span>
+      <span className="hidden whitespace-nowrap lg:inline">{label}</span>
     </a>
   );
 }

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Check, Copy, Download, Link2, Plus, Search, Trash2, X } from 'lucide-react';
+import { ArrowLeft, Check, Copy, Download, Link2, Plus, Trash2, X } from 'lucide-react';
 import { Container } from '@/components/common/Container';
+import { SearchInput } from '@/components/common/SearchInput';
 import { useAsync } from '@/hooks/useAsync';
 import { moduleService } from '@/services/moduleService';
 import { snapshots } from '@/lib/publicSnapshots';
@@ -266,15 +267,12 @@ export function CollectionPage() {
 
       {/* picker */}
       <section className="mt-8">
-        <div className="flex items-center gap-2 rounded-[var(--radius-md)] border border-line bg-raised px-3 py-2">
-          <Search className="size-4 shrink-0 text-faint" strokeWidth={1.9} aria-hidden="true" />
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder={t('搜索要加入合集的模块')}
-            className="w-full bg-transparent text-[13px] text-fg outline-none placeholder:text-faint"
-          />
-        </div>
+        <SearchInput
+          value={q}
+          onChange={setQ}
+          placeholder={t('搜索要加入合集的模块')}
+          aria-label={t('搜索要加入合集的模块')}
+        />
 
         <ul className="mt-3 divide-y divide-line overflow-hidden rounded-[var(--radius-md)] border border-line">
           {matches.map((m) => {
