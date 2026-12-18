@@ -16,7 +16,8 @@ import { snapshots } from '@/lib/publicSnapshots';
 import { copyText } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import { useI18n } from '@/i18n';
-import { RULESET_KIND_LABEL, RULESET_SOURCE_LABEL, rulesetStatement } from '@/lib/ruleset';
+import { RULESET_KIND_LABEL, RULESET_SOURCE_LABEL, rulesetFavoriteId, rulesetStatement } from '@/lib/ruleset';
+import { FavoriteButton } from '@/components/modules/FavoriteButton';
 import { searchTokens } from '@/lib/searchAliases';
 
 /** Pill-shaped action buttons on each card — the label is the point, so it is
@@ -190,8 +191,16 @@ export function RulesPage() {
               return (
                 <li
                   key={item.id}
-                  className="rounded-[var(--radius-lg)] border border-line bg-raised/40 p-4 sm:p-5"
+                  className="relative rounded-[var(--radius-lg)] border border-line bg-raised/40 p-4 sm:p-5"
                 >
+                  <div className="absolute right-3 top-3 z-10">
+                    <FavoriteButton
+                      moduleId={rulesetFavoriteId(item.id)}
+                      moduleName={item.name}
+                      variant="labelled"
+                      compact
+                    />
+                  </div>
                   <header className="flex items-start gap-3">
                     {/* Same lead column as a module card: avatar above, author name below. */}
                     <div className="mt-0.5 flex w-14 shrink-0 flex-col items-center gap-1">
@@ -212,7 +221,7 @@ export function RulesPage() {
                       </span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5 pr-14">
                         <span className="break-words text-[16px] font-semibold leading-[1.28] tracking-[-0.014em]">{item.name}</span>
                         <Badge tone="outline" mono>
                           {RULESET_KIND_LABEL[item.kind]}

@@ -129,6 +129,10 @@ await test('618 rules render 30 at a time; both pages retain Chinese description
       assert.equal(lead.lastElementChild?.textContent?.trim(), author, 'author name sits under the avatar');
       assert.equal((lead.lastElementChild?.getAttribute('title') ?? ''), author);
       assert.equal(header.children[1]?.textContent?.includes('回归规则'), true, 'title follows the avatar column');
+      const favorite = Array.from(row.querySelectorAll('button')).find((b) =>
+        ['收藏', '已收藏'].includes(b.textContent?.trim() ?? ''));
+      assert.ok(favorite, 'rule set card has a favorite button');
+      assert.equal(favorite.getAttribute('aria-pressed'), 'false');
       button(row, '复制链接');
       button(row, '复制语句');
       const original = row.querySelector('a');

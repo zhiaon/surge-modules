@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { BookmarkX, Download, Upload } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 import { EmptyState } from '@/components/common/EmptyState';
@@ -9,10 +9,12 @@ import { ErrorState } from '@/components/feedback/ErrorState';
 import { toast } from '@/components/feedback/Toast';
 import { useAsync } from '@/hooks/useAsync';
 import { favoriteService } from '@/services/favoriteService';
+import { rulesetService } from '@/services/rulesetService';
 import { favoritesStore, useFavorites } from '@/stores/favorites';
 import { downloadFavoriteBackup, FavoriteBackupError, readFavoriteBackup } from '@/lib/favoriteBackup';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { formatRelative, toIsoDate } from '@/lib/format';
+import { isRulesetFavoriteId, RULESET_FAVORITE_PREFIX, rulesetFavoriteId } from '@/lib/ruleset';
 import { useI18n } from '@/i18n';
 
 type FavoriteModules = Awaited<ReturnType<typeof favoriteService.getFavoriteModules>>;
@@ -32,6 +34,9 @@ export function FavoritesPage() {
   });
 
   const records = useFavorites();
+  const moduleRecords = records.filter((record) => !isRulesetFavoriteId(record.moduleId));
+  const rulesetRecords = records.filter((record) => isRulesetFavoriteId(record.moduleId));
+  const hasRulesetFavorites = rulesetRecords.length > 0;
   const catalogue = useAsync(
     () => favoriteService.getFavoriteModules(),
     [],
@@ -40,6 +45,20 @@ export function FavoritesPage() {
   const { data, status } = catalogue;
   const catalogueError = status === 'error' ? catalogue.error
     : status === 'success' ? catalogue.refreshError : undefined;
+  const rulesetCatalogue = useAsync(
+    () => (hasRulesetFavorites ? rulesetService.getRuleSets() : Promise.resolve(null)),
+    [hasRulesetFavorites],
+  );
+  const rulesetItems = useMemo(
+    () => new Map((rulesetCatalogue.data?.items ?? []).map((item) => [rulesetFavoriteId(item.id), item])),
+    [rulesetCatalogue.data],
+  );
+  const rulesetSources = useMemo(
+    () => new Map((rulesetCatalogue.data?.sources ?? []).map((source) => [source.id, source.name])),
+    [rulesetCatalogue.data],
+  );
+  const rulesetError = rulesetCatalogue.status === 'error' ? rulesetCatalogue.error
+    : rulesetCatalogue.status === 'success' ? rulesetCatalogue.refreshError : undefined;
   const [importing, setImporting] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const importInProgress = useRef(false);
@@ -55,6 +74,19 @@ export function FavoritesPage() {
       toast.show(t('收藏名称未能保存到浏览器'), undefined, 'default');
     }
   }, [data, records, t]);
+
+  useEffect(() => {
+    if (!rulesetCatalogue.data) return;
+    if (!rulesetRecords.some((record) => !record.moduleName && rulesetItems.has(record.moduleId))) return;
+    const names = new Map<string, string>();
+    for (const { moduleId } of rulesetRecords) {
+      const item = rulesetItems.get(moduleId);
+      if (item) names.set(moduleId, item.name);
+    }
+    if (!favoritesStore.rememberNames(names)) {
+      toast.show(t('收藏名称未能保存到浏览器'), undefined, 'default');
+    }
+  }, [rulesetCatalogue.data, rulesetRecords, rulesetItems, t]);
 
   function exportBackup() {
     try {
@@ -122,7 +154,7 @@ export function FavoritesPage() {
       </header>
 
       <div className="mt-7">
-        {catalogueError && records.length > 0 && (
+        {catalogueError && moduleRecords.length > 0 && (
           <div className="mb-4">
             <ErrorState title={t('暂时无法核对模块状态')} error={catalogueError} onRetry={catalogue.reload} />
           </div>
@@ -143,8 +175,9 @@ export function FavoritesPage() {
             <p className="mb-4 text-[12px] text-faint">
               {t('共 {n} 个收藏', { n: records.length })}
             </p>
+            {moduleRecords.length > 0 && (
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {records.map((record, i) => {
+              {moduleRecords.map((record, i) => {
                 const module = data?.get(record.moduleId);
                 const name = record.moduleName ?? record.moduleId;
                 return (
@@ -171,6 +204,63 @@ export function FavoritesPage() {
                 );
               })}
             </ul>
+            )}
+            {rulesetRecords.length > 0 && (
+              <section aria-labelledby="favorite-rulesets" className={moduleRecords.length > 0 ? 'mt-8' : undefined}>
+                <h2 id="favorite-rulesets" className="mb-3 text-[13px] font-semibold text-fg">
+                  {t('规则集收藏')}
+                </h2>
+                {rulesetError && (
+                  <div className="mb-4">
+                    <ErrorState title={t('规则集加载失败')} error={rulesetError} onRetry={rulesetCatalogue.reload} compact />
+                  </div>
+                )}
+                <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {rulesetRecords.map((record) => {
+                    const item = rulesetItems.get(record.moduleId);
+                    const name = item?.name ?? record.moduleName
+                      ?? record.moduleId.slice(RULESET_FAVORITE_PREFIX.length);
+                    const sourceName = item
+                      ? (rulesetSources.get(item.source) ?? item.source)
+                      : null;
+                    return (
+                      <li key={record.moduleId} className="flex min-w-0 flex-col gap-1.5">
+                        <div className="flex items-start justify-between gap-2 rounded-[var(--radius-lg)] border border-line bg-raised p-4">
+                          <div className="min-w-0">
+                            <h2 className="break-words text-[15px] font-semibold leading-snug">{name}</h2>
+                            {item?.desc && (
+                              <p className="mt-1 line-clamp-2 break-words text-[12.5px] leading-relaxed text-muted">
+                                {item.desc}
+                              </p>
+                            )}
+                            {item ? (
+                              <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-faint">
+                                {sourceName && <span>{sourceName}</span>}
+                                <span className="font-mono">{item.file}</span>
+                                <span className="tabular-nums">{t('{n} 条', { n: item.count.toLocaleString() })}</span>
+                              </p>
+                            ) : (
+                              <p className="mt-1 text-[12px] text-muted">
+                                {rulesetCatalogue.refreshing || rulesetCatalogue.status === 'idle'
+                                  ? t('加载中…')
+                                  : rulesetError ? t('状态暂时无法读取') : t('规则集已下架或隐藏')}
+                              </p>
+                            )}
+                          </div>
+                          <FavoriteButton moduleId={record.moduleId} moduleName={name} />
+                        </div>
+                        <p className="pl-1 text-[10.5px] text-faint">
+                          {t('收藏于')}{' '}
+                          <time dateTime={toIsoDate(record.addedAt)}>
+                            {formatRelative(record.addedAt)}
+                          </time>
+                        </p>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
           </>
         )}
       </div>

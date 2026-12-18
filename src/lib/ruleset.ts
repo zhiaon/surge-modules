@@ -25,3 +25,14 @@ export const RULESET_KIND_LABEL: Record<RuleSetItem['kind'], string> = {
 export function rulesetStatement(item: RuleSetItem): string {
   return `${RULESET_KIND_LABEL[item.kind]},${item.url},策略组`;
 }
+
+/** Favourites share the module store; rule set keys carry a namespace prefix. */
+export const RULESET_FAVORITE_PREFIX = 'ruleset:';
+
+export function rulesetFavoriteId(itemId: string): string {
+  return `${RULESET_FAVORITE_PREFIX}${itemId}`;
+}
+
+export function isRulesetFavoriteId(id: string): boolean {
+  return id.startsWith(RULESET_FAVORITE_PREFIX);
+}
