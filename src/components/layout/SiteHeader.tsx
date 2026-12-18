@@ -74,6 +74,9 @@ export function SiteHeader() {
                     className={cn(
                       'relative inline-flex h-9 items-center whitespace-nowrap rounded-[var(--radius-sm)] px-3',
                       'text-[13px] transition-colors duration-200',
+                      // 分类 duplicates the discover filter rail; drop it while the
+                      // tablet-width header is tight, restore it on large screens.
+                      item.to === '/discover#categories' && 'max-lg:hidden',
                       active ? 'text-fg' : 'text-muted hover:bg-raised/60 hover:text-fg',
                     )}
                   >
