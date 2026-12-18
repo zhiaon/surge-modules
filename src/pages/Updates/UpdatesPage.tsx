@@ -392,26 +392,28 @@ function ReleaseRow({
     >
       <div className="flex items-start gap-3 p-4">
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-            <Link
-              to={`/modules/${module.slug}`}
-              className="tap-target text-[14px] font-medium text-fg transition-colors hover:text-accent-soft"
-            >
-              {module.name}
-            </Link>
-            {module.version ? <VersionBadge version={module.version} /> : null}
-            <span className="rounded-full border border-line bg-inset px-2 py-0.5 text-[10.5px] text-faint">
-              {t(module.category.name)}
-            </span>
-            {isLatest && (
-              <Badge tone="success">
-                <span className="size-1 rounded-full bg-ok" aria-hidden="true" />
-                {t('最新')}
-              </Badge>
-            )}
+          <div className="flex items-start gap-2.5">
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1.5">
+              <Link
+                to={`/modules/${module.slug}`}
+                className="tap-target text-[14px] font-medium text-fg transition-colors hover:text-accent-soft"
+              >
+                {module.name}
+              </Link>
+              {module.version ? <VersionBadge version={module.version} /> : null}
+              <span className="rounded-full border border-line bg-inset px-2 py-0.5 text-[10.5px] text-faint">
+                {t(module.category.name)}
+              </span>
+              {isLatest && (
+                <Badge tone="success">
+                  <span className="size-1 rounded-full bg-ok" aria-hidden="true" />
+                  {t('最新')}
+                </Badge>
+              )}
+            </div>
             <time
               dateTime={toIsoDate(module.updatedAt)}
-              className="ml-auto shrink-0 font-mono text-[10.5px] tabular-nums text-faint"
+              className="shrink-0 whitespace-nowrap pt-0.5 font-mono text-[10.5px] tabular-nums text-faint"
             >
               {formatRelative(module.updatedAt)}
             </time>

@@ -136,24 +136,26 @@ export function RulesetUpdates() {
                         key={`${at}:${kind}:${row.id}`}
                         className="rounded-[var(--radius-md)] border border-line bg-raised/40 px-3.5 py-3 sm:px-4"
                       >
-                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
-                          <Badge tone={kind === 'added' ? 'success' : kind === 'updated' ? 'accent' : 'neutral'}>
-                            {t(kind === 'added' ? '新增' : kind === 'updated' ? '更新' : '移除')}
-                          </Badge>
-                          <span className="break-words text-[13.5px] font-medium leading-snug">
-                            {row.name || row.id}
-                          </span>
-                          <Badge tone="neutral">{RULESET_SOURCE_LABEL[row.source] ?? row.source}</Badge>
-                          {isLatest && (
-                            <Badge tone="success">
-                              <span className="size-1 rounded-full bg-ok" aria-hidden="true" />
-                              {t('最新')}
+                        <div className="flex items-start gap-2">
+                          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1.5">
+                            <Badge tone={kind === 'added' ? 'success' : kind === 'updated' ? 'accent' : 'neutral'}>
+                              {t(kind === 'added' ? '新增' : kind === 'updated' ? '更新' : '移除')}
                             </Badge>
-                          )}
+                            <span className="break-words text-[13.5px] font-medium leading-snug">
+                              {row.name || row.id}
+                            </span>
+                            <Badge tone="neutral">{RULESET_SOURCE_LABEL[row.source] ?? row.source}</Badge>
+                            {isLatest && (
+                              <Badge tone="success">
+                                <span className="size-1 rounded-full bg-ok" aria-hidden="true" />
+                                {t('最新')}
+                              </Badge>
+                            )}
+                          </div>
                           <time
                             dateTime={toIsoDate(at)}
                             title={formatDate(at)}
-                            className="ml-auto shrink-0 font-mono text-[10.5px] tabular-nums text-faint"
+                            className="shrink-0 whitespace-nowrap pt-0.5 font-mono text-[10.5px] tabular-nums text-faint"
                           >
                             {formatRelative(at)}
                           </time>
