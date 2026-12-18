@@ -101,9 +101,9 @@ export function UpdateStatusPanel() {
           <dd className="mt-1.5 text-muted">
             {links ? (
               <>
-                <p>{t('最近完成')} · <StatusTime at={links.completedAt} /></p>
+                <p>{t('最近一次成功')} · <StatusTime at={links.completedAt} /></p>
                 <p className="tabular-nums">
-                  {t('在架模块已探测 {checked} 条 · 确认失联 {missing} 条 · 结果未定 {inconclusive} 条', {
+                  {t('已探测 {checked} 条 · 失联 {missing} 条 · 未定 {inconclusive} 条', {
                     checked: links.checked, missing: links.missing, inconclusive: links.inconclusive,
                   })}
                 </p>
@@ -116,7 +116,9 @@ export function UpdateStatusPanel() {
                 )}
                 {links.hiddenMissing > 0 && (
                   <p className="tabular-nums">
-                    {t('已下架模块另有 {hidden} 条上游脚本失效', { hidden: links.hiddenMissing })}
+                    {t('共 {checked} 条模块 · {hidden} 条已下架脚本失效', {
+                      checked: links.checked, hidden: links.hiddenMissing,
+                    })}
                   </p>
                 )}
               </>
