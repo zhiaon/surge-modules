@@ -87,9 +87,6 @@ export function SiteFooter() {
             </p>
             <p className="text-pretty">{t('内容来源于互联网，如有侵权，请联系删除。')}</p>
             <VisitCounter />
-            <p className="tabular-nums text-faint/70">
-              {siteConfig.name} v{siteConfig.version}
-            </p>
           </div>
         </div>
       </Container>
