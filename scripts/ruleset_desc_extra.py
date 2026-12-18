@@ -101,6 +101,7 @@ EXTRA_CURATED = {
     # -------------------------------------------------------------- HotKids
     'hotkids:AbemaTV.list': 'AbemaTV（日本流媒体）',
     'hotkids:Anthropic.list': 'Anthropic Claude',
+    'hotkids:AppGallery.list': '华为应用市场（AppGallery）',
     'hotkids:BBC_iPlayer.list': 'BBC iPlayer 流媒体',
     'hotkids:Bahamut.list': '巴哈姆特动画站',
     'hotkids:Bilibili.list': '哔哩哔哩（B站）',
