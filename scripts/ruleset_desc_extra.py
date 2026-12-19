@@ -278,8 +278,6 @@ EXTRA_CURATED.update({
     'stobhk:DouNode.list': 'DouNode 分流规则',
     'stobhk:nytimes.list': '纽约时报（NYTimes）',
     'stobhk:Adself02Loon.list': '自用广告拦截（Adself02）',
-    # Kefat/Scripts
-    'kefat:SoftwareUpdate.list': '屏蔽 iOS OTA 更新',
     # WenJunDuan/Rlues
     'wenjuanduan:ExtrmApple.list': 'Apple 智能、Siri 与专用代理',
     'wenjuanduan:ExtrmAppleCore.list': 'Apple 核心服务（旧版）',

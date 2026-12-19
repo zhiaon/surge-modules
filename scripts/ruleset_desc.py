@@ -454,7 +454,6 @@ SOURCE_LABELS = {
     'deezertidal': 'deezertidal',
     'servant9527': 'Servant9527',
     'stobhk': 'stobhk',
-    'kefat': 'Kefat',
     'wenjuanduan': 'WenJunDuan',
     'masamisuki': 'Masamisuki',
 }
