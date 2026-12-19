@@ -1,0 +1,7 @@
+#!name=美团安全数据捕获（瘦身版）
+#!desc=只抓 peisongapi.meituan.com 的 dataReport 安全数据上报，存下来供解析；请求原样放行，不拦截不修改。替代旧的「美团录音上传盯梢」全域盯梢版：旧版全域脚本排在前面抢跑，捕获轮不到，且 MITM 范围大拖累 Surge。本版 MITM 只开 peisongapi.meituan.com 一个域名，只有一条捕获脚本。
+#!category=自动化
+[MITM]
+hostname = %APPEND% peisongapi.meituan.com
+[Script]
+datareport-capture = type=http-request,pattern=^https://peisongapi\.meituan\.com/safety/strategyCenter/dataReport,requires-body=true,max-size=2097152,script-update-interval=3600,script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/datareport-capture.js

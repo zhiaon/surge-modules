@@ -1,0 +1,23 @@
+#!name=🏍️ 春风摩托【每日任务】
+#!category=自动化
+#!desc=春风摩托每日任务，可自定义执行时间及Cookie捕获
+#!raw-url=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Surge/CFMOTO.sgmodule
+#!arguments=定时任务:50 4 * * *,禁用获取Cookie:否,mitm_field:hostname
+#!arguments-desc=定时任务：Cron表达式，默认每天04:50执行。\n禁用获取Cookie：填“是”跳过Cookie捕获，填“否”开启；不影响已有Cookie的定时任务。\nmitm_field：保留 hostname 追加本模块域名；填 # 注释掉本模块的hostname声明（替代旧版无效的“禁用MITM”字段）。仅停止本模块追加，不影响其它模块同域解密；也会影响本模块广告拦截。详见 Docs/module-parameters.md。
+
+[Script]
+# Cookie捕获：开关只控制捕获分支
+春风摩托Cookie = type=http-response, pattern=^https:\/\/c\.cfmoto\.com\/jv\/user\/user_info, requires-body=true, timeout=60, script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/cfmoto-surge.js, argument="disable_cookie={{{禁用获取Cookie}}}"
+
+# 每日任务：保留可编辑的定时任务参数
+春风摩托任务 = type=cron, cronexp="{{{定时任务}}}", wake-system=true, timeout=360, script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/cfmoto-surge.js
+
+[Map Local]
+# 开屏广告：Surge本地返回空JSON
+^https:\/\/c\.cfmoto\.com\/cfmotoservermall\/app\/ad$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+# 弹窗广告
+^https:\/\/c\.cfmoto\.com\/cfmotoservermall\/app\/popwindow data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+{{{mitm_field}}} = %APPEND% c.cfmoto.com

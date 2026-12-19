@@ -1,0 +1,24 @@
+#!name=網絡接管模式+系统通知
+#!desc=修改Surge對網絡接管的模式和系统通知分流
+
+[General]
+# 𖦝𖦝𖦝𖦝️𖦝️𖦝️𖦝𖦝𖦝𖦝️接管所有網絡服務(總開關…可能會對系統造成嚴重副作用)
+include-all-networks = true
+# 𖦝𖦝𖦝𖦝️𖦝️𖦝️𖦝𖦝𖦝𖦝️接管本地局域網絡
+include-local-networks = false
+# 𖦝𖦝𖦝𖦝️𖦝️𖦝️𖦝𖦝𖦝𖦝️接管系統通知
+include-apns = true
+# 𖦝𖦝𖦝𖦝️𖦝️𖦝️𖦝𖦝𖦝𖦝️接管蜂窩數據網絡
+include-cellular-services = true
+# 𖦝𖦝𖦝𖦝️𖦝️𖦝️𖦝𖦝𖦝𖦝️接管設備通信
+include-device-communication = true
+
+[Rule]
+DOMAIN-KEYWORD,push.apple.com,系統通知,extended-matching,no-resolve // 系統通知
+DOMAIN-KEYWORD,akadns.net,系統通知,extended-matching,no-resolve // 系統通知
+DOMAIN-KEYWORD,apple.com.edgekey.net,系統通知,extended-matching,no-resolve // 系統通知
+IP-CIDR,17.0.0.0/8,系統通知,no-resolve // 系統通知
+IP-CIDR6,2403:300:a42::/48,系統通知,no-resolve // 系統通知
+IP-CIDR6,2403:300:a51::/48,系統通知,no-resolve // 系統通知
+IP-CIDR6,2620:149:a44::/48,系統通知,no-resolve // 系統通知
+IP-CIDR6,2a01:b740:a42::/48,系統通知,no-resolve // 系統通知

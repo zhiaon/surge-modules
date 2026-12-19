@@ -1,0 +1,17 @@
+#!name=🐻 百度贴吧 [签到] (重写版)
+#!category=自动化
+#!desc=百度贴吧每日自动签到领经验。重写自 NobyDa/Script 的 TieBa.js (2024/06/01), 修复原脚本并行挂起导致静默无通知的问题, 改串行+90 秒兜底通知, User-Agent 更新到 iOS 18.3.2。Cookie 由捕获脚本从贴吧 App 的 login 请求自动存 (只存手机本地, 键名 CookieTB)。
+#!author=sanqi37777 (重写) / sazs34, NobyDa (原脚本)
+#!homepage=https://github.com/sanqi37777/Surge-Modules
+#!icon=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Loon/icons/tieba.jpg
+
+#!raw-url=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Surge/TieBa.sgmodule
+#!arguments=sign_time:"0 4 * * *",disable_script:百度贴吧[Cookie],disable_mitm:hostname
+#!arguments-desc=sign_time：签到时间，默认04:00；disable_script：保留原名开启抓取，填 # 关闭抓取；disable_mitm：默认 hostname 追加解密域名，填 # 注释本模块的域名声明（其他模块可能仍解密同域）。
+
+[Script]
+百度贴吧[Cookie] = type=http-request,pattern=^https?:\/\/(c\.tieba|tiebac)\.baidu\.com\/c\/s\/login,requires-body=false,script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/tieba_signin.js,argument="{{{disable_script}}}"
+百度贴吧签到 = type=cron,cronexp="{{{sign_time}}}",wake-system=true,timeout=120,script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/tieba_signin.js
+
+[MITM]
+{{{disable_mitm}}} = %APPEND% c.tieba.baidu.com, tiebac.baidu.com, tieba.baidu.com

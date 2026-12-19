@@ -1,0 +1,16 @@
+#!name=蜂鸟众包自动签到（正式版）
+#!desc=每天 04:05 用 App 原生 pizza 请求的登录态头（只存手机本地）重放 clock 签到，5004「今日已签到」视为成功，再调详情接口核对今日状态；登录态首次保存或有变化时会通知一次。无签名可重放已于 2026-10-21 由探针实测通过。执行时间可在模块参数 checkin_time 里改（cron 表达式，默认每天 04:05）。04:35 另有一次补签检查：先查今日状态，未签才补 clock，已签则静默跳过（补签时间可在模块参数 backup_time 里改）。脚本走 raw 地址，免 CDN 缓存滞后。捕获通知可在模块参数 capture_mode 里改：notify（默认，变化时通知）、silent（只保存不通知）、off（不捕获）。
+#!arguments=checkin_time:"5 4 * * *",backup_time:"35 4 * * *",capture_mode:notify
+#!raw-url=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Surge/fengniao_checkin.sgmodule
+#!arguments-desc=签到执行时间 checkin_time，cron 表达式，如 30 8 * * * 表示每天 8:30，默认 5 4 * * * 即每天 04:05；补签检查时间 backup_time，cron 表达式，默认 35 4 * * * 即每天 04:35；捕获模式 capture_mode：notify（默认，保存且变化时通知）、silent（只保存不通知）、off（不捕获，登录态过期后需重新开启并进 App 刷新）。改完更新模块即可。
+#!category=自动化
+
+[Script]
+pizza登录态捕获 = type=http-request, pattern=^https://httpizza\.ele\.me/lpd_knight\., script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/eleme_checkin_v2.js, requires-body=false, script-update-interval=3600, argument=capture_mode={{{capture_mode}}}
+
+蜂鸟每日签到 = type=cron, wake-system=true, cronexp="{{{checkin_time}}}", script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/eleme_checkin_v2.js, timeout=60, script-update-interval=3600
+
+蜂鸟签到补签检查 = type=cron, wake-system=true, cronexp="{{{backup_time}}}", script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/eleme_checkin_v2.js, argument=backup, timeout=60, script-update-interval=3600
+
+[MITM]
+hostname = %APPEND% httpizza.ele.me

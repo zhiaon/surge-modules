@@ -1,0 +1,14 @@
+#!name=🐻 IQOO社区【签到】
+#!category=自动化
+#!desc=IQOO社区每日任务，可自定义执行时间及任务开关
+#!raw-url=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Surge/IQOO%E7%A4%BE%E5%8C%BA%E4%BB%BB%E5%8A%A1.sgmodule
+#!arguments=定时签到:55 4 * * *,获取Token开关:true,mitm_field:hostname,发帖任务:true,抽奖任务:true,评论任务:true,浏览文章数量:26
+#!arguments-desc=定时签到：Cron表达式，默认每天04:55执行。\n获取Token开关：true 开启，打开 IQOO 社区时自动抓登录态；false 跳过捕获，不下载原脚本，定时任务不受影响。\nmitm_field：保留 hostname 追加本模块域名；填 # 注释掉本模块的hostname声明（替代旧版无效的“禁用MITM”字段）。仅停止本模块追加，不影响其它模块同域解密。\n发帖任务：默认true，false关闭。\n抽奖任务：默认true，false关闭。\n评论任务：默认true，每天发一条“666”评论完成发表评论任务；false关闭。\n浏览文章数量：1-26，默认26。详见 Docs/module-parameters.md。
+
+[Script]
+IQOO获取Token = type=http-response, pattern=^https:\/\/bbs-api\.iqoo\.com\/api\/v3\/user\?userId=, requires-body=true, timeout=30, script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/iqoo-surge.js, argument="capture={{{获取Token开关}}}"
+
+IQOO每日任务 = type=cron, cronexp="{{{定时签到}}}", wake-system=true, timeout=360, script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/iqoo-surge.js, argument="thread={{{发帖任务}}}&draw={{{抽奖任务}}}&comment={{{评论任务}}}&browse_count={{{浏览文章数量}}}"
+
+[MITM]
+{{{mitm_field}}} = %APPEND% bbs-api.iqoo.com

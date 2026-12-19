@@ -1,0 +1,12 @@
+#!name=什么值得买签到（抓包试点）
+#!desc=抓取什么值得买 App 签到请求的 Cookie 与 sk 参数，确认移植路线；只抓包，不自动签到。审计见 smzdm-audit.md。
+#!author=Muse (审计自 DM-1107/smzdm-checkin 与 hex-ci/smzdm_script)
+#!homepage=https://github.com/DM-1107/smzdm-checkin
+#!category=自动化
+#!version=0.1.0
+
+[Script]
+什么值得买抓包 = type=http-request, pattern=^https:\/\/user-api\.smzdm\.com\/(checkin|robot\/token), script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/smzdm_capture.js, requires-body=1, timeout=10
+
+[MITM]
+hostname = %APPEND% user-api.smzdm.com

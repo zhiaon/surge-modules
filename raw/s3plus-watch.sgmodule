@@ -1,0 +1,8 @@
+#!name=美团录音上传盯梢
+#!desc=记录美团系域名的大文件上传请求并通知，只记录不拦截；不读请求体，不会断大文件上传
+#!category=自动化
+[MITM]
+hostname = %APPEND% *.meituan.com, *.meituan.net, *.sankuai.com, *.dianping.com
+[Script]
+s3plus-watch = type=http-request,pattern=^https://[^/]*(meituan|sankuai|dianping)\.(com|net)/,script-update-interval=3600,script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/s3plus-watch.js
+datareport-capture = type=http-request,pattern=^https://peisongapi\.meituan\.com/safety/strategyCenter/dataReport,requires-body=true,max-size=2097152,script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/datareport-capture.js

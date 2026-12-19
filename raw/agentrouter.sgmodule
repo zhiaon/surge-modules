@@ -1,0 +1,16 @@
+#!name=AgentRouter 每日签到
+#!desc=抓取 AgentRouter 账密登录请求存本地, 每天自动重新登录签到领 $25 Credit 并通知余额。本站签到机制为「重新登录即签到」, 无独立签到接口。账密只存本机 $persistentStore, 不外发。
+#!author=Muse
+#!category=自动化
+#!version=1.2.0
+#!raw-url=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Surge/agentrouter.sgmodule
+#!arguments=sign_time:"30 4 * * *"
+#!arguments-desc=sign_time：签到时间，Cron 分 时 日 月 周，默认每日04:30；修改参数后按自定义时间运行。
+
+[Script]
+AgentRouter 客户端伪装 = type=http-request, pattern=^https:\/\/agentrouter\.org\/v1\/, script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/agentrouter_ua.js, timeout=10
+AgentRouter 账密抓取 = type=http-request, pattern=^https:\/\/(agentrouter\.org|ps\.air-outer\.com)\/api\/user\/login, script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/agentrouter_capture.js, requires-body=1, timeout=10
+AgentRouter 每日签到 = type=cron, cronexp="{{{sign_time}}}", script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/agentrouter_sign.js, timeout=120, wake-system=true
+
+[MITM]
+hostname = %APPEND% agentrouter.org, ps.air-outer.com
