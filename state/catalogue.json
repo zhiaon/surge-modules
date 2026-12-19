@@ -24002,13 +24002,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "VPS_Traffic.sgmodule",
-  "sha": "83e412e190a56dfa3ed7a4d7a386c3f6ed6c0ef0",
+  "sha": "b0594607276e341da21e63e4b34c842f3fa65409",
   "name": "VPS流量监控",
-  "description": "显示VPS本月上下行流量, 数据每2分钟更新, LA01主/CN01备, 更新: 2026-12-16 15:52:00（2026-12-17 21:33 更新）",
+  "description": "显示VPS本月上下行流量, 数据每2分钟更新, LA01主/CN01备, 更新: 2026-12-16 15:52:00（2026-12-20 06:33 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:01Z"
+  "updatedAt": "2026-12-19T23:01:47Z"
  },
  "vvebo-repair-2": {
   "slug": "vvebo-repair-2",
