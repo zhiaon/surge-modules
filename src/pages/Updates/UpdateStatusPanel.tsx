@@ -79,7 +79,7 @@ export function UpdateStatusPanel() {
               <>
                 <p>{t('最近一次成功')} · <StatusTime at={links.completedAt} /></p>
                 <p className="tabular-nums">
-                  {t('已探测 {checked} 条 · 失联 {missing} 条 · 未定 {inconclusive} 条', {
+                  {t('已探测 {checked} 条脚本 · 失联 {missing} 条 · 未定 {inconclusive} 条', {
                     checked: links.checked, missing: links.missing, inconclusive: links.inconclusive,
                   })}
                 </p>
@@ -92,7 +92,7 @@ export function UpdateStatusPanel() {
                 )}
                 {links.hiddenMissing > 0 && (
                   <p className="tabular-nums">
-                    {t('共 {checked} 条模块 · {hidden} 条已下架脚本失效', {
+                    {t('共 {checked} 条脚本 · {hidden} 条已下架脚本失效', {
                       checked: links.checked, hidden: links.hiddenMissing,
                     })}
                   </p>

@@ -28,6 +28,8 @@ Run: python3 scripts/check_health.py [--limit 50] [--only slug]
 import json
 import os
 import re
+import socket
+import ssl
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -64,13 +66,30 @@ def encode_url(url):
     return urllib.parse.quote(url, safe="/:?&=#%+,;@!$'()*[]~")
 
 
+def permanent_failure(error):
+    """True when an exception proves the host cannot serve scripts at all.
+
+    A dead DNS name (EAI_NONAME / EAI_NODATA) or an expired TLS certificate is
+    deterministic, not a transient timeout; treating it as `gone` lets the
+    nightly check retire such modules after the usual two-run confirmation.
+    Everything else (reset, timeout, refused) stays inconclusive.
+    """
+    reason = getattr(error, 'reason', error)
+    if isinstance(reason, socket.gaierror):
+        return reason.errno in {socket.EAI_NONAME, getattr(socket, 'EAI_NODATA', -5)}
+    if isinstance(reason, ssl.SSLCertVerificationError):
+        text = str(reason).lower()
+        return 'certificate has expired' in text or 'cert_has_expired' in text
+    return False
+
+
 def _attempt(url, timeout):
     """One HEAD-then-GET pass: 'ok' | 'gone' | 'unknown'.
 
-    Only a definite 404/410 counts as gone. A 5xx, a timeout, a reset or a DNS
-    hiccup is 'unknown' — the difference matters because `broken` hides the
-    module from the site, and a bad minute on GitHub's CDN must never delete a
-    working module from the catalogue.
+    A definite 404/410 counts as gone, as do a non-existent DNS name and an
+    expired certificate. A 5xx, a timeout or a reset is 'unknown' — the
+    difference matters because `broken` hides the module from the site, and a
+    bad minute on GitHub's CDN must never delete a working module.
     """
     for method in ('HEAD', 'GET'):
         req = urllib.request.Request(url, method=method, headers={'User-Agent': UA})
@@ -87,7 +106,9 @@ def _attempt(url, timeout):
                 return 'gone'
             # 5xx and the rest: inconclusive, try the other method.
             continue
-        except Exception:
+        except Exception as e:
+            if permanent_failure(e):
+                return 'gone'
             continue
     return 'unknown'
 
@@ -255,6 +276,14 @@ def self_test():
                         lambda b: 'relative-path', now)
     cases.append(('relative path counts as a failure',
                   rel['status'] == 'ok' and rel['reason'] == 'relative-path'))
+    # 6b) Dead DNS names and expired certificates are confirmed failures, not
+    #     transient unknowns; timeouts stay inconclusive.
+    cases.append(('dead DNS is a permanent failure',
+                  permanent_failure(urllib.error.URLError(socket.gaierror(socket.EAI_NONAME, 'Name does not resolve')))))
+    cases.append(('expired certificate is a permanent failure',
+                  permanent_failure(urllib.error.URLError(ssl.SSLCertVerificationError('certificate has expired')))))
+    cases.append(('timeout stays inconclusive',
+                  not permanent_failure(TimeoutError('timed out'))))
     # 7) The digest reports transitions only: a module that was already broken
     #    must not reappear in the chat every night.
     prev = {'stays': {'status': 'broken'}, 'breaks': {'status': 'ok'},

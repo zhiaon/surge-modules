@@ -278,12 +278,12 @@ export const EN: Record<string, DictValue> = {
   '模块检查': 'Module check',
   '有异常或未确认项': 'Issues or inconclusive results',
   '最近完成': 'Last completed',
-  '已探测 {checked} 条 · 失联 {missing} 条 · 未定 {inconclusive} 条':
-    'Checked {checked} · Missing {missing} · Inconclusive {inconclusive}',
+  '已探测 {checked} 条脚本 · 失联 {missing} 条 · 未定 {inconclusive} 条':
+    'Checked {checked} scripts · Missing {missing} · Inconclusive {inconclusive}',
   '无法探测的相对路径 {relative} 处 · 缺少模块原文 {missing} 个':
     'Unchecked relative paths: {relative} · Missing module files: {missing}',
-  '共 {checked} 条模块 · {hidden} 条已下架脚本失效':
-    '{checked} modules · {hidden} dead scripts in removed modules',
+  '共 {checked} 条脚本 · {hidden} 条已下架脚本失效':
+    '{checked} scripts · {hidden} dead scripts in removed modules',
   '链接可达不代表脚本或模块功能有效。': 'A working link does not guarantee that the script or module works.',
   '模块更新': 'Module updates',
   '{n} 条': { one: '{n} entry', many: '{n} entries' },
