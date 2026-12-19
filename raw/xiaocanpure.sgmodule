@@ -1,10 +1,10 @@
 #!name=Hey小蚕霸王餐！
-#!desc=v4：支持小蚕霸王餐 3.23.8。主要功能：去除开屏广告（含跳转支付宝）及各类弹窗广告，修好每次打开都要重新登录，精简首页、会员页和我的页面。自定义：模块参数「去掉首页金刚区」。
+#!desc=v5：支持小蚕霸王餐 3.23.8。修复：独立 3 秒开屏广告漏网。优化：加快冷启动与首页加载速度。自定义：模块参数「去掉首页金刚区」。
 #!author=Hey-sayiwanna
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
 #!category=Surge去广告
 #!date=2026-12-19
-#!version=4
+#!version=5
 #!arguments=去掉首页金刚区:1
 #!arguments-desc=去掉首页金刚区：1=整块去掉（默认），0=只留挑战赛、红包雨、开红包、购物返现、爆品好价\n已内置拦截小蚕接入的第三方开屏与弹窗广告 SDK，无需依赖外部广告平台拦截器
 
@@ -19,16 +19,18 @@ IP-CIDR,119.3.254.92/32,REJECT-NO-DROP,no-resolve,pre-matching
 # 开屏广告、跳支付宝与插屏弹窗第三方广告联盟 SDK（实测抓包全量收口）
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT-NO-DROP,pre-matching
 DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT-NO-DROP,pre-matching
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT-NO-DROP,pre-matching
 DOMAIN,toblog.ctobsnssdk.com,REJECT-NO-DROP,pre-matching
-DOMAIN,mi.gdt.qq.com,REJECT-NO-DROP,pre-matching
-DOMAIN,win.gdt.qq.com,REJECT-NO-DROP,pre-matching
-DOMAIN,ipv4.gdt.qq.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,gdt.qq.com,REJECT-NO-DROP,pre-matching
 DOMAIN,sdk.e.qq.com,REJECT-NO-DROP,pre-matching
 DOMAIN,sdkquic.e.qq.com,REJECT-NO-DROP,pre-matching
 DOMAIN-SUFFIX,beizi.biz,REJECT-NO-DROP,pre-matching
 DOMAIN,open.e.kuaishou.com,REJECT-NO-DROP,pre-matching
+DOMAIN,gdfp.gifshow.com,REJECT-NO-DROP,pre-matching
 DOMAIN-SUFFIX,sigmob.cn,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,tobidad.cn,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,etoolads.cn,REJECT-NO-DROP,pre-matching
 DOMAIN,mobads.baidu.com,REJECT-NO-DROP,pre-matching
 DOMAIN,mobads-logs.baidu.com,REJECT-NO-DROP,pre-matching
 DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT-NO-DROP,pre-matching
@@ -48,20 +50,30 @@ DOMAIN-SUFFIX,hubcloud.com.cn,REJECT-NO-DROP,pre-matching
 DOMAIN-SUFFIX,zhangyuyidong.cn,REJECT-NO-DROP,pre-matching
 DOMAIN,sd.zhltech.net,REJECT-NO-DROP,pre-matching
 DOMAIN,nexorax.datads.cn,REJECT-NO-DROP,pre-matching
-# 行为统计
+# 穿山甲 / 字节系伴生广告配置与行为统计（减少冷启动冗余握手）
+DOMAIN,webcast-open.douyin.com,REJECT-NO-DROP,pre-matching
+DOMAIN,lf-cdn-tos.bytescm.com,REJECT-NO-DROP,pre-matching
+DOMAIN,vod-license-m.volccdn.com,REJECT-NO-DROP,pre-matching
+DOMAIN,apmplus.volces.com,REJECT-NO-DROP,pre-matching
+DOMAIN,mssdk.volces.com,REJECT-NO-DROP,pre-matching
+DOMAIN,tnc3-alisc1.zijieapi.com,REJECT-NO-DROP,pre-matching
+DOMAIN,dig.bdurl.net,REJECT-NO-DROP,pre-matching
 DOMAIN,sensorsdata.xiaocanapp.com,REJECT-NO-DROP,pre-matching
 DOMAIN,analytics.oceanengine.com,REJECT-NO-DROP,pre-matching
-# 小蚕自家接口和图片直连，不用每次先查 DNS 再匹配国内 IP 规则
+# 小蚕自家接口、风控与定位直连，减少冷启动 DNS 与 IP 规则匹配开销
 DOMAIN-SUFFIX,xiaocantech.com,DIRECT
 DOMAIN-SUFFIX,xinyifm.cn,DIRECT
 DOMAIN-SUFFIX,realtech-inc.com,DIRECT
+DOMAIN,fp-it.fengkongcloud.com,DIRECT
+DOMAIN,lbs.map.qq.com,DIRECT
 
 [Map Local]
 # 底栏「大额补贴」大动画图标（580 KB，每次打开都重下好几遍）
 ^https?:\/\/web\.xinyifm\.cn\/oss\/xc-app-assets\/images\/lynx\/shopping-rebate\/tab_shopping_rebate_guide\.svga data-type=text data=" " status-code=404
 
 [Script]
-XiaocanPure-Core = type=http-response,pattern=^https?:\/\/gw\.xiaocantech\.com\/rpc(?:\?|$),requires-body=1,max-size=1048576,timeout=8,engine=jsc,argument="kk={{{去掉首页金刚区}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v4.js,script-update-interval=86400
+# max-size=65536：全部 22 个目标 RPC 均 ≤ 15 KB，120 KB 首页商家流直接零开销放行
+XiaocanPure-Core = type=http-response,pattern=^https?:\/\/gw\.xiaocantech\.com\/rpc(?:\?|$),requires-body=1,max-size=65536,timeout=8,engine=jsc,argument="kk={{{去掉首页金刚区}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v5.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% gw.xiaocantech.com, web.xinyifm.cn

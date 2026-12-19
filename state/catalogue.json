@@ -20128,13 +20128,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Xiaocan/XiaocanPure.sgmodule",
-  "sha": "ab40fc9988a6f6bb49b91655e4695b0dfe733249",
+  "sha": "51b4082eed78dba99d455864aaa4cbb1946409c3",
   "name": "Hey小蚕霸王餐！",
-  "description": "v4：支持小蚕霸王餐 3.23.8。主要功能：去除开屏广告（含跳转支付宝）及各类弹窗广告，修好每次打开都要重新登录，精简首页、会员页和我的页面。自定义：模块参数「去掉首页金刚区」。",
+  "description": "v5：支持小蚕霸王餐 3.23.8。修复：独立 3 秒开屏广告漏网。优化：加快冷启动与首页加载速度。自定义：模块参数「去掉首页金刚区」。",
   "author": "Hey-sayiwanna",
-  "version": "4",
+  "version": "5",
   "category": "adblock",
-  "updatedAt": "2026-12-19T04:01:45Z"
+  "updatedAt": "2026-12-19T05:01:58Z"
  },
  "weibo-4": {
   "slug": "weibo-4",
