@@ -274,10 +274,6 @@ EXTRA_CURATED.update({
     'servant9527:adultraplus-ad.list': '通用广告拦截（Ultra+ 大列表）',
     'servant9527:tieba-ad.list': '贴吧域名 DNS 拦截',
     'servant9527:zhihu-ad.list': '知乎域名 DNS 拦截',
-    # stobhk/rule_script
-    'stobhk:DouNode.list': 'DouNode 分流规则',
-    'stobhk:nytimes.list': '纽约时报（NYTimes）',
-    'stobhk:Adself02Loon.list': '自用广告拦截（Adself02）',
     # WenJunDuan/Rlues
     'wenjuanduan:ExtrmApple.list': 'Apple 智能、Siri 与专用代理',
     'wenjuanduan:ExtrmAppleCore.list': 'Apple 核心服务（旧版）',

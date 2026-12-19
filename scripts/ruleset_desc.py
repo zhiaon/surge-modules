@@ -453,7 +453,6 @@ SOURCE_LABELS = {
     'nyora': 'Vaerios Nyora',
     'deezertidal': 'deezertidal',
     'servant9527': 'Servant9527',
-    'stobhk': 'stobhk',
     'wenjuanduan': 'WenJunDuan',
     'masamisuki': 'Masamisuki',
 }

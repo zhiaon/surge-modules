@@ -13,7 +13,6 @@ export const RULESET_SOURCE_LABEL: Record<string, string> = {
   nyora: 'Vaerios Nyora',
   deezertidal: 'deezertidal',
   servant9527: 'Servant9527',
-  stobhk: 'stobhk',
   kefat: 'Kefat',
   wenjuanduan: 'WenJunDuan',
   masamisuki: 'Masamisuki',

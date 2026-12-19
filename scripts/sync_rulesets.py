@@ -535,14 +535,6 @@ def sync_servant9527(previous):
     ])
 
 
-def sync_stobhk(previous):
-    return sync_flat_lists(previous, 'stobhk', 'stobhk', 'rule_script', 'main', [
-        ('rule/surge/final', None),
-        ('rule/surge/nytimes', None),
-        ('rule/loon/ad', {'Adself02Loon.list'}),
-    ])
-
-
 def sync_wenjuanduan(previous):
     return sync_flat_lists(previous, 'wenjuanduan', 'WenJunDuan', 'Rlues', 'main', [
         ('rule', None),
@@ -571,7 +563,7 @@ def main(argv=None):
 
     items = []
     errors = []
-    for name, fn in (('matrix', sync_matrix), ('loyalsoldier', sync_loyalsoldier), ('sukka', sync_sukka), ('aegis', sync_aegis), ('vpsdance', sync_vpsdance), ('tickmao', sync_tickmao), ('repcz', sync_repcz), ('hotkids', sync_hotkids), ('geekdada', sync_geekdada), ('nyora', sync_nyora), ('deezertidal', sync_deezertidal), ('servant9527', sync_servant9527), ('stobhk', sync_stobhk), ('wenjuanduan', sync_wenjuanduan), ('masamisuki', sync_masamisuki)):
+    for name, fn in (('matrix', sync_matrix), ('loyalsoldier', sync_loyalsoldier), ('sukka', sync_sukka), ('aegis', sync_aegis), ('vpsdance', sync_vpsdance), ('tickmao', sync_tickmao), ('repcz', sync_repcz), ('hotkids', sync_hotkids), ('geekdada', sync_geekdada), ('nyora', sync_nyora), ('deezertidal', sync_deezertidal), ('servant9527', sync_servant9527), ('wenjuanduan', sync_wenjuanduan), ('masamisuki', sync_masamisuki)):
         try:
             items.extend(fn(previous))
         except Exception as exc:  # one broken source must not lose the others
@@ -592,7 +584,6 @@ def main(argv=None):
         {'id': 'nyora', 'name': 'Vaerios Nyora', 'url': 'https://github.com/Vaerios/Nyora', 'count': sum(1 for x in items if x['source'] == 'nyora')},
         {'id': 'deezertidal', 'name': 'deezertidal', 'url': 'https://github.com/deezertidal/Surge_Module', 'count': sum(1 for x in items if x['source'] == 'deezertidal')},
         {'id': 'servant9527', 'name': 'Servant9527', 'url': 'https://github.com/Servant9527/Surge', 'count': sum(1 for x in items if x['source'] == 'servant9527')},
-        {'id': 'stobhk', 'name': 'stobhk', 'url': 'https://github.com/stobhk/rule_script', 'count': sum(1 for x in items if x['source'] == 'stobhk')},
         {'id': 'wenjuanduan', 'name': 'WenJunDuan', 'url': 'https://github.com/WenJunDuan/Rlues', 'count': sum(1 for x in items if x['source'] == 'wenjuanduan')},
         {'id': 'masamisuki', 'name': 'Masamisuki', 'url': 'https://github.com/Masamisuki/Tool', 'count': sum(1 for x in items if x['source'] == 'masamisuki')},
     ]

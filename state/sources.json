@@ -259,11 +259,6 @@
   "repo": "Surge",
   "branch": "main"
  },
- "stobhk/rule_script@main": {
-  "owner": "stobhk",
-  "repo": "rule_script",
-  "branch": "main"
- },
  "Kefat/Scripts@main": {
   "owner": "Kefat",
   "repo": "Scripts",

@@ -11,6 +11,7 @@
   "zhiaon/Modules@main:workbuddy.sgmodule"
  ],
  "repos": [
-  "xchun5678/surge"
+  "xchun5678/surge",
+  "stobhk/rule_script"
  ]
 }
