@@ -156,6 +156,8 @@ export interface RuleSetItem {
   file: string;
   /** Chinese one-liner saying what the set is for (scripts/ruleset_desc.py). */
   desc?: string;
+  /** Category id assigned at build time (scripts/ruleset_category.py). */
+  category?: string;
 }
 
 export interface RuleSetsPayload {

@@ -16,6 +16,7 @@ UPDATES_OUT = os.path.join(ROOT, 'dist', 'data', 'ruleset-updates.json')
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ruleset_desc import note_for  # noqa: E402
+from ruleset_category import category_for  # noqa: E402
 
 
 def main():
@@ -27,6 +28,7 @@ def main():
     for x in src.get('items', []):
         row = {k: v for k, v in x.items() if k != 'sha'}
         row['desc'] = note_for(x)
+        row['category'] = category_for(x, row['desc'])
         items.append(row)
     payload = {
         'generatedAt': src.get('generatedAt'),

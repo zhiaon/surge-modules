@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Check, ChevronLeft, ChevronRight, Copy, ExternalLink, ListTree } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Copy, ExternalLink, ListTree, SlidersHorizontal, Users, X } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 import { Badge } from '@/components/common/Badge';
 import { SearchInput } from '@/components/common/SearchInput';
@@ -16,7 +16,13 @@ import { snapshots } from '@/lib/publicSnapshots';
 import { copyText } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import { useI18n } from '@/i18n';
-import { RULESET_KIND_LABEL, RULESET_SOURCE_LABEL, rulesetStatement } from '@/lib/ruleset';
+import {
+  RULESET_CATEGORIES,
+  RULESET_CATEGORY_LABEL,
+  RULESET_KIND_LABEL,
+  RULESET_SOURCE_LABEL,
+  rulesetStatement,
+} from '@/lib/ruleset';
 import { searchTokens } from '@/lib/searchAliases';
 
 /** Pill-shaped action buttons on each card — the label is the point, so it is
@@ -55,8 +61,10 @@ export function RulesPage() {
   const [params, setParams] = useSearchParams();
   const query = params.get('q') ?? '';
   const source = params.get('source') ?? 'all';
+  const category = params.get('category') ?? 'all';
   const page = Math.max(1, Number(params.get('page') ?? '1') || 1);
   const listTopRef = useRef<HTMLDivElement>(null);
+  const [filterOpen, setFilterOpen] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
 
   const loading = status === 'loading' || status === 'idle';
@@ -70,11 +78,12 @@ export function RulesPage() {
     const terms = searchTokens(query);
     return items.filter((item) => {
       if (source !== 'all' && item.source !== source) return false;
+      if (category !== 'all' && (item.category ?? 'other') !== category) return false;
       if (terms.length === 0) return true;
       const hay = `${item.name}\n${item.file}\n${item.url}\n${item.desc ?? ''}`.toLowerCase();
       return terms.some((term) => hay.includes(term));
     });
-  }, [items, query, source]);
+  }, [items, query, source, category]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.max(1, Math.min(page, totalPages));
@@ -102,6 +111,22 @@ export function RulesPage() {
     });
   }
 
+  function changeCategory(value: string) {
+    updateParams((next) => {
+      if (value === 'all') next.delete('category');
+      else next.set('category', value);
+      next.delete('page');
+    });
+  }
+
+  function clearFilters() {
+    updateParams((next) => {
+      next.delete('source');
+      next.delete('category');
+      next.delete('page');
+    });
+  }
+
   function changePage(next: number) {
     const target = Math.max(1, Math.min(next, totalPages));
     updateParams((p) => {
@@ -116,6 +141,22 @@ export function RulesPage() {
     const rest = (data?.sources ?? []).map((s) => ({ id: s.id, name: s.name, count: s.count }));
     return [...base, ...rest];
   }, [data, items.length, t]);
+
+  const categoryChips = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const item of items) {
+      const id = item.category ?? 'other';
+      counts.set(id, (counts.get(id) ?? 0) + 1);
+    }
+    return RULESET_CATEGORIES
+      .filter((c) => counts.has(c.id))
+      .map((c) => ({ id: c.id, name: RULESET_CATEGORY_LABEL[c.id] ?? c.id, count: counts.get(c.id) ?? 0 }));
+  }, [items]);
+
+  const hasFilters = source !== 'all' || category !== 'all' || query.trim().length > 0;
+  const activeSourceName = source === 'all'
+    ? ''
+    : sourceMap.get(source)?.name ?? RULESET_SOURCE_LABEL[source] ?? source;
 
   async function copy(label: string, key: string, text: string) {
     const ok = await copyText(text);
@@ -151,27 +192,129 @@ export function RulesPage() {
         />
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        {chips.map((chip) => (
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setFilterOpen((v) => !v)}
+          aria-expanded={filterOpen}
+          aria-controls="ruleset-filter-panel"
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-line bg-raised px-3 text-[12px] text-muted transition-colors hover:border-line-strong hover:text-fg"
+        >
+          <SlidersHorizontal className="size-3.5" strokeWidth={1.85} aria-hidden="true" />
+          {t('筛选')}
+          {hasFilters && <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />}
+        </button>
+        {source !== 'all' && (
           <button
-            key={chip.id}
             type="button"
-            onClick={() => changeSource(chip.id)}
-            aria-pressed={source === chip.id}
-            className={cn(
-              'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] transition-colors',
-              source === chip.id
-                ? 'border-[var(--line-accent-45)] bg-[var(--tint-accent-12)] text-accent-soft'
-                : 'border-line text-muted hover:border-line-strong hover:text-fg',
-            )}
+            onClick={() => changeSource('all')}
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--line-accent-45)] bg-[var(--tint-accent-12)] px-2.5 py-1 text-[11.5px] text-accent-soft"
           >
-            {chip.name}
-            <span className="font-mono text-[10.5px] tabular-nums text-faint">{chip.count}</span>
+            {t('作者：{name}', { name: activeSourceName })}
+            <X className="size-3" strokeWidth={2} aria-hidden="true" />
           </button>
-        ))}
+        )}
+        {category !== 'all' && (
+          <button
+            type="button"
+            onClick={() => changeCategory('all')}
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--line-accent-45)] bg-[var(--tint-accent-12)] px-2.5 py-1 text-[11.5px] text-accent-soft"
+          >
+            {t('分类：{name}', { name: RULESET_CATEGORY_LABEL[category] ?? category })}
+            <X className="size-3" strokeWidth={2} aria-hidden="true" />
+          </button>
+        )}
         <span className="ml-auto font-mono text-[11px] tabular-nums text-faint">
           {t('{n} 条', { n: filtered.length })}
         </span>
+      </div>
+
+      <div id="ruleset-filter-panel" className={cn('mt-3', filterOpen ? 'block' : 'hidden')}>
+        <div className="rounded-[var(--radius-lg)] border border-line bg-raised p-3 lg:p-5">
+          <div className="flex items-center justify-between">
+            <h2 className="text-[13.5px] font-semibold">{t('资源筛选')}</h2>
+            <button
+              type="button"
+              onClick={() => setFilterOpen(false)}
+              aria-label={t('收起筛选')}
+              className="inline-flex size-7 items-center justify-center rounded-full text-muted transition-colors hover:bg-inset hover:text-fg"
+            >
+              <X className="size-4" strokeWidth={2} aria-hidden="true" />
+            </button>
+          </div>
+          <div className="mt-2.5 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-x-6">
+            <div>
+              <p className="mb-2 flex items-center gap-1.5 text-[11.5px] text-faint">
+                <Users className="size-3" strokeWidth={2} aria-hidden="true" />
+                {t('作者（{n}）', { n: chips.length - 1 })}
+              </p>
+              <div className="flex flex-wrap gap-1">
+                {chips.map((chip) => (
+                  <button
+                    key={chip.id}
+                    type="button"
+                    onClick={() => changeSource(chip.id)}
+                    aria-pressed={source === chip.id}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] transition-colors',
+                      source === chip.id
+                        ? 'border-[var(--line-accent-45)] bg-[var(--tint-accent-12)] text-accent-soft'
+                        : 'border-line text-muted hover:border-line-strong hover:text-fg',
+                    )}
+                  >
+                    {chip.name}
+                    <span className="font-mono text-[10px] tabular-nums opacity-60">{chip.count}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="mb-2 text-[11.5px] text-faint">{t('分类（{n}）', { n: categoryChips.length })}</p>
+              <div className="flex flex-wrap gap-1">
+                <button
+                  type="button"
+                  onClick={() => changeCategory('all')}
+                  aria-pressed={category === 'all'}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] transition-colors',
+                    category === 'all'
+                      ? 'border-[var(--line-accent-45)] bg-[var(--tint-accent-12)] text-accent-soft'
+                      : 'border-line text-muted hover:border-line-strong hover:text-fg',
+                  )}
+                >
+                  {t('全部')}
+                </button>
+                {categoryChips.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => changeCategory(category === cat.id ? 'all' : cat.id)}
+                    aria-pressed={category === cat.id}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] transition-colors',
+                      category === cat.id
+                        ? 'border-[var(--line-accent-45)] bg-[var(--tint-accent-12)] text-accent-soft'
+                        : 'border-line text-muted hover:border-line-strong hover:text-fg',
+                    )}
+                  >
+                    {t(cat.name)}
+                    <span className="font-mono text-[10px] tabular-nums opacity-60">{cat.count}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+          {(source !== 'all' || category !== 'all') && (
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="mt-3 inline-flex items-center gap-1.5 text-[11.5px] text-muted underline-offset-4 hover:text-fg hover:underline"
+            >
+              {t('清除筛选')}
+              <X className="size-3" strokeWidth={2} aria-hidden="true" />
+            </button>
+          )}
+        </div>
       </div>
 
       <div ref={listTopRef} className="mt-5 scroll-mt-24">
@@ -230,6 +373,11 @@ export function RulesPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="break-words text-[16px] font-semibold leading-[1.28] tracking-[-0.014em]">{item.name}</span>
+                        {item.category && (
+                          <Badge tone="neutral">
+                            {t(RULESET_CATEGORY_LABEL[item.category] ?? item.category)}
+                          </Badge>
+                        )}
                         <Badge
                           tone="outline"
                           mono

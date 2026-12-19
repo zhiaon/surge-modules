@@ -25,6 +25,7 @@ const items: RuleSetItem[] = Array.from({ length: 618 }, (_, index) => {
     url: `https://rules.example.test/${id}.conf`, count: n,
     updatedAt: '2026-01-01T00:00:00Z',
     desc: `中文注释：安全分流规则。${n <= 120 ? '回归检索组' : ''}`,
+    category: n % 2 ? 'adblock' : 'media',
   };
 });
 const payload: RuleSetsPayload = {
@@ -210,6 +211,29 @@ await test('search, source and page are encoded in the URL and restored from a s
     expectPage(host, 1, 2, inMatrix.slice(0, 30));
   }, true, `/rules?source=matrix&q=${encodeURIComponent('回归检索组')}&page=2`);
 });
+
+await test('category and author filters combine and support clearing', () => withPage(async (host) => {
+  const categoryChip = Array.from(host.querySelectorAll<HTMLButtonElement>('button[aria-pressed]'))
+    .find((node) => node.textContent?.startsWith('广告拦截'));
+  assert.ok(categoryChip, 'category chip is rendered inside the filter panel');
+  await act(async () => categoryChip.click());
+  expectPage(host, 1, 11, items.filter((item) => item.category === 'adblock').slice(0, 30));
+  await source(host, 'Matrix-io');
+  expectPage(host, 1, 11, items.filter((item) => item.category === 'adblock' && item.source === 'matrix').slice(0, 30));
+  await act(async () => button(host, '清除筛选').click());
+  expectPage(host, 1, 21, items.slice(0, 30));
+}));
+
+await test('category and author are restored from a shared link and open the filter panel', () => withPage(async (host) => {
+  const panel = host.querySelector<HTMLElement>('#ruleset-filter-panel');
+  assert.equal(panel?.className.includes('hidden'), true);
+  expectPage(host, 2, 11, items.filter((item) => item.category === 'media' && item.source === 'sukka').slice(30, 60));
+  const mediaChip = Array.from(host.querySelectorAll<HTMLButtonElement>('button[aria-pressed="true"]'))
+    .find((node) => node.textContent?.startsWith('流媒体'));
+  assert.ok(mediaChip, 'restored category chip is pressed');
+  await act(async () => button(host, '筛选').click());
+  assert.equal(panel?.className.includes('block'), true);
+}, true, '/rules?category=media&source=sukka&page=2'));
 
 await dom.happyDOM.close();
 console.log(`\nrules-pagination: ${passed} passed, ${failures.length} failed`);
