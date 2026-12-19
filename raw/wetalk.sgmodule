@@ -1,0 +1,21 @@
+#!name=WeTalk签到 · 可配置版
+#!category=工具
+#!version=v1.2.0
+#!desc=每日签到、余额变化、真实视频奖励入账统计、邀请回填及本机账号管理。视频需在 App 内观看。
+#!author=Patato-H · 上游 TG@ZenMoFiShi
+#!arguments=cron_time:55 8 * * *,capture:false,invite_code:OFF,slot:1,run_all:false,policy:AUTO
+#!arguments-desc=【cron_time】默认每天 08:55，五段时间用空格分隔。\n【capture】只在保存本人登录信息时设为 true，完成后改回 false。\n【slot】选 1 到 5 保存或运行该位置的账号。原有记录仍在 1，切换账号前先换位置，避免覆盖。\n【run_all】true 逐个签到已保存的本人账号，false 只运行 slot 指定的位置。编辑器不传参数时使用位置 1。\n【invite_code】OFF 关闭。指定邀请码将用于运行范围内可绑定的账号。AUTO 仅在 capture=true 时从本人邀请页保存邀请来源，下次签到时对其他可绑定的账号自动回填。绑定可能无法撤销，请先确认运行范围。\n【policy】AUTO 跟随 Surge，也可填已有策略名称。遇到网络问题不自动切换线路。\n【视频】仅统计本机经 Surge 观察到的成功奖励回执，按设备本地日期汇总。不会自动播放或代领奖励。检查状态不联网。
+
+[Script]
+WeTalk-更新登录状态 = type=http-request,pattern=^https://api\.wetalkapp\.com/app/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo),script-path=https://raw.githubusercontent.com/Patato-H/rules/32c90056dba4a22975fa487098024518faee27cd/Surge/wetalk.js,engine=jsc,argument="capture={{{capture}}}&slot={{{slot}}}",requires-body=false,timeout=12
+WeTalk-定时签到 = type=cron,cronexp="{{{cron_time}}}",script-path=https://raw.githubusercontent.com/Patato-H/rules/32c90056dba4a22975fa487098024518faee27cd/Surge/wetalk.js,engine=jsc,argument="cron&run=1&invite={{{invite_code}}}&slot={{{slot}}}&all={{{run_all}}}&policy={{{policy}}}",timeout=280,wake-system=1
+WeTalk-手动签到 = type=generic,script-path=https://raw.githubusercontent.com/Patato-H/rules/32c90056dba4a22975fa487098024518faee27cd/Surge/wetalk.js,engine=jsc,argument="manual&run=1&invite={{{invite_code}}}&slot={{{slot}}}&all={{{run_all}}}&policy={{{policy}}}",timeout=280
+WeTalk-检查状态 = type=generic,script-path=https://raw.githubusercontent.com/Patato-H/rules/295211177d0161eaff4715de557af929f9190d2e/Surge/wetalk-status.js,engine=jsc,argument="diagnose&capture={{{capture}}}&slot={{{slot}}}",timeout=5
+WeTalk-视频到账统计 = type=http-response,pattern=^https://api\.wetalkapp\.com/app/videoBonus(?:\?|$),script-path=https://raw.githubusercontent.com/Patato-H/rules/6b77848051f0f50fa2b90f1c1d1849513f09e2e0/Surge/wetalk-receipts.js,engine=jsc,requires-body=true,max-size=65536,argument="receipt",timeout=5
+WeTalk-邀请来源 = type=http-response,pattern=^https://api\.wetalkapp\.com/app/getInviteCode(?:\?|$),script-path=https://raw.githubusercontent.com/Patato-H/rules/6b77848051f0f50fa2b90f1c1d1849513f09e2e0/Surge/wetalk-receipts.js,engine=jsc,requires-body=true,max-size=65536,argument="capture={{{capture}}}&invite={{{invite_code}}}&slot={{{slot}}}",timeout=5
+
+[MITM]
+hostname = %APPEND% api.wetalkapp.com
+
+# 上游 wetalk.js · https://github.com/ZenmoFeiShi/Qx
+# 本机存储前缀 personal_checkin_wetalk_

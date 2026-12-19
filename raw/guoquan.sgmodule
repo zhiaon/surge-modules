@@ -1,0 +1,18 @@
+#!name=锅圈食汇签到 · 可配置版
+#!category=工具
+#!version=v1.0.0
+#!desc=签到、积分和任务页检查。只访问商家返回的官方网页，不代报浏览完成。首次使用请开启 capture，进入锅圈小程序的会员或任务中心。
+#!author=Patato-H · 上游 TG@ZenMoFiShi
+#!arguments=cron_time:20 8 * * *,capture:false
+#!arguments-desc=【cron_time】按分 时 日 月 周填写，默认每天 08:20，例如 30 9 * * * 代表每天 09:30。不要加引号或逗号。\n\n【capture】首次填 true，开启脚本和 MITM 后，进入锅圈小程序的会员或任务中心。收到保存提示后改回 false。只保存当前账号，已保存信息不受关闭开关影响。\n\n仅限个人自用。初次运行会下载并在本机校验原作者的固定版本。
+
+[Script]
+锅圈食汇-更新登录状态 = type=http-request,pattern=^https://apigw\.zzgqsh\.com/mapp/req/customer\.(signInList|taskGroup),script-path=https://raw.githubusercontent.com/Patato-H/rules/f87a78c0bfa568245b265c981cc7fe19bc9cd3d0/Surge/guoquan.js,engine=jsc,argument="capture={{{capture}}}",requires-body=false,timeout=12
+锅圈食汇-定时签到 = type=cron,cronexp="{{{cron_time}}}",script-path=https://raw.githubusercontent.com/Patato-H/rules/f87a78c0bfa568245b265c981cc7fe19bc9cd3d0/Surge/guoquan.js,engine=jsc,argument="cron&run=1",timeout=180,wake-system=1
+锅圈食汇-手动签到 = type=generic,script-path=https://raw.githubusercontent.com/Patato-H/rules/f87a78c0bfa568245b265c981cc7fe19bc9cd3d0/Surge/guoquan.js,engine=jsc,argument="manual&run=1",timeout=180
+
+[MITM]
+hostname = %APPEND% apigw.zzgqsh.com
+
+# 上游 GQSH.js · https://github.com/ZenmoFeiShi/Qx
+# 本机存储前缀 personal_checkin_guoquan_
