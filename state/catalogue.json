@@ -20128,13 +20128,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Xiaocan/XiaocanPure.sgmodule",
-  "sha": "a3f493d1d37ca3b24f920b4033b78f2151118f7a",
+  "sha": "2f499a9b2a44412631cd911d1324b2717309633b",
   "name": "Hey小蚕霸王餐！",
-  "description": "v11：支持小蚕霸王餐 3.23.8。修复：开屏聚合初始化被拦导致幕布早撤引发的掉登录与 0.2 秒游客横幅闪烁。优化：缓存 Lynx 包清单加速挂载。自定义：模块参数「去掉首页金刚区」「金刚区保留」。",
+  "description": "v12：支持小蚕霸王餐 3.23.8。修复：放行开屏聚合初始化消除广告拦截器引发的早撤幕布掉登录与 0.2 秒切游客，修正日志空串导致倍孜闪退并切回 jsc 引擎。自定义：模块参数「去掉首页金刚区」「金刚区保留」。",
   "author": "Hey-sayiwanna",
-  "version": "11",
+  "version": "12",
   "category": "adblock",
-  "updatedAt": "2026-12-19T16:44:55Z"
+  "updatedAt": "2026-12-19T18:01:50Z"
  },
  "weibo-4": {
   "slug": "weibo-4",
