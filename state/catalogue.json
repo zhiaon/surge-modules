@@ -20609,13 +20609,13 @@
   "repo": "sanqi37777/Surge-Modules",
   "branch": "main",
   "path": "Surge/blockAds-no-meituan.sgmodule",
-  "sha": "b5648fa0f3c3727b78e3f2f29d7c9ccba96d8d3e",
+  "sha": "eee5f514e803b23f23593f2df79bac9c8675d844",
   "name": "广告拦截&净化合集（去美团）",
   "description": "(支持约730款APP/小程序，移除美团)奶思原版去美团版：删除美团 REJECT 规则、URL 重写与 MITM 主机名，避免美团众包冷启动断联；其余规则与原版一致。原作者奶思 fmz200，修改：三七 2026-11-20。",
   "author": "奶思[https://github.com/fmz200]",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:42:23Z"
+  "updatedAt": "2026-12-19T09:02:05Z"
  },
  "caiyun": {
   "slug": "caiyun",
@@ -20895,13 +20895,13 @@
   "repo": "Hellow2026/Network",
   "branch": "main",
   "path": "Surge-Self-Loopback.sgmodule",
-  "sha": "17a0b7f88898870621c548db258450d65c6a0c4f",
-  "name": "Surge 同机双 WireGuard 回环",
+  "sha": "475126ad6d8b5cff2da8e90b1dc327fa2e2a8bdf",
+  "name": "𝓦𝓖𝓛𝓸𝓸𝓹𝓫𝓪𝓬𝓴",
   "description": "在本机用两条 WireGuard 隧道（127.0.0.1 互连）把 10.7.0.1 回环到设备自身服务，无需 VPS、不额外开 VPN。参数可留空用默认值。装上后还需在「配置」中添加 [Proxy] 两行与 [Rule] 一条（见下方注释）。",
   "author": "Hellow2026",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:20Z"
+  "updatedAt": "2026-12-19T09:01:52Z"
  },
  "surgeloopback": {
   "slug": "surgeloopback",
@@ -25491,5 +25491,18 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-19T07:00:29Z"
+ },
+ "module-38": {
+  "slug": "module-38",
+  "repo": "mickeu/surge",
+  "branch": "main",
+  "path": "拼多多打卡.sgmodule",
+  "sha": "e530de923123529b6c045ce745d1992ad7021aaa",
+  "name": "拼多多打卡（自动获取 CK）",
+  "description": "🛒 自动捕获拼多多登录凭证（CK），每日定时为「百亿补贴会员」页自动打卡签到并推送结果。首次使用：打开拼多多 → 百亿补贴会员打卡页一次，自动抓 CK；之后每天到点自动打卡。参数在模块详情页点开即可编辑。",
+  "author": "TG@ZenMoFiShi（QX 原版）/ mickeu（Surge 移植）",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-19T09:02:04Z"
  }
 }
