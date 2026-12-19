@@ -1,22 +1,37 @@
 #!name=Hey小蚕霸王餐！
-#!desc=v6：支持小蚕霸王餐 3.23.8。新增：自定义顶部金刚区保留入口。优化：加快开屏进入速度，修复首页大包跳过问题。自定义：模块参数「去掉首页金刚区」「金刚区保留」。
+#!desc=v7：支持小蚕霸王餐 3.23.8。修复：开屏SDK被拒后自动重试3秒并回退展示本地缓存广告、会员页316KB大包跳过。优化：核心开屏竞价接口改为本地0ms空响应，加快开屏进入。自定义：模块参数「去掉首页金刚区」「金刚区保留」。
 #!author=Hey-sayiwanna
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
 #!category=Surge去广告
 #!date=2026-12-19
-#!version=6
+#!version=7
 #!arguments=去掉首页金刚区:1,金刚区保留:美团红包/淘宝红包/京东红包
-#!arguments-desc=去掉首页金刚区：1=整块去掉（默认），0=按「金刚区保留」显示顶部图标\n金刚区保留：当「去掉首页金刚区」填 0 时生效，用 / 或 、 分隔想留下的图标名（按填写顺序排列），默认「美团红包/淘宝红包/京东红包」。可选：美团红包、淘宝红包（即闪购红包）、京东红包、抖音隐藏券、蚕豆挑战赛、天天红包雨、免费开红包、购物返现、大牌补贴、爆品好价、闪购叠红包、美团闪购、美团超市、猫超5折券、水果神券、水饮特惠、特价团购、零食特惠、全场1元起；也可填「自家」或「全部」
+#!arguments-desc=去掉首页金刚区：1=整块去掉（默认），0=按「金刚区保留」显示顶部图标\n金刚区保留：当「去掉首页金刚区」填 0 时生效，用 / 或 、 分隔想留下的图标名（按填写顺序排列），默认「美团红包/淘宝红包/京东红包」。可选：美团红包、淘宝红包（即闪购红包）、京东红包、抖音隐藏券、蚕豆挑战赛、天天红包雨、免费开红包、购物返现、大牌补贴、爆品好价、闪购叠红包、美团闪购、美团超市、猫超5折券、水果神券、水饮特惠、特价团购、零食特惠、全场1元起；也可填「自家」或「全部」\n注意：若此前裸连打开过小蚕，首次更新 v7 后请开着模块把小蚕卸载重装一次，清掉已落盘的离线开屏缓存
 
 [Rule]
 # 小蚕接口走 QUIC 时 MITM 接不住，逼回 HTTPS
 AND,((DOMAIN,gw.xiaocantech.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+# 核心开屏聚合与竞价 API 走 DIRECT 进下方 Map Local 本地 0ms 回「无广告填充」（避免 pre-matching TCP RST 触发 SDK 1s+2s 退避重试与离线缓存回退）
+DOMAIN,c.tobidad.cn,DIRECT
+DOMAIN,c.etoolads.cn,DIRECT
+DOMAIN,gromore.pangolin-sdk-toutiao.com,DIRECT
+DOMAIN,api-access.pangolin-sdk-toutiao.com,DIRECT
+DOMAIN,api-access.pangolin-sdk-toutiao1.com,DIRECT
+DOMAIN,api-access.pangolin-sdk-toutiao-b.com,DIRECT
+DOMAIN,mi.gdt.qq.com,DIRECT
+DOMAIN,tm.sigmob.cn,DIRECT
+DOMAIN,adservice.sigmob.cn,DIRECT
+DOMAIN,sdk-api.beizi.biz,DIRECT
+DOMAIN,sdkconf.adbiding.com,DIRECT
+DOMAIN,bid.adbiding.com,DIRECT
+DOMAIN,sdkconf.buluken.com,DIRECT
+DOMAIN,bid.buluken.com,DIRECT
 # 首页 / 搜索框右侧 / 免费开红包悬浮 / 我的页中部非标广告位
 DOMAIN-SUFFIX,baihemob.com,REJECT-NO-DROP,pre-matching
 DOMAIN-SUFFIX,shunchangzhixing.com,REJECT-NO-DROP,pre-matching
 DOMAIN-SUFFIX,bwton.com,REJECT-NO-DROP,pre-matching
 IP-CIDR,119.3.254.92/32,REJECT-NO-DROP,no-resolve,pre-matching
-# 开屏竞价瀑布流、跳支付宝与插屏弹窗第三方广告 SDK（一律 REJECT-NO-DROP 0ms 秒拒，避免 REJECT-DROP 静默卡超时）
+# 其余广告联盟上报、素材与备用 SDK（REJECT-NO-DROP 秒拒）
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT-NO-DROP,pre-matching
 DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT-NO-DROP,pre-matching
 DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT-NO-DROP,pre-matching
@@ -58,10 +73,10 @@ DOMAIN-SUFFIX,hubcloud.com.cn,REJECT-NO-DROP,pre-matching
 DOMAIN-SUFFIX,zhangyuyidong.cn,REJECT-NO-DROP,pre-matching
 DOMAIN,sd.zhltech.net,REJECT-NO-DROP,pre-matching
 DOMAIN,nexorax.datads.cn,REJECT-NO-DROP,pre-matching
-# 冷启动伴生广告配置、归因指纹与埋点（减少启动并发握手）
+# 冷启动伴生广告配置、归因指纹与埋点（含 volccdn -m/-b 全子域）
 DOMAIN,webcast-open.douyin.com,REJECT-NO-DROP,pre-matching
 DOMAIN,lf-cdn-tos.bytescm.com,REJECT-NO-DROP,pre-matching
-DOMAIN,vod-license-m.volccdn.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,volccdn.com,REJECT-NO-DROP,pre-matching
 DOMAIN,apmplus.volces.com,REJECT-NO-DROP,pre-matching
 DOMAIN,mssdk.volces.com,REJECT-NO-DROP,pre-matching
 DOMAIN,tnc3-alisc1.zijieapi.com,REJECT-NO-DROP,pre-matching
@@ -76,21 +91,24 @@ DOMAIN,ios.bugly.qq.com,REJECT-NO-DROP,pre-matching
 DOMAIN,buryingapi.xiaocantech.com,REJECT-NO-DROP,pre-matching
 DOMAIN,sensorsdata.xiaocanapp.com,REJECT-NO-DROP,pre-matching
 DOMAIN,analytics.oceanengine.com,REJECT-NO-DROP,pre-matching
-# 小蚕自家接口、商家图片、风控与定位直连，跳过规则集与 IP 解析遍历
+# 小蚕自家接口、美团/饿了么商家图、风控与定位直连
 DOMAIN-SUFFIX,xiaocantech.com,DIRECT
 DOMAIN-SUFFIX,xinyifm.cn,DIRECT
 DOMAIN-SUFFIX,realtech-inc.com,DIRECT
 DOMAIN-SUFFIX,meituan.net,DIRECT
+DOMAIN-SUFFIX,elemecdn.com,DIRECT
 DOMAIN,fp-it.fengkongcloud.com,DIRECT
 DOMAIN,lbs.map.qq.com,DIRECT
 
 [Map Local]
+# 核心开屏聚合配置与竞价接口本地 0ms 返回 HTTP 200「无广告填充」，彻底消除 TCP RST 引发的 1s+2s 退避重试
+^https?:\/\/(?:c\.tobidad\.cn|c\.etoolads\.cn|gromore\.pangolin-sdk-toutiao\.com|api-access\.pangolin-sdk-toutiao(?:-b|1)?\.com|mi\.gdt\.qq\.com|tm\.sigmob\.cn|adservice\.sigmob\.cn|sdk-api\.beizi\.biz|(?:sdkconf|bid)\.adbiding\.com|(?:sdkconf|bid)\.buluken\.com)\/ data-type=text data="{\"code\":20001,\"status_code\":20001,\"ret\":102006,\"reason\":162,\"msg\":\"no ad\",\"desc\":\"no ad\",\"data\":null}" status-code=200 header="Content-Type:application/json"
 # 底栏「大额补贴」大动画图标（580 KB，每次打开都重下好几遍）
 ^https?:\/\/web\.xinyifm\.cn\/oss\/xc-app-assets\/images\/lynx\/shopping-rebate\/tab_shopping_rebate_guide\.svga data-type=text data=" " status-code=404
 
 [Script]
-# max-size=262144（256 KB）：确保约 78 KB 的首页 BatchMatchPlacement 原始响应完整进脚本，同时保护内存上限
-XiaocanPure-Core = type=http-response,pattern=^https?:\/\/gw\.xiaocantech\.com\/rpc(?:\?|$),requires-body=1,max-size=262144,timeout=8,engine=jsc,argument="kk={{{去掉首页金刚区}}}&jg={{{金刚区保留}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v6.js,script-update-interval=86400
+# max-size=524288（512 KB）：实测会员页 BatchMatchPlacement 达 316 KB、首页达 78 KB，512 KB 确保全量接管不漏网
+XiaocanPure-Core = type=http-response,pattern=^https?:\/\/gw\.xiaocantech\.com\/rpc(?:\?|$),requires-body=1,max-size=524288,timeout=8,engine=jsc,argument="kk={{{去掉首页金刚区}}}&jg={{{金刚区保留}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v7.js,script-update-interval=86400
 
 [MITM]
-hostname = %APPEND% gw.xiaocantech.com, web.xinyifm.cn
+hostname = %APPEND% gw.xiaocantech.com, web.xinyifm.cn, c.tobidad.cn, c.etoolads.cn, gromore.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao1.com, api-access.pangolin-sdk-toutiao-b.com, mi.gdt.qq.com, tm.sigmob.cn, adservice.sigmob.cn, sdk-api.beizi.biz, sdkconf.adbiding.com, bid.adbiding.com, sdkconf.buluken.com, bid.buluken.com

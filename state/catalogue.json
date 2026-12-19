@@ -20128,13 +20128,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Xiaocan/XiaocanPure.sgmodule",
-  "sha": "8f5410f28feeef03c0aa86c020c1d9e35be2eb76",
+  "sha": "219eb79423ba0adc2ea6ea681caeeb1be00a4e1d",
   "name": "Hey小蚕霸王餐！",
-  "description": "v6：支持小蚕霸王餐 3.23.8。新增：自定义顶部金刚区保留入口。优化：加快开屏进入速度，修复首页大包跳过问题。自定义：模块参数「去掉首页金刚区」「金刚区保留」。",
+  "description": "v7：支持小蚕霸王餐 3.23.8。修复：开屏SDK被拒后自动重试3秒并回退展示本地缓存广告、会员页316KB大包跳过。优化：核心开屏竞价接口改为本地0ms空响应，加快开屏进入。自定义：模块参数「去掉首页金刚区」「金刚区保留」。",
   "author": "Hey-sayiwanna",
-  "version": "6",
+  "version": "7",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:42:04Z"
+  "updatedAt": "2026-12-19T10:01:35Z"
  },
  "weibo-4": {
   "slug": "weibo-4",
@@ -25510,12 +25510,12 @@
   "repo": "Hellow2026/Network",
   "branch": "main",
   "path": "Surge-WGLoopback.sgmodule",
-  "sha": "e760db14c322ec241f33e37bd802461def2dd386",
+  "sha": "a5dc6e9e943d558aaf365d4b47cf6503b7be1fd1",
   "name": "Surge 同机双 WireGuard 回环",
   "description": "在本机用两条 WireGuard 隧道（127.0.0.1 互连）把 10.7.0.1 回环到设备自身服务，无需 VPS、不额外开 VPN。装完打开面板点刷新：自动检查配置，缺隧道则生成密钥并写入当前配置的 [WireGuard local-loop-a] / [WireGuard local-loop-b] 段。",
   "author": "Hellow2026",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T09:20:25Z"
+  "updatedAt": "2026-12-19T10:01:34Z"
  }
 }
