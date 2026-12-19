@@ -587,7 +587,6 @@ export const EN: Record<string, DictValue> = {
   '平台公告、模块与规则集更新记录。': 'Site announcements, module and rule set updates.',
   '平台公告、模块与规则集更新记录。当前版本 v{version}。': 'Announcements, module and rule set updates. Current version v{version}.',
   '作者（{n}）': 'Authors ({n})',
-  '分类（{n}）': 'Categories ({n})',
   '作者：{name}': 'Author: {name}',
   '分类：{name}': 'Category: {name}',
   '社交社区': 'Social',
