@@ -20128,13 +20128,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Xiaocan/XiaocanPure.sgmodule",
-  "sha": "7a1109bf9f6e9e516e749b3e124f3472add04ee9",
+  "sha": "a3f493d1d37ca3b24f920b4033b78f2151118f7a",
   "name": "Hey小蚕霸王餐！",
-  "description": "v10：支持小蚕霸王餐 3.23.8。修复：Lynx 首页二次登录态查询与无请求体响应下首屏骨架未落盘导致仍闪游客「登录领取」横幅。优化：补齐 Lynx 前置配置缓存并本地秒回纯弹窗接口。自定义：模块参数「去掉首页金刚区」「金刚区保留」。",
+  "description": "v11：支持小蚕霸王餐 3.23.8。修复：开屏聚合初始化被拦导致幕布早撤引发的掉登录与 0.2 秒游客横幅闪烁。优化：缓存 Lynx 包清单加速挂载。自定义：模块参数「去掉首页金刚区」「金刚区保留」。",
   "author": "Hey-sayiwanna",
-  "version": "10",
+  "version": "11",
   "category": "adblock",
-  "updatedAt": "2026-12-19T16:02:11Z"
+  "updatedAt": "2026-12-19T16:44:55Z"
  },
  "weibo-4": {
   "slug": "weibo-4",
