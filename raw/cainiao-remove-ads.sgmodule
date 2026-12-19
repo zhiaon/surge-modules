@@ -1,0 +1,21 @@
+#!name=菜鸟去广告
+#!desc=过滤菜鸟广告（2026-12-10 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Cainiao.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+
+# ---- 以下来自 [Body Rewrite]，Surge 无等价语法 ----
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/(cn-acs\.m|e2e-mtop)\.cainiao\.com\/gw\/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch "del(.data.data.data.mainSearch.bizData.searchContents, .data.data.data.operationList)"
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/e2e-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch\.cn "del(.data.data.banner, .data.data.activity, .data.data.vip)"
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/longquan-mtop\.cainiao\.com\/gw\/mtop\.com\.cainiao\.longquan\.place\.getpageresourcecontent\.cn "del(.data.result.placeContentMap[\"780001\"].contentList)"
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/netflow-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads "if .data.result[0].materialId == \"39017\" then . else .data = {} end"
+[URL Rewrite]
+(?i)^https:\/\/nbcps-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.nbcps\.presentation\.fetch\.cn - reject
+(?i)^https:\/\/netflow-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.index - reject
+(?i)^https:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.adkeyword\.get\.cn - reject
+(?i)^https:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.m?show - reject
+
+[MITM]
+hostname = %APPEND% netflow-mtop.cainiao.com, nbcps-mtop.cainiao.com, cn-acs.m.cainiao.com, e2e-mtop.cainiao.com, longquan-mtop.cainiao.com
+

@@ -1,0 +1,19 @@
+#!name=中国人保去广告
+#!desc=移除中国人保开屏广告和应用内广告（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/PICC_Insurance.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+[Map Local]
+(?i)^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/a\/update\/startupPage\/v1 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/a\/config\/guessYouLike\/v3 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[URL Rewrite]
+(?i)^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/h\/headlines\/queryHeadlines - reject
+
+[Script]
+移除主页推广 = type=http-response, pattern=^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/a\/config\/homeInit\/v3, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/PICC_Insurance_PICC_Insurance_remove_ads.js, requires-body=true, max-size=-1
+移除我的页面推广 = type=http-response, pattern=^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/mpageconfig\/myPageConfigList\/v3, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/PICC_Insurance_PICC_Insurance_remove_ads.js, requires-body=true, max-size=-1
+
+[MITM]
+hostname = %APPEND% zgrb.epicc.com.cn

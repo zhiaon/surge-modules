@@ -1,0 +1,21 @@
+#!name=智联招聘去广告
+#!desc=移除开屏广告、弹窗、职位页面推广和各类横幅推广。此插件需要IPA签名方可使用，App Store用户请勿使用此插件，务必点击下方主页链接查看详细教程。（2026-12-16 10:08:29 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/ZhiLianZhaoPin.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+[Rule]
+URL-REGEX, "^https:\/\/(ask|cgate)\.zhaopin\.com\/operation\/ad\/", REJECT
+
+
+# ---- 以下来自 [Body Rewrite]，Surge 无等价语法 ----
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/ask\.zhaopin\.com\/plat-zqa-server\/home\/\d\.\d\.\d\/getHomeContents\? 'delpaths([["data","templates",0,"data","banner"]])'
+[Map Local]
+(?i)^https:\/\/cgate\.zhaopin\.com\/resumeapi\/resumeCheck\/positionDetailBottomTipCheck$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[URL Rewrite]
+(?i)^https:\/\/cgate\.zhaopin\.com\/bdp\/commercial\/queryLinkData$ - reject
+
+[MITM]
+hostname = %APPEND% ask.zhaopin.com, cgate.zhaopin.com
+

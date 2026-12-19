@@ -1,0 +1,32 @@
+#!name=比心去广告
+#!desc=移除弹窗广告、悬浮广告、横幅广告、轮播图广告，精简搜索页及我的页面。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Bixin.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+
+# ---- 以下来自 [Body Rewrite]，Surge 无等价语法 ----
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/api\.hibixin\.com\/biggie\/home\/v\d\/query\/biggie$ ".result.list |= map(select(has(\"bannerList\") and .bannerList == null))"
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/api\.hibixin\.com\/resource\/v\d\/common\/tab$ ".result |= map(select(.type != \"activityCenter\"))"
+[Map Local]
+(?i)^https:\/\/api\.hibixin\.com\/config\/v\d\/common\/popup$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/rec\/card\/query$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.hibixin\.com\/msg\/user\/friends\/trends\/top$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/gateway\.xxqapp\.cn\/live\/pendant\/index\/items$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xxqapp\.cn\/banner\/list\/\d$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.hibixin\.com\/resource\/v\d\/discovery\/entrance\/activity$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/gateway\.hibixin\.com\/config\/search\/qryConfigPart$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/gateway\.xxqapp\.cn\/live\/flow\/pendant\/meta$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/gateway\.bxyuer\.com\/official\/room\/tab\/pop$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.hibixin\.com\/biggie\/query\/skill\/detail\/relateRecommendBiggieV\d$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[URL Rewrite]
+(?i)^https:\/\/web\.hibixin\.com\/user-recall\/signModal$ - reject
+(?i)^https:\/\/web-bxyuer\.bixin\.cn\/yuer-ads\? - reject
+
+[Script]
+精简首页标签 = type=http-response, pattern=^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/common\/tab\/query$, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Bixin_common_tab.js, requires-body=true, max-size=-1
+精简我的页面 = type=http-response, pattern=^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/my\/page$, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Bixin_my_page.js, requires-body=true, max-size=-1
+
+[MITM]
+hostname = %APPEND% web.hibixin.com, api.hibixin.com, gateway.hibixin.com, gateway.xxqapp.cn, api.xxqapp.cn, web-bxyuer.bixin.cn, gateway.bxyuer.com

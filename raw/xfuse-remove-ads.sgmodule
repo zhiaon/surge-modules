@@ -1,0 +1,12 @@
+#!name=磁力宅播放器去广告
+#!desc=移除开屏广告、弹窗和文件列表广告。（2026-12-10 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/XFuse.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+[URL Rewrite]
+(?i)^https:\/\/cili\.xfuse\.fun\/s\/ - reject
+
+[MITM]
+hostname = %APPEND% cili.xfuse.fun, i.micecube.com, img.mofyi.com
+

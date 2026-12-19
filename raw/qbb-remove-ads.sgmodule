@@ -1,0 +1,25 @@
+#!name=亲宝宝去广告
+#!desc=移除开屏广告、弹窗广告、广告下发、用户行为上报，精简搜索页、育儿页和我的页面，拦截商城页面。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Qbb.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+[Rule]
+DOMAIN, apimall.qbb6.com, REJECT
+
+[Map Local]
+(?i)^https:\/\/api\.qbb6\.com\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.qbb6\.com\/commons\/main\/tab\/info\/get\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/apicommunity\.qbb6\.com\/community\/recommend\/user\/get\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/apipt\.qbb6\.com\/parenting\/pt\/home\/post\/card\/get\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/apipt\.qbb6\.com\/lib\/search\/hot\/keys\/v\d\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/apiuser\.qbb6\.com\/user\/member\/info\/get\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/apimall\.qbb6\.com\/mall\/v\d\/goods\/count\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/apimall\.qbb6\.com\/mall\/homepage\/data\/get\/v\d$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+精简我的页面 = type=http-response, pattern=^https:\/\/api\.qbb6\.com\/commons\/self\/button\/group\/get\/v\d\?, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Qbb_my.js, requires-body=true, max-size=-1
+精简育儿页面 = type=http-response, pattern=^https:\/\/apipt\.qbb6\.com\/parenting\/pt\/homepage\/get\/v\d\?, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Qbb_homepage.js, requires-body=true, max-size=-1
+
+[MITM]
+hostname = %APPEND% api.qbb6.com, apicommunity.qbb6.com, apipt.qbb6.com, apiuser.qbb6.com, apimall.qbb6.com

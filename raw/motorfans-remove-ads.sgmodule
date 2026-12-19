@@ -1,0 +1,20 @@
+#!name=摩托范去广告
+#!desc=移除开屏广告、弹窗广告、横幅广告、文末广告及相关文章推荐、广告下发，移除我的页面商品推荐，精简搜索页面。（2026-12-16 10:08:29 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/MotorFans.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+
+# ---- 以下来自 [Body Rewrite]，Surge 无等价语法 ----
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/api\.58moto\.com\/forum\/public\/businessEssayController\.do\?action=22004 'delpaths([["data","link"]])'
+[Map Local]
+(?i)^https:\/\/api\.58moto\.com\/advert\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.58moto\.com\/mall\/goods\/self\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.58moto\.com\/mall\/goods\/self\/homeList\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.58moto\.com\/forum\/public\/businessEssayController\.do$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+修改配置 = type=http-response, pattern=^https:\/\/api\.58moto\.com\/expands\/config\/appWholeConfig\?key=app_whole_config$, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/MotorFans_MotorFans_remove_ads.js, requires-body=true, max-size=-1
+
+[MITM]
+hostname = %APPEND% api.58moto.com

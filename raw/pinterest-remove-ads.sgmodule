@@ -1,0 +1,13 @@
+#!name=Pinterest去广告
+#!desc=移除瀑布流、更多探索内容中的广告（2026-12-10 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Pinterest.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+
+# ---- 以下来自 [Body Rewrite]，Surge 无等价语法 ----
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/api\.pinterest\.com\/v\d\/feeds\/home\/\? ".data |= map(select(.is_promoted == false or .is_promoted == \"false\"))"
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/api\.pinterest\.com\/v\d\/pins\/\d+\/related\/modules\/\? ".data |= map(select(.is_promoted == false or .is_promoted == \"false\"))"
+[MITM]
+hostname = %APPEND% api.pinterest.com
+

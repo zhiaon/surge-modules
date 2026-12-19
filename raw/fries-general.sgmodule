@@ -1,0 +1,18 @@
+#!name=🍟 Fries: 🌐 General (Apple 分流)
+#!desc=沿用 GetSomeFries 的系统代理例外和 HTTPS 解密排除。兼容局域网与 Surge Ponte 分流。
+#!author=VirgilClyne (upstream), adapted
+#!homepage=https://github.com/VirgilClyne/GetSomeFries/wiki/🌐-通用
+#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Bypass.png
+#!category=🍟 Fries
+
+# 保留主配置里的代理例外和真实 IP 列表，追加本模块的增量条目。
+# 局域网地址由主配置分流，避免跳过代理后影响 Surge Ponte。
+
+[General]
+skip-proxy = %APPEND% sequoia.apple.com, seed-sequoia.siri.apple.com, e.crashlytics.com, www.baidu.com, passenger.t3go.cn, yunbusiness.ccb.com, wxh.wo.cn, gate.lagou.com, www.abchina.com.cn, login-service.mobile-bank.psbc.com, mobile-bank.psbc.com, 224.0.0.0/3, ::1/128, ff00::/8
+
+always-real-ip = %APPEND% *.lan, *.direct, cable.auth.com, network-test.debian.org, detectportal.firefox.com, resolver1.opendns.com, stun.*, global.turn.twilio.com, global.stun.twilio.com, app.yinxiang.com, injections.adguard.org, local.adguard.org, localhost.*.qq.com, localhost.*.weixin.qq.com, music.163.com, *.music.163.com, *.126.net, musicapi.taihe.com, music.taihe.com, songsearch.kugou.com, trackercdn.kugou.com, *.kuwo.cn, api-jooxtt.sanook.com, api.joox.com, joox.com, y.qq.com, *.y.qq.com, streamoc.music.tc.qq.com, mobileoc.music.tc.qq.com, isure.stream.qqmusic.qq.com, dl.stream.qqmusic.qq.com, aqqmusic.tc.qq.com, amobile.music.tc.qq.com, *.music.migu.cn, music.migu.cn, *.mcdn.bilivideo.cn, *.cmpassport.com, id6.me, open.e.189.cn, opencloud.wostore.cn, id.mail.wo.cn, mdn.open.wo.cn, hmrz.wo.cn, nishub1.10010.com, enrichgw.10010.com, *.wosms.cn, *.jegotrip.com.cn, *.icitymobile.mobi, *.pingan.com.cn, *.10099.com.cn, *.microdone.cn, pool.ntp.org, *.pool.ntp.org, ntp.*.com, time.*.com, ntp?.*.com, time?.*.com, time.*.gov, time.*.edu.cn, *.ntp.org.cn, PDC._msDCS.*.*, DC._msDCS.*.*, GC._msDCS.*.*
+
+[MITM]
+# 排除项须在通配解密前生效。保留 News、WeatherKit、TV 和定位模块的精确域名。
+hostname = %APPEND% %INSERT% -gateway.icloud.com, -gateway.icloud.com.cn, -weather-data.apple.com, -buy.itunes.apple.com, -ios.chat.openai.com, -apple-relay.cloudflare.com, -*.apple-relay.cloudflare.com, -apple-relay.fastly-edge.com, -*.apple-relay.fastly-edge.com, -apple-relay.apple.com, -*.apple-relay.apple.com, -cp4.cloudflare.com, -apple-relay.mask.apple-dns.net, -apple-relay.akamaized.net, -*.facebook.com, -*.instagram.com, -*.twitter.com, -*.snssdk.com, -*.pstatp.com

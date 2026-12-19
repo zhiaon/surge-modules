@@ -1,0 +1,12 @@
+#!name=Sofascore去广告
+#!desc=移除横幅及信息流广告（2026-12-10 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Sofascore.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+[Map Local]
+(?i)^https:\/\/api\.sofascore\.com\/api\/v\d\/dsp\/country\/[A-Z]{2}$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% api.sofascore.com
+

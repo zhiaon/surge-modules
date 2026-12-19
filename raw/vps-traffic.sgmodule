@@ -1,0 +1,10 @@
+#!name=VPS流量监控
+#!desc=显示VPS本月上下行流量, 数据每2分钟更新, LA01主/CN01备, 更新: 2026-12-16 15:52:00（2026-12-17 21:33 更新）
+#!date=2026-12-17 21:33
+#!category=面板
+
+[Script]
+VPS流量监控 = type=generic, timeout=30, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/vps-traffic.js
+
+[Panel]
+VPS流量监控 = script-name=VPS流量监控, update-interval=120

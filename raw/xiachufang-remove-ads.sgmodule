@@ -1,0 +1,20 @@
+#!name=下厨房去广告
+#!desc=移除开屏广告、页面推广及横幅，精简首页标签。（2026-12-16 10:08:29 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/XiaChuFang.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+
+# ---- 以下来自 [Body Rewrite]，Surge 无等价语法 ----
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/api\.xiachufang\.com\/v2\/homepage\/paged_waterfall_recommendations\.json$ "del(.multiplex_cells[] | select(.recommendation_cell.impression_sensor_events[]?.properties.target_type? == \"ad\"))"
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/api\.xiachufang\.com\/v2\/config\/get\.json$ 'delpaths([["content","recipe_ad"],["content","splash_ad_req_time"],["content","splash_sdk_ad_req_time"],["content","splash_ad_lifecycle_interval"],["content","waterfall_ad_feedback"],["content","homepage_waterfall_test_ad_pos"],["content","ad_app_look_around"],["content","ad_sdk_text_removal_keywords"]])'
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/api\.xiachufang\.com\/v2\/homepage\/ranking_list\/paged_homepage_ranking_list_section_v2\.json$ ".cells |= map(del(.side_slip_activity_cell, .dish_square_cell))"
+[Map Local]
+(?i)^https:\/\/api\.xiachufang\.com\/v2\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xiachufang\.com\/v2\/account\/feeds_v7\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xiachufang\.com\/v2\/homepage1810\/init_page\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xiachufang\.com\/v2\/mark_mission\/get_sticker_info\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% api.xiachufang.com
+

@@ -1,0 +1,19 @@
+#!name=瑞幸咖啡去广告
+#!desc=移除开屏广告、弹窗和各类横幅推广。（2026-12-10 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/LuckinCoffee.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+[URL Rewrite]
+(?i)^https:\/\/capi\.lkcoffee\.com\/resource\/m\/growUp\/calendarList - reject
+(?i)^https:\/\/capi\.lkcoffee\.com\/resource\/m\/promotion\/giftCard\/topPage - reject
+(?i)^https:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/base\/myLittleLuck - reject
+(?i)^https:\/\/capi\.lkcoffee\.com\/resource\/core\/v2\/menu\/ordinaryUserLayeredArea - reject
+(?i)^https:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/common\/modules - reject
+(?i)^https:\/\/capi\.lkcoffee\.com\/resource\/core\/v2\/homepage\/homePageCoffeeList - reject
+(?i)^https:\/\/capi\.lkcoffee\.com\/resource\/m\/eorder\/product\/popAppTagProductList - reject
+(?i)^https:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/app\/adposNew - reject
+
+[MITM]
+hostname = %APPEND% capi.lkcoffee.com
+

@@ -1,0 +1,18 @@
+#!name=Sub-Store
+#!desc=高级订阅管理工具，定时任务默认为每天23点55分，可在插件设置中自定义。使用前请在本插件的详情页面为[PROXY]项分配代理策略。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/Other_icon/120px/Sub-Store.png
+#!category=功能增强
+#!date=2026-12-17 21:33
+#!arguments=cron:"\"55 23 * * *\""
+#!arguments-desc=cron: 定时参数\n这里需要输入符合CRON表达式的参数\n可选值: "55 23 * * *"
+
+[Rule]
+DOMAIN, sub-store.vercel.app,落地
+
+[Script]
+Sub-Store Core = type=http-request, pattern=^https?:\/\/sub\.store\/((download)|api\/(preview|sync|(utils\/node-info))), script-path=https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-1.min.js, requires-body=true, max-size=-1, timeout=120
+Sub-Store Simple = type=http-request, pattern=^https?:\/\/sub\.store, script-path=https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-0.min.js, requires-body=true, max-size=-1, timeout=120
+Sub-Store Sync = type=cron, cronexp={{{cron}}}, script-path=https://github.com/sub-store-org/Sub-Store/releases/latest/download/cron-sync-artifacts.min.js, timeout=120
+
+[MITM]
+hostname = %APPEND% sub.store

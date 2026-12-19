@@ -1,0 +1,19 @@
+#!name=阿里云盘去广告
+#!desc=移除首页广告横幅、弹窗和顶部奖励。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/AliYunDrive.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+[Rule]
+IP-CIDR, 203.107.1.1/24, REJECT, no-resolve
+
+[Map Local]
+(?i)^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+移除阿里云盘广告 = type=http-response, pattern=^https:\/\/(biz)?api\.alipan\.com\/apps\/v\d\/users?\/home\/(news|widgets), script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/AliYunDrive_AliYunDrive_remove_ads.js, requires-body=true, max-size=-1
+移除阿里云盘广告 = type=http-response, pattern=^https:\/\/member\.alipan\.com\/v1\/users\/onboard_list, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/AliYunDrive_AliYunDrive_remove_ads.js, requires-body=true, max-size=-1
+
+[MITM]
+hostname = %APPEND% api.alipan.com, member.alipan.com, bizapi.alipan.com

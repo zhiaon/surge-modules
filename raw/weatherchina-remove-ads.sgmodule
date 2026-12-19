@@ -1,0 +1,12 @@
+#!name=中国天气去广告
+#!desc=移除开屏广告、弹窗广告、横幅广告，移除焦点视频、精简我的页面。（2026-12-10 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/WeatherChina.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+[Map Local]
+(?i)^https:\/\/tqtdata\.weathercn\.com\/forestbox\/getVideoListApp\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% tqtdata.weathercn.com
+

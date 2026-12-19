@@ -1,0 +1,12 @@
+#!name=知识星球去水印
+#!desc=移除内容的水印编号（2026-12-16 11:01:30 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/UnnooQuan.png
+#!category=功能增强
+#!date=2026-12-17 21:33
+
+
+# ---- 以下来自 [Body Rewrite]，Surge 无等价语法 ----
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/articles\.zsxq\.com\/inline_form\/id_[a-z0-9]+\.html 'delpaths([["group_enable_watermark"],["true"]])'
+[MITM]
+hostname = %APPEND% api.zsxq.com, articles.zsxq.com
+

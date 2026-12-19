@@ -1,0 +1,13 @@
+#!name=喜马拉雅去顶部直播
+#!desc=AdBlock Rules
+#!author=网络收集
+
+
+[Script]
+# > XiMaLaYa_喜马拉雅_首页顶部去除直播@ddgksf2013
+ximalaya_json = type=http-response,pattern=^https?:\/\/.*\.xima.*\.com\/discovery-category\/customCategories,requires-body=1,max-size=0,script-path=https://github.com/ddgksf2013/Scripts/raw/master/ximalaya_json.js
+
+
+[MITM]
+hostname = %APPEND% *.xima*.*
+

@@ -1,0 +1,40 @@
+#!name=小红书去广告
+#!desc=过滤信息流推广，移除图片及视频水印，如有异常，请先清除缓存再尝试。（2026-12-16 10:15:03 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/RedPaper.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+[Rule]
+AND, ((PROTOCOL, QUIC), (DOMAIN-SUFFIX, xiaohongshu.com)), REJECT
+
+
+# ---- 以下来自 [Body Rewrite]，Surge 无等价语法 ----
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/banner_list$ '.data = {}'
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$ '.data.items = []'
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/hint '.data.hint_words = []'
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/trending\? 'delpaths([["data","queries"],["data","hint_word"]])'
+[Map Local]
+(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/surprisebox\/(?:get_style|open|submit_action) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/www\.xiaohongshu\.com\/api\/marketing\/box\/trigger\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v2\/guide\/user_banner|v3\/note\/guide) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/www\.xiaohongshu\.com\/api\/sns\/(?:v1\/ads\/resource|v2\/hey\/\w+\/hey_gallery) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[URL Rewrite]
+(?i)^https:\/\/ci\.xiaohongshu\.com\/system_config\/watermark - reject
+
+[Script]
+移除图片和实况照片水印 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/note\/(?:imagefeed|live_photo\/save), script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/RedPaper_RedPaper_remove_ads.js, requires-body=true, max-size=-1
+移除整体配置 ui = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/system\/service\/ui\/config\?, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/RedPaper_RedPaper_remove_ads.js, requires-body=true, max-size=-1
+移除开屏广告 config = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/system_service\/config\?, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/RedPaper_RedPaper_remove_ads.js, requires-body=true, max-size=-1
+移除开屏广告 splash_config = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v2\/system_service\/splash_config, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/RedPaper_RedPaper_remove_ads.js, requires-body=true, max-size=-1
+移除详情页小部件、关注页感兴趣的人 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v2\/(?:note\/widgets|user\/followings\/followfeed), script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/RedPaper_RedPaper_remove_ads.js, requires-body=true, max-size=-1
+移除信息流广告 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/followfeed\?, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/RedPaper_RedPaper_remove_ads.js, requires-body=true, max-size=-1
+移除详情页感兴趣的人 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v5\/recommend\/user\/follow_recommend\?, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/RedPaper_RedPaper_remove_ads.js, requires-body=true, max-size=-1
+移除评论区实况照片水印 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v1\/interaction\/comment\/video\/download|v5\/note\/comment\/list), script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/RedPaper_RedPaper_remove_ads.js, requires-body=true, max-size=-1
+移除图片和视频水印 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v2\/note\/feed|v3\/note\/videofeed), script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/RedPaper_RedPaper_remove_ads.js, requires-body=true, max-size=-1
+移除信息流广告 = type=http-response, pattern=^https:\/\/(?:edith|rec)\.xiaohongshu\.com\/api\/sns\/v6\/homefeed\?, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/RedPaper_RedPaper_remove_ads.js, requires-body=true, max-size=-1
+移除搜索页广告 = type=http-response, pattern=^https:\/\/(?:edith|so)\.xiaohongshu\.com\/api\/sns\/v10\/search\/notes\?, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/RedPaper_RedPaper_remove_ads.js, requires-body=true, max-size=-1
+移除视频水印 = type=http-response, pattern=^https:\/\/(?:edith|rec|www)\.xiaohongshu\.com\/api\/sns\/(?:v4\/note\/videofeed|v10\/note\/video\/save), script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/RedPaper_RedPaper_remove_ads.js, requires-body=true, max-size=-1
+
+[MITM]
+hostname = %APPEND% ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, www.xiaohongshu.com

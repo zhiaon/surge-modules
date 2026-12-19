@@ -1,0 +1,22 @@
+#!name=书旗小说去广告
+#!desc=移除书城横幅广告、听书广告、阅读广告、章末推荐、福利入口、悬浮窗、推荐搜索词，精简我的页面。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/ShuQiCenterReader.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+[Rule]
+DOMAIN, render-web.11222.cn, REJECT
+
+[Map Local]
+(?i)^https:\/\/huichuan\.sm\.cn\/nativead data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/ocean\.shuqireader\.com\/api\/route\/iosReadPage\/adV2 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/ocean\.shuqireader\.com\/api\/route\/ios\/readPage$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[URL Rewrite]
+(?i)^https:\/\/ocean\.shuqireader\.com\/api\/render\/load\/resource - reject
+
+[Script]
+移除书城横幅和阅读广告 = type=http-response, pattern=^https:\/\/ocean\.shuqireader\.com\/sqios\/render\/render\/page\/bookstore$, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/ShuQiCenterReader_ShuQiCenterReader_remove_ads.js, requires-body=true, max-size=-1
+
+[MITM]
+hostname = %APPEND% ocean.shuqireader.com, huichuan.sm.cn

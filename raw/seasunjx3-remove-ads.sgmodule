@@ -1,0 +1,15 @@
+#!name=剑网三无界去广告
+#!desc=移除热门推送活动，并解决无法在Loon运行时更新和登录的问题。（2026-12-10 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/SeasunJX3.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+[General]
+real-ip=*-update.xoyocdn.com, xg-flow.xoyo.com
+
+[URL Rewrite]
+(?i)^https:\/\/jx3comm\.xoyocdn\.com\/jx3gc\/zhcn\/login_ad\/WebCareer\/WebCareerTab\.txt - reject
+
+[MITM]
+hostname = %APPEND% jx3comm.xoyocdn.com
+

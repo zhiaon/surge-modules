@@ -1,0 +1,17 @@
+#!name=Spotify歌词增强
+#!desc=将Spotify的外语歌词翻译为简体中文，并提供双语翻译支持。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Spotify.png
+#!category=功能增强
+#!date=2026-12-17 21:33
+
+[Script]
+跟踪响应·JSON = type=http-response, pattern=^https?:\/\/api\.spotify\.com\/v1\/tracks\?, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Spotify_Spotify_response.js, requires-body=true, max-size=-1
+歌词请求·JSON = type=http-request, pattern=^https?:\/\/spclient\.wg\.spotify\.com\/color-lyrics\/v2\/track\/(.+)\?(.*)format=json, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Spotify_Spotify_request.js, requires-body=true, max-size=-1
+歌词请求·Proto = type=http-request, pattern=^https?:\/\/spclient\.wg\.spotify\.com\/color-lyrics\/v2\/track\/\w+\?(.*), script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Spotify_Spotify_request.js, requires-body=true, binary-body-mode=true, max-size=-1
+翻译歌词响应·JSON = type=http-response, pattern=^https?:\/\/spclient\.wg\.spotify\.com\/color-lyrics\/v2\/track\/(.+)\?(.*)format=json(.*)subtype=Translate, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Spotify_Translate_response.js, requires-body=true, max-size=-1
+翻译歌词响应·Proto = type=http-response, pattern=^https?:\/\/spclient\.wg\.spotify\.com\/color-lyrics\/v2\/track\/\w+\?(.*)subtype=Translate, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Spotify_Translate_response.js, requires-body=true, binary-body-mode=true, max-size=-1
+外部歌词响应·JSON = type=http-response, pattern=^https?:\/\/spclient\.wg\.spotify\.com\/color-lyrics\/v2\/track\/(.+)\?(.*)format=json(.*)subtype=External, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Spotify_External_Lyrics_response.js, requires-body=true, max-size=-1
+外部歌词响应·Proto = type=http-response, pattern=^https?:\/\/spclient\.wg\.spotify\.com\/color-lyrics\/v2\/track\/\w+\?(.*)subtype=External, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Spotify_External_Lyrics_response.js, requires-body=true, binary-body-mode=true, max-size=-1
+
+[MITM]
+hostname = %APPEND% api.spotify.com, spclient.wg.spotify.com

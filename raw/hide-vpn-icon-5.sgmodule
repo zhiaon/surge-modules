@@ -1,0 +1,9 @@
+#!name=隐藏VPN图标
+#!category=功能增强
+#!desc=隐藏VPN图标（2026-12-17 21:33 更新）
+#!date=2026-12-17 21:33
+#!system=ios
+
+[General]
+hide-vpn-icon = true
+

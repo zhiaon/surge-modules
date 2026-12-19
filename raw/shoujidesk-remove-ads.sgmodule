@@ -1,0 +1,15 @@
+#!name=口袋壁纸去广告
+#!desc=移除悬浮广告，精简我的页面。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/ShoujiDesk.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+[Map Local]
+(?i)^https:\/\/api\.tdz5\.com\/search\/hotword\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.tdz5\.com\/ring\/hot\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+移除首页广告配置 = type=http-response, pattern=^https:\/\/api\.tdz5\.com\/base\/init\?, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/ShoujiDesk_base_init.js, requires-body=true, max-size=-1
+
+[MITM]
+hostname = %APPEND% api.tdz5.com

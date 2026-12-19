@@ -1,0 +1,15 @@
+#!name=马克水印相机去广告
+#!desc=移除开屏广告，拍摄首页悬浮挂件，侧边栏横幅广告。（2026-12-10 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/marki.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+[Map Local]
+(?i)^https:\/\/marki\.markiapp\.com\/mkg\/MomStats\/getFlowWindowList$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https?:\/\/marki\.markiapp\.com\/mkg\/Advertising\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/marki\.markiapp\.com\/mkg\/MomStats\/getIntegralAdv$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/market-callback\.markiapp\.com\/adcenter\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% marki.markiapp.com, market-callback.markiapp.com
+

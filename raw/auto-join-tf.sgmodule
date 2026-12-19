@@ -1,0 +1,18 @@
+#!name=自动加入TestFlight
+#!desc=自动监控TestFlight名额，一旦有新的名额即刻加入。（2026-12-16 09:49:59 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/TestFlight.png
+#!category=功能增强
+#!date=2026-12-17 21:33
+#!arguments=CaptureAccountToken:"#",RunTask:"#",RunMonitor:"#",TaskCron:"\"0 0/2 * * * ?\"",TaskMonitor:"\"0 * * * * ?\""
+#!arguments-desc=CaptureAccountToken: 捕获账号令牌\n此开关控制插件是否捕获账户令牌\n可选值: false, true\n\nRunTask: 自动加入TF\n此开关控制是否启动定时任务\n可选值: "false", "true"\n\nRunMonitor: 监控TF位置\n此开关控制是否启动定时任务\n可选值: "true", "false"\n\nTaskCron: 加入TF定时参数\n这里需要输入符合CRON表达式的参数\n可选值: "0 0/2 * * * ?"\n\nTaskMonitor: 监控TF定时参数\n这里需要输入符合CRON表达式的参数\n可选值: "0 * * * * ?"
+
+[Rule]
+DOMAIN, testflight.apple.com,落地
+
+[Script]
+{{{CaptureAccountToken}}}获取账号令牌 = type=http-request, pattern=^https?:\/\/testflight\.apple\.com\/v3\/accounts\/.*\/apps$, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/TestFlight_CaptureAccountToken.js
+{{{RunTask}}}自动加入TF = type=cron, cronexp={{{TaskCron}}}, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/TestFlight_AutoJoinTF.js, timeout=600
+{{{RunMonitor}}}监控TF位置 = type=cron, cronexp={{{TaskMonitor}}}, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/TestFlight_AutoMonitorTF.js, timeout=30
+
+[MITM]
+hostname = %APPEND% testflight.apple.com

@@ -1,0 +1,12 @@
+#!name=网络面板合集
+#!desc=网络面板合集（一个面板）：出口IP/ISP/ASN/定位/时区/货币、谷歌送中检测、WiFi名称、本地IPv4/IPv6。原IP送中检测+IP信息+网络信息+网络接口信息合一显示（2026-12-17 22:56 更新）
+#!date=2026-12-17 22:56
+#!category=面板
+#!arguments=policy:落地
+#!arguments-desc=policy: 要检测的策略组名，出口IP与送中检测走该组当前节点
+
+[Panel]
+网络面板合集 = script-name=网络面板合集, title=网络面板合集, content=请刷新面板, update-interval=600
+
+[Script]
+网络面板合集 = type=generic, timeout=15, script-path=https://raw.githubusercontent.com/Servant9527/Surge/main/JS%20folder/%E7%BD%91%E7%BB%9C%E9%9D%A2%E6%9D%BF%E5%90%88%E9%9B%86.js, argument={{{policy}}}

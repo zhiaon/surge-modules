@@ -1,0 +1,15 @@
+#!name=360智慧生活去广告
+#!desc=移除开屏广告、首页推广横幅、商城入口及我的页面推广。（2026-12-10 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/SafetyHome.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+[Rule]
+DOMAIN, ad.iot.360.cn, REJECT
+
+[Map Local]
+(?i)^https:\/\/app\.home\.360\.cn\/v1\/config\/custom_config data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% app.home.360.cn
+

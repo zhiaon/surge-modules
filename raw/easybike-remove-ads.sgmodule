@@ -1,0 +1,10 @@
+#!name=哈罗去广告
+#!desc=移除开屏广告及歌单广告（2026-12-10 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/EasyBike.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+[Script]
+
+[MITM]
+hostname = %APPEND% mobileconfig-gateway.hellobike.com

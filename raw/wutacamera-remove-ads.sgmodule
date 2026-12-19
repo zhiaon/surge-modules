@@ -1,0 +1,13 @@
+#!name=无他相机去广告
+#!desc=移除开屏广告、拍摄页面广告、右小角广告，精简底栏。（2026-12-16 10:08:29 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/WutaCamera.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+
+# ---- 以下来自 [Body Rewrite]，Surge 无等价语法 ----
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/api-release\.wuta-cam\.com\/ad_tree$ 'delpaths([["regular","splash"],["big_day"],["big_day_overrides"],["regular","home_bottom_right_entry_v2"],["regular","pic_upload_alert"],["regular","retouching_before_icon"]])'
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/api-release\.wuta-cam\.com\/ad_tree$ ".regular.homepage_25_bottom_nav_bar|=map(.button_list|=map(select(.name|IN(\"home\",\"me\"))))"
+[MITM]
+hostname = %APPEND% api-release.wuta-cam.com
+

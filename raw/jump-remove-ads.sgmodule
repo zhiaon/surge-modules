@@ -1,0 +1,22 @@
+#!name=Jump去广告
+#!desc=移除Jump开屏广告（2026-12-10 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Jump.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+[Rule]
+DOMAIN, zlsdk.1rtb.net, REJECT
+DOMAIN, jp.ad.gameley.com, REJECT
+DOMAIN, toblog.ctobsnssdk.com, REJECT
+DOMAIN, s3plus.meituan.net, REJECT
+DOMAIN, images.pinduoduo.com, REJECT
+DOMAIN, qh-material.taobao.com, REJECT
+DOMAIN-SUFFIX, admobile.top, REJECT
+
+
+# ---- 以下来自 [Body Rewrite]，Surge 无等价语法 ----
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:?\/\/switch.jumpvg.com\/jump\/getlaunchad\/v2$ "del(.data.adList)|.data.launchAd.showType=0"
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:?\/\/switch.jumpvg.com\/jump\/recommend\/ad_conf$ ".data=[]"
+[MITM]
+hostname = %APPEND% switch.jumpvg.com
+

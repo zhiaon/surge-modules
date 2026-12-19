@@ -1,0 +1,20 @@
+#!name=京东去广告
+#!desc=移除京东开屏广告，精简我的页面产品推广。（2026-12-16 10:15:03 更新）（2026-12-17 21:33 更新）
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/JD.png
+#!category=去广告
+#!date=2026-12-17 21:33
+
+[Rule]
+URL-REGEX, "^http:\/\/\w{32}\.jddebug\.com\/diagnose\?", REJECT
+
+
+# ---- 以下来自 [Body Rewrite]，Surge 无等价语法 ----
+# [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig 'delpaths([["data","JDMessage","socketmonitor","isSocketEstablishedAhead"],["data","JDMessage","socketmonitor","isSocketReport"]])'
+[Map Local]
+(?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+移除京东广告 = type=http-response, pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome), script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/JD_JD_remove_ads.js, requires-body=true, max-size=-1
+
+[MITM]
+hostname = %APPEND% api.m.jd.com
