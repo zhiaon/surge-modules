@@ -19816,26 +19816,26 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TencentVideoAdBlock.sgmodule",
-  "sha": "00df276827f53a526fbcac63078df7eac8dc30e8",
+  "sha": "c30f487168f893674079ab2b339c4057cf76a546",
   "name": "Hey腾讯视频！",
-  "description": "v1.33：支持腾讯视频 9.05.06，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：开屏预下载超时为 0 导致本地旧开屏缓存未自动覆盖清空、新版随心看激励广告挂件漏拦。自定义：模块参数 tabbar。",
+  "description": "v1.34：支持腾讯视频 9.05.06，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：开屏排期置空后未写入空日期表覆盖本地旧缓存、第三次启动冒出阿里 Tanx 互动开屏广告。自定义：模块参数 tabbar。",
   "author": "Hey-sayiwanna",
   "version": "1.0.0",
   "category": "media",
-  "updatedAt": "2026-12-19T11:01:46Z"
+  "updatedAt": "2026-12-19T13:01:59Z"
  },
  "tencentvideohd-ipad": {
   "slug": "tencentvideohd-ipad",
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TencentVideoHD-iPad.sgmodule",
-  "sha": "e24952cc4b2519f11807d56d87b5dcae26911ceb",
+  "sha": "d6808ff8a34eeec90a467c4b6522e7c3fa1a0259",
   "name": "Hey腾讯视频HD！",
-  "description": "v1.23：支持腾讯视频 HD（iPad）9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：开屏预下载超时为 0 导致本地旧开屏缓存未自动覆盖清空、随心看激励广告挂件漏拦。自定义：模块参数里可隐藏个人中心「更多功能」、切换脚本引擎。",
+  "description": "v1.24：支持腾讯视频 HD（iPad）9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：开屏排期置空后未写入空日期表覆盖本地旧缓存、阿里 Tanx 第三方 DSP 互动开屏广告漏拦。自定义：模块参数里可隐藏个人中心「更多功能」、切换脚本引擎。",
   "author": "Hey-sayiwanna",
   "version": "1.0.0",
   "category": "media",
-  "updatedAt": "2026-12-19T11:01:47Z"
+  "updatedAt": "2026-12-19T13:02:00Z"
  },
  "weibopure": {
   "slug": "weibopure",
@@ -20128,13 +20128,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Xiaocan/XiaocanPure.sgmodule",
-  "sha": "219eb79423ba0adc2ea6ea681caeeb1be00a4e1d",
+  "sha": "5642f6c2e0eb53ff08b1e4aa27b140c97d6953ad",
   "name": "Hey小蚕霸王餐！",
-  "description": "v7：支持小蚕霸王餐 3.23.8。修复：开屏SDK被拒后自动重试3秒并回退展示本地缓存广告、会员页316KB大包跳过。优化：核心开屏竞价接口改为本地0ms空响应，加快开屏进入。自定义：模块参数「去掉首页金刚区」「金刚区保留」。",
+  "description": "v8：支持小蚕霸王餐 3.23.8。修复：pre-matching 提前截断导致开屏 Map Local 失效卡 3.3 秒并触发游客态二次重登录重载、神策埋点被拒疯狂重连。优化：启动速度与冷启动登录态保护。自定义：模块参数「去掉首页金刚区」「金刚区保留」。",
   "author": "Hey-sayiwanna",
-  "version": "7",
+  "version": "8",
   "category": "adblock",
-  "updatedAt": "2026-12-19T10:01:35Z"
+  "updatedAt": "2026-12-19T13:02:01Z"
  },
  "weibo-4": {
   "slug": "weibo-4",
