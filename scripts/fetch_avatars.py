@@ -172,6 +172,21 @@ def main():
     with open(os.path.join(OUT, 'avatars.json'), 'w', encoding='utf-8') as f:
         json.dump(published, f, ensure_ascii=False, separators=(',', ':'))
 
+    # Inline the tiny map into index.html so the first render already knows the
+    # avatar URL: otherwise cards draw fallback letters until avatars.json
+    # finishes a separate round trip, then start the image requests.
+    index_path = os.path.join(ROOT, 'dist', 'index.html')
+    if os.path.exists(index_path):
+        html = open(index_path, encoding='utf-8').read()
+        tag = ('<script id="surge-avatar-map">window.__SURGE_AVATAR_MAP__='
+               + json.dumps(published, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+               + '</script>')
+        html = re.sub(r'<script id="surge-avatar-map">.*?</script>', '', html, flags=re.S)
+        if '</head>' in html:
+            html = html.replace('</head>', tag + '</head>', 1)
+            with open(index_path, 'w', encoding='utf-8') as f:
+                f.write(html)
+
     missing = [o for o in owners if o not in published]
     print(f'已发布 {len(published)} 个头像（本地 {local_count}）' + (f'，未解析 {missing[:3]}' if missing else ''))
     return 0

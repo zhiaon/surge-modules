@@ -13,7 +13,19 @@
  */
 type AvatarMap = Record<string, string>;
 
-let map: AvatarMap | null = null;
+declare global {
+  interface Window {
+    __SURGE_AVATAR_MAP__?: AvatarMap;
+  }
+}
+
+// The build inlines the map into index.html (scripts/fetch_avatars.py), so the
+// first render can start image requests immediately instead of waiting for a
+// second JSON round trip. The fetch path below stays as the dev/fallback path.
+let map: AvatarMap | null =
+  typeof window !== 'undefined' && window.__SURGE_AVATAR_MAP__ && typeof window.__SURGE_AVATAR_MAP__ === 'object'
+    ? window.__SURGE_AVATAR_MAP__
+    : null;
 let loading: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 
