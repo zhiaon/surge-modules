@@ -20128,13 +20128,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Xiaocan/XiaocanPure.sgmodule",
-  "sha": "5642f6c2e0eb53ff08b1e4aa27b140c97d6953ad",
+  "sha": "7195cc18a9d3aee784ed721192a0592053ba48e3",
   "name": "Hey小蚕霸王餐！",
-  "description": "v8：支持小蚕霸王餐 3.23.8。修复：pre-matching 提前截断导致开屏 Map Local 失效卡 3.3 秒并触发游客态二次重登录重载、神策埋点被拒疯狂重连。优化：启动速度与冷启动登录态保护。自定义：模块参数「去掉首页金刚区」「金刚区保留」。",
+  "description": "v9：支持小蚕霸王餐 3.23.8。修复：开屏后首页先闪游客「登录领取」及顶栏底图跨洋加载连续跳变。优化：冷启动配置与登录态本地毫秒级直出、顶栏纯色图本地直出并清空残余广告日志重连。自定义：模块参数「去掉首页金刚区」「金刚区保留」。",
   "author": "Hey-sayiwanna",
-  "version": "8",
+  "version": "9",
   "category": "adblock",
-  "updatedAt": "2026-12-19T13:02:01Z"
+  "updatedAt": "2026-12-19T15:02:01Z"
  },
  "weibo-4": {
   "slug": "weibo-4",
@@ -25003,13 +25003,13 @@
   "repo": "mickeu/surge",
   "branch": "main",
   "path": "拼多多打卡.sgmodule",
-  "sha": "e530de923123529b6c045ce745d1992ad7021aaa",
+  "sha": "3626ab8e411a65c691d395c8dedfba7cc4e2ec73",
   "name": "拼多多打卡（自动获取 CK）",
   "description": "🛒 自动捕获拼多多登录凭证（CK），每日定时为「百亿补贴会员」页自动打卡签到并推送结果。首次使用：打开拼多多 → 百亿补贴会员打卡页一次，自动抓 CK；之后每天到点自动打卡。参数在模块详情页点开即可编辑。",
   "author": "TG@ZenMoFiShi（QX 原版）/ mickeu（Surge 移植）",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T09:02:04Z"
+  "updatedAt": "2026-12-19T15:02:20Z"
  },
  "surge-wgloopback": {
   "slug": "surge-wgloopback",
