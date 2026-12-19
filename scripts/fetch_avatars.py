@@ -1,35 +1,96 @@
-"""Resolve every repo owner to the avatar URL GitHub redirects to.
+"""Resolve every repo owner to an avatar and copy it into the static bundle.
 
-`https://github.com/<owner>.png` is a 302 to avatars.githubusercontent.com, so
-each card used to pay two round trips — and on a phone in China both hops are
-slow. Owners are few (about 40) and their avatar URLs are stable, so resolve
-them once here and ship the map as dist/data/avatars.json; the browser then
-connects straight to the CDN.
+Remote GitHub avatars are a second origin, often slow or blocked on mobile
+networks in China, so a refreshed page waits on avatars after the cards are
+already painted. Resolve each owner once, cache the image itself under
+state/avatar-images/, and publish the bytes at /avatars/<owner>.<ext> in the
+same Cloudflare Pages deployment.
 
-Cached in state/avatars.json: a resolved owner is never looked up again. A
-failure is simply not cached, so the next run retries it.
+state/avatars.json still caches the resolved GitHub CDN URL (used as fallback
+when the image could not be downloaded and so a later run can retry).
 """
 import concurrent.futures
 import json
 import os
+import re
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, 'state')
 OUT = os.path.join(ROOT, 'dist', 'data')
+OUT_AVATARS = os.path.join(ROOT, 'dist', 'avatars')
 CACHE = os.path.join(STATE, 'avatars.json')
-SIZE = 72
+IMAGES = os.path.join(STATE, 'avatar-images')
+SIZE = 144
 UA = 'surge-modules-avatar-resolver/1.0'
 
 
 def resolve(owner):
     url = f'https://github.com/{owner}.png?size={SIZE}'
-    req = urllib.request.Request(url, headers={'User-Agent': UA})
-    with urllib.request.urlopen(req, timeout=12) as r:
-        final = r.geturl()
-        if 'avatars.githubusercontent.com' not in final:
-            return None
-        return final
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': UA})
+        with urllib.request.urlopen(req, timeout=12) as r:
+            final = r.geturl()
+            if 'avatars.githubusercontent.com' in final:
+                return final
+    except Exception:
+        pass
+    # Some owners (e.g. BiliUniverse) have a direct CDN endpoint even though
+    # github.com/<owner>.png answers 404.
+    direct = f'https://avatars.githubusercontent.com/{owner}?size={SIZE}'
+    try:
+        req = urllib.request.Request(direct, headers={'User-Agent': UA})
+        with urllib.request.urlopen(req, timeout=12) as r:
+            if r.status == 200:
+                return r.geturl()
+    except Exception:
+        pass
+    return None
+
+
+def safe_name(owner):
+    return re.sub(r'[^A-Za-z0-9._-]+', '_', owner)
+
+
+def sized(url):
+    if re.search(r'([?&](?:s|size)=)\d+', url):
+        return re.sub(r'([?&](?:s|size)=)\d+', rf'\g<1>{SIZE}', url)
+    return url + ('&' if '?' in url else '?') + f's={SIZE}'
+
+
+def image_ext(data):
+    if data.startswith(b'\x89PNG\r\n\x1a\n'):
+        return 'png'
+    if data.startswith(b'\xff\xd8\xff'):
+        return 'jpg'
+    if data[:4] == b'RIFF' and data[8:12] == b'WEBP':
+        return 'webp'
+    return None
+
+
+def find_image(owner):
+    base = os.path.join(IMAGES, safe_name(owner))
+    for ext in ('png', 'jpg', 'webp'):
+        path = f'{base}.{ext}'
+        if os.path.isfile(path) and os.path.getsize(path) > 200:
+            return path
+    return None
+
+
+def download(owner, url):
+    req = urllib.request.Request(sized(url), headers={'User-Agent': UA})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        data = r.read()
+    ext = image_ext(data)
+    if not ext or len(data) < 200:
+        return None
+    os.makedirs(IMAGES, exist_ok=True)
+    path = os.path.join(IMAGES, f'{safe_name(owner)}.{ext}')
+    tmp = path + '.tmp'
+    with open(tmp, 'wb') as f:
+        f.write(data)
+    os.replace(tmp, path)
+    return path
 
 
 def main():
@@ -75,13 +136,44 @@ def main():
         with open(CACHE, 'w', encoding='utf-8') as f:
             json.dump(cache, f, ensure_ascii=False, indent=1, sort_keys=True)
 
-    published = {o: cache[o] for o in owners if cache.get(o)}
+    # Download any avatar image not already cached locally.
+    need_download = []
+    for owner in owners:
+        path = find_image(owner)
+        if path:
+            continue
+        url = cache.get(owner)
+        if url:
+            need_download.append((owner, url))
+    if need_download:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+            futures = {pool.submit(download, o, u): o for o, u in need_download}
+            for future in concurrent.futures.as_completed(futures):
+                try:
+                    future.result()
+                except Exception:
+                    continue
+
     os.makedirs(OUT, exist_ok=True)
+    os.makedirs(OUT_AVATARS, exist_ok=True)
+    published = {}
+    local_count = 0
+    for owner in owners:
+        path = find_image(owner)
+        if path:
+            filename = os.path.basename(path)
+            with open(path, 'rb') as fi, open(os.path.join(OUT_AVATARS, filename), 'wb') as fo:
+                fo.write(fi.read())
+            published[owner] = f'/avatars/{filename}'
+            local_count += 1
+        elif cache.get(owner):
+            published[owner] = cache[owner]
+
     with open(os.path.join(OUT, 'avatars.json'), 'w', encoding='utf-8') as f:
         json.dump(published, f, ensure_ascii=False, separators=(',', ':'))
 
     missing = [o for o in owners if o not in published]
-    print(f'已发布 {len(published)} 个作者头像地址' + (f'，未解析 {missing[:3]}' if missing else ''))
+    print(f'已发布 {len(published)} 个头像（本地 {local_count}）' + (f'，未解析 {missing[:3]}' if missing else ''))
     return 0
 
 

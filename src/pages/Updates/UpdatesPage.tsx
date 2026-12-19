@@ -72,7 +72,7 @@ export function UpdatesPage() {
   );
   const limit = Math.max(neededLimit, view.limit || WINDOW_STEP);
   const releases = useAsync(
-    () => moduleService.getModules({ perPage: limit, sort: 'updated' }),
+    () => moduleService.getModules({ perPage: limit, sort: 'updated', withChanges: true }),
     [limit],
     snapshots.releases(limit),
   );

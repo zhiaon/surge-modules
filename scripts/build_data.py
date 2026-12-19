@@ -326,10 +326,9 @@ def main():
             'tags': (enrich.get(rec['slug']) or {}).get('tags', []),
             'version': rec['version'],
             'updatedAt': rec['updatedAt'],
-            # What the latest release changed, so the changelog list can show it
-            # without fetching one detail file per row.
-            'lastChange': vers[0] if vers else None,
-            'rawUrl': f"{PROXY_BASE}/{rec['slug']}.sgmodule",
+            # latest release change lives in /data/changes.json so the full
+            # catalogue stays small; the client joins it only on /updates.
+            # rawUrl is derived from slug in the client (same PROXY_BASE).
             'repositoryUrl': f"https://github.com/{rec['repo']}",
             'isFeatured': False,
             # 'ok' | 'broken' | 'unknown' — 'broken' means at least one
@@ -369,6 +368,15 @@ def main():
 
     json.dump(modules, open(f'{OUT}/modules.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 
+    # Release change details are only needed by /updates; keeping them out of
+    # modules.json cuts ~26% off the catalogue every page has to download.
+    changes = {}
+    for mod in modules:
+        vers = versions_by_slug.get(mod['slug']) or []
+        if vers:
+            changes[mod['slug']] = vers[0]
+    json.dump(changes, open(f'{OUT}/changes.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+
     # The landing page reads three counters, five update rows and six cards.
     # Serving that as its own file keeps the first screen from downloading the
     # whole catalogue (~125 KB gzipped) to show six cards.
@@ -399,6 +407,9 @@ def main():
     for mod in modules:
         rec = catalogue[mod['slug']]
         detail = dict(mod)
+        detail['rawUrl'] = f"{PROXY_BASE}/{mod['slug']}.sgmodule"
+        vers = versions_by_slug.get(mod['slug']) or []
+        detail['lastChange'] = vers[0] if vers else None
         # Every recorded revision with its own diff, newest first. The list used
         # to hold a single row with an empty changelog, which is why the update
         # feed could only repeat the module description.

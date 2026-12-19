@@ -82,7 +82,7 @@ function toModuleWithMeta(
     tags: m.tags,
     version: m.version,
     updatedAt: m.updatedAt,
-    rawUrl: m.rawUrl,
+    rawUrl: m.rawUrl || `https://son.zhiaon.top/m/${m.slug}.sgmodule`,
     repositoryUrl: m.repositoryUrl ?? undefined,
     isFeatured: m.isFeatured,
     isPublished: true,
@@ -112,9 +112,17 @@ export const moduleService = {
 
   async getModules(params: ModuleListParams = {}): Promise<ListResult<ModuleWithMeta>> {
     await requireApi();
-    const [page, categories] = await Promise.all([api.listModules(params), api.listCategories()]);
+    const [page, categories, changes] = await Promise.all([
+      api.listModules(params),
+      api.listCategories(),
+      params.withChanges ? api.getModuleChanges() : Promise.resolve(null),
+    ]);
     return {
-      items: page.items.map((m) => toModuleWithMeta(m, categories)),
+      items: page.items.map((m) => {
+        const item = toModuleWithMeta(m, categories);
+        if (changes) item.lastChange = changes[m.slug] ?? null;
+        return item;
+      }),
       total: page.total,
     };
   },

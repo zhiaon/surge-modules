@@ -22,7 +22,7 @@ import type {
   PublicModuleDetail,
   PublicSettings,
 } from '../../packages/shared/src/contract';
-import type { ModuleStats, RuleSetStats, RuleSetsPayload, RuleSetUpdatesPayload } from '@/types';
+import type { ModuleStats, ReleaseChange, RuleSetStats, RuleSetsPayload, RuleSetUpdatesPayload } from '@/types';
 import { i18n } from '@/i18n';
 import { searchTokens } from '@/lib/searchAliases';
 
@@ -87,6 +87,20 @@ function rulesetData(): Promise<RuleSetsPayload> {
   return rulesets;
 }
 
+// Latest release-change map: fetched only for the updates timeline, never on
+// the discover catalogue path.
+let changes: Promise<Record<string, ReleaseChange>> | null = null;
+
+function changesData(): Promise<Record<string, ReleaseChange>> {
+  if (!changes) {
+    changes = loadJson<Record<string, ReleaseChange>>('/changes.json').catch((err) => {
+      changes = null;
+      throw err;
+    });
+  }
+  return changes;
+}
+
 let rulesetUpdates: Promise<RuleSetUpdatesPayload> | null = null;
 
 function rulesetUpdatesData(): Promise<RuleSetUpdatesPayload> {
@@ -141,6 +155,8 @@ export interface ModuleListParams {
   tag?: string;
   featured?: boolean;
   sort?: 'updated' | 'name' | 'created' | 'featured';
+  /** Attach /data/changes.json entries (updates timeline only). */
+  withChanges?: boolean;
 }
 
 export interface ModuleListPage {
@@ -231,6 +247,11 @@ export const api = {
   /** Full cached catalogue for ID lookups; browsing pagination must not hide favorites. */
   getAllModules(): Promise<PublicModule[]> {
     return allModules();
+  },
+
+  /** Latest release change per slug, loaded lazily by the updates timeline. */
+  getModuleChanges(): Promise<Record<string, ReleaseChange>> {
+    return changesData();
   },
 
   async listModules(params: ModuleListParams = {}): Promise<ModuleListPage> {
