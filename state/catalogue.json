@@ -19751,13 +19751,13 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "nodeseek-checkin.sgmodule",
-  "sha": "eb75537dbd07bb81c75ad4e0b7b6d5669006e7f5",
+  "sha": "07232e78fffc96464a78c0c499761c6f1cad3652",
   "name": "NodeSeek签到",
-  "description": "自动抓取或手动填写 Cookie，每日定时领取 NodeSeek 鸡腿；无面板，支持自动签到、Cookie 抓取、失败通知开关及 Telegram Bot 推送。",
+  "description": "自动抓取或手动填写 Cookie，每日定时随机领取 NodeSeek 鸡腿；无面板，支持自动签到、Cookie 抓取、失败通知及 Telegram Bot 详细推送与 Cookie 到期提醒。",
   "author": "zhiaon",
-  "version": "v1.8.0",
+  "version": "v1.9.4",
   "category": "adblock",
-  "updatedAt": "2026-12-18T22:28:58Z"
+  "updatedAt": "2026-12-19T11:21:23Z"
  },
  "po0-firewall-offset": {
   "slug": "po0-firewall-offset",
