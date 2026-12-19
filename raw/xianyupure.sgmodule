@@ -1,18 +1,51 @@
 #!name=Hey闲鱼！
-#!desc=v5：支持闲鱼 7.29.60。主要功能：去除开屏、全局弹窗、首页金刚区、搜索/详情/消息页 AI 及信息流广告，并在「我的」页闲鱼小法庭旁内嵌可视化去广告设置（支持顶栏四栏目与 25 个额外首页标签自由点选、详情页同类推荐无报错彻底隐藏）。自定义：我的 → 去广告设置。
+#!desc=v7：支持闲鱼 7.29.60。优化：撤除全部大网段拦截以恢复全机图片刷新与启动速度，仅精准拦截抓包实锤的单点裸 IP 与 AMDC 调度。自定义：我的 → 去广告设置。
 #!author=Hey-sayiwanna
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
 #!category=Surge去广告
-#!date=2026-12-18
-#!version=5
+#!date=2026-12-19
+#!version=7
 
 [Rule]
+# 1. 逼闲鱼核心 MTOP 网关走标准 HTTPS（仅限 goofish.com，不碰图片通道）
+AND,((DOMAIN-SUFFIX,goofish.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,acs.m.goofish.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,g-acs.m.goofish.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+
+# 2. 仅精准点杀抓包实锤的 3 个闲鱼中心网关单点 /32 裸 IP 私有协议（克制不封大段）
+AND,((IP-CIDR,59.82.113.36/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,59.82.9.241/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,59.82.121.221/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,59.82.9.241/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+AND,((IP-CIDR,59.82.121.221/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+# 反馈用户 Wi-Fi 缓存省网单点 IP（仅限 Surge 单点 /32）
+AND,((IP-CIDR,223.242.32.2/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,223.242.32.3/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,221.231.83.17/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,221.231.83.18/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,223.242.32.2/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+AND,((IP-CIDR,223.242.32.3/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+
+# 3. 阿里调度中心（AMDC）、HTTPDNS 与广告统计埋点秒断
+DOMAIN,amdc.m.goofish.com,REJECT-NO-DROP,extended-matching,pre-matching
+DOMAIN,amdc.m.taobao.com,REJECT-NO-DROP,extended-matching,pre-matching
+DOMAIN,amdc.alibabachengdun.com,REJECT-NO-DROP,extended-matching,pre-matching
+DOMAIN,httpdns.alicdn.com,REJECT-NO-DROP,extended-matching,pre-matching
+IP-CIDR,47.246.103.9/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,47.246.103.10/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,59.82.113.10/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,59.82.113.219/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,59.82.14.161/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,59.82.34.147/32,REJECT-NO-DROP,no-resolve,pre-matching
+URL-REGEX,^https?:\/\/(?:\d+\.\d+\.\d+\.\d+|\[[0-9a-fA-F:]+\])(?::\d+)?\/amdc\/mobileDispatch,REJECT-NO-DROP
 DOMAIN,adashx.m.taobao.com,REJECT-NO-DROP,pre-matching
 DOMAIN,adashxgc.ut.taobao.com,REJECT-NO-DROP,pre-matching
 DOMAIN,h-adashx.ut.taobao.com,REJECT-NO-DROP,pre-matching
 DOMAIN,fourier.taobao.com,REJECT-NO-DROP,pre-matching
 DOMAIN,s-gm.mmstat.com,REJECT-NO-DROP,pre-matching
 DOMAIN,gm.mmstat.com,REJECT-NO-DROP,pre-matching
+
+# 4. 闲鱼域名直连快速通道
 DOMAIN-SUFFIX,goofish.com,DIRECT
 
 [Map Local]

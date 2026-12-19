@@ -19816,26 +19816,26 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TencentVideoAdBlock.sgmodule",
-  "sha": "0637d181549467f4eaa8e38c9e5faf258f6e8b3d",
+  "sha": "00df276827f53a526fbcac63078df7eac8dc30e8",
   "name": "Hey腾讯视频！",
-  "description": "v1.32：支持腾讯视频 9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、片头和暂停广告及首页信息流广告，精简详情页和个人中心（去掉「更多功能」），按版本自动改底栏：9.04.66 及以前开着模块冷启动两次，底栏只有首页、会员、我的三个图标；之后的版本把「好物」换成「好片」。自定义：模块参数 tabbar。",
+  "description": "v1.33：支持腾讯视频 9.05.06，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：开屏预下载超时为 0 导致本地旧开屏缓存未自动覆盖清空、新版随心看激励广告挂件漏拦。自定义：模块参数 tabbar。",
   "author": "Hey-sayiwanna",
   "version": "1.0.0",
   "category": "media",
-  "updatedAt": "2026-12-18T12:33:23Z"
+  "updatedAt": "2026-12-19T11:01:46Z"
  },
  "tencentvideohd-ipad": {
   "slug": "tencentvideohd-ipad",
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TencentVideoHD-iPad.sgmodule",
-  "sha": "5b2a32cb90f19f5f8644eea23b641fa85e4fd3b4",
+  "sha": "e24952cc4b2519f11807d56d87b5dcae26911ceb",
   "name": "Hey腾讯视频HD！",
-  "description": "v1.22：支持腾讯视频 HD（iPad）9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、暂停和页面广告，加快冷启动。自定义：模块参数里可隐藏个人中心「更多功能」、切换脚本引擎。",
+  "description": "v1.23：支持腾讯视频 HD（iPad）9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：开屏预下载超时为 0 导致本地旧开屏缓存未自动覆盖清空、随心看激励广告挂件漏拦。自定义：模块参数里可隐藏个人中心「更多功能」、切换脚本引擎。",
   "author": "Hey-sayiwanna",
   "version": "1.0.0",
   "category": "media",
-  "updatedAt": "2026-12-18T12:33:24Z"
+  "updatedAt": "2026-12-19T11:01:47Z"
  },
  "weibopure": {
   "slug": "weibopure",
@@ -20206,13 +20206,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TaobaoGlobal/TaobaoGlobal.sgmodule",
-  "sha": "9e308de036c5a8b55b2c3b1a879de8301c8582aa",
+  "sha": "f7dd9565c3b6a157a4c54fac06120f2f8ffd21de",
   "name": "Hey淘宝Global！",
-  "description": "v12：只拦淘宝海外接口网关两段地址上的私有协议，范围更小、不误伤别的 App；v11：修复淘宝直连阿里海外服务器、绕开脚本导致去广告全部失效；支持淘宝 10.69.16，使用前必须在淘宝「我的淘宝 → 设置 → 国家与地区/语言/货币」把地区改成「全球」。主要功能：集成淘宝闪购（首页顶栏加「闪购」频道）；去掉首页活动横幅、秒杀直播新品栏，我的淘宝「双旦礼遇季」促销卡，购物车底部降价条，购物车、订单列表、我的淘宝底部商品推荐，闪购频道的红包条和悬浮红包。自定义：「我的淘宝」订单下面那排图标的第一个「去广告设置」，或「设置」最上面；首页顶栏、首页图标栏、我的淘宝图标都能自选，搜索页「猜你想搜」可关，还能一键跳到淘宝闪购的设置，淘宝和淘宝闪购一起管。",
+  "description": "v14：支持淘宝 10.69.16，使用前必须在淘宝「我的淘宝 → 设置 → 国家与地区/语言/货币」把地区改成「全球」。优化：撤除国内大网段拦截，并将全球版图片裸 IP CDN（155.102/163.181）与 tao.co 直连防绕行代理慢节点，仅精准拦截关键单点裸 IP 与 AMDC 调度。自定义：「我的淘宝」订单下方「去广告设置」或「设置」最上方。",
   "author": "Hey-sayiwanna",
-  "version": "12",
+  "version": "14",
   "category": "adblock",
-  "updatedAt": "2026-12-17T11:01:45Z"
+  "updatedAt": "2026-12-19T11:01:46Z"
  },
  "applenewsbilingual": {
   "slug": "applenewsbilingual",
@@ -20232,13 +20232,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Xianyu/XianyuPure.sgmodule",
-  "sha": "4440747518aa20305f136fac7a743d9f2f3dccc8",
+  "sha": "984656a44da91d5c781bce3733e92ae7d5b505f1",
   "name": "Hey闲鱼！",
-  "description": "v5：支持闲鱼 7.29.60。主要功能：去除开屏、全局弹窗、首页金刚区、搜索/详情/消息页 AI 及信息流广告，并在「我的」页闲鱼小法庭旁内嵌可视化去广告设置（支持顶栏四栏目与 25 个额外首页标签自由点选、详情页同类推荐无报错彻底隐藏）。自定义：我的 → 去广告设置。",
+  "description": "v7：支持闲鱼 7.29.60。优化：撤除全部大网段拦截以恢复全机图片刷新与启动速度，仅精准拦截抓包实锤的单点裸 IP 与 AMDC 调度。自定义：我的 → 去广告设置。",
   "author": "Hey-sayiwanna",
-  "version": "5",
+  "version": "7",
   "category": "adblock",
-  "updatedAt": "2026-12-18T22:28:39Z"
+  "updatedAt": "2026-12-19T11:01:47Z"
  },
  "mitm-2": {
   "slug": "mitm-2",
@@ -25510,12 +25510,12 @@
   "repo": "Hellow2026/Network",
   "branch": "main",
   "path": "Surge-WGLoopback.sgmodule",
-  "sha": "a5dc6e9e943d558aaf365d4b47cf6503b7be1fd1",
-  "name": "Surge 同机双 WireGuard 回环",
+  "sha": "ff7c3c0e7fb9f2bc06c7840b4a9b2f4aec8597f7",
+  "name": "𝒲𝒾𝓇𝑒𝒢𝓊𝒶𝓇𝒹 𝐿𝑜𝑜𝓅𝒷𝒶𝒸𝓀",
   "description": "在本机用两条 WireGuard 隧道（127.0.0.1 互连）把 10.7.0.1 回环到设备自身服务，无需 VPS、不额外开 VPN。装完打开面板点刷新：自动检查配置，缺隧道则生成密钥并写入当前配置的 [WireGuard local-loop-a] / [WireGuard local-loop-b] 段。",
   "author": "Hellow2026",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T10:01:34Z"
+  "updatedAt": "2026-12-19T11:01:45Z"
  }
 }
