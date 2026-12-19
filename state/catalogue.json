@@ -25504,5 +25504,18 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-19T09:02:04Z"
+ },
+ "surge-wgloopback": {
+  "slug": "surge-wgloopback",
+  "repo": "Hellow2026/Network",
+  "branch": "main",
+  "path": "Surge-WGLoopback.sgmodule",
+  "sha": "e760db14c322ec241f33e37bd802461def2dd386",
+  "name": "Surge 同机双 WireGuard 回环",
+  "description": "在本机用两条 WireGuard 隧道（127.0.0.1 互连）把 10.7.0.1 回环到设备自身服务，无需 VPS、不额外开 VPN。装完打开面板点刷新：自动检查配置，缺隧道则生成密钥并写入当前配置的 [WireGuard local-loop-a] / [WireGuard local-loop-b] 段。",
+  "author": "Hellow2026",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-19T09:20:25Z"
  }
 }
