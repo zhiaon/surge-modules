@@ -266,3 +266,37 @@ EXTRA_CURATED = {
     'deezertidal:Global.list': '海外常用服务（大列表）',
     'deezertidal:IPs-CN.list': '中国大陆 IP 段',
 }
+
+
+# Rule set sources added on 2026-12-19.
+EXTRA_CURATED.update({
+    # Servant9527/Surge
+    'servant9527:adultraplus-ad.list': '通用广告拦截（Ultra+ 大列表）',
+    'servant9527:tieba-ad.list': '贴吧域名 DNS 拦截',
+    'servant9527:zhihu-ad.list': '知乎域名 DNS 拦截',
+    # stobhk/rule_script
+    'stobhk:DouNode.list': 'DouNode 分流规则',
+    'stobhk:nytimes.list': '纽约时报（NYTimes）',
+    'stobhk:Adself02Loon.list': '自用广告拦截（Adself02）',
+    # Kefat/Scripts
+    'kefat:SoftwareUpdate.list': '屏蔽 iOS OTA 更新',
+    # WenJunDuan/Rlues
+    'wenjuanduan:ExtrmApple.list': 'Apple 智能、Siri 与专用代理',
+    'wenjuanduan:ExtrmAppleCore.list': 'Apple 核心服务（旧版）',
+    'wenjuanduan:ExtrmAppleNews.list': '美区 Apple News',
+    'wenjuanduan:ExtrmDNSDirect.list': '国内 DNS 直连',
+    'wenjuanduan:ExtrmDNSDirectTV.list': '电视端国内 DNS 直连',
+    'wenjuanduan:ExtrmDNSProxy.list': '境外 DNS 代理',
+    'wenjuanduan:ExtrmDirect.list': 'Apple 授权、推送与 iCloud 直连',
+    'wenjuanduan:ExtrmReject.list': 'PCDN 拦截',
+    'wenjuanduan:Apple.list': 'Apple 智能与专用代理',
+    'wenjuanduan:AppleNews.list': '美区 Apple News',
+    'wenjuanduan:Direct.list': 'Apple 服务直连',
+    'wenjuanduan:Special.list': 'PCDN 拦截（带策略）',
+    'wenjuanduan:bybit.list': 'Bybit 加密交易所',
+    'wenjuanduan:claude.list': 'Anthropic Claude',
+})
+# Masamisuki/Tool ships the same standard list names as Repcz; reuse their notes.
+for _key, _note in list(EXTRA_CURATED.items()):
+    if _key.startswith('repcz:rules:'):
+        EXTRA_CURATED.setdefault('masamisuki:' + _key.split(':', 2)[2], _note)

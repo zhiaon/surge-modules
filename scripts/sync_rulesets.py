@@ -50,7 +50,8 @@ def get(url, accept='*/*', extra=None, timeout=40):
 
 
 def gh_list(owner, repo, path, ref):
-    url = f'{API}/repos/{owner}/{repo}/contents/{path}?ref={ref}'
+    enc = urllib.parse.quote(path, safe='/')
+    url = f'{API}/repos/{owner}/{repo}/contents/{enc}?ref={ref}'
     data = json.loads(get(url, accept='application/vnd.github+json'))
     if not isinstance(data, list):
         raise RuntimeError(f'unexpected contents payload for {owner}/{repo}/{path}')
@@ -470,6 +471,96 @@ def sync_deezertidal(previous):
     return items
 
 
+
+def sync_flat_lists(previous, source, owner, repo, ref, targets):
+    """Sync plain .list rule sets from one repo's fixed directories.
+
+    `targets` is a list of (path, allowed_names); a None allow-list takes every
+    .list file in that directory. Files whose header carries 规则名称/规则统计
+    are read with a range request; the rest are downloaded to count lines.
+    """
+    items = []
+    for path, allowed in targets:
+        for f in sorted(gh_list(owner, repo, path, ref), key=lambda x: x['name']):
+            name = f['name']
+            if allowed is not None and name not in allowed:
+                continue
+            if not name.lower().endswith('.list'):
+                continue
+            item_id = f'{source}:{name}'
+            rel = f'{path}/{name}' if path else name
+            url = f'https://raw.githubusercontent.com/{owner}/{repo}/{ref}/' + urllib.parse.quote(rel, safe='/')
+            old = previous.get(item_id)
+            if old and old.get('sha') == f['sha']:
+                items.append(old)
+                continue
+            head = head_text(url, 1024)
+            m_name = re.search(r'规则名称[:：]\s*(\S+)', head)
+            m_count = re.search(r'规则统计[:：]\s*(\d+)', head)
+            m_updated = re.search(r'更新时间[:：]\s*(\d{4}-\d{2}-\d{2})', head)
+            if m_count:
+                count = int(m_count.group(1))
+            else:
+                try:
+                    full = get(url)
+                except Exception:
+                    if old:
+                        items.append(old)
+                    continue
+                text = full.decode('utf-8', errors='ignore')
+                count = count_rules(text)
+                if not m_name:
+                    m_named = re.search(r'^#\s*NAME:\s*(.+?)\s*$', text, re.M)
+                    if m_named:
+                        m_name = m_named
+            if count <= 0:
+                continue
+            items.append({
+                'id': item_id,
+                'name': (m_name.group(1).strip() if m_name else name[:-5]),
+                'source': source,
+                'kind': 'ruleset',
+                'url': url,
+                'count': count,
+                'updatedAt': m_updated.group(1) if m_updated else None,
+                'file': name,
+                'sha': f['sha'],
+            })
+    return items
+
+
+def sync_servant9527(previous):
+    return sync_flat_lists(previous, 'servant9527', 'Servant9527', 'Surge', 'main', [
+        ('JS folder', {'adultraplus-ad.list', 'tieba-ad.list', 'zhihu-ad.list'}),
+    ])
+
+
+def sync_stobhk(previous):
+    return sync_flat_lists(previous, 'stobhk', 'stobhk', 'rule_script', 'main', [
+        ('rule/surge/final', None),
+        ('rule/surge/nytimes', None),
+        ('rule/loon/ad', {'Adself02Loon.list'}),
+    ])
+
+
+def sync_kefat(previous):
+    return sync_flat_lists(previous, 'kefat', 'Kefat', 'Scripts', 'main', [
+        ('QuantumultX', {'SoftwareUpdate.list'}),
+    ])
+
+
+def sync_wenjuanduan(previous):
+    return sync_flat_lists(previous, 'wenjuanduan', 'WenJunDuan', 'Rlues', 'main', [
+        ('rule', None),
+        ('surge/rule', None),
+    ])
+
+
+def sync_masamisuki(previous):
+    return sync_flat_lists(previous, 'masamisuki', 'Masamisuki', 'Tool', 'main', [
+        ('Rules', None),
+    ])
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
@@ -486,7 +577,7 @@ def main(argv=None):
 
     items = []
     errors = []
-    for name, fn in (('matrix', sync_matrix), ('loyalsoldier', sync_loyalsoldier), ('sukka', sync_sukka), ('aegis', sync_aegis), ('vpsdance', sync_vpsdance), ('tickmao', sync_tickmao), ('repcz', sync_repcz), ('hotkids', sync_hotkids), ('geekdada', sync_geekdada), ('nyora', sync_nyora), ('deezertidal', sync_deezertidal)):
+    for name, fn in (('matrix', sync_matrix), ('loyalsoldier', sync_loyalsoldier), ('sukka', sync_sukka), ('aegis', sync_aegis), ('vpsdance', sync_vpsdance), ('tickmao', sync_tickmao), ('repcz', sync_repcz), ('hotkids', sync_hotkids), ('geekdada', sync_geekdada), ('nyora', sync_nyora), ('deezertidal', sync_deezertidal), ('servant9527', sync_servant9527), ('stobhk', sync_stobhk), ('kefat', sync_kefat), ('wenjuanduan', sync_wenjuanduan), ('masamisuki', sync_masamisuki)):
         try:
             items.extend(fn(previous))
         except Exception as exc:  # one broken source must not lose the others
@@ -506,6 +597,11 @@ def main(argv=None):
         {'id': 'geekdada', 'name': 'geekdada', 'url': 'https://github.com/geekdada/surge-list', 'count': sum(1 for x in items if x['source'] == 'geekdada')},
         {'id': 'nyora', 'name': 'Vaerios Nyora', 'url': 'https://github.com/Vaerios/Nyora', 'count': sum(1 for x in items if x['source'] == 'nyora')},
         {'id': 'deezertidal', 'name': 'deezertidal', 'url': 'https://github.com/deezertidal/Surge_Module', 'count': sum(1 for x in items if x['source'] == 'deezertidal')},
+        {'id': 'servant9527', 'name': 'Servant9527', 'url': 'https://github.com/Servant9527/Surge', 'count': sum(1 for x in items if x['source'] == 'servant9527')},
+        {'id': 'stobhk', 'name': 'stobhk', 'url': 'https://github.com/stobhk/rule_script', 'count': sum(1 for x in items if x['source'] == 'stobhk')},
+        {'id': 'kefat', 'name': 'Kefat', 'url': 'https://github.com/Kefat/Scripts', 'count': sum(1 for x in items if x['source'] == 'kefat')},
+        {'id': 'wenjuanduan', 'name': 'WenJunDuan', 'url': 'https://github.com/WenJunDuan/Rlues', 'count': sum(1 for x in items if x['source'] == 'wenjuanduan')},
+        {'id': 'masamisuki', 'name': 'Masamisuki', 'url': 'https://github.com/Masamisuki/Tool', 'count': sum(1 for x in items if x['source'] == 'masamisuki')},
     ]
 
     payload = {'generatedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'sources': sources, 'items': items}
