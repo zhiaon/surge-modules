@@ -1,17 +1,18 @@
 #!name=拼多多打卡 · 可配置版
 #!category=工具
-#!version=v1.3.0
+#!version=v1.4.0
 #!desc=百亿补贴会员打卡。可运行「拼多多-手动打卡」查看结果。可修改定时和 Token 获取开关。首次使用或登录失效时才需要开启获取。
 #!author=TG@ZenMoFiShi / Patato-H
 #!arguments=cron_time:18 8 * * *,capture:false
-#!arguments-desc=【cron_time】打卡时间\n按「分 时 日 月 周」填写五段，用空格分隔。无需引号，勿加逗号。\n18 8 * * *　每天 08:18（默认）\n30 9 * * *　每天 09:30\n0 20 * * *　每天 20:00\n\n【capture】获取 Token\nfalse　关闭（默认）。不读取请求头，不更新登录信息，定时打卡继续运行。\ntrue　开启。请在本人设备上开启脚本和 MITM，打开拼多多百亿补贴会员打卡页，收到成功通知后改回 false。\n\n关闭获取后仍保留三个 MITM 域名。登录信息只保存在本机。
+#!arguments-desc=【cron_time】打卡时间\n按「分 时 日 月 周」填写五段，用空格分隔。无需引号，勿加逗号。\n18 8 * * *　每天 08:18（默认）\n30 9 * * *　每天 09:30\n0 20 * * *　每天 20:00\n\n【capture】获取 Token\nfalse　关闭（默认）。不读取请求头，不更新登录信息，定时打卡继续运行。\ntrue　开启。请在本人设备上开启脚本和 MITM，打开拼多多百亿补贴会员打卡页，收到成功通知后改回 false。\n\n【检查状态】在脚本列表运行「拼多多-检查状态」，查看开关、本机登录记录和上次处理时间，不联网、不打卡。相同登录信息的提示每分钟最多一次。\n\n关闭获取后仍保留三个 MITM 域名。登录信息只保存在本机。
 
 [Script]
-拼多多-网页 = type=http-request,pattern=^https://m\.pinduoduo\.net/,script-path=https://raw.githubusercontent.com/Patato-H/rules/a334da48f5cabf8d60502824a033716e2a030556/Surge/pdddk.js,argument="capture={{{capture}}}",requires-body=false,timeout=5
-拼多多-接口 = type=http-request,pattern=^https://api\.pinduoduo\.com/api/,script-path=https://raw.githubusercontent.com/Patato-H/rules/a334da48f5cabf8d60502824a033716e2a030556/Surge/pdddk.js,argument="capture={{{capture}}}",requires-body=false,timeout=5
-拼多多-移动端 = type=http-request,pattern=^https://mobile\.yangkeduo\.com/,script-path=https://raw.githubusercontent.com/Patato-H/rules/a334da48f5cabf8d60502824a033716e2a030556/Surge/pdddk.js,argument="capture={{{capture}}}",requires-body=false,timeout=5
-拼多多-每日打卡 = type=cron,cronexp="{{{cron_time}}}",script-path=https://raw.githubusercontent.com/Patato-H/rules/a334da48f5cabf8d60502824a033716e2a030556/Surge/pdddk.js,timeout=70,wake-system=1
-拼多多-手动打卡 = type=generic,script-path=https://raw.githubusercontent.com/Patato-H/rules/a334da48f5cabf8d60502824a033716e2a030556/Surge/pdddk.js,timeout=70
+拼多多-网页 = type=http-request,pattern=^https://m\.pinduoduo\.net/,script-path=https://raw.githubusercontent.com/Patato-H/rules/36c78054d6f8eea9631618a7f071347105448fc7/Surge/pdddk.js,argument="capture={{{capture}}}",requires-body=false,timeout=5
+拼多多-接口 = type=http-request,pattern=^https://api\.pinduoduo\.com/api/,script-path=https://raw.githubusercontent.com/Patato-H/rules/36c78054d6f8eea9631618a7f071347105448fc7/Surge/pdddk.js,argument="capture={{{capture}}}",requires-body=false,timeout=5
+拼多多-移动端 = type=http-request,pattern=^https://mobile\.yangkeduo\.com/,script-path=https://raw.githubusercontent.com/Patato-H/rules/36c78054d6f8eea9631618a7f071347105448fc7/Surge/pdddk.js,argument="capture={{{capture}}}",requires-body=false,timeout=5
+拼多多-每日打卡 = type=cron,cronexp="{{{cron_time}}}",script-path=https://raw.githubusercontent.com/Patato-H/rules/36c78054d6f8eea9631618a7f071347105448fc7/Surge/pdddk.js,timeout=70,wake-system=1
+拼多多-手动打卡 = type=generic,script-path=https://raw.githubusercontent.com/Patato-H/rules/36c78054d6f8eea9631618a7f071347105448fc7/Surge/pdddk.js,timeout=70
+拼多多-检查状态 = type=generic,script-path=https://raw.githubusercontent.com/Patato-H/rules/a180c3c32c00109fda55b4dba6f1267d460cb146/Surge/pdddk-status.js,argument="capture={{{capture}}}",timeout=5
 
 [MITM]
 hostname = %APPEND% m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com

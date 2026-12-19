@@ -25562,13 +25562,13 @@
   "repo": "Patato-H/rules",
   "branch": "main",
   "path": "Surge/pdddk.sgmodule",
-  "sha": "f4d62f775bbd3448176a57bf1f4c9178cf868115",
+  "sha": "ac8c6dd5b8ae7a231a53d08e987853e70c55629c",
   "name": "拼多多打卡 · 可配置版",
   "description": "百亿补贴会员打卡。可运行「拼多多-手动打卡」查看结果。可修改定时和 Token 获取开关。首次使用或登录失效时才需要开启获取。",
   "author": "TG@ZenMoFiShi / Patato-H",
-  "version": "v1.3.0",
+  "version": "v1.4.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T11:43:31Z"
+  "updatedAt": "2026-12-19T12:15:58Z"
  },
  "pingme-3": {
   "slug": "pingme-3",
@@ -25595,5 +25595,18 @@
   "version": "v1.2.0",
   "category": "adblock",
   "updatedAt": "2026-12-19T11:43:31Z"
+ },
+ "pdd-checkin-points": {
+  "slug": "pdd-checkin-points",
+  "repo": "zhiaon/Modules",
+  "branch": "main",
+  "path": "pdd-checkin-points.sgmodule",
+  "sha": "fc60a7a6bca0ee6559daee3ea669aa5c9435df74",
+  "name": "拼多多打卡积分",
+  "description": "百亿补贴会员页每日自动打卡：在拼多多 App 打开一次会员打卡页即可自动抓取并保存本机 AccessToken 与 Cookie 等登录凭证，按设定时间先查状态再提交打卡并复查积分与连续天数；支持修改执行时间、手动填写 Token、关闭自动打卡或失败通知。",
+  "author": "zhiaon",
+  "version": "v1.0.1",
+  "category": "adblock",
+  "updatedAt": "2026-12-19T12:16:11Z"
  }
 }

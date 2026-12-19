@@ -1967,5 +1967,6 @@
 "lbx": "scripts",
 "pdddk": "scripts",
 "pingme-3": "scripts",
-"wetalk": "scripts"
+"wetalk": "scripts",
+"pdd-checkin-points": "scripts"
 }
