@@ -19,8 +19,12 @@ SURGE_SECTIONS = {
     'General', 'Proxy', 'Proxy Group', 'Rule', 'Host', 'URL Rewrite',
     'Header Rewrite', 'Map Local', 'Map Remote', 'MITM', 'Script', 'Panel',
     'Rule Set', 'Ruleset', 'IP Rewrite', 'SSID Setting', 'Replica', 'MTProto',
-    'Keystore',
+    'Keystore', 'Ponte', 'DHCP', 'Snell Server',
 }
+# Official module sections with a user-defined name: [WireGuard <name>],
+# [Tailscale <name>], [Ruleset <name>]. The manual defines them as prefixes
+# rather than fixed section names.
+SURGE_SECTION_PREFIX = re.compile(r'^(WireGuard|Tailscale|Ruleset)\s+\S')
 
 # `http-response <regex>` inside [Script] is Shadowrocket syntax; inside
 # [Header Rewrite] the same leading token is the correct Surge direction.
@@ -51,7 +55,7 @@ def main():
             m = SECTION.match(stripped)
             if m:
                 section = m.group(1)
-                if section not in SURGE_SECTIONS:
+                if section not in SURGE_SECTIONS and not SURGE_SECTION_PREFIX.match(section):
                     problems.append(f'{name}: 非法段名 [{section}]')
                 continue
             if not stripped or stripped.startswith('#') or stripped.startswith(';'):
