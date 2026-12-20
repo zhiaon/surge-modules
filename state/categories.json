@@ -1930,5 +1930,6 @@
 "pdd-checkin-points": "scripts",
 "sub-store-beta": "scripts",
 "bilibili-11": "adblock",
-"claude-cookiecleaner": "adblock"
+"claude-cookiecleaner": "adblock",
+"tailscale-panel": "tools"
 }

@@ -25114,5 +25114,18 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-20T08:02:31Z"
+ },
+ "tailscale-panel": {
+  "slug": "tailscale-panel",
+  "repo": "Hellow2026/Network",
+  "branch": "main",
+  "path": "Tailscale-Panel.sgmodule",
+  "sha": "9b5a3b292c418de53f3cf553dc6f3621f4bd450e",
+  "name": "Tailscale Mesh Status Panel",
+  "description": "Tailscale 在线状态 + 内存流量监控（两个面板，一个脚本）",
+  "author": "Hellow2026",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-20T10:01:55Z"
  }
 }
