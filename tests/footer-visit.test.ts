@@ -23,7 +23,11 @@ const appended: Element[] = [];
 const origAppend = document.head.append.bind(document.head);
 document.head.append = ((...nodes: Element[]) => {
   appended.push(...nodes);
-  return origAppend(...nodes);
+  // Keep the busuanzi JSONP tag detached so happy-dom's external-script error
+  // does not run the component's retry cleanup before the test calls back.
+  const rest = nodes.filter((node) => node.tagName !== 'SCRIPT');
+  if (rest.length > 0) return origAppend(...rest);
+  return undefined;
 }) as typeof document.head.append;
 const host = document.createElement('div');
 document.body.append(host);
@@ -49,28 +53,35 @@ try {
     assert.match(text, /内容来源于互联网，如有侵权，请联系删除。/);
   });
 
-  await test('the visit counter renders hidden and waits for busuanzi values', () => {
+  await test('the visit counter waits for the JSONP answer and then shows UV', async () => {
     const box = host.querySelector<HTMLElement>('#busuanzi_container_site_uv');
     assert.ok(box, 'counter container exists');
     assert.equal(box.style.display, 'none', 'hidden until the script answers');
     assert.match(box.textContent ?? '', /本站独立访客/);
     assert.match(box.textContent ?? '', /人/);
     assert.ok(box.querySelector('#busuanzi_value_site_uv'), 'value span carries the id busuanzi fills');
-    // Simulate the script's answer.
-    const value = box.querySelector<HTMLElement>('#busuanzi_value_site_uv')!;
-    value.textContent = '577911';
-    box.style.display = 'inline';
+    const script = appended.find((el) => el.tagName === 'SCRIPT') as HTMLScriptElement | undefined;
+    assert.ok(script, 'JSONP request is injected');
+    const callback = new URL(script.getAttribute('src') ?? '').searchParams.get('jsonpCallback');
+    assert.ok(callback, 'callback name is sent in the query');
+    const fn = (window as unknown as Record<string, (data: Record<string, number>) => void>)[callback];
+    assert.equal(typeof fn, 'function');
+    await act(async () => {
+      fn({ site_uv: 577911, site_pv: 577912, page_pv: 1 });
+    });
+    assert.equal(box.style.display, 'inline');
     assert.match(box.textContent ?? '', /本站独立访客 577911 人/);
+    assert.equal(window.localStorage.getItem('surge-modules:uv:v1'), '577911');
   });
 
-  await test('the busuanzi script is injected once from the footer', () => {
+  await test('the busuanzi JSONP request is injected once from the footer', () => {
     const scripts = appended.filter((el) => el.tagName === 'SCRIPT') as HTMLScriptElement[];
     assert.equal(scripts.length, 1);
-    assert.equal(
-      scripts[0].getAttribute('src'),
-      'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js',
+    assert.match(
+      scripts[0].getAttribute('src') ?? '',
+      /^https:\/\/busuanzi\.ibruce\.info\/busuanzi\?jsonpCallback=__busuanzi_uv_/,
     );
-    assert.equal(scripts[0].getAttribute('data-busuanzi'), 'true');
+    assert.match(scripts[0].getAttribute('data-busuanzi') ?? '', /^__busuanzi_uv_/);
   });
 } finally {
   await act(async () => root.unmount());
