@@ -29,8 +29,11 @@ function test(name: string, fn: () => void) {
   }
 }
 
-test('ads are off by default', () => {
-  assert.match(site, /ads:\s*null/, 'siteConfig.ads must start as null');
+test('a direct sponsor slot is configured without an ad network', () => {
+  assert.match(site, /provider:\s*'custom'/, 'custom sponsor provider is enabled');
+  assert.match(site, /custom:\s*\{/, 'sponsor content is configured');
+  assert.match(site, /placements:\s*\['list', 'footer'\]/, 'sponsor appears in list and footer');
+  assert.match(slot, /rel="sponsored noopener noreferrer"/, 'sponsor link is marked sponsored');
 });
 
 test('the HTML shell carries only the verification snippet', () => {

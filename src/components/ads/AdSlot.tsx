@@ -14,7 +14,8 @@
  *   - a blocked or failed request leaves the slot empty instead of broken.
  */
 import { useEffect, useRef } from 'react';
-import { siteConfig } from '@/config/site';
+import { ArrowUpRight, Megaphone } from 'lucide-react';
+import { siteConfig, type CustomAdConfig } from '@/config/site';
 import { useI18n } from '@/i18n';
 import { cn } from '@/lib/cn';
 
@@ -30,6 +31,8 @@ interface AdConfig {
   slot?: string;
   /** placements that are allowed to show an ad */
   placements: AdPlacement[];
+  /** Sponsor details for provider: 'custom'. */
+  custom?: CustomAdConfig;
 }
 
 /** Height reserves keep the page from jumping when the ad paints. */
@@ -77,6 +80,7 @@ export function AdSlot({ placement, className }: { placement: AdPlacement; class
   useEffect(() => {
     if (!enabled || !config || mounted.current) return;
     mounted.current = true;
+    if (config.provider !== 'adsense') return;
 
     if (config.provider === 'adsense') {
       loadScript(
@@ -109,6 +113,63 @@ export function AdSlot({ placement, className }: { placement: AdPlacement; class
 
   // Nothing configured: render nothing at all, not an empty bordered box.
   if (!enabled) return null;
+
+  if (config.provider === 'custom' && config.custom) {
+    const ad = config.custom;
+    return (
+      <aside
+        aria-label={t('赞助内容')}
+        className={cn(
+          'relative overflow-hidden rounded-[var(--radius-lg)] border border-line bg-raised/40 transition-colors hover:border-line-strong',
+          HEIGHTS[placement],
+          className,
+        )}
+      >
+        <span className="absolute right-2 top-1.5 z-10 text-[9px] uppercase tracking-[0.12em] text-faint/60">
+          {t('广告')}
+        </span>
+        <a
+          href={ad.href}
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          className="group flex h-full w-full items-center gap-3 p-3.5"
+        >
+          {ad.imageUrl ? (
+            <img
+              src={ad.imageUrl}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="size-11 shrink-0 rounded-[var(--radius-sm)] border border-line bg-inset object-cover"
+            />
+          ) : (
+            <span
+              className="flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-line bg-inset text-accent-soft"
+              aria-hidden="true"
+            >
+              <Megaphone className="size-[18px]" strokeWidth={1.8} />
+            </span>
+          )}
+          <span className="min-w-0 flex-1">
+            <span className="block truncate pr-6 text-[13.5px] font-semibold leading-snug text-fg">
+              {ad.title}
+            </span>
+            {ad.description && (
+              <span className="mt-0.5 line-clamp-2 text-[11.5px] leading-relaxed text-muted">
+                {ad.description}
+              </span>
+            )}
+          </span>
+          {ad.cta && (
+            <span className="hidden shrink-0 items-center rounded-full border border-line bg-inset px-2.5 py-1 text-[11px] font-medium text-muted transition-colors group-hover:border-line-strong group-hover:text-fg sm:inline-flex">
+              {ad.cta}
+            </span>
+          )}
+          <ArrowUpRight className="size-4 shrink-0 text-faint transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg" strokeWidth={1.8} aria-hidden="true" />
+        </a>
+      </aside>
+    );
+  }
 
   return (
     <aside

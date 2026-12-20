@@ -20,6 +20,14 @@ export interface NavItem {
   inMenu?: boolean;
 }
 
+export interface CustomAdConfig {
+  title: string;
+  description?: string;
+  href: string;
+  imageUrl?: string;
+  cta?: string;
+}
+
 export interface SiteConfig {
   name: string;
   shortName: string;
@@ -43,12 +51,23 @@ export interface SiteConfig {
    *
    *   ads: { provider: 'adsense', id: 'ca-pub-0000000000000000', slot: '1234567890',
    *          placements: ['list', 'footer'] }
+   *
+   * For a direct sponsor (`provider: 'custom'`) fill `custom` with its title,
+   * link, optional description/image/CTA. Custom slots never load a third-party
+   * ad script; they render a normal marked link.
    */
   ads: {
     provider: 'adsense' | 'carbon' | 'custom';
     id: string;
     slot?: string;
     placements: Array<'list' | 'content' | 'footer'>;
+    custom?: {
+      title: string;
+      description?: string;
+      href: string;
+      imageUrl?: string;
+      cta?: string;
+    };
   } | null;
   footer: {
     tagline: string;
@@ -86,8 +105,19 @@ export const siteConfig: SiteConfig = {
   issuesUrl: 'https://github.com/zhiaon/surge-modules/issues',
   // 追踪参数（utm_*）去掉了：页面里只保留干净的主页地址。
   donateUrl: 'https://afdian.com/a/Son_777',
-  // 默认关闭：没有填写 id 时全站不加载任何广告脚本。
-  ads: null,
+  // 站内直投赞助位：不走广告联盟，不需要额外脚本。替换这里的文案和链接
+  // 就能换赞助商；想关闭广告时把 ads 改回 null 或清空 placements。
+  ads: {
+    provider: 'custom',
+    id: 'sponsor-slot',
+    placements: ['list', 'footer'],
+    custom: {
+      title: '赞助广告位招租',
+      description: '想让你的产品、服务或推广链接出现在这里？联系站长投放。',
+      href: 'https://t.me/Xzhou_Xz',
+      cta: '联系站长',
+    },
+  },
   footer: {
     tagline: '独立维护的 Surge 模块索引，非 Surge 官方产品。',
     // 三段式：关系澄清 → 模块内容归属 → 使用提示。用分号连成两句，

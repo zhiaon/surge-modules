@@ -375,6 +375,10 @@ export const EN: Record<string, DictValue> = {
   '赞助作者爱发电': 'Sponsor the author on Afdian',
   '广告': 'Ad',
   '赞助内容': 'Sponsored',
+  '赞助广告位招租': 'Sponsor slot available',
+  '想让你的产品、服务或推广链接出现在这里？联系站长投放。':
+    'Want your product, service or link featured here? Contact the site owner.',
+  '联系站长': 'Contact owner',
 
   // ---- help, privacy and feedback --------------------------------------
   '反馈此模块': 'Report an issue with this module',
