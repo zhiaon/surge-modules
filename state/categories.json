@@ -1930,5 +1930,9 @@
 "bilibili-11": "adblock",
 "claude-cookiecleaner": "adblock",
 "surge-memory-panel": "tools",
-"surge-monitor-ts-wg": "tools"
+"surge-monitor-ts-wg": "tools",
+"monitor-panel": "tools",
+"monitor": "tools",
+"surge-monitor": "tools",
+"surge-panel": "tools"
 }
