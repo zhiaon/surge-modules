@@ -24964,13 +24964,13 @@
   "repo": "Hellow2026/Network",
   "branch": "main",
   "path": "Surge-WGLoopback.sgmodule",
-  "sha": "ff7c3c0e7fb9f2bc06c7840b4a9b2f4aec8597f7",
+  "sha": "b56cc0db99920f104fa9c659f199cc7a9e440d62",
   "name": "𝒲𝒾𝓇𝑒𝒢𝓊𝒶𝓇𝒹 𝐿𝑜𝑜𝓅𝒷𝒶𝒸𝓀",
   "description": "在本机用两条 WireGuard 隧道（127.0.0.1 互连）把 10.7.0.1 回环到设备自身服务，无需 VPS、不额外开 VPN。装完打开面板点刷新：自动检查配置，缺隧道则生成密钥并写入当前配置的 [WireGuard local-loop-a] / [WireGuard local-loop-b] 段。",
   "author": "Hellow2026",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T11:01:45Z"
+  "updatedAt": "2026-12-20T14:02:17Z"
  },
  "guoquan": {
   "slug": "guoquan",
@@ -25094,26 +25094,13 @@
   "repo": "Hellow2026/Network",
   "branch": "main",
   "path": "Tailscale-Panel.sgmodule",
-  "sha": "70ade11fdd10351484d323ba097fe4798f73ac5a",
+  "sha": "5a62fbd6747da75df8badb1e33fdaee786137b0e",
   "name": "Tailscale Mesh Status Panel",
-  "description": "面板1：Tailscale 在线设备+隧道参数；面板2：内存流量实时监控（不含 Tailscale 部分）",
+  "description": "一个脚本两个面板：Tailscale 在线+参数 / 内存流量实时监控（含运行监控）",
   "author": "Hellow2026",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-20T13:01:49Z"
- },
- "surge-runtime-2": {
-  "slug": "surge-runtime-2",
-  "repo": "Hellow2026/Network",
-  "branch": "main",
-  "path": "surge-runtime.sgmodule",
-  "sha": "1e366b9ee5bb24fd662a4b62cdda9e80049e4c95",
-  "name": "Surge 运行监控",
-  "description": "Surge 运行监控卡片：显示运行时长、启动时间、配置重载、物理内存、采样峰值与活动连接；20 秒内连点两次刷新才会重启引擎。需 Surge iOS 6 以上并开启 http-api-mcp。",
-  "author": "许舟",
-  "version": "v1.2.1",
-  "category": "adblock",
-  "updatedAt": "2026-12-20T13:01:49Z"
+  "updatedAt": "2026-12-20T14:02:18Z"
  },
  "surge-memory-panel": {
   "slug": "surge-memory-panel",
