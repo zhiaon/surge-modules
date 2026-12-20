@@ -122,7 +122,8 @@ export function AdSlot({ placement, className }: { placement: AdPlacement; class
       <aside
         aria-label={t('赞助内容')}
         className={cn(
-          'relative overflow-hidden rounded-[var(--radius-lg)] border border-line bg-raised/40 transition-colors hover:border-line-strong',
+          'relative overflow-hidden rounded-[var(--radius-lg)] border border-line bg-raised card-spotlight',
+          'transition-[border-color,box-shadow] duration-200 hover:border-line-strong hover:shadow-[var(--shadow-card)]',
           HEIGHTS[placement],
           className,
         )}
