@@ -18147,19 +18147,6 @@
   "category": "adblock",
   "updatedAt": "2026-11-17T12:22:46Z"
  },
- "95598": {
-  "slug": "95598",
-  "repo": "mickeu/surge",
-  "branch": "main",
-  "path": "95598整合.sgmodule",
-  "sha": "d1b2f67e5fe7fa3486a32201fc2c469972fbcf79",
-  "name": "网上国网账单",
-  "description": "⚡ 网上国网（95598）自动签到，查询电费账单，支持手动面板签到测试；已内置国网 App 官方网关直连规则",
-  "author": "mickeu",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-03T13:01:06Z"
- },
  "dns-3": {
   "slug": "dns-3",
   "repo": "mickeu/surge",
@@ -19732,19 +19719,6 @@
   "version": "v1.0.2",
   "category": "adblock",
   "updatedAt": "2026-12-03T10:38:16Z"
- },
- "soulcheckin": {
-  "slug": "soulcheckin",
-  "repo": "mickeu/surge",
-  "branch": "main",
-  "path": "SoulCheckin.sgmodule",
-  "sha": "9f126842de1f3b516bdbe216684a228764a9d90c",
-  "name": "Soul 自动签到",
-  "description": "捕获一次真实签到请求后每日自动重放；含面板手动执行",
-  "author": "mickeu",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-08T15:28:16Z"
  },
  "nodeseek-checkin": {
   "slug": "nodeseek-checkin",
