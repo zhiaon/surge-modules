@@ -1,4 +1,4 @@
-/** DOM test: the footer copyright block and the busuanzi visit counter. */
+/** DOM test: the footer copyright block and the busuanzi unique-visitor counter. */
 import assert from 'node:assert/strict';
 import { Window } from 'happy-dom';
 
@@ -50,17 +50,17 @@ try {
   });
 
   await test('the visit counter renders hidden and waits for busuanzi values', () => {
-    const box = host.querySelector<HTMLElement>('#busuanzi_container_site_pv');
+    const box = host.querySelector<HTMLElement>('#busuanzi_container_site_uv');
     assert.ok(box, 'counter container exists');
     assert.equal(box.style.display, 'none', 'hidden until the script answers');
-    assert.match(box.textContent ?? '', /本站总访问量/);
-    assert.match(box.textContent ?? '', /次/);
-    assert.ok(box.querySelector('#busuanzi_value_site_pv'), 'value span carries the id busuanzi fills');
+    assert.match(box.textContent ?? '', /本站独立访客/);
+    assert.match(box.textContent ?? '', /人/);
+    assert.ok(box.querySelector('#busuanzi_value_site_uv'), 'value span carries the id busuanzi fills');
     // Simulate the script's answer.
-    const value = box.querySelector<HTMLElement>('#busuanzi_value_site_pv')!;
+    const value = box.querySelector<HTMLElement>('#busuanzi_value_site_uv')!;
     value.textContent = '577911';
     box.style.display = 'inline';
-    assert.match(box.textContent ?? '', /本站总访问量 577911 次/);
+    assert.match(box.textContent ?? '', /本站独立访客 577911 人/);
   });
 
   await test('the busuanzi script is injected once from the footer', () => {

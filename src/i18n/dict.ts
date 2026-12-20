@@ -430,9 +430,9 @@ export const EN: Record<string, DictValue> = {
   '版权所有': 'Copyright',
   '内容来源于互联网，如有侵权，请联系删除。':
     'Content is collected from the internet; if it infringes your rights, contact us for removal.',
-  '本站总访问量 {n} 次': '{n} total visits',
-  '页面底部通过不蒜子（busuanzi）统计本站总访问量，会向 busuanzi.ibruce.info 发出请求。':
-    'The footer shows a total visit count from busuanzi, which sends requests to busuanzi.ibruce.info.',
+  '本站独立访客 {n} 人': '{n} unique visitors',
+  '页面底部通过不蒜子（busuanzi）统计本站独立访客数（UV），会向 busuanzi.ibruce.info 发出请求。':
+    'The footer shows the site’s unique visitor count (UV) from busuanzi, which sends requests to busuanzi.ibruce.info.',
   '示例数据': 'Sample data',
   '当前内容为界面演示数据。': 'This content is demo data for the interface.',
   '当前展示的模块、作者与版本均为界面演示用的示例数据，未接入真实仓库；原始链接同样不可安装。':

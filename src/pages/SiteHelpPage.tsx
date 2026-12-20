@@ -37,7 +37,7 @@ export function SiteHelpPage({ privacy = false }: { privacy?: boolean }) {
                 <h2>{t('托管与第三方服务')}</h2>
                 <p>{t('本站由 Cloudflare Pages 提供托管。访问网页、获取站点数据或下载模块时，网络请求会由相关服务处理。')}</p>
                 <p>{t('页面加载 Google AdSense 脚本用于站点验证。目前未开启站内广告位；第三方脚本仍可能向 Google 发出请求。')}</p>
-                <p>{t('页面底部通过不蒜子（busuanzi）统计本站总访问量，会向 busuanzi.ibruce.info 发出请求。')}</p>
+                <p>{t('页面底部通过不蒜子（busuanzi）统计本站独立访客数（UV），会向 busuanzi.ibruce.info 发出请求。')}</p>
                 <p><a className={linkClass} href="https://policies.google.com/technologies/partner-sites?hl=zh-CN" rel="noreferrer">{t('Google 如何处理合作网站的数据')}</a></p>
               </section>
               <section>

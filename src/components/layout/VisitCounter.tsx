@@ -3,8 +3,8 @@ import { Eye } from 'lucide-react';
 import { useI18n } from '@/i18n';
 
 /**
- * Site-wide visit counter in the footer, filled by busuanzi (不蒜子) — the same
- * counter the reference site uses. The script reads the two element ids when
+ * Site-wide unique-visitor counter (UV) in the footer, filled by busuanzi
+ * (不蒜子). The script reads the two element ids when
  * its JSONP answer arrives and switches the container from hidden to inline.
  *
  * Loaded lazily from the footer so it never delays the first paint, and only
@@ -41,7 +41,7 @@ function loadBusuanzi(): Promise<void> {
 
 export function VisitCounter() {
   const { t } = useI18n();
-  const [before, after] = t('本站总访问量 {n} 次').split('{n}');
+  const [before, after] = t('本站独立访客 {n} 人').split('{n}');
 
   useEffect(() => {
     void loadBusuanzi().catch(() => {
@@ -51,14 +51,14 @@ export function VisitCounter() {
 
   return (
     <p className="tabular-nums">
-      <span id="busuanzi_container_site_pv" style={{ display: 'none' }}>
+      <span id="busuanzi_container_site_uv" style={{ display: 'none' }}>
         <Eye
           className="mr-1 inline size-3 align-[-2px]"
           strokeWidth={1.8}
           aria-hidden="true"
         />
         {before}
-        <span id="busuanzi_value_site_pv" className="tabular-nums" />
+        <span id="busuanzi_value_site_uv" className="tabular-nums" />
         {after}
       </span>
     </p>
