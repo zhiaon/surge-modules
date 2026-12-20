@@ -25102,69 +25102,17 @@
   "category": "adblock",
   "updatedAt": "2026-12-20T13:02:05Z"
  },
- "surge-monitor-ts-wg": {
-  "slug": "surge-monitor-ts-wg",
+ "surgemonitor-2": {
+  "slug": "surgemonitor-2",
   "repo": "Hellow2026/Network",
   "branch": "main",
-  "path": "Surge-Monitor-TS-WG.sgmodule",
-  "sha": "ebaada15e2acc37c8b6558351cea8de8aa6e76fb",
+  "path": "SurgeMonitor.sgmodule",
+  "sha": "998c10a553fdf20d2c2a742658585d6f58ca0c8d",
   "name": "𝒮𝓊𝓇𝑔𝑒 ℳ𝑜𝓃𝒾𝓉𝑜𝓇 · 𝒯𝒶𝒾𝓁𝓈𝒸𝒶𝓁𝑒 · 𝒲𝒢",
-  "description": "内存流量实时监控 / Tailscale 设备与参数 / WG 回环分开面板",
+  "description": "内存流量实时监控 / Tailscale 参数 / WG 回环分开面板",
   "author": "Hellow2026",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-20T16:00:30Z"
- },
- "monitor-panel": {
-  "slug": "monitor-panel",
-  "repo": "Hellow2026/Network",
-  "branch": "main",
-  "path": "Monitor-Panel.sgmodule",
-  "sha": "ecd9b4dd631edfde1921c97a2761185a582a0aa8",
-  "name": "𝔖𝔲𝔯𝔤𝔢 𝔐𝔬𝔫𝔦𝔱𝔬𝔯 · 𝔗𝔞𝔦𝔩𝔰𝔠𝔞𝔩𝔢 · 𝔚𝔊",
-  "description": "内存流量实时监控 / Tailscale 设备与参数 / WG 回环分开面板",
-  "author": "Hellow2026",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-20T17:02:22Z"
- },
- "monitor": {
-  "slug": "monitor",
-  "repo": "Hellow2026/Network",
-  "branch": "main",
-  "path": "Monitor.sgmodule",
-  "sha": "74262bea39fe7f1ba4755db625424fc20cf328d4",
-  "name": "𝔖𝔲𝔯𝔤𝔢 𝔐𝔬𝔫𝔦𝔱𝔬𝔯 · 𝔗𝔞𝔦𝔩𝔰𝔠𝔞𝔩𝔢 · 𝔚𝔊",
-  "description": "内存流量实时监控 / Tailscale 设备与参数 / WG 回环分开面板",
-  "author": "Hellow2026",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-20T17:02:22Z"
- },
- "surge-monitor": {
-  "slug": "surge-monitor",
-  "repo": "Hellow2026/Network",
-  "branch": "main",
-  "path": "Surge-Monitor.sgmodule",
-  "sha": "70634f9ea32fc51ff8baa15835818cad7738482b",
-  "name": "𝔖𝔲𝔯𝔤𝔢 𝔐𝔬𝔫𝔦𝔱𝔬𝔯 · 𝔗𝔞𝔦𝔩𝔰𝔠𝔞𝔩𝔢 · 𝔚𝔊",
-  "description": "内存流量实时监控 / Tailscale 设备与参数 / WG 回环分开面板",
-  "author": "Hellow2026",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-20T17:02:23Z"
- },
- "surge-panel": {
-  "slug": "surge-panel",
-  "repo": "Hellow2026/Network",
-  "branch": "main",
-  "path": "Surge-Panel.sgmodule",
-  "sha": "70634f9ea32fc51ff8baa15835818cad7738482b",
-  "name": "𝔖𝔲𝔯𝔤𝔢 𝔐𝔬𝔫𝔦𝔱𝔬𝔯 · 𝔗𝔞𝔦𝔩𝔰𝔠𝔞𝔩𝔢 · 𝔚𝔊",
-  "description": "内存流量实时监控 / Tailscale 设备与参数 / WG 回环分开面板",
-  "author": "Hellow2026",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-20T17:02:23Z"
+  "updatedAt": "2026-12-20T23:19:08Z"
  }
 }
