@@ -1929,5 +1929,7 @@
 "pdd-checkin-points": "scripts",
 "bilibili-11": "adblock",
 "claude-cookiecleaner": "adblock",
-"tailscale-panel": "tools"
+"tailscale-panel": "tools",
+"surge-runtime-2": "tools",
+"surge-memory-panel": "tools"
 }

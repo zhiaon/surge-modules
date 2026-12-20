@@ -1,0 +1,11 @@
+#!name=Surge 运行状态面板
+#!desc=在 Surge 首页显示引擎内存占用、活跃请求数和运行时长，数据来自本机 HTTP API 的 /v1/metrics，只连 127.0.0.1 不出网。需先在 [General] 开启 http-api。
+#!category=工具
+#!arguments=key:"",port:"6171"
+#!arguments-desc=key: 你 [General] 里 http-api 的 key（只存在手机本地，不要发给任何人）；port: http-api 端口，默认 6171
+
+[Script]
+surge-memory-panel = type=generic,script-path=https://raw.githubusercontent.com/vfelix7/rule_module_script/refs/heads/master/surge/scripts/Surge_Memory_Panel.js,script-update-interval=86400,timeout=10,argument="key={{{key}}}&port={{{port}}}"
+
+[Panel]
+surge-memory = script-name=surge-memory-panel,title=Surge 运行状态,content=点击刷新,update-interval=60

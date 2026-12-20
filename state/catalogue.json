@@ -25094,12 +25094,38 @@
   "repo": "Hellow2026/Network",
   "branch": "main",
   "path": "Tailscale-Panel.sgmodule",
-  "sha": "9b5a3b292c418de53f3cf553dc6f3621f4bd450e",
+  "sha": "70ade11fdd10351484d323ba097fe4798f73ac5a",
   "name": "Tailscale Mesh Status Panel",
-  "description": "Tailscale 在线状态 + 内存流量监控（两个面板，一个脚本）",
+  "description": "面板1：Tailscale 在线设备+隧道参数；面板2：内存流量实时监控（不含 Tailscale 部分）",
   "author": "Hellow2026",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-20T10:01:55Z"
+  "updatedAt": "2026-12-20T13:01:49Z"
+ },
+ "surge-runtime-2": {
+  "slug": "surge-runtime-2",
+  "repo": "Hellow2026/Network",
+  "branch": "main",
+  "path": "surge-runtime.sgmodule",
+  "sha": "1e366b9ee5bb24fd662a4b62cdda9e80049e4c95",
+  "name": "Surge 运行监控",
+  "description": "Surge 运行监控卡片：显示运行时长、启动时间、配置重载、物理内存、采样峰值与活动连接；20 秒内连点两次刷新才会重启引擎。需 Surge iOS 6 以上并开启 http-api-mcp。",
+  "author": "许舟",
+  "version": "v1.2.1",
+  "category": "adblock",
+  "updatedAt": "2026-12-20T13:01:49Z"
+ },
+ "surge-memory-panel": {
+  "slug": "surge-memory-panel",
+  "repo": "vfelix7/rule_module_script",
+  "branch": "master",
+  "path": "surge/module/Surge_Memory_Panel.sgmodule",
+  "sha": "27b3e9f74130e0d50d6ea73bd79938d2761c5f78",
+  "name": "Surge 运行状态面板",
+  "description": "在 Surge 首页显示引擎内存占用、活跃请求数和运行时长，数据来自本机 HTTP API 的 /v1/metrics，只连 127.0.0.1 不出网。需先在 [General] 开启 http-api。",
+  "author": "vfelix7",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-20T13:02:05Z"
  }
 }
