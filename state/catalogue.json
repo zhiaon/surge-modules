@@ -18394,19 +18394,6 @@
   "category": "adblock",
   "updatedAt": "2026-11-25T17:01:20Z"
  },
- "module-21": {
-  "slug": "module-21",
-  "repo": "mickeu/surge",
-  "branch": "main",
-  "path": "蛋蛋不语.sgmodule",
-  "sha": "0a6996a9374123c2f3d8fd106d2923c0e42e79ef",
-  "name": "蛋蛋不语VIP解锁",
-  "description": "蛋蛋不语 - 解锁会员（1.0.2 起主后端改用 https://supabase.opengl.top/，备用 sb.danboxingqiu.cn，故同时覆盖 IP 与两个域名）",
-  "author": "mickeu",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-20T02:02:14Z"
- },
  "module-22": {
   "slug": "module-22",
   "repo": "mickeu/surge",
