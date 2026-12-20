@@ -1916,7 +1916,6 @@
 "smzdm-remove-ads": "adblock",
 "tieba-6": "adblock",
 "module-37": "tools",
-"claude-cookie-clean": "adblock",
 "fries-dns": "tools",
 "fries-general": "apple",
 "task-3": "scripts",
@@ -1932,5 +1931,6 @@
 "wetalk": "scripts",
 "pdd-checkin-points": "scripts",
 "sub-store-beta": "scripts",
-"bilibili-11": "adblock"
+"bilibili-11": "adblock",
+"claude-cookiecleaner": "adblock"
 }

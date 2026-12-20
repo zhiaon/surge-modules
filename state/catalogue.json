@@ -21142,13 +21142,13 @@
   "repo": "Masamisuki/Tool",
   "branch": "main",
   "path": "Sgmodule/虎扑去广告.sgmodule",
-  "sha": "d776aac436256f2c13a10a0be386d506a87e4224",
-  "name": "虎扑去广告",
-  "description": "移除虎扑开屏/插屏广告、激励免广告弹窗、信息流广告位；清理「我的」页广告卡、推广九宫格与「评分插眼/播客订阅」入口；删除所有专区顶部运营横幅（含超迷足球游戏推广）及新闻流中的「AI工坊」伪装帖。已剔除对界面无效的会员卡规则。",
+  "sha": "c0026952e7d26e5d8d1b9280534a18c5531ab03d",
+  "name": "虎扑去广告·纯净版",
+  "description": "移除虎扑开屏/插屏广告、激励免广告弹窗、信息流广告位；清理「我的」页广告卡、推广九宫格与「评分插眼/播客订阅」入口；删除所有专区顶部运营横幅（含超迷足球游戏推广）、新闻流「AI工坊」伪装帖、比赛详情页的「比赛预测/情报/指数/游戏」tab，以及首页赛程下方的「球星卡/皮卡丘」游戏运营位。已剔除对界面无效的会员卡规则。",
   "author": "LHC",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:24Z"
+  "updatedAt": "2026-12-20T08:02:23Z"
  },
  "1-1-1-1": {
   "slug": "1-1-1-1",
@@ -24920,44 +24920,31 @@
   "category": "adblock",
   "updatedAt": "2026-12-19T07:00:12Z"
  },
- "claude-cookie-clean": {
-  "slug": "claude-cookie-clean",
-  "repo": "WenJunDuan/Rlues",
-  "branch": "main",
-  "path": "surge/module/Claude Cookie Cleaner/claude-cookie-clean.sgmodule",
-  "sha": "79d387a1b612c5c476f4b6a6543be454cfd2f157",
-  "name": "Claude Login Reset",
-  "description": "Force Claude iOS/Web session_expired on account APIs, then clear Claude/Anthropic web login cookies.",
-  "author": "Codex",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:14Z"
- },
  "fries-dns": {
   "slug": "fries-dns",
   "repo": "WenJunDuan/Rlues",
   "branch": "main",
   "path": "surge/module/Fries.DNS.sgmodule",
-  "sha": "b7fab54cfded9b2e227ac727d7fc17affe0f7ac0",
+  "sha": "f783c20f15d5e0046562511d3d6a1e5119f881fd",
   "name": "🍟 Fries: 🌐 DNS (定制)",
   "description": "指定 Apple、境外服务、国内服务和路由器管理页的 DNS 解析器，适用于 Surge Mac、iOS 和 tvOS。",
   "author": "VirgilClyne (upstream), adapted",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:14Z"
+  "updatedAt": "2026-12-20T08:02:31Z"
  },
  "fries-general": {
   "slug": "fries-general",
   "repo": "WenJunDuan/Rlues",
   "branch": "main",
   "path": "surge/module/Fries.General.sgmodule",
-  "sha": "fb3cdfecacc1e7028145428d329ad9f6a2a046b3",
+  "sha": "5f8c3810658058ea8658dd03a50f30f6f9375cd8",
   "name": "🍟 Fries: 🌐 General (Apple 分流)",
   "description": "沿用 GetSomeFries 的系统代理例外和 HTTPS 解密排除。兼容局域网与 Surge Ponte 分流。",
   "author": "VirgilClyne (upstream), adapted",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:14Z"
+  "updatedAt": "2026-12-20T08:02:31Z"
  },
  "task-3": {
   "slug": "task-3",
@@ -25140,5 +25127,18 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-20T04:12:04Z"
+ },
+ "claude-cookiecleaner": {
+  "slug": "claude-cookiecleaner",
+  "repo": "WenJunDuan/Rlues",
+  "branch": "main",
+  "path": "surge/module/Claude.CookieCleaner.sgmodule",
+  "sha": "4225ca7cfa0932b7b56f40b443f895243b24a944",
+  "name": "Claude Login Reset",
+  "description": "Force Claude iOS/Web session_expired on account APIs, then clear Claude/Anthropic web login cookies.",
+  "author": "Codex",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-20T08:02:31Z"
  }
 }
