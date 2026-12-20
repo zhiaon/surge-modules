@@ -128,11 +128,12 @@ export function AdSlot({ placement, className }: { placement: AdPlacement; class
           className,
         )}
       >
+        <span className="sponsor-breath" aria-hidden="true" />
         <a
           href={ad.href}
           target="_blank"
           rel="sponsored noopener noreferrer"
-          className="group flex h-full w-full items-center gap-3 p-3.5"
+          className="group relative z-10 flex h-full w-full items-center gap-3 p-3.5"
         >
           {ad.imageUrl ? (
             <img

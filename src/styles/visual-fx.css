@@ -412,3 +412,56 @@ html[data-motion='off'] .fx-hop {
   content-visibility: auto;
   contain-intrinsic-size: auto 240px;
 }
+
+/* ------------------------------------------------------- sponsor breathing
+   A slow two-colour glow behind the homepage sponsor card. Animates transform
+   and opacity only (composited), clipped by the card's overflow-hidden; the
+   global data-motion / prefers-reduced-motion rules freeze it to a static
+   gradient instead of pausing it. */
+@keyframes sponsor-breath {
+  0%,
+  100% {
+    transform: translate3d(-5%, -2%, 0) scale(0.96);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(5%, 2%, 0) scale(1.08);
+    opacity: 0.92;
+  }
+}
+
+.sponsor-breath {
+  position: absolute;
+  inset: -28%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      56% 78% at 18% 46%,
+      color-mix(in srgb, var(--color-accent) 52%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      52% 72% at 82% 54%,
+      color-mix(in srgb, #b07cff 44%, transparent),
+      transparent 72%
+    );
+  opacity: 0.72;
+  animation: sponsor-breath 4.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+html[data-theme='light'] .sponsor-breath {
+  background:
+    radial-gradient(
+      56% 78% at 18% 46%,
+      color-mix(in srgb, var(--color-accent) 34%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      52% 72% at 82% 54%,
+      color-mix(in srgb, #b07cff 28%, transparent),
+      transparent 72%
+    );
+  opacity: 0.5;
+}
