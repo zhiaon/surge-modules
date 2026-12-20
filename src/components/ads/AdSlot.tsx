@@ -19,7 +19,7 @@ import { siteConfig, type CustomAdConfig } from '@/config/site';
 import { useI18n } from '@/i18n';
 import { cn } from '@/lib/cn';
 
-export type AdPlacement = 'list' | 'content' | 'footer';
+export type AdPlacement = 'home' | 'list' | 'content' | 'footer';
 
 type AdProvider = 'carbon' | 'adsense' | 'custom';
 
@@ -37,6 +37,7 @@ interface AdConfig {
 
 /** Height reserves keep the page from jumping when the ad paints. */
 const HEIGHTS: Record<AdPlacement, string> = {
+  home: 'h-[104px] sm:h-[96px]',
   list: 'h-[128px] sm:h-[96px]',
   content: 'h-[110px]',
   footer: 'h-[96px]',

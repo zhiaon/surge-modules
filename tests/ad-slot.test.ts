@@ -32,7 +32,9 @@ function test(name: string, fn: () => void) {
 test('a direct sponsor slot is configured without an ad network', () => {
   assert.match(site, /provider:\s*'custom'/, 'custom sponsor provider is enabled');
   assert.match(site, /custom:\s*\{/, 'sponsor content is configured');
-  assert.match(site, /placements:\s*\['list', 'footer'\]/, 'sponsor appears in list and footer');
+  assert.match(site, /placements:\s*\['home'\]/, 'sponsor appears in the home first-screen slot');
+  assert.match(site, /吹雪云/, 'airport sponsor is configured');
+  assert.match(site, /https:\/\/xn--9kqs1lo79d\.com\/#\/register\?code=CDFolnoJ/, 'sponsor link is the airport referral');
   assert.match(slot, /rel="sponsored noopener noreferrer"/, 'sponsor link is marked sponsored');
 });
 
@@ -67,7 +69,7 @@ test('the loader reuses the snippet already in the page', () => {
 });
 
 test('each placement has a reserved height', () => {
-  for (const placement of ['list', 'content', 'footer']) {
+  for (const placement of ['home', 'list', 'content', 'footer']) {
     assert.ok(
       new RegExp(`\\b${placement}:\\s*'h-\\[`).test(slot),
       `missing height for ${placement}`,

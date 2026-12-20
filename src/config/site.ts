@@ -60,7 +60,7 @@ export interface SiteConfig {
     provider: 'adsense' | 'carbon' | 'custom';
     id: string;
     slot?: string;
-    placements: Array<'list' | 'content' | 'footer'>;
+    placements: Array<'home' | 'list' | 'content' | 'footer'>;
     custom?: {
       title: string;
       description?: string;
@@ -105,17 +105,18 @@ export const siteConfig: SiteConfig = {
   issuesUrl: 'https://github.com/zhiaon/surge-modules/issues',
   // 追踪参数（utm_*）去掉了：页面里只保留干净的主页地址。
   donateUrl: 'https://afdian.com/a/Son_777',
-  // 站内直投赞助位：不走广告联盟，不需要额外脚本。替换这里的文案和链接
-  // 就能换赞助商；想关闭广告时把 ads 改回 null 或清空 placements。
+  // 首页首屏推荐位（Hero 按钮下方）：站内直投赞助商，不走广告联盟。
+  // 想换赞助商只改这里的 title / description / href / cta；想暂时关闭广告
+  // 把 ads 改回 null 或清空 placements。
   ads: {
     provider: 'custom',
     id: 'sponsor-slot',
-    placements: ['list', 'footer'],
+    placements: ['home'],
     custom: {
-      title: '赞助广告位招租',
-      description: '想让你的产品、服务或推广链接出现在这里？联系站长投放。',
-      href: 'https://t.me/Xzhou_Xz',
-      cta: '联系站长',
+      title: '吹雪云 · 网络加速服务',
+      description: '点击注册，查看套餐与线路说明。',
+      href: 'https://xn--9kqs1lo79d.com/#/register?code=CDFolnoJ',
+      cta: '立即注册',
     },
   },
   footer: {
