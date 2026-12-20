@@ -112,7 +112,8 @@ export function AdSlot({ placement, className }: { placement: AdPlacement; class
   }, [enabled, config]);
 
   // Nothing configured: render nothing at all, not an empty bordered box.
-  if (!enabled || !config) return null;
+  if (!enabled) return null;
+  if (!config) return null;
 
   if (config.provider === 'custom' && config.custom) {
     const ad = config.custom;
