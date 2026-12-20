@@ -34,6 +34,7 @@ test('a direct sponsor slot is configured without an ad network', () => {
   assert.match(site, /custom:\s*\{/, 'sponsor content is configured');
   assert.match(site, /placements:\s*\['home'\]/, 'sponsor appears in the home first-screen slot');
   assert.match(site, /吹雪云/, 'airport sponsor is configured');
+  assert.match(site, /label:\s*'站长推荐用的机场'/, 'custom eyebrow replaces the ad label');
   assert.match(site, /https:\/\/xn--9kqs1lo79d\.com\/#\/register\?code=CDFolnoJ/, 'sponsor link is the airport referral');
   assert.match(slot, /rel="sponsored noopener noreferrer"/, 'sponsor link is marked sponsored');
 });

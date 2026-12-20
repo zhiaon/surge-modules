@@ -21,6 +21,8 @@ export interface NavItem {
 }
 
 export interface CustomAdConfig {
+  /** Optional eyebrow shown above the title (e.g. 站长推荐). */
+  label?: string;
   title: string;
   description?: string;
   href: string;
@@ -61,13 +63,7 @@ export interface SiteConfig {
     id: string;
     slot?: string;
     placements: Array<'home' | 'list' | 'content' | 'footer'>;
-    custom?: {
-      title: string;
-      description?: string;
-      href: string;
-      imageUrl?: string;
-      cta?: string;
-    };
+    custom?: CustomAdConfig;
   } | null;
   footer: {
     tagline: string;
@@ -113,6 +109,7 @@ export const siteConfig: SiteConfig = {
     id: 'sponsor-slot',
     placements: ['home'],
     custom: {
+      label: '站长推荐用的机场',
       title: '吹雪云 · 网络加速服务',
       description: '点击注册，查看套餐与线路说明。',
       href: 'https://xn--9kqs1lo79d.com/#/register?code=CDFolnoJ',

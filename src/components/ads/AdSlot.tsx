@@ -37,7 +37,7 @@ interface AdConfig {
 
 /** Height reserves keep the page from jumping when the ad paints. */
 const HEIGHTS: Record<AdPlacement, string> = {
-  home: 'h-[104px] sm:h-[96px]',
+  home: 'h-[112px] sm:h-[104px]',
   list: 'h-[128px] sm:h-[96px]',
   content: 'h-[110px]',
   footer: 'h-[96px]',
@@ -127,9 +127,6 @@ export function AdSlot({ placement, className }: { placement: AdPlacement; class
           className,
         )}
       >
-        <span className="absolute right-2 top-1.5 z-10 text-[9px] uppercase tracking-[0.12em] text-faint/60">
-          {t('广告')}
-        </span>
         <a
           href={ad.href}
           target="_blank"
@@ -153,7 +150,15 @@ export function AdSlot({ placement, className }: { placement: AdPlacement; class
             </span>
           )}
           <span className="min-w-0 flex-1">
-            <span className="block truncate pr-6 text-[13.5px] font-semibold leading-snug text-fg">
+            {ad.label && (
+              <span className="block truncate text-[9.5px] font-medium tracking-[0.08em] text-accent-soft">
+                {t(ad.label)}
+              </span>
+            )}
+            <span className={cn(
+              'block truncate text-[13.5px] font-semibold leading-snug text-fg',
+              ad.label && 'mt-0.5',
+            )}>
               {ad.title}
             </span>
             {ad.description && (
