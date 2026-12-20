@@ -262,6 +262,9 @@ def parse_meta(text, fallback_name):
     name = field('name') or fallback_name
     desc = field('desc', 'description')
     author = field('author')
+    # 有的上游把来源写进 author 字段（如 `Patato-H · 上游 TG@ZenMoFiShi`），
+    # 作者栏只展示作者名，导入时去掉「· 上游 …」后缀。
+    author = re.sub(r'\s*[·•|]\s*上游.*$', '', author).strip()
     version = field('version') or '1.0.0'
     if not re.search(r'^\s*\[(general|script|rewrite|rule|mitm|host|url.?rewrite|map.?local|header.?rewrite|body.?rewrite)\]',
                      text, re.M | re.I):

@@ -25032,7 +25032,7 @@
   "sha": "a9b4feba8be2f7f468ca9bc8d38d644b796d85ea",
   "name": "锅圈食汇签到 · 可配置版",
   "description": "签到、积分和任务页检查。只访问商家返回的官方网页，不代报浏览完成。首次使用请开启 capture，进入锅圈小程序的会员或任务中心。",
-  "author": "Patato-H · 上游 TG@ZenMoFiShi",
+  "author": "Patato-H",
   "version": "v1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-19T11:43:30Z"
@@ -25045,7 +25045,7 @@
   "sha": "de25fc61b91fedd4d7949996ec5e82ddec031219",
   "name": "老娘舅签到 · 可配置版",
   "description": "每两小时第 10 分检查，北京时间 06:00 前仅查询。手动运行可直接签到。积分商城仅查不兑换。首次使用请开启 capture，打开老娘舅中式快餐微信小程序首页和签到页。",
-  "author": "Patato-H · 上游 TG@ZenMoFiShi",
+  "author": "Patato-H",
   "version": "v1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-19T11:43:31Z"
@@ -25058,7 +25058,7 @@
   "sha": "595e83d3b67834e06d7b74d25f19293daf58eac5",
   "name": "老百姓大药房签到 · 可配置版",
   "description": "小程序签到、连续天数和积分。首次需要实际签到一次。首次使用请开启 capture，进入老百姓大药房小程序，手动签到一次。",
-  "author": "Patato-H · 上游 TG@ZenMoFiShi",
+  "author": "Patato-H",
   "version": "v1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-19T11:43:31Z"
@@ -25084,7 +25084,7 @@
   "sha": "9a34b3d4b8e8dda99fc98a5f2b770a16db20fc8e",
   "name": "PingMe签到 · 可配置版",
   "description": "签到、余额和可选的邀请绑定。视频需自行观看。首次使用请开启 capture，进入 PingMe「我的」，等待余额加载。",
-  "author": "Patato-H · 上游 TG@ZenMoFiShi",
+  "author": "Patato-H",
   "version": "v1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-19T11:43:31Z"
@@ -25097,7 +25097,7 @@
   "sha": "8ac30ad81fca863535bbc2efc78f770a1a60302c",
   "name": "WeTalk签到 · 可配置版",
   "description": "每日签到、余额变化、真实视频奖励入账统计、邀请回填及本机账号管理。视频需在 App 内观看。",
-  "author": "Patato-H · 上游 TG@ZenMoFiShi",
+  "author": "Patato-H",
   "version": "v1.2.0",
   "category": "adblock",
   "updatedAt": "2026-12-19T11:43:31Z"
