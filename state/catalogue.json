@@ -10027,13 +10027,13 @@
   "repo": "fmz200/wool_scripts",
   "branch": "main",
   "path": "Surge/module/split/partS/Spotify.sgmodule",
-  "sha": "ccd13c2045ba5f2066e97802e908982d588ff576",
+  "sha": "2fb511201aa58edbbf3cace7f7a2de2500641b88",
   "name": "Spotify",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-09T09:05:19Z"
+  "updatedAt": "2026-12-20T03:29:23Z"
  },
  "sudaxiaoyuanapp": {
   "slug": "sudaxiaoyuanapp",
@@ -19816,26 +19816,26 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TencentVideoAdBlock.sgmodule",
-  "sha": "c30f487168f893674079ab2b339c4057cf76a546",
+  "sha": "94a117f9472a6ade255e8e1e25a1ae8a117cdc8c",
   "name": "Hey腾讯视频！",
-  "description": "v1.34：支持腾讯视频 9.05.06，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：开屏排期置空后未写入空日期表覆盖本地旧缓存、第三次启动冒出阿里 Tanx 互动开屏广告。自定义：模块参数 tabbar。",
+  "description": "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。",
   "author": "Hey-sayiwanna",
   "version": "1.0.0",
   "category": "media",
-  "updatedAt": "2026-12-19T13:01:59Z"
+  "updatedAt": "2026-12-20T03:29:11Z"
  },
  "tencentvideohd-ipad": {
   "slug": "tencentvideohd-ipad",
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TencentVideoHD-iPad.sgmodule",
-  "sha": "d6808ff8a34eeec90a467c4b6522e7c3fa1a0259",
+  "sha": "8ffd5a55b917540a309c0ab4832615ab02fe9f51",
   "name": "Hey腾讯视频HD！",
-  "description": "v1.24：支持腾讯视频 HD（iPad）9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：开屏排期置空后未写入空日期表覆盖本地旧缓存、阿里 Tanx 第三方 DSP 互动开屏广告漏拦。自定义：模块参数里可隐藏个人中心「更多功能」、切换脚本引擎。",
+  "description": "v1.25：支持腾讯视频 HD（iPad）9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数里可隐藏个人中心「更多功能」、切换脚本引擎。",
   "author": "Hey-sayiwanna",
   "version": "1.0.0",
   "category": "media",
-  "updatedAt": "2026-12-19T13:02:00Z"
+  "updatedAt": "2026-12-20T03:29:11Z"
  },
  "weibopure": {
   "slug": "weibopure",
