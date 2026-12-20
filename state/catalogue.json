@@ -18204,26 +18204,26 @@
   "repo": "mickeu/surge",
   "branch": "main",
   "path": "LocalDeviceLoopback.sgmodule",
-  "sha": "ab18fc1bca4eeb4bcaf28e8be810c07bad5040e9",
+  "sha": "551ff1ee0d8e595267b927a76f9c6f75c400b233",
   "name": "Local Device Loopback",
   "description": "Reflect 10.7.0.1 back to this device for on-device developer tools. Surge 5.102.0+ [IP Rewrite] 官方示例：让 Surge 充当 LocalDevVPN。支持 coredevice-toolkit (cdtk) 免电脑 CoreDevice RSD 极客工具链",
   "author": "mickeu",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-25T00:00:58Z"
+  "updatedAt": "2026-12-20T02:02:10Z"
  },
  "memorytraffic": {
   "slug": "memorytraffic",
   "repo": "mickeu/surge",
   "branch": "main",
   "path": "MemoryTraffic.sgmodule",
-  "sha": "7d64136044122277760b8ed0fbfd27f18acaf0fe",
+  "sha": "d47de02b386842bd89f1db04bd30e42f72b5e712",
   "name": "内存流量Tailscale实时监控",
   "description": "内存 + 流量 + Tailscale 状态卡：会话状态、本机、DERP、出口、流量（TCP/UDP 连接数）、设备在线数与直连中继分布、设备列表。入站设备自动识别，参数页无需填写任何设备",
   "author": "mickeu",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-05T02:00:57Z"
+  "updatedAt": "2026-12-20T02:02:11Z"
  },
  "miniwatts-realbattery": {
   "slug": "miniwatts-realbattery",
@@ -18334,13 +18334,13 @@
   "repo": "mickeu/surge",
   "branch": "main",
   "path": "YouTube.Enhance.sgmodule",
-  "sha": "16cd8201f53700d57b0beb128c24a2440fdad730",
+  "sha": "e0a94ddddea7627638081dc8ceb0ef244f91cef2",
   "name": "Youtube (Music) Enhance",
   "description": "适用于 Youtube & Youtube Music（mickeu 修改版：exit node/tailnet 入站设备放行，避免 UDP REJECT 导致 tailnet 设备打不开 YouTube）",
   "author": "mickeu",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-17T12:36:07Z"
+  "updatedAt": "2026-12-20T02:02:12Z"
  },
  "module-16": {
   "slug": "module-16",
@@ -18373,13 +18373,13 @@
   "repo": "mickeu/surge",
   "branch": "main",
   "path": "机场流量信息面板.sgmodule",
-  "sha": "3bf122ce3316c710a795345bedbc12357a2827a2",
+  "sha": "10fbe6354c9a550b1e848c55cceaedc2577abe92",
   "name": "机场流量信息面板",
   "description": "直接填写订阅链接，编辑页保留 10 组参数，面板仅显示已填写的订阅",
   "author": "mickeu",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-24T21:00:57Z"
+  "updatedAt": "2026-12-20T02:02:13Z"
  },
  "module-19": {
   "slug": "module-19",
@@ -18412,13 +18412,13 @@
   "repo": "mickeu/surge",
   "branch": "main",
   "path": "蛋蛋不语.sgmodule",
-  "sha": "5c425ad3557836468682ab33559a17e858bb7dd0",
+  "sha": "0a6996a9374123c2f3d8fd106d2923c0e42e79ef",
   "name": "蛋蛋不语VIP解锁",
   "description": "蛋蛋不语 - 解锁会员（1.0.2 起主后端改用 https://supabase.opengl.top/，备用 sb.danboxingqiu.cn，故同时覆盖 IP 与两个域名）",
   "author": "mickeu",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-28T14:00:53Z"
+  "updatedAt": "2026-12-20T02:02:14Z"
  },
  "module-22": {
   "slug": "module-22",
@@ -19673,13 +19673,13 @@
   "repo": "mickeu/surge",
   "branch": "main",
   "path": "MemoryTraffic-nx.sgmodule",
-  "sha": "5e105e6faf5d4f30321a315706d850662ea39908",
+  "sha": "e8eb75c0a0922c8c0c9affffe8bb0dd95faf9163",
   "name": "内存流量Tailscale实时监控",
   "description": "内存 + 流量 + Tailscale 状态卡：会话状态、本机、DERP、出口、流量（TCP/UDP 连接数）、设备在线数与直连中继分布、设备列表。入站设备自动识别，参数页无需填写任何设备",
   "author": "mickeu",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-28T01:55:31Z"
+  "updatedAt": "2026-12-20T02:02:11Z"
  },
  "memory-traffic": {
   "slug": "memory-traffic",
@@ -19712,13 +19712,13 @@
   "repo": "mickeu/surge",
   "branch": "main",
   "path": "Reloc_AntiSnapback.sgmodule",
-  "sha": "587f730b6f6a0eab2d6f06487448a1aa300cfd2a",
+  "sha": "be475088eeb91cfb9555d5e2c13073dbe2186c59",
   "name": "Reloc Anti-Snapback",
   "description": "Block Apple / AMap Wi-Fi+Cell location verification (gs-loc, gsp-ssl, bluedot) so long-distance virtual GPS stays put without breaking Apple Maps.",
   "author": "mickeu",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-08T15:28:16Z"
+  "updatedAt": "2026-12-20T02:02:12Z"
  },
  "maoyan-2": {
   "slug": "maoyan-2",
@@ -19868,13 +19868,13 @@
   "repo": "mickeu/surge",
   "branch": "main",
   "path": "kill-active-mcp-v10.sgmodule",
-  "sha": "cb618e9e72b2bc2a948b8ae2377c6615cf8a1d8f",
+  "sha": "8ca15b9cb9237f972cd211e4c572abe607d36fe3",
   "name": "打断连接 (MCP)",
   "description": "通过 Surge 内置 MCP 管理连接：定时/面板/请求/网络变化四种打断，外加链路卡住自动重连。支持 RULE、EXCLUDE、POLICY 三层筛选，DRY 试跑，MAX 上限，分场景通知",
   "author": "mickeu",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-08T15:28:17Z"
+  "updatedAt": "2026-12-20T02:02:13Z"
  },
  "all-in-one-2-x": {
   "slug": "all-in-one-2-x",
@@ -25114,5 +25114,18 @@
   "version": "v1.0.1",
   "category": "adblock",
   "updatedAt": "2026-12-19T12:16:11Z"
+ },
+ "sub-store-beta": {
+  "slug": "sub-store-beta",
+  "repo": "mickeu/surge",
+  "branch": "main",
+  "path": "Sub-Store-Beta.sgmodule",
+  "sha": "42f785fe3c06221fa7d3547ff30cbc599f2b96b6",
+  "name": "Sub-Store(β)",
+  "description": "支持 Surge 正式版的参数设置功能. 测落地功能 ability: http-client-policy, 同步配置的定时 cronexp: 55 23 * * *",
+  "author": "mickeu",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-20T02:02:12Z"
  }
 }
