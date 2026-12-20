@@ -1929,9 +1929,6 @@
 "pdd-checkin-points": "scripts",
 "bilibili-11": "adblock",
 "claude-cookiecleaner": "adblock",
-"tailscale-panel": "tools",
 "surge-memory-panel": "tools",
-"surge-monitor-ts-wg-v11": "tools",
-"tailscale-panel-v10": "tools",
-"tailscale-panel-v11": "tools"
+"surge-monitor-ts-wg": "tools"
 }

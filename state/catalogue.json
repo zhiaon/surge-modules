@@ -25089,19 +25089,6 @@
   "category": "adblock",
   "updatedAt": "2026-12-20T08:02:31Z"
  },
- "tailscale-panel": {
-  "slug": "tailscale-panel",
-  "repo": "Hellow2026/Network",
-  "branch": "main",
-  "path": "Tailscale-Panel.sgmodule",
-  "sha": "db2f93015efeae6577696e1f809834fe471687a5",
-  "name": "𝒯𝒶𝒾𝓁𝓈𝒸𝒶𝓁𝑒 ℳ𝑒𝓈𝒽 𝒮𝓉𝒶𝓉𝓊𝓈 𝒫𝒶𝓃𝑒𝓁",
-  "description": "内存流量实时监控 / Tailscale+WG 回环同一面板",
-  "author": "Hellow2026",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-20T15:01:43Z"
- },
  "surge-memory-panel": {
   "slug": "surge-memory-panel",
   "repo": "vfelix7/rule_module_script",
@@ -25115,43 +25102,17 @@
   "category": "adblock",
   "updatedAt": "2026-12-20T13:02:05Z"
  },
- "surge-monitor-ts-wg-v11": {
-  "slug": "surge-monitor-ts-wg-v11",
+ "surge-monitor-ts-wg": {
+  "slug": "surge-monitor-ts-wg",
   "repo": "Hellow2026/Network",
   "branch": "main",
-  "path": "Surge-Monitor-TS-WG-v11.sgmodule",
-  "sha": "a8256889689277bfbbe664b5fb28f6329bb9c418",
+  "path": "Surge-Monitor-TS-WG.sgmodule",
+  "sha": "ebaada15e2acc37c8b6558351cea8de8aa6e76fb",
   "name": "𝒮𝓊𝓇𝑔𝑒 ℳ𝑜𝓃𝒾𝓉𝑜𝓇 · 𝒯𝒶𝒾𝓁𝓈𝒸𝒶𝓁𝑒 · 𝒲𝒢",
-  "description": "内存流量实时监控 / Tailscale+WG 回环同一面板",
+  "description": "内存流量实时监控 / Tailscale 设备与参数 / WG 回环分开面板",
   "author": "Hellow2026",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-20T15:01:42Z"
- },
- "tailscale-panel-v10": {
-  "slug": "tailscale-panel-v10",
-  "repo": "Hellow2026/Network",
-  "branch": "main",
-  "path": "Tailscale-Panel-v10.sgmodule",
-  "sha": "db2f93015efeae6577696e1f809834fe471687a5",
-  "name": "𝒯𝒶𝒾𝓁𝓈𝒸𝒶𝓁𝑒 ℳ𝑒𝓈𝒽 𝒮𝓉𝒶𝓉𝓊𝓈 𝒫𝒶𝓃𝑒𝓁",
-  "description": "内存流量实时监控 / Tailscale+WG 回环同一面板",
-  "author": "Hellow2026",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-20T15:01:42Z"
- },
- "tailscale-panel-v11": {
-  "slug": "tailscale-panel-v11",
-  "repo": "Hellow2026/Network",
-  "branch": "main",
-  "path": "Tailscale-Panel-v11.sgmodule",
-  "sha": "db2f93015efeae6577696e1f809834fe471687a5",
-  "name": "𝒯𝒶𝒾𝓁𝓈𝒸𝒶𝓁𝑒 ℳ𝑒𝓈𝒽 𝒮𝓉𝒶𝓉𝓊𝓈 𝒫𝒶𝓃𝑒𝓁",
-  "description": "内存流量实时监控 / Tailscale+WG 回环同一面板",
-  "author": "Hellow2026",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-20T15:01:43Z"
+  "updatedAt": "2026-12-20T16:00:30Z"
  }
 }
