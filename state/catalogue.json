@@ -25063,19 +25063,6 @@
   "category": "adblock",
   "updatedAt": "2026-12-19T12:16:11Z"
  },
- "sub-store-beta": {
-  "slug": "sub-store-beta",
-  "repo": "mickeu/surge",
-  "branch": "main",
-  "path": "Sub-Store-Beta.sgmodule",
-  "sha": "42f785fe3c06221fa7d3547ff30cbc599f2b96b6",
-  "name": "Sub-Store(β)",
-  "description": "支持 Surge 正式版的参数设置功能. 测落地功能 ability: http-client-policy, 同步配置的定时 cronexp: 55 23 * * *",
-  "author": "mickeu",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-20T02:02:12Z"
- },
  "bilibili-11": {
   "slug": "bilibili-11",
   "repo": "neeko8/Surge",
