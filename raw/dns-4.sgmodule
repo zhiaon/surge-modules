@@ -1,20 +1,21 @@
 #!name=[顶部]DNS防泄露
-#!desc=国内域名走阿里DoH、国外域名加密直连1.1.1.1/8.8.8.8问，不让国内机构知道访问国外网站，并拦截App的HTTPDNS偷跑。依赖Servant9527/Surge-rule国内外名单；策略组名可在模块参数里改。（2026-12-21 10:31 更新）
+#!desc=国内域名走阿里DoH、国外域名加密直连1.1.1.1/8.8.8.8问，不让国内机构知道访问国外网站，并拦截App的HTTPDNS偷跑。依赖Servant9527/Surge-rule国内外名单；策略组名可在模块参数里改。（2026-12-21 20:17 更新）
 #!category=功能增强
-#!date=2026-12-21 10:31
-#!arguments=DirectPolicy:国内,ForeignPolicy:国外
-#!arguments-desc=DirectPolicy: 国内DoH走的策略组名，默认「国内」; ForeignPolicy: 国外DoH走的策略组名，默认「国外」
+#!date=2026-12-21 20:17
+#!arguments=DirectPolicy:国内,ForeignPolicy:落地
+#!arguments-desc=DirectPolicy: 国内DoH走的策略组名，默认「国内」; ForeignPolicy: 国外DoH走的策略组名，默认「落地」，不能选第一位是直连的组
 
 [General]
 dns-server = 223.5.5.5, 119.29.29.29
 encrypted-dns-server = https://1.1.1.1/dns-query, https://8.8.8.8/dns-query
-encrypted-dns-follow-outbound-mode = false
+encrypted-dns-follow-outbound-mode = true
 hijack-dns = *:53
 
 [Host]
 DOMAIN-SET:https://cdn.jsdelivr.net/gh/Servant9527/Surge-rule@main/ChinaMax_Domain.list = server:https://223.5.5.5/dns-query
 RULE-SET:https://cdn.jsdelivr.net/gh/Servant9527/Surge-rule@main/China.list = server:https://223.5.5.5/dns-query
 *.cn = server:https://223.5.5.5/dns-query
+* = server:https://223.5.5.5/dns-query,https://1.12.12.12/dns-query
 
 [Rule]
 IP-CIDR,223.5.5.5/32,{{{DirectPolicy}}},no-resolve
@@ -39,7 +40,6 @@ DOMAIN, httpdns-v6.gslb.yy.com, REJECT
 URL-REGEX, "^http:\/\/103\.44\.58\.64\/md\?", REJECT
 URL-REGEX, "^http:\/\/cdn\.wup\.huya\.com\/launch\/queryHttpDns", REJECT
 DOMAIN, dns2.q2cdn.com, REJECT
-URL-REGEX, "^http:\/\/xmc\.ximalaya\.com\/xmlymain-login-web\/login\/", REJECT
 DOMAIN, dns.weixin.qq.com, REJECT
 DOMAIN, dns.weixin.qq.com.cn, REJECT
 DOMAIN, aedns.weixin.qq.com, REJECT
@@ -122,7 +122,6 @@ DOMAIN, dns.iqiyi.com, REJECT
 DOMAIN, doh.iqiyi.com, REJECT
 DOMAIN, dns.qiyipic.iqiyi.com, REJECT
 DOMAIN, httpdns.n.shifen.com, REJECT
-IP-CIDR, 186.76.76.200/32, REJECT, no-resolve
 IP-CIDR, 180.76.76.200/32, REJECT, no-resolve
 DOMAIN, httpdns.ocloud.heytapmobi.com, REJECT
 DOMAIN, httpdns.push.heytapmobi.com, REJECT
@@ -188,7 +187,7 @@ DOMAIN, httpdns.zybang.com, REJECT
 [Map Local]
 (?i)^https?:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/http\/urlConfig\.do$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/msglb\.91160\.com\/msg\/outer\/broker\/get$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/ucdc\d?-upaas\.uc\.cn\/api\/v\d\/dns_query\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/ucdc2-upaas\.uc\.cn\/api\/v\d\/dns_query\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/gw-cn\.jiaoliuqu\.com\/taqu-im-broadcast-srv\/v\d\/Comet\/get\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [URL Rewrite]

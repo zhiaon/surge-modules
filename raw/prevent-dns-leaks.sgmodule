@@ -1,8 +1,8 @@
 #!name=DNS防泄露
-#!desc=专为小白设计的DNS防泄露（2026-12-10 更新）（2026-12-17 21:33 更新）
+#!desc=专为小白设计的DNS防泄露（2026-12-10 更新）（2026-12-21 13:12 更新）
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/Other_icon/120px/Prevent_DNS_Leaks.png
 #!category=功能增强
-#!date=2026-12-17 21:33
+#!date=2026-12-21 13:12
 
 [Rule]
 DOMAIN-SUFFIX, dnsleaktest.com,落地
@@ -20,7 +20,6 @@ DOMAIN-SUFFIX, whrq.net,落地
 DOMAIN-SUFFIX, astrill.com,落地
 DOMAIN-SUFFIX, astrill.org,落地
 DOMAIN-SUFFIX, dnsleak.asn247.net,落地
-DOMAIN-SUFFIX, surfshark.com,落地
 DOMAIN-SUFFIX, surfsharkdns.com,落地
 DOMAIN-SUFFIX, pixelscan.net,落地
 DOMAIN, ipv4.ping0.cc,落地

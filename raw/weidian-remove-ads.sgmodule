@@ -1,15 +1,14 @@
 #!name=微店去广告
-#!desc=移除开屏广告、弹窗广告、猜你喜欢、猜你想搜、关注推荐，精简搜索页和我的页面。（2026-12-16 09:47:38 更新）（2026-12-17 21:33 更新）
+#!desc=移除开屏广告、弹窗广告、猜你喜欢、猜你想搜、关注推荐，精简搜索页和我的页面。（2026-12-16 09:47:38 更新）（2026-12-21 13:12 更新）
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Weidian.png
 #!category=去广告
-#!date=2026-12-17 21:33
+#!date=2026-12-21 13:12
 
 [Map Local]
 (?i)^https:\/\/thor\.weidian\.com\/ares\/home\.splash\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/thor\.weidian\.com\/warlock\/recommend\.guessULike\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/thor\.weidian\.com\/poseidon\/exhibit\.spaceJson\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/thor\.weidian\.com\/ares\/app\.dialog\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/thor\.weidian\.com\/warlock\/recommend\.guessULike\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/thor\.weidian\.com\/feedserver\/feed\.similarRecFeeds\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/thor\.weidian\.com\/faith\/search\.hotRecShadowWord\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/thor\.weidian\.com\/faith\/search\.getProcessTopics\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"

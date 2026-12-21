@@ -1,13 +1,12 @@
 #!name=漫客栈去广告
-#!desc=移除开屏广告、漫画广告、小说章末广告，精简我的页面。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）
+#!desc=移除开屏广告、漫画广告、小说章末广告，精简我的页面。（2026-12-16 09:48:23 更新）（2026-12-21 13:12 更新）
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/MKZ.png
 #!category=去广告
-#!date=2026-12-17 21:33
+#!date=2026-12-21 13:12
 
 [Map Local]
 (?i)^https:\/\/base\.mkzcdn\.com\/advert\/app\/read\/v\d data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/base\.mkzcdn\.com\/advert\/app\/story\/read\/v\d data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/base\.mkzcdn\.com\/advert\/app\/task\/motivate\/v\d data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/base\.mkzcdn\.com\/advert\/app\/task\/motivate\/v\d data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/base\.mkzcdn\.com\/advert\/app\/user\/slide\d\/v\d\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 

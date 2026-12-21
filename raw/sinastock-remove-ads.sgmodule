@@ -1,8 +1,8 @@
 #!name=新浪财经去广告
-#!desc=移除开屏广告、弹窗广告、横幅广告、信息流广告，精简我的页面。（2026-12-16 10:08:29 更新）（2026-12-17 21:33 更新）
+#!desc=移除开屏广告、弹窗广告、横幅广告、信息流广告，精简我的页面。（2026-12-16 10:08:29 更新）（2026-12-21 13:12 更新）
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/SinaStock.png
 #!category=去广告
-#!date=2026-12-17 21:33
+#!date=2026-12-21 13:12
 
 
 # ---- 以下来自 [Body Rewrite]，Surge 无等价语法 ----
@@ -15,7 +15,6 @@
 [Map Local]
 (?i)^https:\/\/news\.cj\.sina\.cn\/search\/tips\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/search\.cj\.sina\.cn\/stock\/get_index_new\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/news\.cj\.sina\.cn\/search\/tips\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/recommend\.cj\.sina\.cn\/app\/v2\/search\/discovery$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/quotes\.sina\.com\.cn\/cn\/api\/openapi\.php\/PriceChangeService\.getSearchList\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 

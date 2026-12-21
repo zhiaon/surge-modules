@@ -1,8 +1,8 @@
 #!name=快看漫画去广告
-#!desc=移除开屏广告、悬浮窗、漫画广告、社区广告、各类弹窗，精简顶部标签、我的页面。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）
+#!desc=移除开屏广告、悬浮窗、漫画广告、社区广告、各类弹窗，精简顶部标签、我的页面。（2026-12-16 09:48:23 更新）（2026-12-21 13:12 更新）
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/KuaiKanComic.png
 #!category=去广告
-#!date=2026-12-17 21:33
+#!date=2026-12-21 13:12
 
 [Rule]
 DOMAIN, ad.v3mh.com, REJECT
@@ -20,7 +20,6 @@ DOMAIN, ipv4.kkmh.com, REJECT
 (?i)^https:\/\/(cdn-)?pay\.kkmh\.com\/v\d\/kb\/comic_page_banner\/detail data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/(cdn-)?api\.kkmh\.com\/v\d\/business\/fake_push\/info data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/(cdn-)?shop\.kkmh\.com\/mbff\/popup_administration\/page_management_popup_administration$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/(cdn-)?api\.kkmh\.com\/v\d\/business\/mine\/business_config data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/(cdn-)?pay\.kkmh\.com\/v\d\/vip\/banner_tip_list data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/(cdn-)?pay\.kkmh\.com\/v\d\/vip\/charge_tip_list data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/h5\.kuaikanmanhua\.com\/v\d\/kb\/recharge_good\/list_h5 data-type=text data="{}" status-code=200 header="Content-Type:application/json"

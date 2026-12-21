@@ -1,7 +1,7 @@
 #!name=跳过代理列表
 #!category=功能增强
-#!desc=跳过部分应用的代理检测（2026-12-17 21:33 更新）
-#!date=2026-12-17 21:33
+#!desc=跳过部分应用的代理检测（2026-12-21 12:28 更新）
+#!date=2026-12-21 12:28
 
 [Rule]
 DOMAIN,msmp.abchina.com.cn,REJECT
@@ -16,7 +16,6 @@ always-real-ip = %APPEND% easy-login.10099.com.cn,*-update.xoyocdn.com,id6.me,op
 # gate.lagou.com：拉勾招聘
 # www.abchina.com.cn 中国农业银行
 # www.shanbay.com 扇贝单词消息中心
-# www.google.com 成都公积金
 # login-service.mobile-bank.psbc.com,mobile-bank.psbc.com 中国邮政储蓄银行
 # easy-login.10099.com.cn 中国广电
 # *-update.xoyocdn.com 剑网三无界

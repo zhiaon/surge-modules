@@ -18100,13 +18100,13 @@
   "repo": "Siriusrry/Surge",
   "branch": "master",
   "path": "Module/Routing-Rules/Routing-Rules.sgmodule",
-  "sha": "0ecacfb5ab57711bebe2bd2acc7aadbbe2c7511c",
+  "sha": "a7c26487522b1d5d765b8c3cd01f7e6c27fa15ed",
   "name": "Traffic Routing Rules",
   "description": "Personal routing rules",
   "author": "Siriusrry",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-02T19:00:50Z"
+  "updatedAt": "2026-12-21T13:04:42Z"
  },
  "tiktok-us": {
   "slug": "tiktok-us",
@@ -21272,13 +21272,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "AliYunDrive_remove_ads.sgmodule",
-  "sha": "42299f7f28c4cb1aeedfde20f28287ac2c58efcc",
+  "sha": "d33348724f41ee13e0b831e0bb10cecc7974b7a2",
   "name": "阿里云盘去广告",
-  "description": "移除首页广告横幅、弹窗和顶部奖励。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）",
+  "description": "移除首页广告横幅、弹窗和顶部奖励。（2026-12-16 09:48:23 更新）（2026-12-21 13:12 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:30Z"
+  "updatedAt": "2026-12-21T13:04:26Z"
  },
  "amap-remove-ads": {
   "slug": "amap-remove-ads",
@@ -21467,26 +21467,26 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "BiliComic_remove_ads.sgmodule",
-  "sha": "674335828c29e3e88c99a19976df1e6bb8c2bc0a",
+  "sha": "732c586e5999398ccb441cdae8dd402a3148e20d",
   "name": "哔哩哔哩漫画去广告",
-  "description": "移除开屏广告、应用内悬浮窗、各类横幅广告、你可能喜欢、小说推荐、首页弹窗，精简首页标签、底栏活动按钮和我的页面。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）",
+  "description": "移除开屏广告、应用内悬浮窗、各类横幅广告、你可能喜欢、小说推荐、首页弹窗，精简首页标签、底栏活动按钮和我的页面。（2026-12-16 09:48:23 更新）（2026-12-21 13:12 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:33Z"
+  "updatedAt": "2026-12-21T13:04:26Z"
  },
  "bilibili-10": {
   "slug": "bilibili-10",
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "Bilibili合集.sgmodule",
-  "sha": "b464171476694fe4df175e6c2768f456ce7b4962",
+  "sha": "1dd0c2fb5c3697c141b31d0a353366c5b18176e7",
   "name": "哔哩哔哩合集",
-  "description": "哔哩哔哩合集：1.Biliverse增强（自定义首页标签/顶栏/底栏、分区、我的页面）；2.去广告（开屏/信息流/青少年弹窗/空降助手跳广告）；3.屏蔽PCDN（封PCDN节点与HTTPDNS，只走官方节点改善直播缓冲）。三合一（2026-12-17 22:07 更新）",
+  "description": "哔哩哔哩合集：1.Biliverse增强（自定义首页标签/顶栏/底栏、分区、我的页面）；2.去广告（开屏/信息流/青少年弹窗/空降助手跳广告）；3.屏蔽PCDN（封PCDN节点与HTTPDNS，只走官方节点改善直播缓冲）。三合一（2026-12-21 12:34 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:33Z"
+  "updatedAt": "2026-12-21T13:04:27Z"
  },
  "bitqiupan-remove-ads": {
   "slug": "bitqiupan-remove-ads",
@@ -21610,13 +21610,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "CaixinMedia_remove_ads.sgmodule",
-  "sha": "27d3c4b86d118dc9b5393fb5b996509fbf2220f4",
+  "sha": "2216ac6e25d33a2fe4ebbe72df29e639040f6c0e",
   "name": "财新去广告",
-  "description": "过滤财新广告（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）",
+  "description": "过滤财新广告（2026-12-16 09:48:23 更新）（2026-12-21 13:12 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:34Z"
+  "updatedAt": "2026-12-21T13:04:28Z"
  },
  "catearfm-remove-ads": {
   "slug": "catearfm-remove-ads",
@@ -21818,13 +21818,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "Dewu_remove_ads.sgmodule",
-  "sha": "ac8ba3247f691cf00509a16e13314f42bf77d3e3",
+  "sha": "62cd2bd0431f2e29af3c7ab08d6fd23ae134e957",
   "name": "得物去广告",
-  "description": "移除开屏广告、弹窗、搜索词填充、热搜榜、猜你想搜、推荐关注、推荐信息流，精简消息中心和我的页面。（2026-12-10 更新）（2026-12-17 21:33 更新）",
+  "description": "移除开屏广告、弹窗、搜索词填充、热搜榜、猜你想搜、推荐关注、推荐信息流，精简消息中心和我的页面。（2026-12-10 更新）（2026-12-21 13:12 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:37Z"
+  "updatedAt": "2026-12-21T13:04:28Z"
  },
  "didi-remove-ads": {
   "slug": "didi-remove-ads",
@@ -22182,13 +22182,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "GuideRank_remove_ads.sgmodule",
-  "sha": "a9f61bfebaee4ff0c6372b08e9e04e18f117a258",
+  "sha": "66d90ec2d5c8c38470f4a48ff6a23d02a8811dfb",
   "name": "盖得排行去广告",
-  "description": "精简首页、移除分类横幅推广、单单返猜你喜欢和编辑精选，移除我的页面推广。（2026-12-16 10:08:29 更新）（2026-12-17 21:33 更新）",
+  "description": "精简首页、移除分类横幅推广、单单返猜你喜欢和编辑精选，移除我的页面推广。（2026-12-16 10:08:29 更新）（2026-12-21 13:12 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:41Z"
+  "updatedAt": "2026-12-21T13:04:29Z"
  },
  "hkdouyin-remove-ads": {
   "slug": "hkdouyin-remove-ads",
@@ -22208,13 +22208,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "HUPU_remove_ads.sgmodule",
-  "sha": "f324efb67a0af00b29824bb8e932474d873e0f42",
+  "sha": "7eb8661a6aab4e0b7886d468c0ccc71b8566124b",
   "name": "虎扑去广告",
-  "description": "移除虎扑开屏广告、首页顶部推广、我的页面多余模块及各类横幅推广。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）",
+  "description": "移除虎扑开屏广告、首页顶部推广、我的页面多余模块及各类横幅推广。（2026-12-16 09:48:23 更新）（2026-12-21 13:12 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:41Z"
+  "updatedAt": "2026-12-21T13:04:29Z"
  },
  "hantinghotels-remove-ads": {
   "slug": "hantinghotels-remove-ads",
@@ -22442,13 +22442,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "KebidaDushu_remove_ads.sgmodule",
-  "sha": "6cbdf3a7d571b2c5fab3ec90489eb2d45f56fb17",
+  "sha": "b09c31656da56c5ae76d0c7d48115796af23c8ed",
   "name": "帆书去广告",
-  "description": "移除弹窗和会员任务，精简首页、听书页面、课程菜单和我的页面。（2026-12-16 11:01:30 更新）（2026-12-17 21:33 更新）",
+  "description": "移除弹窗和会员任务，精简首页、听书页面、课程菜单和我的页面。（2026-12-16 11:01:30 更新）（2026-12-21 13:12 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:44Z"
+  "updatedAt": "2026-12-21T13:04:30Z"
  },
  "keep-remove-ads": {
   "slug": "keep-remove-ads",
@@ -22533,13 +22533,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "KuaiKanComic_remove_ads.sgmodule",
-  "sha": "91e3d63e17424e0036b313ccaa9043e9b93da18b",
+  "sha": "8a0a744d6a010381fffdba819c837a40e0ba639d",
   "name": "快看漫画去广告",
-  "description": "移除开屏广告、悬浮窗、漫画广告、社区广告、各类弹窗，精简顶部标签、我的页面。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）",
+  "description": "移除开屏广告、悬浮窗、漫画广告、社区广告、各类弹窗，精简顶部标签、我的页面。（2026-12-16 09:48:23 更新）（2026-12-21 13:12 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:45Z"
+  "updatedAt": "2026-12-21T13:04:30Z"
  },
  "kuaishou-remove-ads": {
   "slug": "kuaishou-remove-ads",
@@ -22663,13 +22663,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "MKZ_remove_ads.sgmodule",
-  "sha": "4f71ea89e339d2b5313594514514a75e80f8921b",
+  "sha": "c14da108cb951f58001e195bb819421b5b4ac670",
   "name": "漫客栈去广告",
-  "description": "移除开屏广告、漫画广告、小说章末广告，精简我的页面。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）",
+  "description": "移除开屏广告、漫画广告、小说章末广告，精简我的页面。（2026-12-16 09:48:23 更新）（2026-12-21 13:12 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:47Z"
+  "updatedAt": "2026-12-21T13:04:31Z"
  },
  "mafengwo-remove-ads": {
   "slug": "mafengwo-remove-ads",
@@ -22715,13 +22715,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "MangoTV_remove_ads.sgmodule",
-  "sha": "5c601d7d4bd8f990ae14bbbc8bce94c6f7dba866",
+  "sha": "ad8389f4f96ff4729d288f05186051768bf8e163",
   "name": "芒果TV去广告",
-  "description": "移除开屏广告、信息流广告、播放页广告，精简我的页面。（2026-12-16 11:01:30 更新）（2026-12-17 21:33 更新）",
+  "description": "移除开屏广告、信息流广告、播放页广告，精简我的页面。（2026-12-16 11:01:30 更新）（2026-12-21 13:12 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:47Z"
+  "updatedAt": "2026-12-21T13:04:32Z"
  },
  "meetyou-remove-ads": {
   "slug": "meetyou-remove-ads",
@@ -22923,13 +22923,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "NeteaseNews_remove_ads.sgmodule",
-  "sha": "bf1f87558e622ee65465abcb1a7d5eb323b22d1f",
+  "sha": "1d07c2d00a617f2163092367e474ae6c8db862da",
   "name": "网易新闻去广告",
-  "description": "移除开屏广告、置顶新闻、热搜列表和搜索栏填充词。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）",
+  "description": "移除开屏广告、置顶新闻、热搜列表和搜索栏填充词。（2026-12-16 09:48:23 更新）（2026-12-21 13:12 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:50Z"
+  "updatedAt": "2026-12-21T13:04:33Z"
  },
  "nodelinkcheck": {
   "slug": "nodelinkcheck",
@@ -23092,26 +23092,26 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "Prevent_DNS_Leaks.sgmodule",
-  "sha": "4c0489d3360e4e2dcb16ed74f34c516fa98304f4",
+  "sha": "c95bf0f361faa0c8c034dd52da78aa25d60e1998",
   "name": "DNS防泄露",
-  "description": "专为小白设计的DNS防泄露（2026-12-10 更新）（2026-12-17 21:33 更新）",
+  "description": "专为小白设计的DNS防泄露（2026-12-10 更新）（2026-12-21 13:12 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:52Z"
+  "updatedAt": "2026-12-21T13:04:33Z"
  },
  "pupumall-remove-ads": {
   "slug": "pupumall-remove-ads",
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "PuPuMall_remove_ads.sgmodule",
-  "sha": "4c1c6ff5420d765a569895cd3460b2bdf2b70459",
+  "sha": "310927c5fd649ae25eae8e631d2e5ee46c25fbbb",
   "name": "朴朴超市去广告",
-  "description": "移除超市去开屏广告，移除首页顶部轮播图和图标广告、启动小弹图广告、首页右下角悬浮动画、搜索热搜榜、搜索建议词、搜索发现热词、订单页面商，精简我的页面。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）",
+  "description": "移除超市去开屏广告，移除首页顶部轮播图和图标广告、启动小弹图广告、首页右下角悬浮动画、搜索热搜榜、搜索建议词、搜索发现热词、订单页面商，精简我的页面。（2026-12-16 09:48:23 更新）（2026-12-21 13:12 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:52Z"
+  "updatedAt": "2026-12-21T13:04:34Z"
  },
  "qqksong-remove-ads": {
   "slug": "qqksong-remove-ads",
@@ -23482,13 +23482,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "SinaStock_remove_ads.sgmodule",
-  "sha": "402ba00073a5236835b994d4568c7300d80c581b",
+  "sha": "c8c524f1de72a30f49949b6b69dfbe8c7b4ec199",
   "name": "新浪财经去广告",
-  "description": "移除开屏广告、弹窗广告、横幅广告、信息流广告，精简我的页面。（2026-12-16 10:08:29 更新）（2026-12-17 21:33 更新）",
+  "description": "移除开屏广告、弹窗广告、横幅广告、信息流广告，精简我的页面。（2026-12-16 10:08:29 更新）（2026-12-21 13:12 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:56Z"
+  "updatedAt": "2026-12-21T13:04:34Z"
  },
  "skyworthdigitalpicamera-remove-ads": {
   "slug": "skyworthdigitalpicamera-remove-ads",
@@ -23599,13 +23599,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "Spotify(>=iOS15).sgmodule",
-  "sha": "8633e7087cc02825b7589739ce58fd5546d66d6b",
+  "sha": "1d7e7b790b6c3b087457d10e040ee65b323ab1f2",
   "name": "Spotify会员解锁(>=iOS15)",
-  "description": "2026.12.03 适配 Spotify 9.1.98 Nebula/Remote Config 接口，会员配置、首页与播放页去广告，集成歌词补全和双语翻译（2026-12-17 21:33 更新）",
+  "description": "2026.12.03 适配 Spotify 9.1.98 Nebula/Remote Config 接口，会员配置、首页与播放页去广告，集成歌词补全和双语翻译（2026-12-21 12:33 更新）",
   "author": "Servant9527",
   "version": "2026.12.03",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:57Z"
+  "updatedAt": "2026-12-21T13:04:35Z"
  },
  "spotify-lyrics-translation": {
   "slug": "spotify-lyrics-translation",
@@ -23703,13 +23703,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "Talkatone.sgmodule",
-  "sha": "6e5b28c66ece2cf99d928d9e37beb11044618bfb",
+  "sha": "712f9ce6bd6df42323fd7210fee772d5eea37cba",
   "name": "Talkatone分流及去广告",
-  "description": "Talkatone 日常使用模块，需进入参数编辑详细设置（2026-12-17 21:56 更新）",
+  "description": "Talkatone 日常使用模块，需进入参数编辑详细设置（2026-12-21 12:38 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:58Z"
+  "updatedAt": "2026-12-21T13:04:35Z"
  },
  "taobaotravel-remove-ads": {
   "slug": "taobaotravel-remove-ads",
@@ -23807,13 +23807,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "TestFlightDownload.sgmodule",
-  "sha": "8fdb318c2ef98bbf1ee77f64f64ff739e6575963",
+  "sha": "b64c90eb9ae18597bb1506e9bc4a1b5f01dffe85",
   "name": "TestFlight直连",
-  "description": "TestFlight 相关域名直连，解决开 Surge 时 TestFlight 无法加载/地区不可用问题（2026-12-17 21:33 更新）",
+  "description": "TestFlight 相关域名直连，解决开 Surge 时 TestFlight 无法加载/地区不可用问题（2026-12-21 12:28 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:00Z"
+  "updatedAt": "2026-12-21T13:04:36Z"
  },
  "testflightregionunlock": {
   "slug": "testflightregionunlock",
@@ -23836,19 +23836,6 @@
   "sha": "a2a8ba33e96df347f507c6d1a8da0d3747574618",
   "name": "天气通去广告",
   "description": "移除开屏广告、横幅广告、弹窗广告，精简底栏及我的页面。（2026-12-10 更新）（2026-12-17 21:33 更新）",
-  "author": "Servant9527",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:00Z"
- },
- "tieba-remove-ads": {
-  "slug": "tieba-remove-ads",
-  "repo": "Servant9527/Surge",
-  "branch": "main",
-  "path": "Tieba_remove_ads.sgmodule",
-  "sha": "fd28bb4eea9682824c76a5c29c9890dac0c22a8b",
-  "name": "百度贴吧去广告",
-  "description": "移除开屏广告、信息流广告和帖内广告，精简侧拉抽屉及我的页面。（2026-12-16 10:28:33 更新）（2026-12-17 21:33 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
@@ -23976,13 +23963,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "VVebo_repair.sgmodule",
-  "sha": "1b45472b633553d8e03293c7449a5a951006bda9",
+  "sha": "d495c072736daf701037be29778a8b87b0db3827",
   "name": "VVebo时间线修复",
-  "description": "修复失效的用户时间线和我的页面。使用此插件前需要禁用微博去广告插件，避免插件冲突导致失效。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）",
+  "description": "修复失效的用户时间线和我的页面。使用此插件前需要禁用微博去广告插件，避免插件冲突导致失效。（2026-12-16 09:48:23 更新）（2026-12-21 13:12 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:01Z"
+  "updatedAt": "2026-12-21T13:04:37Z"
  },
  "valorantbible-remove-ads": {
   "slug": "valorantbible-remove-ads",
@@ -24158,13 +24145,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "Weidian_remove_ads.sgmodule",
-  "sha": "4d7daaad032bee0457617ee4d7f05d0d67ec3572",
+  "sha": "a257e9ff68c5a3c141167b42404290249153f113",
   "name": "微店去广告",
-  "description": "移除开屏广告、弹窗广告、猜你喜欢、猜你想搜、关注推荐，精简搜索页和我的页面。（2026-12-16 09:47:38 更新）（2026-12-17 21:33 更新）",
+  "description": "移除开屏广告、弹窗广告、猜你喜欢、猜你想搜、关注推荐，精简搜索页和我的页面。（2026-12-16 09:47:38 更新）（2026-12-21 13:12 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:04Z"
+  "updatedAt": "2026-12-21T13:04:37Z"
  },
  "weimai-remove-ads": {
   "slug": "weimai-remove-ads",
@@ -24379,13 +24366,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "YouKu_Video_remove_ads.sgmodule",
-  "sha": "e2ed783ffa52685d997436e1dcf454ddbbcb3e0c",
+  "sha": "09610e24ec884809a532bb884557a94aa3230ae6",
   "name": "优酷视频去广告",
-  "description": "移除开屏广告、视频广告、信息流广告。其余广告由于请求已加密，故无法移除。（2026-12-16 10:08:29 更新）（2026-12-17 21:33 更新）",
+  "description": "移除开屏广告、视频广告、信息流广告。其余广告由于请求已加密，故无法移除。（2026-12-16 10:08:29 更新）（2026-12-21 13:12 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:06Z"
+  "updatedAt": "2026-12-21T13:04:39Z"
  },
  "youtube-enhance-3": {
   "slug": "youtube-enhance-3",
@@ -24556,19 +24543,6 @@
   "category": "adblock",
   "updatedAt": "2026-12-19T07:00:08Z"
  },
- "zhihu-remove-ads": {
-  "slug": "zhihu-remove-ads",
-  "repo": "Servant9527/Surge",
-  "branch": "main",
-  "path": "Zhihu_remove_ads.sgmodule",
-  "sha": "f226f7e1a43911f87e8998acca4fd0eaf30a1a3e",
-  "name": "知乎去广告",
-  "description": "移除HTTPDNS和QUIC传输配置，移除开屏广告、信息流广告、回答页广告，移除回答页下的相关回答、专栏卡片及圈子卡片，移除直答页面推荐知识库和提问推荐，移除评论区评论氛围满意度调查，精简首页顶部标签及我的页面。（2026-12-16 10:08:29 更新）（2026-12-17 21:33 更新）",
-  "author": "Servant9527",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:09Z"
- },
  "zhuanzhuan-remove-ads": {
   "slug": "zhuanzhuan-remove-ads",
   "repo": "Servant9527/Surge",
@@ -24587,13 +24561,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "ZongHeng_remove_ads.sgmodule",
-  "sha": "44ce2bbd33b14e3bfd7c26d8b3ead481987c25d6",
+  "sha": "afece2bef8d785e9ae358716925f77ce01e48abb",
   "name": "纵横小说去广告",
-  "description": "移除纵横小说开屏广告和弹窗（2026-12-10 更新）（2026-12-17 21:33 更新）",
+  "description": "移除纵横小说开屏广告和弹窗（2026-12-10 更新）（2026-12-21 13:12 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:09Z"
+  "updatedAt": "2026-12-21T13:04:39Z"
  },
  "zuiyou-remove-ads": {
   "slug": "zuiyou-remove-ads",
@@ -24613,13 +24587,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "[顶部]DNS防泄露.sgmodule",
-  "sha": "fb8b178a5eb0356569154fa7e0fd3dfcc4589f3d",
+  "sha": "15c830b642eed32c1b796ac481b55b90f8ed4bec",
   "name": "[顶部]DNS防泄露",
-  "description": "国内域名走阿里DoH、国外域名加密直连1.1.1.1/8.8.8.8问，不让国内机构知道访问国外网站，并拦截App的HTTPDNS偷跑。依赖Servant9527/Surge-rule国内外名单；策略组名可在模块参数里改。（2026-12-21 10:31 更新）",
+  "description": "国内域名走阿里DoH、国外域名加密直连1.1.1.1/8.8.8.8问，不让国内机构知道访问国外网站，并拦截App的HTTPDNS偷跑。依赖Servant9527/Surge-rule国内外名单；策略组名可在模块参数里改。（2026-12-21 20:17 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-21T03:01:52Z"
+  "updatedAt": "2026-12-21T13:04:40Z"
  },
  "adultraplus": {
   "slug": "adultraplus",
@@ -24639,26 +24613,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "blockAds.sgmodule",
-  "sha": "050e6fcd725f98dd1299b5d6b8709db097e1f9b4",
+  "sha": "0ccb55246bceb5f87df1d0c8cf10200bc15db77a",
   "name": "广告拦截&净化合集",
-  "description": "(支持约730款APP/小程序)针对部分APP和小程序广告进行拦截，某些APP要清除缓存或者重新安装拦截广告才会生效！规则明细可以查看本插件的注释（2026-12-17 21:33 更新）",
+  "description": "(支持约730款APP/小程序)针对部分APP和小程序广告进行拦截，某些APP要清除缓存或者重新安装拦截广告才会生效！规则明细可以查看本插件的注释（2026-12-21 13:12 更新）",
   "author": "奶思[https://github.com/fmz200]",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:10Z"
- },
- "boxjs-rewrite-surge": {
-  "slug": "boxjs-rewrite-surge",
-  "repo": "Servant9527/Surge",
-  "branch": "main",
-  "path": "boxjs.rewrite.surge.sgmodule",
-  "sha": "9b3efad30ae2617ab2b5c6504a5a673f45eed7f8",
-  "name": "BoxJs",
-  "description": "JavaScript数据管理器，用于管理脚本储存的数据。使用前请在本插件的详情页面为[PROXY]项分配代理策略。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）",
-  "author": "Servant9527",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:10Z"
+  "updatedAt": "2026-12-21T13:04:40Z"
  },
  "dev-loopback": {
   "slug": "dev-loopback",
@@ -24816,31 +24777,18 @@
   "category": "adblock",
   "updatedAt": "2026-12-19T07:00:12Z"
  },
- "script-hub-surge-2": {
-  "slug": "script-hub-surge-2",
-  "repo": "Servant9527/Surge",
-  "branch": "main",
-  "path": "script-hub.surge.sgmodule",
-  "sha": "f57196065bbaf12e35d1331ae23b5ab228a99b20",
-  "name": "Script-Hub",
-  "description": "将其他工具的Rewrite、Rule和JavaScript资源转换为Loon能识别的格式，使用前请在本插件的详情页面为[PROXY]项分配代理策略。在插件列表中点击此插件上的链接查看使用方法。（2026-12-10 更新）（2026-12-17 21:33 更新）",
-  "author": "Servant9527",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:12Z"
- },
  "skip-proxy-lists-2": {
   "slug": "skip-proxy-lists-2",
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "skip-proxy-lists.sgmodule",
-  "sha": "5b5f1335802677cd93366675299612dcce56f6bb",
+  "sha": "dd73b46a115d03f872d1cb4c993fd44d33a86f20",
   "name": "跳过代理列表",
-  "description": "跳过部分应用的代理检测（2026-12-17 21:33 更新）",
+  "description": "跳过部分应用的代理检测（2026-12-21 12:28 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:12Z"
+  "updatedAt": "2026-12-21T13:04:41Z"
  },
  "smzdm-remove-ads": {
   "slug": "smzdm-remove-ads",
@@ -24885,66 +24833,66 @@
   "slug": "fries-dns",
   "repo": "WenJunDuan/Rlues",
   "branch": "main",
-  "path": "surge/module/Fries.DNS.sgmodule",
-  "sha": "f783c20f15d5e0046562511d3d6a1e5119f881fd",
+  "path": "module/Fries.DNS.sgmodule",
+  "sha": "60f9335f774f38e44cc76aa21f00bcb1208a0741",
   "name": "🍟 Fries: 🌐 DNS (定制)",
   "description": "指定 Apple、境外服务、国内服务和路由器管理页的 DNS 解析器，适用于 Surge Mac、iOS 和 tvOS。",
   "author": "VirgilClyne (upstream), adapted",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-20T08:02:31Z"
+  "updatedAt": "2026-12-21T13:04:44Z"
  },
  "fries-general": {
   "slug": "fries-general",
   "repo": "WenJunDuan/Rlues",
   "branch": "main",
-  "path": "surge/module/Fries.General.sgmodule",
+  "path": "module/Fries.General.sgmodule",
   "sha": "5f8c3810658058ea8658dd03a50f30f6f9375cd8",
   "name": "🍟 Fries: 🌐 General (Apple 分流)",
   "description": "沿用 GetSomeFries 的系统代理例外和 HTTPS 解密排除。兼容局域网与 Surge Ponte 分流。",
   "author": "VirgilClyne (upstream), adapted",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-20T08:02:31Z"
+  "updatedAt": "2026-12-21T13:04:45Z"
  },
  "task-3": {
   "slug": "task-3",
   "repo": "WenJunDuan/Rlues",
   "branch": "main",
-  "path": "surge/module/Task.sgmodule",
+  "path": "module/Task.sgmodule",
   "sha": "fad57b6ce4b933af7569082b0e2a0abf7615b786",
   "name": "自己收藏脚本",
   "description": "B站每日任务",
   "author": "WenJunDuan",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:14Z"
+  "updatedAt": "2026-12-21T13:04:45Z"
  },
  "iringo-locationservice": {
   "slug": "iringo-locationservice",
   "repo": "WenJunDuan/Rlues",
   "branch": "main",
-  "path": "surge/module/ iRingo: 📍 LocationService.sgmodule",
+  "path": "module/ iRingo: 📍 LocationService.sgmodule",
   "sha": "bc352d039bcd47fd0513e07cb574e68ced5a82eb",
   "name": " iRingo: 📍 LocationService.sgmodule",
   "description": "在线加载 iRingo 1.0.1 定位脚本，无需手动复制文件。与上游定位模块二选一。",
   "author": "VirgilClyne[https://github.com/VirgilClyne]",
   "version": "1.0.1",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:15Z"
+  "updatedAt": "2026-12-21T13:04:46Z"
  },
  "iringo-news-2": {
   "slug": "iringo-news-2",
   "repo": "WenJunDuan/Rlues",
   "branch": "main",
-  "path": "surge/module/ iRingo: 📰 News.sgmodule",
+  "path": "module/ iRingo: 📰 News.sgmodule",
   "sha": "e07c0fbc4678725b9f55f6b5ecb8318405415115",
   "name": " iRingo: 📰 News.sgmodule",
   "description": "新闻分流由主配置固定走美国节点，CloudKit 网关直连。与上游 News 模块二选一。",
   "author": "VirgilClyne[https://github.com/VirgilClyne]",
   "version": "3.2.1",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:15Z"
+  "updatedAt": "2026-12-21T13:04:48Z"
  },
  "module-38": {
   "slug": "module-38",
@@ -25080,14 +25028,14 @@
   "slug": "claude-cookiecleaner",
   "repo": "WenJunDuan/Rlues",
   "branch": "main",
-  "path": "surge/module/Claude.CookieCleaner.sgmodule",
-  "sha": "4225ca7cfa0932b7b56f40b443f895243b24a944",
+  "path": "module/Claude.CookieCleaner.sgmodule",
+  "sha": "f7c9b3921b2e434f098f29455a2c1a78e6c710f5",
   "name": "Claude Login Reset",
   "description": "Force Claude iOS/Web session_expired on account APIs, then clear Claude/Anthropic web login cookies.",
   "author": "Codex",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-20T08:02:31Z"
+  "updatedAt": "2026-12-21T13:04:44Z"
  },
  "surge-memory-panel": {
   "slug": "surge-memory-panel",
