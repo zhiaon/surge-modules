@@ -24613,13 +24613,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "[顶部]DNS防泄露.sgmodule",
-  "sha": "39571ad90c7cba7cac24f1afe3d7f65fb1191769",
+  "sha": "8eeaab03bdfe5236fdc904738139ecf62e8dfe35",
   "name": "[顶部]DNS防泄露",
-  "description": "国内域名走阿里DoH、国外域名加密直连1.1.1.1/8.8.8.8问，不让国内机构知道访问国外网站，并拦截App的HTTPDNS偷跑。依赖Servant9527/Surge-rule国内外名单；策略组名可在模块参数里改。（2026-12-17 23:40 更新）",
+  "description": "国内域名走阿里DoH、国外域名加密直连1.1.1.1/8.8.8.8问，不让国内机构知道访问国外网站，并拦截App的HTTPDNS偷跑。依赖Servant9527/Surge-rule国内外名单；策略组名可在模块参数里改。（2026-12-21 09:30 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:09Z"
+  "updatedAt": "2026-12-21T01:44:48Z"
  },
  "adultraplus": {
   "slug": "adultraplus",
@@ -25107,12 +25107,12 @@
   "repo": "Hellow2026/Network",
   "branch": "main",
   "path": "SurgeMonitor.sgmodule",
-  "sha": "507890ea09bf77914563ba7106fb0b9a8e33708d",
+  "sha": "b92e9c93fda45cff7090b84e806a70dd328de9a3",
   "name": "𝒮𝓊𝓇𝑔𝑒 ℳ𝑜𝓃𝒾𝓉𝑜𝓇 · 𝒯𝒶𝒾𝓁𝓈𝒸𝒶𝓁𝑒 · 𝒲𝒢",
   "description": "𝒮𝓊𝓇𝑔𝑒 ℳ𝑜𝓃𝒾𝓉𝑜𝓇 / 𝒯𝒶𝒾𝓁𝓈𝒸𝒶𝓁𝑒 𝒲𝒾𝓇𝑒𝒢𝓊𝒶𝓇𝒹 合并面板",
   "author": "Hellow2026",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-21T00:01:54Z"
+  "updatedAt": "2026-12-21T01:44:41Z"
  }
 }

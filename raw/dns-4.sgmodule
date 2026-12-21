@@ -1,7 +1,7 @@
 #!name=[顶部]DNS防泄露
-#!desc=国内域名走阿里DoH、国外域名加密直连1.1.1.1/8.8.8.8问，不让国内机构知道访问国外网站，并拦截App的HTTPDNS偷跑。依赖Servant9527/Surge-rule国内外名单；策略组名可在模块参数里改。（2026-12-17 23:40 更新）
+#!desc=国内域名走阿里DoH、国外域名加密直连1.1.1.1/8.8.8.8问，不让国内机构知道访问国外网站，并拦截App的HTTPDNS偷跑。依赖Servant9527/Surge-rule国内外名单；策略组名可在模块参数里改。（2026-12-21 09:30 更新）
 #!category=功能增强
-#!date=2026-12-17 23:40
+#!date=2026-12-21 09:30
 #!arguments=DirectPolicy:国内
 #!arguments-desc=DirectPolicy: 国内DoH走的策略组名，默认「国内」
 
