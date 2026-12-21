@@ -36,7 +36,7 @@ export interface ModuleCardProps {
 
 const CARD_BASE =
   'group relative flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-line bg-raised ' +
-  'card-hover card-spotlight card-skip-paint';
+  'card-hover card-spotlight card-skip-paint card-breath';
 
 /**
  * The single card used everywhere a module is listed.
@@ -177,6 +177,7 @@ function ModuleCardImpl({ module, variant = 'default', className, hideTags, prio
   if (variant === 'horizontal') {
     return (
       <div data-fx-card className={cn(CARD_BASE, 'gap-0 p-4 sm:p-5', className)}>
+        <span className="card-breath-glow" aria-hidden="true" />
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -226,6 +227,7 @@ function ModuleCardImpl({ module, variant = 'default', className, hideTags, prio
       data-fx-card
       className={cn(CARD_BASE, featured ? 'gap-5 p-6 sm:p-7' : 'gap-4 p-4 sm:p-5', className)}
     >
+      <span className="card-breath-glow" aria-hidden="true" />
       {featured && (
         <span
           className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--color-accent),transparent)]"

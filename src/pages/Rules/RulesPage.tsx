@@ -349,8 +349,9 @@ export function RulesPage() {
               return (
                 <li
                   key={item.id}
-                  className="relative rounded-[var(--radius-lg)] border border-line bg-raised/40 p-4 sm:p-5"
+                  className="relative overflow-hidden rounded-[var(--radius-lg)] border border-line bg-raised/40 p-4 sm:p-5 card-breath"
                 >
+                  <span className="card-breath-glow" aria-hidden="true" />
                   <header className="flex items-start gap-3">
                     {/* Same lead column as a module card: avatar above, author name below. */}
                     <div className="mt-0.5 flex w-14 shrink-0 flex-col items-center gap-1">

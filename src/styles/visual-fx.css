@@ -465,3 +465,93 @@ html[data-theme='light'] .sponsor-breath {
     );
   opacity: 0.5;
 }
+
+/* --------------------------------------------- card breathing corner rays
+   Two soft diagonal beams from the top-left/top-right corners of every module
+   and rule set card, breathing in opacity and vertical reach. Composited
+   transform/opacity only; the layer sits at z-index -1 inside the card's own
+   stacking context (isolation: isolate) so text/buttons are untouched. */
+@keyframes card-breath-beam {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: translateY(-5%) rotate(var(--breath-angle)) scaleY(0.82);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(3%) rotate(var(--breath-angle)) scaleY(1.08);
+  }
+}
+
+.card-breath {
+  isolation: isolate;
+}
+
+.card-breath-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.card-breath-glow::before,
+.card-breath-glow::after {
+  content: '';
+  position: absolute;
+  top: -18%;
+  width: 64%;
+  height: 120%;
+  opacity: 0.55;
+  transform-origin: top center;
+  animation: card-breath-beam 5.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.card-breath-glow::before {
+  --breath-angle: 14deg;
+  left: -16%;
+  background: linear-gradient(
+    152deg,
+    color-mix(in srgb, var(--color-accent) 46%, transparent) 0%,
+    color-mix(in srgb, var(--color-accent) 18%, transparent) 24%,
+    transparent 58%
+  );
+}
+
+.card-breath-glow::after {
+  --breath-angle: -14deg;
+  right: -16%;
+  background: linear-gradient(
+    208deg,
+    color-mix(in srgb, #b07cff 44%, transparent) 0%,
+    color-mix(in srgb, #b07cff 16%, transparent) 24%,
+    transparent 58%
+  );
+  animation-delay: -2.7s;
+}
+
+.card-breath:nth-child(2n) .card-breath-glow::before {
+  animation-delay: -1.4s;
+}
+.card-breath:nth-child(2n) .card-breath-glow::after {
+  animation-delay: -4.1s;
+}
+
+html[data-theme='light'] .card-breath-glow::before {
+  background: linear-gradient(
+    152deg,
+    color-mix(in srgb, var(--color-accent) 24%, transparent) 0%,
+    color-mix(in srgb, var(--color-accent) 9%, transparent) 24%,
+    transparent 55%
+  );
+}
+html[data-theme='light'] .card-breath-glow::after {
+  background: linear-gradient(
+    208deg,
+    color-mix(in srgb, #b07cff 22%, transparent) 0%,
+    color-mix(in srgb, #b07cff 8%, transparent) 24%,
+    transparent 55%
+  );
+}
