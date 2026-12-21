@@ -20180,13 +20180,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "AppleNews/AppleNewsBilingual.sgmodule",
-  "sha": "485b65461aee9ef912ee71baa388e263c7a5870c",
+  "sha": "3ca598ba908e127ac1f1519398dc0ebc5ac43a93",
   "name": "Hey News！",
-  "description": "v3：支持 Apple News（iOS / iPadOS / macOS，含普通新闻稿与 News+ 杂志）。主要功能：去除信息流与文章内动态广告，默认走微软翻译在原生排版内生成轻字重次级灰中英双语对照（保留超链接与首字下沉）。自定义：模块参数（可切换繁体中文）。",
+  "description": "v4：支持 Apple News（iOS / iPadOS / macOS，含普通新闻稿与 News+ 杂志）。修复：补传 Loon 插件脚本参数，使繁体中文、翻译引擎、出口策略与译文样式设置正常生效。自定义：模块参数（可切换繁体中文）。",
   "author": "Hey-sayiwanna",
-  "version": "3",
+  "version": "4",
   "category": "adblock",
-  "updatedAt": "2026-12-18T05:26:54Z"
+  "updatedAt": "2026-12-21T16:02:01Z"
  },
  "xianyupure": {
   "slug": "xianyupure",
@@ -24379,13 +24379,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "YouTube.Enhance.sgmodule",
-  "sha": "94db10ffb897d4a688cec644321263903aec7bc9",
+  "sha": "5badf1df4e98055dfc7b00bb627e197cec454145",
   "name": "YouTube（music）增强",
-  "description": "适用于 Youtube & Youtube Music（2026-12-17 21:33 更新）",
+  "description": "适用于 Youtube & Youtube Music（2026-12-21 23:41 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:06Z"
+  "updatedAt": "2026-12-21T16:02:11Z"
  },
  "youtubesubtitlestranslation": {
   "slug": "youtubesubtitlestranslation",
