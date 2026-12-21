@@ -306,3 +306,21 @@ EXTRA_CURATED.update({
     'vpsdance:vercel-ai-gateway.list': 'Vercel AI Gateway',
     'vpsdance:voyage-ai.list': 'Voyage AI 嵌入模型',
 })
+
+
+# More VPSDance rule sets added by upstream sync on 2026-12-21.
+EXTRA_CURATED.update({
+    'vpsdance:anythingllm.list': 'AnythingLLM 本地知识库',
+    'vpsdance:artificial-analysis.list': 'Artificial Analysis 模型评测',
+    'vpsdance:baichuan-ai.list': '百川智能大模型',
+    'vpsdance:codebuddy.list': 'CodeBuddy / WorkBuddy AI 编程',
+    'vpsdance:context7.list': 'Context7 文档检索',
+    'vpsdance:kling-ai.list': '可灵 AI 视频生成',
+    'vpsdance:liblib.list': 'LiblibAI / LibTV 创作平台',
+    'vpsdance:metaso.list': '秘塔 AI 搜索',
+    'vpsdance:miaoda.list': '百度秒哒 AI 应用生成',
+    'vpsdance:openspec.list': 'OpenSpec 规范工具',
+    'vpsdance:rwkv.list': 'RWKV 大模型',
+    'vpsdance:sensenova.list': '商汤 SenseNova 日日新',
+    'vpsdance:tabbit.list': 'Tabbit AI 浏览器',
+})
