@@ -294,3 +294,15 @@ EXTRA_CURATED.update({
 for _key, _note in list(EXTRA_CURATED.items()):
     if _key.startswith('repcz:rules:'):
         EXTRA_CURATED.setdefault('masamisuki:' + _key.split(':', 2)[2], _note)
+
+
+# VPSDance rule sets added by upstream sync on 2026-12-21.
+EXTRA_CURATED.update({
+    'vpsdance:302-ai.list': '302.AI 模型聚合平台',
+    'vpsdance:aihubmix.list': 'AIHubMix 模型聚合服务',
+    'vpsdance:huawei-maas.list': '华为云 MaaS 模型服务',
+    'vpsdance:longcat.list': 'LongCat 大模型',
+    'vpsdance:nvidia-nim.list': 'NVIDIA NIM 推理微服务',
+    'vpsdance:vercel-ai-gateway.list': 'Vercel AI Gateway',
+    'vpsdance:voyage-ai.list': 'Voyage AI 嵌入模型',
+})
