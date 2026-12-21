@@ -1,1 +1,9 @@
-{}
+{
+ "vpsdance:302-ai.list": "302.AI",
+ "vpsdance:aihubmix.list": "AIHubMix",
+ "vpsdance:huawei-maas.list": "Huawei Cloud MaaS",
+ "vpsdance:longcat.list": "LongCat",
+ "vpsdance:nvidia-nim.list": "NVIDIA NIM",
+ "vpsdance:vercel-ai-gateway.list": "Vercel AI Gateway",
+ "vpsdance:voyage-ai.list": "Voyage AI"
+}

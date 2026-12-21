@@ -24613,13 +24613,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "[顶部]DNS防泄露.sgmodule",
-  "sha": "a785fe0a098f4d68b31eec0b847de7887c165c8a",
+  "sha": "fb8b178a5eb0356569154fa7e0fd3dfcc4589f3d",
   "name": "[顶部]DNS防泄露",
-  "description": "国内域名走阿里DoH、国外域名加密直连1.1.1.1/8.8.8.8问，不让国内机构知道访问国外网站，并拦截App的HTTPDNS偷跑。依赖Servant9527/Surge-rule国内外名单；策略组名可在模块参数里改。（2026-12-21 09:48 更新）",
+  "description": "国内域名走阿里DoH、国外域名加密直连1.1.1.1/8.8.8.8问，不让国内机构知道访问国外网站，并拦截App的HTTPDNS偷跑。依赖Servant9527/Surge-rule国内外名单；策略组名可在模块参数里改。（2026-12-21 10:31 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-21T02:01:59Z"
+  "updatedAt": "2026-12-21T03:01:52Z"
  },
  "adultraplus": {
   "slug": "adultraplus",
