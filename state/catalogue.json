@@ -25107,12 +25107,12 @@
   "repo": "Hellow2026/Network",
   "branch": "main",
   "path": "SurgeMonitor.sgmodule",
-  "sha": "998c10a553fdf20d2c2a742658585d6f58ca0c8d",
+  "sha": "507890ea09bf77914563ba7106fb0b9a8e33708d",
   "name": "𝒮𝓊𝓇𝑔𝑒 ℳ𝑜𝓃𝒾𝓉𝑜𝓇 · 𝒯𝒶𝒾𝓁𝓈𝒸𝒶𝓁𝑒 · 𝒲𝒢",
-  "description": "内存流量实时监控 / Tailscale 参数 / WG 回环分开面板",
+  "description": "𝒮𝓊𝓇𝑔𝑒 ℳ𝑜𝓃𝒾𝓉𝑜𝓇 / 𝒯𝒶𝒾𝓁𝓈𝒸𝒶𝓁𝑒 𝒲𝒾𝓇𝑒𝒢𝓊𝒶𝓇𝒹 合并面板",
   "author": "Hellow2026",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-20T23:19:08Z"
+  "updatedAt": "2026-12-21T00:01:54Z"
  }
 }
