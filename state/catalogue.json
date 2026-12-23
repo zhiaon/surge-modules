@@ -21480,13 +21480,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "Bilibili合集.sgmodule",
-  "sha": "6467ee95c6e188c2e01a825673ce7488930fc7a7",
+  "sha": "3bc1fd1dd54ac1e2ab0ce48b65f0e120c3ae39a5",
   "name": "哔哩哔哩合集",
   "description": "哔哩哔哩合集：1.Biliverse增强（自定义首页标签/顶栏/底栏、分区、我的页面）；2.去广告（开屏/信息流/青少年弹窗/空降助手跳广告）；3.屏蔽PCDN（封PCDN节点与HTTPDNS，只走官方节点改善直播缓冲）。三合一（2026-12-23 13:39 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-23T12:02:11Z"
+  "updatedAt": "2026-12-23T15:02:21Z"
  },
  "bitqiupan-remove-ads": {
   "slug": "bitqiupan-remove-ads",
@@ -21552,19 +21552,6 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-19T06:59:34Z"
- },
- "boxjs-4": {
-  "slug": "boxjs-4",
-  "repo": "Servant9527/Surge",
-  "branch": "main",
-  "path": "BoxJs.sgmodule",
-  "sha": "4ae04ee3e15490b5c5a4aa7ac8dcf922a9022a65",
-  "name": "BoxJs",
-  "description": "[脚本已镜像自仓] JavaScript数据管理器，用于管理脚本储存的数据。使用前请在本插件的详情页面为[PROXY]项分配代理策略。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）",
-  "author": "Servant9527",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-23T12:02:12Z"
  },
  "cclive-remove-ads": {
   "slug": "cclive-remove-ads",
@@ -23066,13 +23053,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "PinDuoDuo_remove_ads.sgmodule",
-  "sha": "64d25519c03a70890e9419f6a9569e4be6e30605",
+  "sha": "b1dc8c270fc135cb7e04a3c6dc18314b93a43135",
   "name": "拼多多去广告",
   "description": "移除开屏广告、底栏多多视频、会场入口、聊天页面精选推荐及推广，精简首页和个人中心。（2026-12-16 10:08:29 更新）（2026-12-23 14:05 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-23T07:01:55Z"
+  "updatedAt": "2026-12-23T15:02:21Z"
  },
  "pinterest-remove-ads": {
   "slug": "pinterest-remove-ads",
