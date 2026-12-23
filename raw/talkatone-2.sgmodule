@@ -1,8 +1,8 @@
 #!name=Talkatone分流及去广告
 #!category=功能增强
 #!icon=https://cdn.jsdelivr.net/gh/zirawell/R-Store@main/Res/Icon/App/talkatone.png
-#!desc=Talkatone 日常使用模块，需进入参数编辑详细设置（2026-12-21 12:38 更新）
-#!date=2026-12-21 12:38
+#!desc=Talkatone 日常使用模块，需进入参数编辑详细设置（2026-12-23 14:17 更新）
+#!date=2026-12-23 14:17
 #!arguments=节点检测:Talkatone, 代理分流:Talkatone
 #!arguments-desc=分流代理策略\n\n· 支持填入节点名称或代理分组名称指定分流\n\n· 默认值是首页节点\n\n· 本模块包含去广告规则，可去除部分第三方广告，仅适用于登陆后使用，不适用于软件注册。Talkatone 针对使用者 IP 的审查趋于严格，单纯的分流的做法可能在部分节点或网络环境下不再有效，建议分别测试有效节点
 
@@ -80,18 +80,7 @@ DOMAIN-SUFFIX,vm.talkatone.com,{{{代理分流}}}
 # 贴图服务地址，一般需要代理
 
 # 以下为该软件可能需要走直连的规则
-DOMAIN-SUFFIX,agkn.com,DIRECT
-DOMAIN-SUFFIX,crashlytics.com,DIRECT
-DOMAIN-SUFFIX,inmobi.com,DIRECT
-DOMAIN-SUFFIX,inner-active.mobi,DIRECT
-DOMAIN-SUFFIX,kochava.com,DIRECT
-DOMAIN-SUFFIX,mobilefuse.com,DIRECT
 DOMAIN-SUFFIX,talkatone.com,DIRECT
-IP-CIDR,205.164.56.0/24,DIRECT,no-resolve
-IP-CIDR,216.172.154.0/24,DIRECT,no-resolve
-IP-CIDR,50.117.27.0/24,DIRECT,no-resolve
-IP-CIDR,63.251.124.0/24,DIRECT,no-resolve
-IP-CIDR,69.46.75.0/24,DIRECT,no-resolve
 
 # 本模块暂不启用以下内容
 # [URL Rewrite]

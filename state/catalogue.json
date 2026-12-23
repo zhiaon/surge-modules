@@ -23066,13 +23066,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "PinDuoDuo_remove_ads.sgmodule",
-  "sha": "4cfee813e1fef02f66e96fff877786d49872db02",
+  "sha": "64d25519c03a70890e9419f6a9569e4be6e30605",
   "name": "拼多多去广告",
-  "description": "移除开屏广告、底栏多多视频、会场入口、聊天页面精选推荐及推广，精简首页和个人中心。（2026-12-16 10:08:29 更新）（2026-12-17 21:33 更新）",
+  "description": "移除开屏广告、底栏多多视频、会场入口、聊天页面精选推荐及推广，精简首页和个人中心。（2026-12-16 10:08:29 更新）（2026-12-23 14:05 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:51Z"
+  "updatedAt": "2026-12-23T07:01:55Z"
  },
  "pinterest-remove-ads": {
   "slug": "pinterest-remove-ads",
@@ -23690,13 +23690,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "Talkatone.sgmodule",
-  "sha": "712f9ce6bd6df42323fd7210fee772d5eea37cba",
+  "sha": "eface50cb587d666a28cf21740e1bd020ae2fc96",
   "name": "Talkatone分流及去广告",
-  "description": "Talkatone 日常使用模块，需进入参数编辑详细设置（2026-12-21 12:38 更新）",
+  "description": "Talkatone 日常使用模块，需进入参数编辑详细设置（2026-12-23 14:17 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-21T13:04:35Z"
+  "updatedAt": "2026-12-23T07:01:56Z"
  },
  "taobaotravel-remove-ads": {
   "slug": "taobaotravel-remove-ads",
@@ -24158,13 +24158,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "Weixin合集.sgmodule",
-  "sha": "7fd3b5b85fc3895cf9b6dbc89e5594dc39b69242",
+  "sha": "eb11eb3ed7e13c0a5374b01d1fda708218c0620c",
   "name": "微信合集",
-  "description": "微信合集：1.外部链接解锁（跳过中间界面，支付宝链接/被封禁链接弹窗跳转，微信中快照显示被封禁链接）；2.公众号去广告（过滤公众号文章广告）；3.小程序去广告（常用小程序去广告）。三合一（2026-12-17 22:07 更新）",
+  "description": "微信合集：1.外部链接解锁（跳过中间界面，支付宝链接/被封禁链接弹窗跳转，微信中快照显示被封禁链接）；2.公众号去广告（过滤公众号文章广告）；3.小程序去广告（常用小程序去广告）。三合一（2026-12-23 14:20 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:04Z"
+  "updatedAt": "2026-12-23T07:01:56Z"
  },
  "wutacamera-remove-ads": {
   "slug": "wutacamera-remove-ads",
@@ -24392,13 +24392,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "YouTube_remove_ads.sgmodule",
-  "sha": "9654cbd8088f9379c237a9fd81f6a5d5c7f6f939",
+  "sha": "48c94e74dbc671ea2638b8d8d143395cfdeabcd8",
   "name": "YouTube去广告",
-  "description": "移除YouTube视频、瀑布流、搜索和Shorts中的广告，移除底栏的Shorts按钮和上传按钮，增加画中画及字幕翻译功能。移除YouTube Music底栏的上传、选段和升级按钮，增加歌词翻译，支持二者的后台播放。此插件需要启用MitM over HTTP/2和QUIC回退保护。支持Premium订阅用户使用，不支持tvOS设备。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）",
+  "description": "移除YouTube视频、瀑布流、搜索和Shorts中的广告，移除底栏的Shorts按钮和上传按钮，增加画中画及字幕翻译功能。移除YouTube Music底栏的上传、选段和升级按钮，增加歌词翻译，支持二者的后台播放。此插件需要启用MitM over HTTP/2和QUIC回退保护。支持Premium订阅用户使用，不支持tvOS设备。（2026-12-16 09:48:23 更新）勿与 YouTube.Enhance 同装，装机只用 Enhance。（2026-12-23 14:05 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:07Z"
+  "updatedAt": "2026-12-23T07:01:57Z"
  },
  "youdaodict-remove-ads": {
   "slug": "youdaodict-remove-ads",
