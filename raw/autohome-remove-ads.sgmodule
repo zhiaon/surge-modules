@@ -2,7 +2,7 @@
 #!desc=移除开屏广告、各类广告横幅、各类信息流广告、各类弹窗推广、各类浮窗、我的页面广告。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/AutoHome.png
 #!category=去广告
-#!date=2026-12-17 21:33
+#!date=2026-12-23 19:00
 
 [Map Local]
 (?i)^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/carcard\/findEquitysV5 data-type=text data="{}" status-code=200 header="Content-Type:application/json"

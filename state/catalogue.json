@@ -21311,13 +21311,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "AutoHome_remove_ads.sgmodule",
-  "sha": "db827c389bcfb83299dce317473bac0960b8e7f6",
+  "sha": "d46ec11a405359258dc10e319c224aa8846eb05f",
   "name": "汽车之家去广告",
   "description": "移除开屏广告、各类广告横幅、各类信息流广告、各类弹窗推广、各类浮窗、我的页面广告。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:31Z"
+  "updatedAt": "2026-12-23T11:02:01Z"
  },
  "auto-join-tf": {
   "slug": "auto-join-tf",
@@ -21714,13 +21714,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "ColorfulClouds_remove_ads.sgmodule",
-  "sha": "1eba3399794cc88126893a8f1c9f91734ad578e8",
+  "sha": "d2acc9fcf77c2fa2af723b56f0159fd58ad61a6f",
   "name": "彩云天气去广告",
   "description": "移除首页推广、弹窗、悬浮窗、底栏天气助手和工具箱入口，移除我的页面广告横幅。（2026-12-16 09:49:59 更新）（2026-12-17 21:33 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:35Z"
+  "updatedAt": "2026-12-23T11:02:02Z"
  },
  "coolapk-remove-ads": {
   "slug": "coolapk-remove-ads",
@@ -23586,13 +23586,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "Spotify(>=iOS15).sgmodule",
-  "sha": "1d7e7b790b6c3b087457d10e040ee65b323ab1f2",
+  "sha": "cf3ff1d587c48fe75ef57d8be25367c4c4450c25",
   "name": "Spotify会员解锁(>=iOS15)",
   "description": "2026.12.03 适配 Spotify 9.1.98 Nebula/Remote Config 接口，会员配置、首页与播放页去广告，集成歌词补全和双语翻译（2026-12-21 12:33 更新）",
   "author": "Servant9527",
   "version": "2026.12.03",
   "category": "adblock",
-  "updatedAt": "2026-12-21T13:04:35Z"
+  "updatedAt": "2026-12-23T11:02:03Z"
  },
  "spotify-lyrics-translation": {
   "slug": "spotify-lyrics-translation",
