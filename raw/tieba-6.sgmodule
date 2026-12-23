@@ -2,7 +2,7 @@
 #!desc=移除开屏广告、信息流广告和帖内广告，精简侧拉抽屉及我的页面。（2026-12-16 10:28:33 更新）（2026-12-17 21:33 更新）
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Tieba.png
 #!category=去广告
-#!date=2026-12-17 21:33
+#!date=2026-12-23 19:11
 #!arguments=per_filter_video_thread:"\"true\""
 #!arguments-desc=per_filter_video_thread: 拦截推荐页面视频帖\n此项决定是否拦截首页推荐标签下的视频帖\n可选值: "true", "false"
 
@@ -29,6 +29,9 @@ IP-CIDR, 180.76.76.200/32, REJECT, no-resolve
 # [Body Rewrite 原样保留] http-response-jq (?i)^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/f\/excellent\/personalized '(if .banner_list?.app then .banner_list.app |= map(if .goods_info then .goods_info = [] else . end) else . end) | (if .thread_list then .thread_list |= map(select((.ala_info | not) and (.video_info | not) and (.is_ad | not) and (.ad_info | not) and (.goods_info | not))) else . end) | (if .live_answer then .live_answer = null else . end)'
 # [Body Rewrite 原样保留] http-response-jq (?i)^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/f\/frs\/generalTabList '(if .app_list then .app_list |= map(if .goods_info then .goods_info = [] else . end) else . end)'
 [Map Local]
+^https:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/(f\/ad\/getFeedAd|b\/ad\/adBid) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/(tiebac|c\.tieba)\.baidu\.com\/tiebaads\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/tieba\.baidu\.com\/c\/f\/member\/getMemberPopups$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/forum\/getInterestClassList$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/search\/discover$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https?:\/\/tieba\.baidu\.com\/c\/f\/search\/discover$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -36,9 +39,6 @@ IP-CIDR, 180.76.76.200/32, REJECT, no-resolve
 (?i)^http:\/\/c\.tieba\.baidu\.com\/c\/f\/forum\/hotforum$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [URL Rewrite]
-^https:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/(f\/ad\/getFeedAd|b\/ad\/adBid) reject-dict
-^https:\/\/(tiebac|c\.tieba)\.baidu\.com\/tiebaads\/ reject-dict
-^https:\/\/tieba\.baidu\.com\/c\/f\/member\/getMemberPopups$ reject-dict
 
 [Script]
 ProtoBuf处理 = type=http-response, pattern=^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/(f\/excellent\/personalized|f\/frs\/page|b\/ad\/adBid|f\/ad\/getFeedAd|f\/pb\/page|f\/frs\/threadlist|f\/frs\/generalTabList)\?cmd, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Tieba_tieba-proto.js, requires-body=true, binary-body-mode=true, max-size=-1, timeout=10, argument=per_filter_video_thread={{{per_filter_video_thread}}}

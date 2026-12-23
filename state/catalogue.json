@@ -21376,13 +21376,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "BaiduNetDisk_remove_ads.sgmodule",
-  "sha": "94fa6a28220d1308673ddeb1dd97cb342ffaf6dd",
+  "sha": "3dbe1cf59666c09a0cb04182a2657b7dff7060d0",
   "name": "百度网盘去广告",
   "description": "移除开屏广告、首页卡片广告、传输页面广告、各类弹窗，精简侧拉抽屉和我的页面。（2026-12-11 更新）（2026-12-17 21:33 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:32Z"
+  "updatedAt": "2026-12-23T12:02:10Z"
  },
  "baiduphoto-remove-ads": {
   "slug": "baiduphoto-remove-ads",
@@ -21480,13 +21480,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "Bilibili合集.sgmodule",
-  "sha": "4bb5b86ac45edbcbd0092f9e814ce0896d740ef2",
+  "sha": "6467ee95c6e188c2e01a825673ce7488930fc7a7",
   "name": "哔哩哔哩合集",
   "description": "哔哩哔哩合集：1.Biliverse增强（自定义首页标签/顶栏/底栏、分区、我的页面）；2.去广告（开屏/信息流/青少年弹窗/空降助手跳广告）；3.屏蔽PCDN（封PCDN节点与HTTPDNS，只走官方节点改善直播缓冲）。三合一（2026-12-23 13:39 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-23T05:59:34Z"
+  "updatedAt": "2026-12-23T12:02:11Z"
  },
  "bitqiupan-remove-ads": {
   "slug": "bitqiupan-remove-ads",
@@ -21558,13 +21558,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "BoxJs.sgmodule",
-  "sha": "9b3efad30ae2617ab2b5c6504a5a673f45eed7f8",
+  "sha": "4ae04ee3e15490b5c5a4aa7ac8dcf922a9022a65",
   "name": "BoxJs",
-  "description": "JavaScript数据管理器，用于管理脚本储存的数据。使用前请在本插件的详情页面为[PROXY]项分配代理策略。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）",
+  "description": "[脚本已镜像自仓] JavaScript数据管理器，用于管理脚本储存的数据。使用前请在本插件的详情页面为[PROXY]项分配代理策略。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:34Z"
+  "updatedAt": "2026-12-23T12:02:12Z"
  },
  "cclive-remove-ads": {
   "slug": "cclive-remove-ads",
@@ -21714,13 +21714,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "ColorfulClouds_remove_ads.sgmodule",
-  "sha": "d2acc9fcf77c2fa2af723b56f0159fd58ad61a6f",
+  "sha": "d4f94261859da53564f65bccc9d02fc78ae795c5",
   "name": "彩云天气去广告",
   "description": "移除首页推广、弹窗、悬浮窗、底栏天气助手和工具箱入口，移除我的页面广告横幅。（2026-12-16 09:49:59 更新）（2026-12-17 21:33 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-23T11:02:02Z"
+  "updatedAt": "2026-12-23T12:02:12Z"
  },
  "coolapk-remove-ads": {
   "slug": "coolapk-remove-ads",
@@ -22312,13 +22312,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "IThome_remove_ads.sgmodule",
-  "sha": "a3ccd2b3a625507105a0d16eef247e4cc27083e5",
+  "sha": "cc184bbc66b04197e3678bda94f675f52bc626ba",
   "name": "IT之家去广告",
   "description": "过滤IT之家信息流广告和文末广告，自定义移除置顶和轮播图，自定义移除项需在插件配置。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:43Z"
+  "updatedAt": "2026-12-23T12:02:13Z"
  },
  "jdwaimai-remove-ads": {
   "slug": "jdwaimai-remove-ads",
@@ -22910,13 +22910,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "NeteaseCloudMusic_remove_ads.sgmodule",
-  "sha": "c8e5043c49bda02cbad1dc8ac7380268f4fb9063",
+  "sha": "bb07557da65e067b7a1b65c1f89c81f2724a07b8",
   "name": "网易云音乐去广告",
   "description": "过滤网易云音乐广告，并允许自定义界面。（2026-12-16 09:47:38 更新）（2026-12-17 21:33 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:59:50Z"
+  "updatedAt": "2026-12-23T12:02:14Z"
  },
  "neteasenews-remove-ads": {
   "slug": "neteasenews-remove-ads",
@@ -23586,13 +23586,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "Spotify(>=iOS15).sgmodule",
-  "sha": "cf3ff1d587c48fe75ef57d8be25367c4c4450c25",
+  "sha": "9d962923af9eabaf015bf2706c2b3154b07be175",
   "name": "Spotify会员解锁(>=iOS15)",
   "description": "2026.12.03 适配 Spotify 9.1.98 Nebula/Remote Config 接口，会员配置、首页与播放页去广告，集成歌词补全和双语翻译（2026-12-21 12:33 更新）",
   "author": "Servant9527",
   "version": "2026.12.03",
   "category": "adblock",
-  "updatedAt": "2026-12-23T11:02:03Z"
+  "updatedAt": "2026-12-23T12:02:14Z"
  },
  "spotify-lyrics-translation": {
   "slug": "spotify-lyrics-translation",
@@ -24782,13 +24782,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "tieba.sgmodule",
-  "sha": "a96e93c9acc60e8818e0ff5076d96b03a9338284",
+  "sha": "1a4dab84ea750f46cf49a193a0072f0ae4170e14",
   "name": "百度贴吧去广告",
   "description": "移除开屏广告、信息流广告和帖内广告，精简侧拉抽屉及我的页面。（2026-12-16 10:28:33 更新）（2026-12-17 21:33 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:12Z"
+  "updatedAt": "2026-12-23T12:02:14Z"
  },
  "module-37": {
   "slug": "module-37",
@@ -24938,13 +24938,13 @@
   "repo": "Patato-H/rules",
   "branch": "main",
   "path": "Surge/pdddk.sgmodule",
-  "sha": "ac8c6dd5b8ae7a231a53d08e987853e70c55629c",
+  "sha": "812ca5d9fb6883cc5ffb0d97732afc449696236c",
   "name": "拼多多打卡 · 可配置版",
-  "description": "百亿补贴会员打卡。可运行「拼多多-手动打卡」查看结果。可修改定时和 Token 获取开关。首次使用或登录失效时才需要开启获取。",
+  "description": "百亿补贴会员打卡和消费券进度。每 6 小时检查适配脚本更新。可独立查询、提醒兑换，在 App 内完成浏览后提示点亮结果。",
   "author": "TG@ZenMoFiShi / Patato-H",
-  "version": "v1.4.0",
+  "version": "v1.2.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T12:15:58Z"
+  "updatedAt": "2026-12-23T12:02:09Z"
  },
  "pingme-3": {
   "slug": "pingme-3",

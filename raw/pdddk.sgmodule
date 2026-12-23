@@ -1,21 +1,23 @@
 #!name=拼多多打卡 · 可配置版
 #!category=工具
-#!version=v1.4.0
-#!desc=百亿补贴会员打卡。可运行「拼多多-手动打卡」查看结果。可修改定时和 Token 获取开关。首次使用或登录失效时才需要开启获取。
+#!version=v1.2.0
+#!desc=百亿补贴会员打卡和消费券进度。每 6 小时检查适配脚本更新。可独立查询、提醒兑换，在 App 内完成浏览后提示点亮结果。
 #!author=TG@ZenMoFiShi / Patato-H
-#!arguments=cron_time:18 8 * * *,capture:false
-#!arguments-desc=【cron_time】打卡时间\n按「分 时 日 月 周」填写五段，用空格分隔。无需引号，勿加逗号。\n18 8 * * *　每天 08:18（默认）\n30 9 * * *　每天 09:30\n0 20 * * *　每天 20:00\n\n【capture】获取 Token\nfalse　关闭（默认）。不读取请求头，不更新登录信息，定时打卡继续运行。\ntrue　开启。请在本人设备上开启脚本和 MITM，打开拼多多百亿补贴会员打卡页，收到成功通知后改回 false。\n\n【检查状态】在脚本列表运行「拼多多-检查状态」，查看开关、本机登录记录和上次处理时间，不联网、不打卡。相同登录信息的提示每分钟最多一次。\n\n关闭获取后仍保留三个 MITM 域名。登录信息只保存在本机。
+#!arguments=cron_time:18 8 * * *,capture:false,coupon:true
+#!arguments-desc=【cron_time】打卡时间\n按「分 时 日 月 周」填写五段，用空格分隔。无需引号，勿加逗号。\n18 8 * * *　每天 08:18（默认）\n30 9 * * *　每天 09:30\n0 20 * * *　每天 20:00\n\n【capture】获取 Token\nfalse　关闭（默认）。不读取请求头，不更新登录信息，定时打卡继续运行。\ntrue　开启。请在本人设备上开启脚本和 MITM，打开拼多多百亿补贴会员打卡页，收到成功通知后改回 false。\n\n【coupon】消费券\ntrue　默认开启。打卡后查询点亮进度，提醒兑换。请在拼多多内完成浏览，模块会提示任务开始和点亮结果，并显示活动页进度。相同进度一分钟内仅提醒一次。\nfalse　关闭打卡后的查询、活动页进度和任务回执提醒。仍可手动运行「拼多多-消费券进度」，只查券、不打卡。\n若提示缺少活动入口，开启 capture 和 coupon，再进入百亿补贴 → 消费券，随后关闭 capture。获取时会在本机记录活动入口参数与 App 提供的设备标记，仅用于向拼多多查询活动。\n\n【检查状态】在脚本列表运行「拼多多-检查状态」，查看开关、本机登录记录和上次处理时间，不联网、不打卡。相同登录信息的提示每分钟最多一次。\n\n关闭获取后仍保留三个 MITM 域名。登录信息只保存在本机。
 
 [Script]
-拼多多-网页 = type=http-request,pattern=^https://m\.pinduoduo\.net/,script-path=https://raw.githubusercontent.com/Patato-H/rules/36c78054d6f8eea9631618a7f071347105448fc7/Surge/pdddk.js,argument="capture={{{capture}}}",requires-body=false,timeout=5
-拼多多-接口 = type=http-request,pattern=^https://api\.pinduoduo\.com/api/,script-path=https://raw.githubusercontent.com/Patato-H/rules/36c78054d6f8eea9631618a7f071347105448fc7/Surge/pdddk.js,argument="capture={{{capture}}}",requires-body=false,timeout=5
-拼多多-移动端 = type=http-request,pattern=^https://mobile\.yangkeduo\.com/,script-path=https://raw.githubusercontent.com/Patato-H/rules/36c78054d6f8eea9631618a7f071347105448fc7/Surge/pdddk.js,argument="capture={{{capture}}}",requires-body=false,timeout=5
-拼多多-每日打卡 = type=cron,cronexp="{{{cron_time}}}",script-path=https://raw.githubusercontent.com/Patato-H/rules/36c78054d6f8eea9631618a7f071347105448fc7/Surge/pdddk.js,timeout=70,wake-system=1
-拼多多-手动打卡 = type=generic,script-path=https://raw.githubusercontent.com/Patato-H/rules/36c78054d6f8eea9631618a7f071347105448fc7/Surge/pdddk.js,timeout=70
-拼多多-检查状态 = type=generic,script-path=https://raw.githubusercontent.com/Patato-H/rules/a180c3c32c00109fda55b4dba6f1267d460cb146/Surge/pdddk-status.js,argument="capture={{{capture}}}",timeout=5
+拼多多-网页 = type=http-request,pattern=^https://m\.pinduoduo\.net/,script-path=https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js,script-update-interval=21600,argument="capture={{{capture}}}&coupon={{{coupon}}}",requires-body=false,timeout=5
+拼多多-接口 = type=http-request,pattern=^https://api\.pinduoduo\.com/api/,script-path=https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js,script-update-interval=21600,argument="capture={{{capture}}}&coupon={{{coupon}}}",requires-body=false,timeout=5
+拼多多-移动端 = type=http-request,pattern=^https://mobile\.yangkeduo\.com/,script-path=https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js,script-update-interval=21600,argument="capture={{{capture}}}&coupon={{{coupon}}}",requires-body=false,timeout=5
+拼多多-每日打卡 = type=cron,cronexp="{{{cron_time}}}",script-path=https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js,script-update-interval=21600,argument="coupon={{{coupon}}}",timeout=100,wake-system=1
+拼多多-手动打卡 = type=generic,script-path=https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js,script-update-interval=21600,argument="coupon={{{coupon}}}",timeout=100
+拼多多-消费券进度 = type=generic,script-path=https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js,script-update-interval=21600,argument="mode=coupon",timeout=25
+拼多多-消费券回执 = type=http-response,pattern=^https://m\.pinduoduo\.net/proxy/api/api/brand-sega/(?:special-sale-coupon/index|light-up/(?:start_task|end_task))(?:\?|$),script-path=https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js,script-update-interval=21600,argument="observe={{{coupon}}}",requires-body=true,max-size=1048576,timeout=5
+拼多多-检查状态 = type=generic,script-path=https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk-status.js,script-update-interval=21600,argument="capture={{{capture}}}&coupon={{{coupon}}}",timeout=5
 
 [MITM]
 hostname = %APPEND% m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
 
 # 原脚本 https://github.com/ZenmoFeiShi/Qx/blob/main/pdddk.js
-# 本地存储键 pdd_checkin_v1
+# 本地存储键 pdd_checkin_v1（登录和活动参数）、pdd_checkin_health_140（诊断）、pdd_coupon_notice_150（进度提醒去重）

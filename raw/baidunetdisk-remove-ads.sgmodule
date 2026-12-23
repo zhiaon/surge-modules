@@ -2,12 +2,13 @@
 #!desc=移除开屏广告、首页卡片广告、传输页面广告、各类弹窗，精简侧拉抽屉和我的页面。（2026-12-11 更新）（2026-12-17 21:33 更新）
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/BaiduNetDisk.png
 #!category=去广告
-#!date=2026-12-17 21:33
+#!date=2026-12-23 19:11
 
 
 # ---- 以下来自 [Body Rewrite]，Surge 无等价语法 ----
 # [Body Rewrite 原样保留] http-response-jq (?i)^https:\/\/pan\.baidu\.com\/feed\/kingkongdistrict\? ".data.data |= map(select(.type != \"novel\" and .type != \"shortplay\" and .type != \"print\" and .type != \"job_hunt\"))"
 [Map Local]
+^https:\/\/pan\.baidu\.com\/rest\/2\.0\/membership\/user\?method=gamecenter data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/pan\.baidu\.com\/api\/getconfig\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/pan\.baidu\.com\/api\/getsyscfg\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/pan\.baidu\.com\/api\/taskscore\/tasklist\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -17,7 +18,6 @@
 (?i)^https:\/\/pan\.baidu\.com\/recommend\/query\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [URL Rewrite]
-^https:\/\/pan\.baidu\.com\/rest\/2\.0\/membership\/user\?method=gamecenter reject-dict
 
 [MITM]
 hostname = %APPEND% pan.baidu.com

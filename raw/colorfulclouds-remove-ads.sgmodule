@@ -2,7 +2,7 @@
 #!desc=移除首页推广、弹窗、悬浮窗、底栏天气助手和工具箱入口，移除我的页面广告横幅。（2026-12-16 09:49:59 更新）（2026-12-17 21:33 更新）
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/ColorfulClouds.png
 #!category=去广告
-#!date=2026-12-23 19:00
+#!date=2026-12-23 19:07
 
 [Rule]
 DOMAIN, abyss.cyapi.cn, REJECT
