@@ -15708,13 +15708,13 @@
   "repo": "DualSubs/Universal",
   "branch": "main",
   "path": "modules/DualSubs.Universal.MitM.sgmodule",
-  "sha": "9779eb71862af6f6e9fd06f435861c9e9da7bf65",
+  "sha": "4ff165d1211fe5837d0b4d647880c0ef653fe5bb",
   "name": "🍿️ DualSubs: 🎦 Universal 🔓",
   "description": "(MitM) 流媒体平台字幕增强及双语模块，如需恢复TV完整支持，请配合“ iRingo: 📺 TV app”使用",
   "author": "VirgilClyne",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-14T01:46:39Z"
+  "updatedAt": "2026-12-23T05:59:26Z"
  },
  "dualsubs-youtube-mitm": {
   "slug": "dualsubs-youtube-mitm",
@@ -20479,13 +20479,13 @@
   "repo": "sanqi37777/Surge-Modules",
   "branch": "main",
   "path": "Surge/IQOO社区定时兑换.sgmodule",
-  "sha": "b19c2c969f08ce70d4d2402f8159afa8594fe385",
+  "sha": "2997bf1a32d2080d0b54f3fa00c7385d931b1bdb",
   "name": "🐻 IQOO社区【兑换】",
   "description": "IQOO社区酷币商城定时兑换：每天 11:00 一班，两个号一次跑完，不用补跑；商品ID=0 只列商品不兑换；每个号打开一次 IQOO 社区就自动存好登录态，和签到插件共用一套；抓完两个号可以把获取Token开关关掉",
   "author": "sanqi37777",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:42:22Z"
+  "updatedAt": "2026-12-23T05:59:43Z"
  },
  "panvod": {
   "slug": "panvod",
@@ -20505,13 +20505,13 @@
   "repo": "sanqi37777/Surge-Modules",
   "branch": "main",
   "path": "Surge/Rokid.sgmodule",
-  "sha": "9c5d06750d7a761be54d8fb74209ede444c5326b",
+  "sha": "c8e774d63232d1e9ee3d1962ec559d49cf11334f",
   "name": "Rokid每日任务",
   "description": "Rokid每日签到、积分任务及积分查询",
   "author": "sanqi37777",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:42:22Z"
+  "updatedAt": "2026-12-23T05:59:43Z"
  },
  "sub-store-2": {
   "slug": "sub-store-2",
@@ -20622,13 +20622,13 @@
   "repo": "sanqi37777/Surge-Modules",
   "branch": "main",
   "path": "Surge/fengniao_mall_rush.sgmodule",
-  "sha": "d2d2bde6210fe0aa8bd589a3524b17e48f626590",
+  "sha": "a1e856f2aa195eaf2c44b622acfadb7ae6c8c49b",
   "name": "蜂鸟商城话费红包自动抢购",
   "description": "每天 10:00 / 14:00 / 20:00 自动抢 20 元支付宝话费红包（100 金币，每月限抢到 1 次，抢中即停）。整点前 1 分钟预刷新 open_id，整点场次跳过重放直接开抢；再轮询库存、下单前用 getAlipayAccount 做手机号自校验；售罄回 402 时通知「已抢光」。手机号填在模块参数 mobile 一栏即可（只存本机，cron 场次会自动存入本机存储，无需手动跑脚本）；若你的 Surge 没有参数栏，改用本机配置 generic 行 argument 预存。2026-10-25 修：脚本源由 jsdelivr 切到 raw.githubusercontent.com（旧版脚本缓存在手机上不更新，10-25 两场因此报缺手机号），通知带版本号便于核对。",
   "author": "sanqi37777",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:42:24Z"
+  "updatedAt": "2026-12-23T05:59:44Z"
  },
  "lhtj": {
   "slug": "lhtj",
@@ -20726,13 +20726,13 @@
   "repo": "sanqi37777/Surge-Modules",
   "branch": "main",
   "path": "Surge/sanqi-adblock.sgmodule",
-  "sha": "0798b7cc6cb2214ad1805ce60106e2e2b92c7917",
+  "sha": "d214b8b040e0fbb0c27ea33114a20e9e5cd45d1e",
   "name": "三七去广告",
   "description": "三七常用去广告规则合集：通用广告域名 + 拼多多 + 微信小程序/微博/菜鸟/淘宝/高德/滴滴/彩云/优酷等 + 京东/哔哩哔哩/贴吧/抖音/闲鱼/夸克/下厨房；不含 perzikkop 脚本；优先推荐直接装奶思 blockAds.module",
   "author": "阿紫",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:42:25Z"
+  "updatedAt": "2026-12-23T05:59:44Z"
  },
  "sfexpress-2": {
   "slug": "sfexpress-2",
@@ -20804,13 +20804,13 @@
   "repo": "sanqi37777/Surge-Modules",
   "branch": "main",
   "path": "Surge/unicom_checkin.sgmodule",
-  "sha": "f5d0637a9ca4fe65ab96ca3c5695ad30ba385f36",
+  "sha": "3d75ccbac8d689d646c6176649a411f5d1e9b2c3",
   "name": "中国联通首页签到",
   "description": "由 smallfawn/QLScriptPublic 的联通脚本抽出的最小路线：仅首页签到区（getContinuous 查状态 + daySign 打卡），领话费红包/积分。认证只用 Cookie（token_online + appId + 本地 UUID）加一个 UA，不用 RSA；token_online 由捕获脚本从联通 App 的 onLine.htm 请求自动存（只存手机本地），appId 抓不到时按原版格式本地生成。天天领现金（立减金）等不在本模块，签到跑通后再挖。",
   "author": "sanqi37777",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:42:26Z"
+  "updatedAt": "2026-12-23T05:59:44Z"
  },
  "module-32": {
   "slug": "module-32",
@@ -21103,13 +21103,13 @@
   "repo": "Masamisuki/Tool",
   "branch": "main",
   "path": "Sgmodule/虎扑去广告.sgmodule",
-  "sha": "c0026952e7d26e5d8d1b9280534a18c5531ab03d",
+  "sha": "565c58aa254ebc4d4443428520577a4b8ca8c742",
   "name": "虎扑去广告·纯净版",
-  "description": "移除虎扑开屏/插屏广告、激励免广告弹窗、信息流广告位；清理「我的」页广告卡、推广九宫格与「评分插眼/播客订阅」入口；删除所有专区顶部运营横幅（含超迷足球游戏推广）、新闻流「AI工坊」伪装帖、比赛详情页的「比赛预测/情报/指数/游戏」tab，以及首页赛程下方的「球星卡/皮卡丘」游戏运营位。已剔除对界面无效的会员卡规则。",
+  "description": "移除虎扑开屏/插屏广告、激励免广告弹窗、信息流广告位；清理「我的」页广告卡、推广九宫格与「评分插眼/播客订阅」入口；删除所有专区顶部运营横幅、新闻流「AI工坊」伪装帖、比赛详情页的「比赛预测/情报/指数/游戏」tab；首页赛程下方游戏运营位（球星卡/皮卡丘）与各频道游戏推广入口（电竞工坊/冠军经理/足球游戏/AI工坊/NBA游戏），并将「主队」调到「数据/积分榜」之前；以及搜索栏「大家都在搜」提示词、搜索页影视榜/游戏榜等榜单（保留「大家都在搜」热词与话题榜）、首页推荐流「AI工坊」游戏帖（如李赔光模拟器）。已剔除对界面无效的会员卡规则。",
   "author": "LHC",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-20T08:02:23Z"
+  "updatedAt": "2026-12-23T05:59:29Z"
  },
  "1-1-1-1": {
   "slug": "1-1-1-1",
@@ -21480,13 +21480,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "Bilibili合集.sgmodule",
-  "sha": "1dd0c2fb5c3697c141b31d0a353366c5b18176e7",
+  "sha": "4bb5b86ac45edbcbd0092f9e814ce0896d740ef2",
   "name": "哔哩哔哩合集",
-  "description": "哔哩哔哩合集：1.Biliverse增强（自定义首页标签/顶栏/底栏、分区、我的页面）；2.去广告（开屏/信息流/青少年弹窗/空降助手跳广告）；3.屏蔽PCDN（封PCDN节点与HTTPDNS，只走官方节点改善直播缓冲）。三合一（2026-12-21 12:34 更新）",
+  "description": "哔哩哔哩合集：1.Biliverse增强（自定义首页标签/顶栏/底栏、分区、我的页面）；2.去广告（开屏/信息流/青少年弹窗/空降助手跳广告）；3.屏蔽PCDN（封PCDN节点与HTTPDNS，只走官方节点改善直播缓冲）。三合一（2026-12-23 13:39 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-21T13:04:27Z"
+  "updatedAt": "2026-12-23T05:59:34Z"
  },
  "bitqiupan-remove-ads": {
   "slug": "bitqiupan-remove-ads",
@@ -23087,19 +23087,6 @@
   "category": "adblock",
   "updatedAt": "2026-12-19T06:59:51Z"
  },
- "prevent-dns-leaks": {
-  "slug": "prevent-dns-leaks",
-  "repo": "Servant9527/Surge",
-  "branch": "main",
-  "path": "Prevent_DNS_Leaks.sgmodule",
-  "sha": "c95bf0f361faa0c8c034dd52da78aa25d60e1998",
-  "name": "DNS防泄露",
-  "description": "专为小白设计的DNS防泄露（2026-12-10 更新）（2026-12-21 13:12 更新）",
-  "author": "Servant9527",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-21T13:04:33Z"
- },
  "pupumall-remove-ads": {
   "slug": "pupumall-remove-ads",
   "repo": "Servant9527/Surge",
@@ -23950,13 +23937,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "VPS_Traffic.sgmodule",
-  "sha": "b0594607276e341da21e63e4b34c842f3fa65409",
+  "sha": "dcbf2b0683955101a7a41c95b2976ded200d5067",
   "name": "VPS流量监控",
-  "description": "显示VPS本月上下行流量, 数据每2分钟更新, LA01主/CN01备, 更新: 2026-12-16 15:52:00（2026-12-20 06:33 更新）",
+  "description": "显示VPS本月上下行流量, 数据每2分钟更新, LA01主/CN01备, 更新: 2026-12-23 13:01（token改参数填入）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T23:01:47Z"
+  "updatedAt": "2026-12-23T05:59:34Z"
  },
  "vvebo-repair-2": {
   "slug": "vvebo-repair-2",
@@ -24379,13 +24366,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "YouTube.Enhance.sgmodule",
-  "sha": "5badf1df4e98055dfc7b00bb627e197cec454145",
+  "sha": "a09cb92cb3036a4438866256fb8e4b1427290486",
   "name": "YouTube（music）增强",
-  "description": "适用于 Youtube & Youtube Music（2026-12-21 23:41 更新）",
+  "description": "适用于 Youtube & Youtube Music（2026-12-23 13:25 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-21T16:02:11Z"
+  "updatedAt": "2026-12-23T05:59:34Z"
  },
  "youtubesubtitlestranslation": {
   "slug": "youtubesubtitlestranslation",
@@ -24582,31 +24569,18 @@
   "category": "adblock",
   "updatedAt": "2026-12-19T07:00:09Z"
  },
- "dns-4": {
-  "slug": "dns-4",
-  "repo": "Servant9527/Surge",
-  "branch": "main",
-  "path": "[顶部]DNS防泄露.sgmodule",
-  "sha": "15c830b642eed32c1b796ac481b55b90f8ed4bec",
-  "name": "[顶部]DNS防泄露",
-  "description": "国内域名走阿里DoH、国外域名加密直连1.1.1.1/8.8.8.8问，不让国内机构知道访问国外网站，并拦截App的HTTPDNS偷跑。依赖Servant9527/Surge-rule国内外名单；策略组名可在模块参数里改。（2026-12-21 20:17 更新）",
-  "author": "Servant9527",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-21T13:04:40Z"
- },
  "adultraplus": {
   "slug": "adultraplus",
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "adultraplus.sgmodule",
-  "sha": "59e0365a6f09c4a0ab1c1ef869633c3c7af66e47",
+  "sha": "33e9e85a25334302fe26a4a3b894f4dbffddef59",
   "name": "[底部]APP启动页去广告ultra+",
-  "description": "APP启动页去广告ultra+与广告过滤器合一（2026-12-17 22:16 更新）",
+  "description": "APP启动页去广告ultra+与广告过滤器合一（2026-12-23 13:36 更新）",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T07:00:09Z"
+  "updatedAt": "2026-12-23T05:59:35Z"
  },
  "blockads-2": {
   "slug": "blockads-2",
@@ -24873,13 +24847,13 @@
   "repo": "WenJunDuan/Rlues",
   "branch": "main",
   "path": "module/ iRingo: 📍 LocationService.sgmodule",
-  "sha": "bc352d039bcd47fd0513e07cb574e68ced5a82eb",
+  "sha": "7162fd829fc66ee514fbc4b095a6f07adecad081",
   "name": " iRingo: 📍 LocationService.sgmodule",
   "description": "在线加载 iRingo 1.0.1 定位脚本，无需手动复制文件。与上游定位模块二选一。",
   "author": "VirgilClyne[https://github.com/VirgilClyne]",
   "version": "1.0.1",
   "category": "adblock",
-  "updatedAt": "2026-12-21T13:04:46Z"
+  "updatedAt": "2026-12-23T05:59:36Z"
  },
  "iringo-news-2": {
   "slug": "iringo-news-2",
@@ -25062,5 +25036,44 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-21T01:44:41Z"
+ },
+ "module-21": {
+  "slug": "module-21",
+  "repo": "Masamisuki/Tool",
+  "branch": "main",
+  "path": "Sgmodule/懂球帝去广告.sgmodule",
+  "sha": "5efc8207da0f9ab878bfac156c69c941c2cf906f",
+  "name": "懂球帝去广告",
+  "description": "移除懂球帝开屏广告（plat/v4）、信息流广告（plat/v3）及 anythink 聚合的美团等第三方信息流广告；比赛详情页仅保留「赛况/阵容」tab；拦截第三方广告与统计 SDK。基于抓包分析编写。",
+  "author": "#!category=去广告",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-23T05:59:29Z"
+ },
+ "module-39": {
+  "slug": "module-39",
+  "repo": "Masamisuki/Tool",
+  "branch": "main",
+  "path": "Sgmodule/自用去开屏广告.sgmodule",
+  "sha": "adde8149ccd89a3e180aed1e1f68057c94fa99d4",
+  "name": "自用去开屏广告",
+  "description": "去除下厨房 App 开屏广告：清空开屏广告接口 ads/bidding_ads，并拦截第三方广告 SDK 请求。",
+  "author": "#!category=去广告",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-23T05:59:29Z"
+ },
+ "network-radar": {
+  "slug": "network-radar",
+  "repo": "sanqi37777/Surge-Modules",
+  "branch": "main",
+  "path": "network-radar.sgmodule",
+  "sha": "032db6681048d441eb558ad1392e5d2df11b217b",
+  "name": "网络诊断雷达",
+  "description": "Surge 面板:累计流量/活跃请求/出口IP/各组当前选择/AI与常用服务连通性。三仔+旺仔出品。",
+  "author": "三仔",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-23T05:59:45Z"
  }
 }

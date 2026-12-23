@@ -1,7 +1,7 @@
 #!name=[底部]APP启动页去广告ultra+
 #!category=功能增强
-#!desc=APP启动页去广告ultra+与广告过滤器合一（2026-12-17 22:16 更新）
-#!date=2026-12-17 22:16
+#!desc=APP启动页去广告ultra+与广告过滤器合一（2026-12-23 13:36 更新）
+#!date=2026-12-23 13:36
 #!icon=https://cdn.jsdelivr.net/gh/deezertidal/private@main/icons/startingad.png
 
 [Rule]
@@ -1482,9 +1482,9 @@ cainiao_json3=type=http-response,pattern=^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.c
 
 cainiao_json4=type=http-response,pattern=^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.adkeyword,requires-body=1,script-path=https://raw.githubusercontent.com/Servant9527/Surge/main/JS%20folder/cainiao_json.js
 
-555Ad=type=http-response,pattern=^https?:\/\/[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){1,4}(:\d+)?\/api\/v\d\/movie\/index_recommend,requires-body=1,script-path=https://raw.githubusercontent.com/Servant9527/Surge/main/JS%20folder/555Ad.js
+555Ad=type=http-response,pattern="^https?:\/\/[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){1,4}(:\d+)?\/api\/v\d\/movie\/index_recommend",requires-body=1,script-path=https://raw.githubusercontent.com/Servant9527/Surge/main/JS%20folder/555Ad.js
 
-555Ad2=type=http-response,pattern=^https?:\/\/[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+){1,3}(:\d+)?\/api\/v\d\/movie\/index_recommend,requires-body=1,script-path=https://raw.githubusercontent.com/Servant9527/Surge/main/JS%20folder/555Ad.js
+555Ad2=type=http-response,pattern="^https?:\/\/[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+){1,3}(:\d+)?\/api\/v\d\/movie\/index_recommend",requires-body=1,script-path=https://raw.githubusercontent.com/Servant9527/Surge/main/JS%20folder/555Ad.js
 
 cnftp25=type=http-response,pattern=^https?:\/\/[\d\.]+\/3f1\/cards\.iqiyi\.com\/(views_home\/3\.0\/qy_home|waterfall\/3\.0\/feed)\?,requires-body=1,script-path=https://raw.githubusercontent.com/Servant9527/Surge/main/JS%20folder/cnftp.js
 
@@ -1682,13 +1682,13 @@ umetrip_ads=type=http-response,pattern=^http?:\/\/(114\.115\.217\.129)|(home\.um
 
 amdc=type=http-response,pattern=^http:\/\/amdc\.m\.taobao\.com,requires-body=1,script-path=https://raw.githubusercontent.com/Servant9527/Surge/main/JS%20folder/amdc.js
 
-amdc2=type=http-response,pattern=^http:\/\/[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){1,4}(:\d+)?\/amdc\/mobileDispatch,requires-body=1,script-path=https://raw.githubusercontent.com/Servant9527/Surge/main/JS%20folder/amdc.js
+amdc2=type=http-response,pattern="^http:\/\/[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){1,4}(:\d+)?\/amdc\/mobileDispatch",requires-body=1,script-path=https://raw.githubusercontent.com/Servant9527/Surge/main/JS%20folder/amdc.js
 
 tieba-proto2=type=http-response,pattern=^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/c\/(b\/ad\/adBid|f\/(frs\/(page|threadlist|generalTabList)|ad\/getFeedAd|pb\/page|excellent\/personalized))\?cmd,script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Tieba_tieba-proto.js,binary-body-mode=true,max-size=-1,requires-body=true
 
 tieba-json2=type=http-response,pattern=^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/(c\/(s\/sync|f\/(ad\/getSplashAd|frs\/(page|threadlist|generalTabList)|pb\/(pic)?page|excellent\/personalized))$|tiebaads\/commonbatch\?),requires-body=1,script-path=https://raw.githubusercontent.com/Servant9527/Surge/main/JS%20folder/tieba-json.js
 
-applet=type=http-response,pattern=^(https?://)?([a-zA-Z0-9]+(-[a-zA-Z0-9]+)*\.)+[a-zA-Z]{2,}(:\d+)?/wp-json/[a-zA-Z0-9_-]+/(mp\/)?v\d/posts,requires-body=1,script-path=https://raw.githubusercontent.com/Servant9527/Surge/main/JS%20folder/applet.js
+applet=type=http-response,pattern="^(https?://)?([a-zA-Z0-9]+(-[a-zA-Z0-9]+)*\.)+[a-zA-Z]{2,}(:\d+)?/wp-json/[a-zA-Z0-9_-]+/(mp\/)?v\d/posts",requires-body=1,script-path=https://raw.githubusercontent.com/Servant9527/Surge/main/JS%20folder/applet.js
 
 [Map Local]
 https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/get(Ruled|Preload|PasMultiNotices) data="https://raw.githubusercontent.com/Servant9527/Surge/main/JS%20folder/reject-200.txt"

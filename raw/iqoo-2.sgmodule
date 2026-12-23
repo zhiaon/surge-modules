@@ -9,7 +9,7 @@
 [Script]
 IQOO兑换Token捕获 = type=http-response, pattern=^https:\/\/bbs-api\.iqoo\.com\/api\/v3\/user\?userId=, requires-body=true, timeout=30, script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/IQOO_Exchange.js, script-update-interval=3600, argument="capture={{{获取Token开关}}}"
 
-IQOO定时兑换 = type=cron, cronexp="{{{定时兑换}}}", timeout=120, script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/IQOO_Exchange.js, script-update-interval=3600, argument="giftId={{{商品ID}}}&acc={{{兑换账号}}}&addressId={{{收货地址ID}}}&retry={{{重试次数}}}&interval={{{重试间隔毫秒}}}"
+IQOO定时兑换 = type=cron, cronexp="{{{定时兑换}}}", wake-system=true, timeout=120, script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/IQOO_Exchange.js, script-update-interval=3600, argument="giftId={{{商品ID}}}&acc={{{兑换账号}}}&addressId={{{收货地址ID}}}&retry={{{重试次数}}}&interval={{{重试间隔毫秒}}}"
 
 [MITM]
 hostname = %APPEND% bbs-api.iqoo.com

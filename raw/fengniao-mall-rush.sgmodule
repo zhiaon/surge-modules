@@ -7,9 +7,9 @@
 [Script]
 蜂鸟商城登录态捕获 = type=http-request, pattern=^https://n\.962699\.com/goldmall/, script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/fengniao_mall_rush.js, requires-body=true, script-update-interval=3600
 
-蜂鸟商城自动抢购 = type=cron, cronexp="0 10,14,20 * * *", script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/fengniao_mall_rush.js, argument="{{{mobile}}}", timeout=120, script-update-interval=3600
+蜂鸟商城自动抢购 = type=cron, wake-system=true, cronexp="0 10,14,20 * * *", script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/fengniao_mall_rush.js, argument="{{{mobile}}}", timeout=120, script-update-interval=3600
 
-蜂鸟商城 open_id 预刷新 = type=cron, cronexp="59 9,13,19 * * *", script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/fengniao_mall_rush.js, argument=refresh, timeout=60, script-update-interval=3600
+蜂鸟商城 open_id 预刷新 = type=cron, wake-system=true, cronexp="59 9,13,19 * * *", script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/fengniao_mall_rush.js, argument=refresh, timeout=60, script-update-interval=3600
 
 蜂鸟商城手机号预存 = type=generic, script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/fengniao_mall_rush.js, argument="{{{mobile}}}", timeout=120, script-update-interval=3600
 

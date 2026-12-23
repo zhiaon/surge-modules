@@ -7,7 +7,7 @@
 [Script]
 联通登录态捕获 = type=http-request, pattern=^https://m\.client\.10010\.com/mobileService/onLine\.htm, script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/unicom_checkin.js, requires-body=true, argument=capture_mode={{{capture_mode}}}, script-update-interval=3600
 
-联通首页签到 = type=cron, cronexp="{{{unicom_sign_time}}}", script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/unicom_checkin.js, timeout=60, argument=unicom_cookie={{{unicom_cookie}}}, script-update-interval=3600
+联通首页签到 = type=cron, wake-system=true, cronexp="{{{unicom_sign_time}}}", script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/unicom_checkin.js, timeout=60, argument=unicom_cookie={{{unicom_cookie}}}, script-update-interval=3600
 
 [MITM]
 hostname = %APPEND% m.client.10010.com

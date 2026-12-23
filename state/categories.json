@@ -1775,7 +1775,6 @@
 "pipixia-remove-ads": "adblock",
 "pinduoduo-remove-ads": "adblock",
 "pinterest-remove-ads": "adblock",
-"prevent-dns-leaks": "tools",
 "pupumall-remove-ads": "adblock",
 "qqksong-remove-ads": "adblock",
 "qqmusic-remove-ads": "adblock",
@@ -1890,7 +1889,6 @@
 "zhuanzhuan-remove-ads": "adblock",
 "zongheng-remove-ads": "adblock",
 "zuiyou-remove-ads": "adblock",
-"dns-4": "tools",
 "adultraplus": "adblock",
 "blockads-2": "clean",
 "dev-loopback": "adblock",
@@ -1926,5 +1924,8 @@
 "bilibili-11": "adblock",
 "claude-cookiecleaner": "adblock",
 "surge-memory-panel": "tools",
-"surgemonitor-2": "tools"
+"surgemonitor-2": "tools",
+"module-21": "adblock",
+"module-39": "clean",
+"network-radar": "tools"
 }

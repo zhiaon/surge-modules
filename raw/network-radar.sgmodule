@@ -1,0 +1,10 @@
+#!name=网络诊断雷达
+#!desc=Surge 面板:累计流量/活跃请求/出口IP/各组当前选择/AI与常用服务连通性。三仔+旺仔出品。
+#!category=自动化
+#!author=三仔
+
+[Panel]
+NetworkRadar = title="网络诊断雷达",content="点刷新测一遍",icon="waveform.path.ecg",icon-color="#30D158",script-name=network-radar,update-interval=300
+
+[Script]
+network-radar = type=generic,timeout=15,script-path=https://raw.githubusercontent.com/sanqi37777/Surge-Modules/main/Scripts/network-radar-panel.js
