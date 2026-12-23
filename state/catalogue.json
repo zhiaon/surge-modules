@@ -20180,13 +20180,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "AppleNews/AppleNewsBilingual.sgmodule",
-  "sha": "3ca598ba908e127ac1f1519398dc0ebc5ac43a93",
+  "sha": "56bd38fcab651bd1981342703f5d9745fabdecb6",
   "name": "Hey News！",
-  "description": "v4：支持 Apple News（iOS / iPadOS / macOS，含普通新闻稿与 News+ 杂志）。修复：补传 Loon 插件脚本参数，使繁体中文、翻译引擎、出口策略与译文样式设置正常生效。自定义：模块参数（可切换繁体中文）。",
+  "description": "v5：支持 Apple News（iOS / iPadOS / macOS，含普通新闻稿与 News+ 杂志）。主要功能：去除文章内广告，正文原生双语。提速：Surge 默认改用 jsc 引擎，图片不再排队等脚本，文章翻译照旧；修复模块参数没生效。自定义：模块参数（繁体中文、翻译引擎、出口策略、译文样式、脚本引擎）。",
   "author": "Hey-sayiwanna",
-  "version": "4",
+  "version": "5",
   "category": "adblock",
-  "updatedAt": "2026-12-21T16:02:01Z"
+  "updatedAt": "2026-12-23T17:01:51Z"
  },
  "xianyupure": {
   "slug": "xianyupure",
