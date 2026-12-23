@@ -538,7 +538,6 @@ def sync_servant9527(previous):
 def sync_wenjuanduan(previous):
     return sync_flat_lists(previous, 'wenjuanduan', 'WenJunDuan', 'Rlues', 'main', [
         ('rule', None),
-        ('surge/rule', None),
     ])
 
 

@@ -32,7 +32,7 @@ class RuleSetCategoryTest(unittest.TestCase):
             'hotkids:Telegram.list': 'social',
             'hotkids:PayPal.list': 'crypto',
             'repcz:rules:Steam.list': 'game',
-            'wenjuanduan:Apple.list': 'apple',
+            'wenjuanduan:AppleProxy.list': 'apple',
             'loyalsoldier:domainset:direct': 'direct',
             'matrix:PROXY.list': 'proxy',
             'repcz:rules:Reject.list': 'adblock',
