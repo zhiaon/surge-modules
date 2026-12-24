@@ -21038,13 +21038,13 @@
   "repo": "Kefat/Scripts",
   "branch": "main",
   "path": "surge/百度贴吧去广告.sgmodule",
-  "sha": "8307627bc1da6c25090150ac3e0cd0c5e2812a15",
+  "sha": "5024f3ba1ed1548a2f6216dc739c9fd5530adf31",
   "name": "百度贴吧去广告",
   "description": "移除开屏广告、信息流广告和帖内广告，自用",
   "author": "Kefat",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-20T15:01:45Z"
+  "updatedAt": "2026-12-24T14:01:55Z"
  },
  "ads": {
   "slug": "ads",
