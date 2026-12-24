@@ -1927,5 +1927,6 @@
 "module-21": "adblock",
 "module-39": "clean",
 "network-radar": "tools",
-"dns-split-cn": "tools"
+"dns-split-cn": "tools",
+"ipinfo-panel": "tools"
 }
