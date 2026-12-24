@@ -1926,5 +1926,6 @@
 "surgemonitor-2": "tools",
 "module-21": "adblock",
 "module-39": "clean",
-"network-radar": "tools"
+"network-radar": "tools",
+"dns-split-cn": "tools"
 }

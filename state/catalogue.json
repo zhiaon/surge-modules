@@ -25062,5 +25062,18 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-23T05:59:45Z"
+ },
+ "dns-split-cn": {
+  "slug": "dns-split-cn",
+  "repo": "zhiaon/Modules",
+  "branch": "main",
+  "path": "dns-split-cn.sgmodule",
+  "sha": "0dab4e0447c5372b55ce45c85aaac23dfb013e84",
+  "name": "国内DNS分流",
+  "description": "国内外 DNS 分流：公共 DoH 引导地址置顶；使用 Sukka 规则集与 Loyalsoldier direct 列表将国内域名指向阿里/腾讯 DoH，局域网与联网认证走系统解析，其余海外域名由「海外DNS」参数指定的加密 DNS 解析。纯 [Host] 映射，无脚本、无 MITM、不改代理规则。",
+  "author": "zhiaon",
+  "version": "v1.1.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-24T14:33:00Z"
  }
 }
