@@ -4,23 +4,45 @@ import { disPromo } from '@/config/site';
 import { useI18n } from '@/i18n';
 import { useModuleSheet } from '@/stores/moduleSheet';
 
+const DISMISS_KEY = 'surge-modules:dis-promo:v1';
+
 /**
  * Site-wide promo for the site owner's NodeSeek client.
  *
- * Centered modal over a dimmed backdrop, shown on every full page load —
- * first visit, refresh, or after site data/cache is cleared. Once manually
- * dismissed via X or 不再提示 it stays hidden for the rest of that client-side
- * session (tab/route switches), and returns on the next reload. No auto-close
- * timer and no localStorage memory; hidden while a module detail sheet is open.
+ * Centered modal over a dimmed backdrop. It appears on the first visit (or
+ * after site data/cache is cleared) and on an explicit page reload, even if
+ * previously dismissed. A normal reopen/navigation or client-side tab switch
+ * stays hidden after the user dismisses it via X or 不再提示; that dismissal
+ * is persisted in localStorage. No auto-close timer; hidden while a module
+ * detail sheet is open.
  */
 export function AppPromoPopup() {
   const { t } = useI18n();
   const { slug: sheetSlug } = useModuleSheet();
-  const [dismissed, setDismissed] = useState(false);
+  const [dismissed, setDismissed] = useState(() => {
+    try {
+      const stored = window.localStorage.getItem(DISMISS_KEY) === 'never';
+      if (!stored) return false;
+      const nav = performance.getEntriesByType('navigation')[0] as
+        | PerformanceNavigationTiming
+        | undefined;
+      const isReload = nav
+        ? nav.type === 'reload'
+        : (performance as unknown as { navigation?: { type?: number } }).navigation?.type === 1;
+      return !isReload;
+    } catch {
+      return false;
+    }
+  });
   const open = !dismissed && !sheetSlug;
 
   const close = useCallback(() => {
     setDismissed(true);
+    try {
+      window.localStorage.setItem(DISMISS_KEY, 'never');
+    } catch {
+      /* private mode / storage disabled: still close for this page view */
+    }
   }, []);
 
   useEffect(() => {
