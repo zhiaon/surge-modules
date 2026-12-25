@@ -106,9 +106,6 @@ export function AppPromoPopup() {
               <span className="text-[9.5px] font-medium tracking-[0.12em] text-accent-soft">
                 {t('站长推荐')}
               </span>
-              <span className="rounded-full border border-line bg-inset px-1.5 py-0.5 text-[9.5px] text-faint">
-                {t('推广')}
-              </span>
             </div>
             <h2
               id="app-promo-title"

@@ -35,9 +35,6 @@ export function SiteFooter() {
               {t(siteConfig.footer.tagline)}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] leading-relaxed">
-              <span className="rounded-full border border-line bg-inset px-1.5 py-0.5 text-[9.5px] tracking-[0.08em] text-accent-soft">
-                {t('推广')}
-              </span>
               <a
                 href={disPromo.appStoreUrl}
                 target="_blank"

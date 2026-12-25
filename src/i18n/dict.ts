@@ -381,7 +381,6 @@ export const EN: Record<string, DictValue> = {
   '联系站长': 'Contact owner',
   '站长推荐用的机场': 'Airport recommended by the site owner',
   '站长推荐': 'Site pick',
-  '推广': 'Promo',
   'NodeSeek 第三方客户端': 'Third-party NodeSeek client',
   '把 NodeSeek、V2EX、Linux.do 等 8 个论坛装进一个 App，新帖、追更和消息集中看。':
     'Follow NodeSeek, V2EX, Linux.do and five more forums in one app — new threads, updates and messages together.',
