@@ -18,7 +18,7 @@ import { cn } from '@/lib/cn';
 import { changeKind, parts, type ChangeLike } from '@/lib/releaseChange';
 import { ScriptDiffList } from '@/components/modules/ScriptDiffList';
 import { AdSlot } from '@/components/ads/AdSlot';
-import { UpdateStatusPanel } from './UpdateStatusPanel';
+import { AppPromoPanel } from '@/components/ads/AppPromoPanel';
 import { RulesetUpdates } from './RulesetUpdates';
 import type { ModuleVersion, ModuleWithMeta, ReleaseChange } from '@/types';
 
@@ -122,7 +122,7 @@ export function UpdatesPage() {
         </p>
       </header>
 
-      <UpdateStatusPanel />
+      <AppPromoPanel />
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
         <div className="min-w-0 space-y-10">
