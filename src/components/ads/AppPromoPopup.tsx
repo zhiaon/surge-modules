@@ -5,16 +5,12 @@ import { disPromo } from '@/config/site';
 import { useI18n } from '@/i18n';
 import { useModuleSheet } from '@/stores/moduleSheet';
 
-/** Short delay lets the page paint before the promo appears. */
-const SHOW_DELAY = 800;
-
 /**
  * Site-wide promo for the site owner's NodeSeek client.
  *
- * Deliberately a non-blocking corner card instead of a centre modal: no
- * backdrop, no scroll lock, shown on every route after a short paint delay,
- * and hidden only while a module detail sheet is open. It closes automatically
- * after five seconds, or immediately via X, 不再提示, any CTA or the backdrop;
+ * Centered modal over a dimmed backdrop, shown immediately on every route
+ * (hidden while a module detail sheet is open). It closes automatically after
+ * five seconds, or immediately via X, 不再提示, any CTA or the backdrop;
  * opening the page again shows it anew (no persistent opt-out).
  */
 export function AppPromoPopup() {
@@ -29,13 +25,7 @@ export function AppPromoPopup() {
   }, []);
 
   useEffect(() => {
-    if (sheetSlug) {
-      setOpen(false);
-      return;
-    }
-    setOpen(false);
-    const timer = window.setTimeout(() => setOpen(true), SHOW_DELAY);
-    return () => window.clearTimeout(timer);
+    setOpen(!sheetSlug);
   }, [pathname, sheetSlug]);
 
   useEffect(() => {
