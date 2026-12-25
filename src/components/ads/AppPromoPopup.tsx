@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowUpRight, Send, X } from 'lucide-react';
 import { disPromo } from '@/config/site';
+import { AppPromoGallery } from '@/components/ads/AppPromoGallery';
 import { useI18n } from '@/i18n';
 import { useModuleSheet } from '@/stores/moduleSheet';
 
@@ -113,27 +114,7 @@ export function AppPromoPopup() {
           {t(disPromo.description)}
         </p>
 
-        <div className="no-scrollbar relative -mx-1 mt-3 flex snap-x gap-2 overflow-x-auto px-1 pb-0.5">
-          {disPromo.screenshots.map((shot) => (
-            <a
-              key={shot.src}
-              href={disPromo.appStoreUrl}
-              target="_blank"
-              rel="sponsored noopener noreferrer"
-              aria-label={`${t(shot.alt)} — ${t('App Store 下载')}`}
-              className="w-[96px] shrink-0 snap-start overflow-hidden rounded-[12px] border border-line bg-inset transition-transform duration-200 hover:-translate-y-0.5"
-            >
-              <img
-                src={shot.src}
-                alt={t(shot.alt)}
-                width={96}
-                height={187}
-                decoding="async"
-                className="aspect-[330/644] h-auto w-full object-cover"
-              />
-            </a>
-          ))}
-        </div>
+        <AppPromoGallery className="relative -mx-1 mt-3 px-1" />
 
         <div className="relative mt-3.5 flex gap-2">
           <a
