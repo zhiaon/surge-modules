@@ -11,7 +11,7 @@ import { cn } from '@/lib/cn';
  * so it is not trapped by a transformed/overflow-hidden card) with arrows and
  * keyboard support; the App Store buttons remain separate.
  */
-export function AppPromoGallery({ className }: { className?: string }) {
+export function AppPromoGallery({ className, compact = false }: { className?: string; compact?: boolean }) {
   const { t } = useI18n();
   const shots = disPromo.screenshots;
   const [active, setActive] = useState<number | null>(null);
@@ -69,13 +69,18 @@ export function AppPromoGallery({ className }: { className?: string }) {
             onClick={() => setActive(index)}
             aria-haspopup="dialog"
             aria-label={`${t('放大查看图片')}：${t(shot.alt)}`}
-            className="w-[96px] shrink-0 cursor-zoom-in snap-start overflow-hidden rounded-[12px] border border-line bg-inset transition-transform duration-200 hover:-translate-y-0.5"
+            className={cn(
+              'shrink-0 cursor-zoom-in snap-start overflow-hidden border transition-transform duration-200 hover:-translate-y-0.5',
+              compact
+                ? 'w-[80px] rounded-[10px] border-white/[0.12] bg-white/[0.04]'
+                : 'w-[96px] rounded-[12px] border-line bg-inset',
+            )}
           >
             <img
               src={shot.src}
               alt={t(shot.alt)}
-              width={96}
-              height={187}
+              width={compact ? 80 : 96}
+              height={compact ? 156 : 187}
               decoding="async"
               className="aspect-[395/770] h-auto w-full object-cover"
             />

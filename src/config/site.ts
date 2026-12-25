@@ -163,7 +163,7 @@ export const disPromo: AppPromoConfig = {
   name: 'Dis 看帖',
   tagline: 'NodeSeek 第三方客户端',
   description:
-    '把 NodeSeek、V2EX、Linux.do 等 8 个论坛装进一个 App，新帖、追更和消息集中看。',
+    '将 NodeSeek、V2EX、Linux.do 等 8 个社区整合到一个 App，随时浏览新帖、追更和消息。',
   appStoreUrl: 'https://apps.apple.com/cn/app/id6821816100',
   telegramUrl: 'https://t.me/disqun',
   iconUrl: '/promo/dis-app.png',

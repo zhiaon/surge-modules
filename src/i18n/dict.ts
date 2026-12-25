@@ -384,6 +384,8 @@ export const EN: Record<string, DictValue> = {
   'NodeSeek 第三方客户端': 'Third-party NodeSeek client',
   '把 NodeSeek、V2EX、Linux.do 等 8 个论坛装进一个 App，新帖、追更和消息集中看。':
     'Follow NodeSeek, V2EX, Linux.do and five more forums in one app — new threads, updates and messages together.',
+  '将 NodeSeek、V2EX、Linux.do 等 8 个社区整合到一个 App，随时浏览新帖、追更和消息。':
+    'Bring NodeSeek, V2EX, Linux.do and five more communities into one app — browse new threads, updates and messages anytime.',
   'App Store 下载': 'Download on the App Store',
   '加入 TG 群': 'Join Telegram group',
   '关闭推广': 'Close promotion',
