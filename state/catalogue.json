@@ -14785,91 +14785,91 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "dnsrefresh.sgmodule",
-  "sha": "8157b59762a0961673273701521b925db80cf68a",
+  "sha": "da9f6d1f44eb9bf9e968213ff1f336903a5bce2d",
   "name": "DNS 清理缓存",
   "description": "一键刷新 Surge DNS 缓存：卡片显示缓存条目数与上次刷新时间，点击后执行刷新并回读条目数核对，成功、未生效或失败都如实显示。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.0.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:07Z"
+  "updatedAt": "2026-12-25T01:07:29Z"
  },
  "fanqie": {
   "slug": "fanqie",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "fanqie.sgmodule",
-  "sha": "84bd06ac5c17f3dec3de49332f9d27a235eef0b4",
+  "sha": "0d734f5ada2dbda275d753a1e42aef7754f06b4c",
   "name": "番茄小说去广告",
   "description": "番茄小说去广告：拦截广告素材、广告 SDK 与统计回传域名，保留正文、书架与抖音商城等共享电商链路。番茄存在证书固定，模块以域名与规则集为主，不依赖脚本改写接口。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.27.2",
   "category": "adblock",
-  "updatedAt": "2026-12-01T00:56:09Z"
+  "updatedAt": "2026-12-25T01:07:32Z"
  },
  "ikuuu": {
   "slug": "ikuuu",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "ikuuu.sgmodule",
-  "sha": "1a98212ed662df889ac8dcecf9f7eb7f8409c879",
+  "sha": "e55f3888e5d7ab2ec5cb17b822344d6e9b64a55c",
   "name": "iKuuu 每日签到",
   "description": "iKuuu 每日签到：按设定时间签到，另有每 10 分钟本地补签检查；Cookie 失效时等待重新登录，当天成功后不重复提交，可选通知服务器回执与剩余流量。",
-  "author": "Yjwj205 / 许舟（Surge 移植）",
+  "author": "Yjwj205 / zhiaon（Surge 移植）",
   "version": "v1.3.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:08Z"
+  "updatedAt": "2026-12-25T01:07:34Z"
  },
  "ipinfo": {
   "slug": "ipinfo",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "ipinfo.sgmodule",
-  "sha": "3ace4d604791c07134419e8387a7ecc72d441756",
+  "sha": "d13202f759524d6b335c19eefbf00576273c2aab",
   "name": "网络IP信息",
   "description": "网络 IP 信息面板：显示本机公网 IP，以及各策略组的真实入口 IP 与节点落地 IP、位置与运营商；兜底组常驻不受参数影响，首行显示 Wi-Fi 名。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.2.1",
   "category": "tools",
-  "updatedAt": "2026-11-27T05:49:09Z"
+  "updatedAt": "2026-12-25T01:07:35Z"
  },
  "jichang": {
   "slug": "jichang",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "jichang.sgmodule",
-  "sha": "0dd5fecb8947ac9e94af4efbea064e36b8db5143",
+  "sha": "b06f7481fd992155a9543c6e01337f0f8a4d92da",
   "name": "机场流量",
   "description": "机场流量面板：填写机场名、订阅链接与每月重置日，显示各机场已用与剩余流量；不用的组留空即可。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.1.1",
   "category": "tools",
-  "updatedAt": "2026-11-27T05:49:09Z"
+  "updatedAt": "2026-12-25T01:07:37Z"
  },
  "qimao": {
   "slug": "qimao",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "qimao.sgmodule",
-  "sha": "1613409d19dafb18dc2a75e4a016304f7e1424ae",
+  "sha": "a4fa40311a3b5bf943d0cecb607680d1e767c2a4",
   "name": "七猫小说去广告",
   "description": "七猫小说去广告：拦截广告 SDK、广告素材与统计回传域名，保留正文与书籍数据。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.1.6",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:10Z"
+  "updatedAt": "2026-12-25T01:07:40Z"
  },
  "streaming": {
   "slug": "streaming",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "streaming.sgmodule",
-  "sha": "b8d094fa9b371857e47a82e67b345a56148585d2",
+  "sha": "9cb32007c56224a2575baf4cc7402dd286464986",
   "name": "流媒体解锁",
   "description": "流媒体解锁检测：对每个策略组发真实请求，逐平台显示 Netflix、Disney+、YouTube、Prime Video、Spotify、HBO Max、Hulu、Paramount+、Peacock、Viu、Abema、巴哈动画疯、B站港澳台与 ChatGPT、Claude、Gemini 的实际可见地区。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.3.1",
   "category": "tools",
-  "updatedAt": "2026-11-27T05:49:11Z"
+  "updatedAt": "2026-12-25T01:07:42Z"
  },
  "adblock": {
   "slug": "adblock",
@@ -17281,13 +17281,13 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "hongguo.sgmodule",
-  "sha": "b266ae2ad459847c2f0e1381468d39accebec982",
+  "sha": "7a6a4f5a8ac8019563d6d66440c0df9d2fda8d23",
   "name": "红果短剧去广告",
   "description": "红果短剧去广告：域名与广告 SDK 规则，并对正常业务域内的 /api/ad/ 请求返回空 JSON。接口内下发的广告需该响应改写才能拦截，需开启 MITM；若遇证书固定导致异常可停用本模块。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.4.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:08Z"
+  "updatedAt": "2026-12-25T01:07:33Z"
  },
  "iringo-weatherkit": {
   "slug": "iringo-weatherkit",
@@ -17450,65 +17450,65 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "pinduoduo.sgmodule",
-  "sha": "570988f386f54ed60815712cb08502a3153992fe",
+  "sha": "3854fc267855ad787a2d8b0b895a3264c1982be3",
   "name": "拼多多去广告",
   "description": "拼多多去广告：过滤首页接口中明确标记的推广商品，开屏接口返回已观察到的空结果；未知结构与全广告页原样放行。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.0.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:10Z"
+  "updatedAt": "2026-12-25T01:07:39Z"
  },
  "ippurity": {
   "slug": "ippurity",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "ippurity.sgmodule",
-  "sha": "dda710eb9329aa9bffe14f2204f6097cd9cf7113",
+  "sha": "4a4b498de48c39ca4b3453fcfe1ada3dc62cee0d",
   "name": "IP纯净度",
   "description": "出口风险面板：显示 IP、位置、ASN、风险分与 VPN/代理/Tor/机房标签，可点击刷新，每 30 分钟自动刷新。风险分不是纯净度百分比，未匹配不代表安全。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.1.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:09Z"
+  "updatedAt": "2026-12-25T01:07:36Z"
  },
  "surge-runtime": {
   "slug": "surge-runtime",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "surge-runtime.sgmodule",
-  "sha": "b24dc50f5fcb4d3abdf7013f9ec30725b28c0d4e",
+  "sha": "b78b78a9be9c14e84409961d9d08438ba4d388a6",
   "name": "Surge 运行监控",
   "description": "Surge 运行监控卡片：显示运行时长、启动时间、配置重载、物理内存、采样峰值与活动连接；20 秒内连点两次刷新才会重启引擎。需 Surge iOS 6 以上并开启 http-api-mcp。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.2.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:11Z"
+  "updatedAt": "2026-12-25T01:07:43Z"
  },
  "dual-ip": {
   "slug": "dual-ip",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "dual-ip.sgmodule",
-  "sha": "de1bce1f0aac84cdc761f2a51a9d667858d6b196",
+  "sha": "fab929a4210fef9fecf8ef016754811ccd5f5bee",
   "name": "双出口 IP 面板",
   "description": "双出口面板：分别显示两路出口的 IP、IPv4/IPv6、国家省市、运营商、ASN、时区与每路查询耗时，右上角可立即刷新。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.1.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:07Z"
+  "updatedAt": "2026-12-25T01:07:30Z"
  },
  "salary-widget": {
   "slug": "salary-widget",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "salary-widget.sgmodule",
-  "sha": "07e34874368d49ba79ed013d9755357b74b8e713",
+  "sha": "1efd67e75eadf6bb0d4be34abdb0db9eb2655c51",
   "name": "今日入账",
   "description": "今日入账面板：显示今日收入、预计总额、计薪工时、工作进度、两段用餐休息与下班倒计时，以及本月累计与含本班合计；纯本地计算，每 60 秒刷新。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.3.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:10Z"
+  "updatedAt": "2026-12-25T01:07:42Z"
  },
  "ad": {
   "slug": "ad",
@@ -19270,91 +19270,91 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "api-balance-overview.sgmodule",
-  "sha": "e7e679ebfb04670fee4691ddeb268383438c2c0f",
+  "sha": "bb7baeda5348488075a28b219c0dc16321c5a422",
   "name": "API余额总览",
   "description": "汇总 OpenAI / One API / New API 风格账户的余额，面板显示各账户余额与更新时间，余额跌破阈值时通知。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.0.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:05Z"
+  "updatedAt": "2026-12-25T01:07:27Z"
  },
  "appstore-price-alert": {
   "slug": "appstore-price-alert",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "appstore-price-alert.sgmodule",
-  "sha": "bff8c7dbfe02777d7f3bc3265bf407b0df55c768",
+  "sha": "62589b5f8cc0dda7510cfa59285dd2e7fa17c388",
   "name": "App Store降价提醒",
   "description": "监测指定应用在指定地区的 App Store 本体价格：首次静默建立基线，之后降价才通知，面板显示当前价格与更新时间。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.0.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:06Z"
+  "updatedAt": "2026-12-25T01:07:28Z"
  },
  "release-radar": {
   "slug": "release-radar",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "release-radar.sgmodule",
-  "sha": "f986c2145ad5ff416bf7363fa4502256cc6d0b55",
+  "sha": "78f13150c3c497271e94ddff341397b39e29e351",
   "name": "版本更新雷达",
   "description": "版本更新雷达：监测指定 GitHub 仓库的 Release，首次静默建立基线，之后出现新版本才通知并在面板列出。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.0.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:10Z"
+  "updatedAt": "2026-12-25T01:07:40Z"
  },
  "going-out-weather": {
   "slug": "going-out-weather",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "going-out-weather.sgmodule",
-  "sha": "84347b2b202b228659bb54d5581d6126a455e527",
+  "sha": "e36cd11308820f6f295acf4c1cd49c83525dae20",
   "name": "出门天气卡",
   "description": "出门天气卡：显示当前天气与体感、今日高低温、降水概率与雨量、湿度风力、紫外线、空气质量、日出日落、气压能见度阵风及未来 6 小时逐时预报，并给出雨伞、穿衣、运动、体感四项出门指数；每天 07:30 推送摘要。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.1.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:08Z"
+  "updatedAt": "2026-12-25T01:07:33Z"
  },
  "rss-reader": {
   "slug": "rss-reader",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "rss-reader.sgmodule",
-  "sha": "bb4c5146421c55492193d076463051007fab2490",
+  "sha": "0bfb4fd39d8abc731a62f49a50c782e2c877738a",
   "name": "RSS订阅",
   "description": "RSS 订阅面板：订阅 RSS 与 Atom 源并列出最新条目，首次只建立基线，之后出现新内容才通知。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.0.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:10Z"
+  "updatedAt": "2026-12-25T01:07:41Z"
  },
  "exchange-rates": {
   "slug": "exchange-rates",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "exchange-rates.sgmodule",
-  "sha": "a53a4730e600f322d696b43dab26d0ddde019311",
+  "sha": "bbd3fe410c37ae7441677aabe603587d5908ef6a",
   "name": "汇率显示面板",
   "description": "汇率面板：显示 1 单位外币等于多少基准货币，小面值币种自动按 100 或 1000 单位显示，并标注数据更新时间。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.1.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:08Z"
+  "updatedAt": "2026-12-25T01:07:31Z"
  },
  "episode-watch": {
   "slug": "episode-watch",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "episode-watch.sgmodule",
-  "sha": "5f65c3982ce627a0dad4028821408299688437dc",
+  "sha": "bf1562050748f2a2b3a6209d705e75fb2a8d8c0b",
   "name": "追更提醒",
   "description": "追更提醒：从 360 影视、优酷、腾讯视频搜索中文剧，Bangumi 与 TVmaze 补充信息，仅匹配精确的正片更新标记，首次静默、跨源去重后通知。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v1.4.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:07Z"
+  "updatedAt": "2026-12-25T01:07:30Z"
  },
  "cf-ip-optimizer": {
   "slug": "cf-ip-optimizer",
@@ -19660,13 +19660,13 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "memory-traffic.sgmodule",
-  "sha": "1f572b2933c8e2a292b33844e671090aa5486158",
+  "sha": "a9fcc6799b9308a4cec45702019acaa49e68d5a0",
   "name": "内存流量Tailscale实时监控",
   "description": "分区显示 Surge 内存与50 MiB参考条、精确运行时长及估算启动时间、非回环接口速率与计数明细；自动识别 Tailscale 策略，展示 IPv4/IPv6、DERP连接统计、出口、TCP/UDP、设备在线/离线/未知及路由/延迟/有单位的最近活动。内置 MCP 只读，无需端口或密钥；进入面板时检查刷新（间隔10秒）。",
-  "author": "许舟",
+  "author": "zhiaon",
   "version": "v2.2.0",
   "category": "adblock",
-  "updatedAt": "2026-12-08T15:28:19Z"
+  "updatedAt": "2026-12-25T01:07:38Z"
  },
  "sub-sync": {
   "slug": "sub-sync",
