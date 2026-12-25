@@ -13,16 +13,16 @@ const SHOW_DELAY = 800;
  *
  * Deliberately a non-blocking corner card instead of a centre modal: no
  * backdrop, no scroll lock, shown on every route after a short paint delay,
- * and hidden only while a module detail sheet is open. Closing X dismisses it
- * only for the current page view; the next page open shows it again. A
- * deliberate "不再提示" opt-out used to live here and was removed by request —
- * the popup is meant to appear on every page open.
+ * and hidden only while a module detail sheet is open. It closes automatically
+ * after five seconds, or immediately via X, 不再提示, any CTA or the backdrop;
+ * opening the page again shows it anew (no persistent opt-out).
  */
 export function AppPromoPopup() {
   const { t } = useI18n();
   const { pathname } = useLocation();
   const { slug: sheetSlug } = useModuleSheet();
   const [open, setOpen] = useState(false);
+  const [remaining, setRemaining] = useState(5);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -40,23 +40,46 @@ export function AppPromoPopup() {
 
   useEffect(() => {
     if (!open) return;
+    const deadline = Date.now() + 5000;
+    setRemaining(5);
+    const timer = window.setInterval(() => {
+      const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      setRemaining(left);
+      if (left <= 0) close();
+    }, 200);
+    return () => window.clearInterval(timer);
+  }, [open, close]);
+
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') close();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [open, close]);
 
   if (sheetSlug || !open) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[70] flex justify-center px-3 pb-[calc(var(--tabbar-h)+10px+env(safe-area-inset-bottom))] md:inset-x-auto md:bottom-5 md:right-5 md:justify-end md:px-0 md:pb-0">
+    <div className="fixed inset-0 z-[85] flex items-center justify-center px-4 py-6">
+      <button
+        type="button"
+        aria-label={t('关闭推广')}
+        onClick={close}
+        className="app-promo-backdrop absolute inset-0 cursor-default bg-black/55 backdrop-blur-[2px]"
+      />
       <section
         role="dialog"
-        aria-modal="false"
+        aria-modal="true"
         aria-labelledby="app-promo-title"
         data-app-promo
-        className="card-breath app-promo-pop pointer-events-auto relative w-full max-w-[360px] overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-raised p-4 shadow-2xl md:w-[368px]"
+        className="card-breath app-promo-pop relative z-10 max-h-[calc(100svh-3rem)] w-full max-w-[360px] overflow-y-auto rounded-[var(--radius-lg)] border border-line-strong bg-raised p-4 shadow-2xl md:w-[368px]"
       >
         <span className="sponsor-breath" aria-hidden="true" />
         <button
@@ -104,6 +127,7 @@ export function AppPromoPopup() {
               href={disPromo.appStoreUrl}
               target="_blank"
               rel="sponsored noopener noreferrer"
+              onClick={close}
               aria-label={`${t(shot.alt)} — ${t('App Store 下载')}`}
               className="w-[96px] shrink-0 snap-start overflow-hidden rounded-[12px] border border-line bg-inset transition-transform duration-200 hover:-translate-y-0.5"
             >
@@ -124,6 +148,7 @@ export function AppPromoPopup() {
             href={disPromo.appStoreUrl}
             target="_blank"
             rel="sponsored noopener noreferrer"
+            onClick={close}
             className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-3 text-[12px] font-semibold text-[#0b0d12] shadow-[0_1px_0_0_rgba(255,255,255,0.6)_inset,0_4px_14px_-6px_rgba(0,0,0,0.5)] transition-colors hover:bg-white/90"
           >
             {t('App Store 下载')}
@@ -133,6 +158,7 @@ export function AppPromoPopup() {
             href={disPromo.telegramUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={close}
             className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-line bg-inset px-3 text-[12px] font-medium text-fg transition-colors hover:border-line-strong hover:bg-raised"
           >
             <Send className="size-3.5" strokeWidth={1.8} aria-hidden="true" />
@@ -140,6 +166,16 @@ export function AppPromoPopup() {
           </a>
         </div>
 
+        <div className="relative mt-2.5 flex items-center justify-between gap-2 text-[10.5px] text-faint">
+          <span className="tabular-nums">{t('{n} 秒后自动关闭', { n: remaining })}</span>
+          <button
+            type="button"
+            onClick={close}
+            className="shrink-0 underline underline-offset-2 transition-colors hover:text-muted"
+          >
+            {t('不再提示')}
+          </button>
+        </div>
       </section>
     </div>
   );

@@ -387,6 +387,7 @@ export const EN: Record<string, DictValue> = {
   'App Store 下载': 'Download on the App Store',
   '加入 TG 群': 'Join Telegram group',
   '关闭推广': 'Close promotion',
+  '{n} 秒后自动关闭': 'Closes in {n}s',
   '不再提示': 'Don’t show again',
   'Dis 看帖 · NodeSeek 第三方客户端': 'Dis Reader · third-party NodeSeek client',
   'TG 群': 'Telegram group',
