@@ -16,16 +16,16 @@ export function AppPromoPanel() {
     <section
       aria-labelledby="app-promo-panel-title"
       className={[
-        'relative mt-6 overflow-hidden rounded-[26px] border border-white/[0.09]',
-        'bg-[linear-gradient(130deg,#0f1321_0%,#151a2d_46%,#1c1733_100%)]',
-        'p-5 text-white shadow-[0_28px_70px_-38px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.06)]',
+        'relative mt-6 overflow-hidden rounded-[26px] border border-white/[0.10] p-5 text-white backdrop-blur-2xl',
+        'bg-[linear-gradient(138deg,rgba(17,21,36,0.93)_0%,rgba(20,24,42,0.9)_46%,rgba(25,22,44,0.93)_100%)]',
+        'shadow-[0_28px_72px_-36px_rgba(2,4,12,0.85),0_10px_26px_-18px_rgba(8,10,28,0.6),inset_0_1px_0_rgba(255,255,255,0.07)]',
         'sm:p-6 lg:p-7',
       ].join(' ')}
     >
       {/* Restrained ambient colour and a hairline top highlight */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_90%_at_0%_0%,rgba(101,124,255,0.17),transparent_68%),radial-gradient(55%_85%_at_100%_100%,rgba(168,102,255,0.13),transparent_65%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_55%_at_10%_0%,rgba(92,116,235,0.12),transparent_68%),radial-gradient(55%_45%_at_100%_100%,rgba(129,96,235,0.08),transparent_72%)]"
       />
       <div
         aria-hidden="true"
@@ -70,7 +70,7 @@ export function AppPromoPanel() {
               href={disPromo.appStoreUrl}
               target="_blank"
               rel="sponsored noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-white px-4 text-[12.5px] font-semibold text-[#0d1019] shadow-[0_6px_20px_-8px_rgba(0,0,0,0.8)] transition-[background-color,transform] duration-200 hover:bg-white/90 active:scale-[0.98]"
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-white/[0.94] px-4 text-[12.5px] font-semibold text-[#0c0f18] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.75)] transition-[background-color,transform] duration-200 hover:bg-white active:scale-[0.99]"
             >
               {t('App Store 下载')}
               <ArrowUpRight className="size-3.5" strokeWidth={2.2} aria-hidden="true" />
@@ -87,8 +87,8 @@ export function AppPromoPanel() {
           </div>
         </div>
 
-        <div className="min-w-0 shrink-0 lg:w-[432px]">
-          <AppPromoGallery compact className="lg:justify-end" />
+        <div className="mx-auto w-full max-w-[280px] shrink-0 lg:mx-0">
+          <AppPromoGallery compact className="w-full" />
         </div>
       </div>
     </section>

@@ -72,8 +72,8 @@ export function AppPromoGallery({ className, compact = false }: { className?: st
             className={cn(
               'shrink-0 cursor-zoom-in snap-start overflow-hidden border transition-transform duration-200 hover:-translate-y-0.5',
               compact
-                ? 'w-[80px] rounded-[10px] border-white/[0.12] bg-white/[0.04]'
-                : 'w-[96px] rounded-[12px] border-line bg-inset',
+                ? 'w-[80px] rounded-[10px] border-white/[0.12] bg-white/[0.05]'
+                : 'w-[96px] rounded-[12px] border-white/[0.12] bg-white/[0.05]',
             )}
           >
             <img
