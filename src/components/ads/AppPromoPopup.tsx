@@ -4,36 +4,23 @@ import { disPromo } from '@/config/site';
 import { useI18n } from '@/i18n';
 import { useModuleSheet } from '@/stores/moduleSheet';
 
-const DISMISS_KEY = 'surge-modules:dis-promo:v1';
-
 /**
  * Site-wide promo for the site owner's NodeSeek client.
  *
- * Centered modal over a dimmed backdrop, shown on the first visit (and again
- * after site data/cache is cleared) but never again once manually dismissed
- * via X or 不再提示 — the choice is persisted in localStorage. No auto-close
- * timer and no re-show on client-side tab/route switches; hidden while a module
- * detail sheet is open.
+ * Centered modal over a dimmed backdrop, shown on every full page load —
+ * first visit, refresh, or after site data/cache is cleared. Once manually
+ * dismissed via X or 不再提示 it stays hidden for the rest of that client-side
+ * session (tab/route switches), and returns on the next reload. No auto-close
+ * timer and no localStorage memory; hidden while a module detail sheet is open.
  */
 export function AppPromoPopup() {
   const { t } = useI18n();
   const { slug: sheetSlug } = useModuleSheet();
-  const [dismissed, setDismissed] = useState(() => {
-    try {
-      return window.localStorage.getItem(DISMISS_KEY) === 'never';
-    } catch {
-      return false;
-    }
-  });
+  const [dismissed, setDismissed] = useState(false);
   const open = !dismissed && !sheetSlug;
 
   const close = useCallback(() => {
     setDismissed(true);
-    try {
-      window.localStorage.setItem(DISMISS_KEY, 'never');
-    } catch {
-      /* private mode / storage disabled: still close for this page load */
-    }
   }, []);
 
   useEffect(() => {
