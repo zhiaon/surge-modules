@@ -20089,13 +20089,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Xiaocan/XiaocanPure.sgmodule",
-  "sha": "2f499a9b2a44412631cd911d1324b2717309633b",
+  "sha": "d7e43daf9c023b12ccff94c28e49e6ec783cfb2a",
   "name": "Hey小蚕霸王餐！",
-  "description": "v12：支持小蚕霸王餐 3.23.8。修复：放行开屏聚合初始化消除广告拦截器引发的早撤幕布掉登录与 0.2 秒切游客，修正日志空串导致倍孜闪退并切回 jsc 引擎。自定义：模块参数「去掉首页金刚区」「金刚区保留」。",
+  "description": "v13：支持小蚕霸王餐 3.23.8。修复：打开时先闪一下「未登录」再恢复；精简启动脚本，打开更快。自定义：模块参数「去掉首页金刚区」「金刚区保留」。",
   "author": "Hey-sayiwanna",
-  "version": "12",
+  "version": "13",
   "category": "adblock",
-  "updatedAt": "2026-12-19T18:01:50Z"
+  "updatedAt": "2026-12-25T17:02:01Z"
  },
  "weibo-4": {
   "slug": "weibo-4",
@@ -20128,13 +20128,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Amap/AmapPure.sgmodule",
-  "sha": "18b7cdf4ae5b66d7864ed26725203d716483dd5b",
+  "sha": "7618b4044bac2dfe6bb4447a6348f4ee66a8b73a",
   "name": "Hey高德地图！",
-  "description": "v5：支持高德地图 17.06.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、打车页和我的页面；探索页和导航、打车等正常功能不动。",
+  "description": "v6：支持高德地图 17.06.0。修复：Loon 上部分页面内容可能加载失败。",
   "author": "Hey-sayiwanna",
-  "version": "4",
+  "version": "6",
   "category": "adblock",
-  "updatedAt": "2026-12-13T12:25:58Z"
+  "updatedAt": "2026-12-25T17:02:00Z"
  },
  "gongkaoleidapure": {
   "slug": "gongkaoleidapure",
@@ -20193,13 +20193,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Xianyu/XianyuPure.sgmodule",
-  "sha": "984656a44da91d5c781bce3733e92ae7d5b505f1",
+  "sha": "46dcc0a6ed26c878179c09acbb6e1d85987146b4",
   "name": "Hey闲鱼！",
-  "description": "v7：支持闲鱼 7.29.60。优化：撤除全部大网段拦截以恢复全机图片刷新与启动速度，仅精准拦截抓包实锤的单点裸 IP 与 AMDC 调度。自定义：我的 → 去广告设置。",
+  "description": "v8：支持闲鱼 7.29.60。修复：QuanX 打不开「去广告设置」，Loon 设置页可能空白。自定义：我的 → 去广告设置。",
   "author": "Hey-sayiwanna",
-  "version": "7",
+  "version": "8",
   "category": "adblock",
-  "updatedAt": "2026-12-19T11:01:47Z"
+  "updatedAt": "2026-12-25T17:02:00Z"
  },
  "mitm-2": {
   "slug": "mitm-2",
