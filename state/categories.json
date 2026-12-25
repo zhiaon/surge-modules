@@ -1924,9 +1924,8 @@
 "claude-cookiecleaner": "adblock",
 "surge-memory-panel": "tools",
 "surgemonitor-2": "tools",
-"module-21": "adblock",
-"module-39": "clean",
 "network-radar": "tools",
 "dns-split-cn": "tools",
-"ipinfo-panel": "tools"
+"ipinfo-panel": "tools",
+"module-40": "adblock"
 }

@@ -25024,32 +25024,6 @@
   "category": "adblock",
   "updatedAt": "2026-12-21T01:44:41Z"
  },
- "module-21": {
-  "slug": "module-21",
-  "repo": "Masamisuki/Tool",
-  "branch": "main",
-  "path": "Sgmodule/懂球帝去广告.sgmodule",
-  "sha": "5efc8207da0f9ab878bfac156c69c941c2cf906f",
-  "name": "懂球帝去广告",
-  "description": "移除懂球帝开屏广告（plat/v4）、信息流广告（plat/v3）及 anythink 聚合的美团等第三方信息流广告；比赛详情页仅保留「赛况/阵容」tab；拦截第三方广告与统计 SDK。基于抓包分析编写。",
-  "author": "#!category=去广告",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-23T05:59:29Z"
- },
- "module-39": {
-  "slug": "module-39",
-  "repo": "Masamisuki/Tool",
-  "branch": "main",
-  "path": "Sgmodule/自用去开屏广告.sgmodule",
-  "sha": "adde8149ccd89a3e180aed1e1f68057c94fa99d4",
-  "name": "自用去开屏广告",
-  "description": "去除下厨房 App 开屏广告：清空开屏广告接口 ads/bidding_ads，并拦截第三方广告 SDK 请求。",
-  "author": "#!category=去广告",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-23T05:59:29Z"
- },
  "network-radar": {
   "slug": "network-radar",
   "repo": "sanqi37777/Surge-Modules",
@@ -25088,5 +25062,18 @@
   "version": "v1.2.1",
   "category": "adblock",
   "updatedAt": "2026-12-24T15:01:40Z"
+ },
+ "module-40": {
+  "slug": "module-40",
+  "repo": "Masamisuki/Tool",
+  "branch": "main",
+  "path": "Sgmodule/自用去广告合集.sgmodule",
+  "sha": "bce3cd98dab79ef1139612d92c035c1a87423a12",
+  "name": "自用去广告合集",
+  "description": "去除开屏与信息流广告",
+  "author": "#!category=去广告",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-25T02:01:56Z"
  }
 }
