@@ -30,6 +30,18 @@ export interface CustomAdConfig {
   cta?: string;
 }
 
+/** Site-owner app recommendation shown in the home popup and footer. */
+export interface AppPromoConfig {
+  id: string;
+  /** Proper app name — same in every language. */
+  name: string;
+  tagline: string;
+  description: string;
+  appStoreUrl: string;
+  telegramUrl: string;
+  iconUrl: string;
+}
+
 export interface SiteConfig {
   name: string;
   shortName: string;
@@ -143,6 +155,17 @@ export const siteConfig: SiteConfig = {
     { label: '更新日志', to: '/updates', primary: true },
   ],
   usesSampleData: false,
+};
+
+export const disPromo: AppPromoConfig = {
+  id: 'dis',
+  name: 'Dis 看帖',
+  tagline: 'NodeSeek 第三方客户端',
+  description:
+    '把 NodeSeek、V2EX、Linux.do 等 8 个论坛装进一个 App，新帖、追更和消息集中看。',
+  appStoreUrl: 'https://apps.apple.com/cn/app/id6821816100',
+  telegramUrl: 'https://t.me/disqun',
+  iconUrl: '/promo/dis-app.png',
 };
 
 /** Links that are allowed to render as anchors — everything else is text. */

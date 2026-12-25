@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { siteConfig } from '@/config/site';
+import { disPromo, siteConfig } from '@/config/site';
 import { Container } from '@/components/common/Container';
 import { Logo } from '@/components/navigation/Logo';
 import { DonateButton } from '@/components/navigation/DonateButton';
@@ -34,6 +34,28 @@ export function SiteFooter() {
             <p className="mt-3 text-[11.5px] leading-relaxed text-faint/80">
               {t(siteConfig.footer.tagline)}
             </p>
+            <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] leading-relaxed">
+              <span className="rounded-full border border-line bg-inset px-1.5 py-0.5 text-[9.5px] tracking-[0.08em] text-accent-soft">
+                {t('推广')}
+              </span>
+              <a
+                href={disPromo.appStoreUrl}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                className="text-muted underline-offset-2 transition-colors hover:text-fg hover:underline"
+              >
+                {t('Dis 看帖 · NodeSeek 第三方客户端')}
+              </a>
+              <span className="text-faint/50" aria-hidden="true">·</span>
+              <a
+                href={disPromo.telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted underline-offset-2 transition-colors hover:text-fg hover:underline"
+              >
+                {t('TG 群')}
+              </a>
+            </div>
             <div className="mt-3.5">
               <DonateButton variant="footer" />
             </div>

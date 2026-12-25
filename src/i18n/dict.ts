@@ -380,6 +380,17 @@ export const EN: Record<string, DictValue> = {
     'Want your product, service or link featured here? Contact the site owner.',
   '联系站长': 'Contact owner',
   '站长推荐用的机场': 'Airport recommended by the site owner',
+  '站长推荐': 'Site pick',
+  '推广': 'Promo',
+  'NodeSeek 第三方客户端': 'Third-party NodeSeek client',
+  '把 NodeSeek、V2EX、Linux.do 等 8 个论坛装进一个 App，新帖、追更和消息集中看。':
+    'Follow NodeSeek, V2EX, Linux.do and five more forums in one app — new threads, updates and messages together.',
+  'App Store 下载': 'Download on the App Store',
+  '加入 TG 群': 'Join Telegram group',
+  '关闭推广': 'Close promotion',
+  '不再提示': 'Don’t show again',
+  'Dis 看帖 · NodeSeek 第三方客户端': 'Dis Reader · third-party NodeSeek client',
+  'TG 群': 'Telegram group',
 
   // ---- help, privacy and feedback --------------------------------------
   '反馈此模块': 'Report an issue with this module',
