@@ -98,7 +98,6 @@ export function AppPromoPopup() {
             alt=""
             width={52}
             height={52}
-            loading="lazy"
             decoding="async"
             className="size-[52px] shrink-0 rounded-[13px] border border-line bg-inset object-cover"
           />
@@ -126,7 +125,7 @@ export function AppPromoPopup() {
         </p>
 
         <div className="no-scrollbar relative -mx-1 mt-3 flex snap-x gap-2 overflow-x-auto px-1 pb-0.5">
-          {disPromo.screenshots.map((shot, index) => (
+          {disPromo.screenshots.map((shot) => (
             <a
               key={shot.src}
               href={disPromo.appStoreUrl}
@@ -140,7 +139,6 @@ export function AppPromoPopup() {
                 alt={t(shot.alt)}
                 width={96}
                 height={187}
-                loading={index < 3 ? 'eager' : 'lazy'}
                 decoding="async"
                 className="aspect-[330/644] h-auto w-full object-cover"
               />
