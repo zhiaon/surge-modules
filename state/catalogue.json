@@ -14811,13 +14811,13 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "ikuuu.sgmodule",
-  "sha": "e55f3888e5d7ab2ec5cb17b822344d6e9b64a55c",
+  "sha": "eec0ff82225b02616851250f005e5984c78243e8",
   "name": "iKuuu 每日签到",
   "description": "iKuuu 每日签到：按设定时间签到，另有每 10 分钟本地补签检查；Cookie 失效时等待重新登录，当天成功后不重复提交，可选通知服务器回执与剩余流量。",
-  "author": "Yjwj205 / zhiaon（Surge 移植）",
+  "author": "zhiaon",
   "version": "v1.3.1",
   "category": "adblock",
-  "updatedAt": "2026-12-25T01:07:34Z"
+  "updatedAt": "2026-12-25T04:39:06Z"
  },
  "ipinfo": {
   "slug": "ipinfo",
@@ -19361,26 +19361,26 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "cf-ip-optimizer.sgmodule",
-  "sha": "a5621aef7e8886601eaf7412b8e833b89943bed6",
+  "sha": "12ead4eea4f17e06220292f09b208590937680d0",
   "name": "CF IP 优选工具",
   "description": "Cloudflare 官方 IP 段优选：以 DIRECT 直连测速，扫描期间仅 speed.cloudflare.com 走固定地址并直连，结束后恢复；结果在网页工作台查看与调整。",
   "author": "zhiaon",
   "version": "v3.7.3",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:06Z"
+  "updatedAt": "2026-12-25T04:39:03Z"
  },
  "earthquake-alert": {
   "slug": "earthquake-alert",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "earthquake-alert.sgmodule",
-  "sha": "20d810145ebd67c3026a8cbc32f416168892dc5b",
+  "sha": "53f4722f4a1999b28d43965681b663542984a75c",
   "name": "地震速报（中国地震台网）",
   "description": "中国地震台网速报提醒：按手动填写的位置与半径筛选地震事件，为新事件发送带系统声音的通知。这是震后速报，不是震前预警；脚本不能读取手机 GPS。",
-  "author": "Minis",
+  "author": "zhiaon",
   "version": "v1.2.2",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:07Z"
+  "updatedAt": "2026-12-25T04:39:04Z"
  },
  "module-29": {
   "slug": "module-29",
@@ -19400,247 +19400,247 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "taobao.sgmodule",
-  "sha": "c7949387b5c179fbf7c65f506ca2d398eeca68e4",
+  "sha": "d6452c6cbe872c8b3cea24303b08107405ed41c1",
   "name": "淘宝去广告",
   "description": "淘宝开屏净化：仅处理开屏接口中明确标记的广告容器，关闭开屏控制字段并清空广告素材地址；商品、搜索、购物车、订单与支付数据原样保留。需开启脚本与 MITM 并信任 Surge CA。",
-  "author": "Minis",
+  "author": "zhiaon",
   "version": "v1.0.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:11Z"
+  "updatedAt": "2026-12-25T04:39:13Z"
  },
  "coolapk-3": {
   "slug": "coolapk-3",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "coolapk.sgmodule",
-  "sha": "d18c8e588be969d2dbea467cb151f4aaaba53d68",
+  "sha": "413d4ea33f8ec62476b26a067098ee5505562996",
   "name": "酷安去广告",
   "description": "清理酷安三个列表接口中明确标记为 sponsorCard 的推广卡片；普通推荐、热帖与未知结构原样放行，全广告页为避免分页异常保留原响应。",
   "author": "zhiaon",
   "version": "v1.0.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:06Z"
+  "updatedAt": "2026-12-25T04:39:04Z"
  },
  "domaincollector": {
   "slug": "domaincollector",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "DomainCollector.sgmodule",
-  "sha": "27862eeb9e02979e3884d0024bd9f6b53ab4fef1",
+  "sha": "48d84a55cc12e38c5cf3565089289213a7c4b691",
   "name": "Surge域名规则采集器",
   "description": "本地采集命中域名并生成分流规则候选：按 60 秒合并同一域名的命中次数，提供管理页面查看与导出。无需 MITM；无法覆盖 IP 直连、预匹配或更早终结的规则，采集规则需放在普通规则最前，不会自动写入配置。",
   "author": "zhiaon",
   "version": "v0.1.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:05Z"
+  "updatedAt": "2026-12-25T04:38:59Z"
  },
  "tf-monitor": {
   "slug": "tf-monitor",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "tf-monitor.sgmodule",
-  "sha": "12c33411145d1455f3181aad55de1cf80a5fbe09",
+  "sha": "3d43278d497bdba488e1ead7ca0e6d74ec1bcb16",
   "name": "TestFlight 多链接名额监控",
   "description": "TestFlight 名额监控：按分钟步进检查多个公开 TF 链接，名额重新开放或状态变化时通知；多链接独立去重，不强制唤醒，不自动报名。",
   "author": "zhiaon",
   "version": "v1.0.2",
   "category": "adblock",
-  "updatedAt": "2026-11-27T05:49:11Z"
+  "updatedAt": "2026-12-25T04:39:14Z"
  },
  "baidu-tieba-checkin": {
   "slug": "baidu-tieba-checkin",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "baidu-tieba-checkin.sgmodule",
-  "sha": "1547950c96e1091141b48b03d29069bc88f52515",
+  "sha": "5457aa1fe9f18f3c8d86e87edd3b7dab7e67db0c",
   "name": "百度贴吧签到",
   "description": "百度贴吧每日签到：自动捕获登录 Cookie，按设定时间调度签到，关闭自动签到后仍可手动运行；账号信息仅保存在本机。",
-  "author": "Minis",
+  "author": "zhiaon",
   "version": "v1.0.5",
   "category": "adblock",
-  "updatedAt": "2026-12-02T00:09:44Z"
+  "updatedAt": "2026-12-25T04:39:01Z"
  },
  "pingme-auto": {
   "slug": "pingme-auto",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "pingme-auto.sgmodule",
-  "sha": "7b347ee5a71707adb4601388f1d6653fba38b84c",
+  "sha": "cc6672e46ee8e9df6dd8c3513c4bdab90df24520",
   "name": "PingMe 自动助手",
   "description": "自动抓取多个账号凭据并按定时执行签到与视频奖励；运行后输出每个账号的余额、签到与视频结果，到结算时间推送当日汇总。",
-  "author": "6otho",
+  "author": "zhiaon",
   "version": "v1.0.2",
   "category": "adblock",
-  "updatedAt": "2026-11-27T11:24:01Z"
+  "updatedAt": "2026-12-25T04:39:10Z"
  },
  "caiyun-weather": {
   "slug": "caiyun-weather",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "caiyun-weather.sgmodule",
-  "sha": "4d058a99b041b3adbf7cded652a9e282fd3e0092",
+  "sha": "04714f34917ebddb59acc52e1984ca8340284416",
   "name": "彩云天气VIP解锁",
   "description": "彩云天气净化与会员解锁：拦截广告请求，清空首页活动与推荐位，改写会员接口返回长期 SVIP，为卫星云图与 48 小时预报请求补充鉴权头。",
-  "author": "Minis (移植自 6otho/Loon_tool + chxm1023/Rewrite)",
+  "author": "zhiaon",
   "version": "v1.0.1",
   "category": "adblock",
-  "updatedAt": "2026-11-27T23:43:32Z"
+  "updatedAt": "2026-12-25T04:39:02Z"
  },
  "adguard-safari-unlock": {
   "slug": "adguard-safari-unlock",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "adguard-safari-unlock.sgmodule",
-  "sha": "8a17e342fe135a68e89841b8391f87b634073d74",
+  "sha": "fcafaafa2b9ce807d9f98a2cf17c5c967a8a37d7",
   "name": "AdGuard Safari 扩展解锁",
   "description": "修改 AdGuard Safari 扩展收据校验响应，将产品状态设为 ACTIVE 以解锁高级功能",
-  "author": "chxm1023 (Minis 转换)",
+  "author": "zhiaon",
   "version": "v1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-28T01:10:55Z"
+  "updatedAt": "2026-12-25T04:39:00Z"
  },
  "apple-push-proxy": {
   "slug": "apple-push-proxy",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "apple-push-proxy.sgmodule",
-  "sha": "c99d6df5a9511f4e1c6a2d73eebf447312bc5fee",
+  "sha": "f21cc98ecdc1457b90c5dc96a9f44131b0516adc",
   "name": "Apple 推送代理",
   "description": "将 Apple Push 与相关 CDN 域名及 IP 网段流量分流至 Proxy 策略组。",
-  "author": "未提供（Minis 转换）",
+  "author": "zhiaon",
   "version": "v1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-28T01:10:55Z"
+  "updatedAt": "2026-12-25T04:39:01Z"
  },
  "github-429-zh-hant": {
   "slug": "github-429-zh-hant",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "github-429-zh-hant.sgmodule",
-  "sha": "f44d0c6cd4af01c06c529bc41322e3d633172b78",
+  "sha": "8b2d3fafb0534f3a9099f4f9bc82acd96940460f",
   "name": "GitHub 429 繁中修复",
   "description": "将 GitHubusercontent 请求的 Accept-Language 覆盖为 zh-Hant。",
-  "author": "6otho（Minis 转换）",
+  "author": "zhiaon",
   "version": "v1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-28T01:10:55Z"
+  "updatedAt": "2026-12-25T04:39:05Z"
  },
  "heiliao-adblock": {
   "slug": "heiliao-adblock",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "heiliao-adblock.sgmodule",
-  "sha": "a957fe0cb71fd17db88f440a9eb44d1f8246bc76",
+  "sha": "6ea723dc2c32985077f9c94a16d58896f06450f8",
   "name": "黑料不打烊净化",
   "description": "拦截黑料网各线路的统计与广告域名请求，并覆盖网页请求的 Accept-Encoding 头，避免响应被压缩后无法处理。",
-  "author": "怎么肥事 (Minis 转换)",
+  "author": "zhiaon",
   "version": "v1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-28T01:10:56Z"
+  "updatedAt": "2026-12-25T04:39:06Z"
  },
  "network-info-2": {
   "slug": "network-info-2",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "network-info.sgmodule",
-  "sha": "0389a1b1c1417216161d3bdd9cbe229415bf7933",
+  "sha": "c0ed0a9fd10479f98904dfd63848ff975f8b6345",
   "name": "网络信息 𝕏",
   "description": "查询并展示当前网络信息：直连与落地 IP、运营商与位置、代理策略、SSID 与局域网地址；支持通知推送与 Surge 面板定时刷新显示。",
-  "author": "6otho / xream (Minis 转换)",
+  "author": "zhiaon",
   "version": "v1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-28T01:10:56Z"
+  "updatedAt": "2026-12-25T04:39:09Z"
  },
  "pako-adblock": {
   "slug": "pako-adblock",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "pako-adblock.sgmodule",
-  "sha": "9791d572e045b3ad9bdf2a91a5f07afbad98d863",
+  "sha": "2df9139729f9bc2c92198943d9dfa9ed83bf8e13",
   "name": "PAKO 自用去广告",
   "description": "拦截插件中列出的开屏广告、广告接口及相关广告资源请求。",
-  "author": "未提供（Minis 转换）",
+  "author": "zhiaon",
   "version": "v1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-28T01:10:56Z"
+  "updatedAt": "2026-12-25T04:39:09Z"
  },
  "spotify-enhance": {
   "slug": "spotify-enhance",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "spotify-enhance.sgmodule",
-  "sha": "cf965cb6f62b65a8e5bc00490dcbef28ea5f888e",
+  "sha": "5e39cbc646847c2dbced1eea759607132c39c681",
   "name": "Spotify 增强",
   "description": "移除音频广告并恢复歌手列表正常展示，可选移除底栏创建按钮、关闭 Apple 设备接力；通过百度翻译 API 将非中文歌词汉化。",
-  "author": "6otho, app2smile, 001ProMax (Minis 转换)",
+  "author": "zhiaon",
   "version": "v1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-28T01:10:56Z"
+  "updatedAt": "2026-12-25T04:39:12Z"
  },
  "trakt-zh-redirect": {
   "slug": "trakt-zh-redirect",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "trakt-zh-redirect.sgmodule",
-  "sha": "b5fa9a595bc0ee81c43dbb2f45e4fc46990a0db0",
+  "sha": "dceab593d07239cf4d6adb42f5f77c6241a5889c",
   "name": "Trakt 中文与播放器跳转",
   "description": "为 Trakt 电影、剧集与单集详情补全简体中文标题和简介，并在简介中添加 Infuse、Forward 与 Rex 搜索跳转链接。",
-  "author": "6otho (Minis 转换)",
+  "author": "zhiaon",
   "version": "v1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-28T01:10:57Z"
+  "updatedAt": "2026-12-25T04:39:15Z"
  },
  "wetalk-auto": {
   "slug": "wetalk-auto",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "wetalk-auto.sgmodule",
-  "sha": "739c37f86fa3409e1c0b4de17ae1010a840bb8fc",
+  "sha": "b2d3e534612462b8a9d94c747e426f4f3489bf0b",
   "name": "WeTalk 自动助手",
   "description": "自动抓取账号凭据并按定时执行签到与刷视频奖励；运行后输出每个账号的余额、签到与视频结果，到结算时间推送当日汇总。",
-  "author": "6otho (Minis 转换)",
+  "author": "zhiaon",
   "version": "v1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-28T01:10:57Z"
+  "updatedAt": "2026-12-25T04:39:16Z"
  },
  "xiaoheihe-checkin": {
   "slug": "xiaoheihe-checkin",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "xiaoheihe-checkin.sgmodule",
-  "sha": "4ab6bf6f0262fa0e055449ecf8b9f6a73a84b884",
+  "sha": "4eefbba27c586051441e914416f215dee407a39a",
   "name": "小黑盒签到",
   "description": "打开小黑盒App自动获取Cookie与签名参数，按设定时间每日定时发起签到；凭据仅保存在本机，通知内容脱敏。",
-  "author": "6otho (Minis 转换)",
+  "author": "zhiaon",
   "version": "v1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-28T01:10:57Z"
+  "updatedAt": "2026-12-25T04:39:18Z"
  },
  "xiaohongshu-adblock": {
   "slug": "xiaohongshu-adblock",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "xiaohongshu-adblock.sgmodule",
-  "sha": "536eb18109a036b1dabf311693e7e0fadb40d6c3",
+  "sha": "b289709937594520c204e959641cf9399ca21a10",
   "name": "小红书去广告",
   "description": "拦截小红书 QUIC 流量，替换惊喜弹窗与信息流推广接口为空响应，清除评论区图片水印，并对搜索、开屏、详情、信息流与水印接口应用净化脚本。",
-  "author": "未注明 (Minis 转换)",
+  "author": "zhiaon",
   "version": "v1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-28T01:10:57Z"
+  "updatedAt": "2026-12-25T04:39:19Z"
  },
  "youtube-adblock": {
   "slug": "youtube-adblock",
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "youtube-adblock.sgmodule",
-  "sha": "a8301a06957f6d301393c6ca894a45cd27ddd207",
+  "sha": "0a4d87ea38b58ab79a280922a5a15085db412ea1",
   "name": "YouTube 去广告",
   "description": "拦截 YouTube 播放与信息流接口的广告配置，提供后台播放、字幕目标语言与日志记录开关；依赖当前 YouTube 接口协议与 MITM。",
-  "author": "devchristian1337 (Minis 转换)",
+  "author": "zhiaon",
   "version": "v1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-28T01:10:58Z"
+  "updatedAt": "2026-12-25T04:39:19Z"
  },
  "memorytraffic-nx": {
   "slug": "memorytraffic-nx",
@@ -19699,13 +19699,13 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "maoyan.sgmodule",
-  "sha": "f4c21df592fe2dc21b48fdf0f4ca77d3bcb83873",
+  "sha": "e1aab8fe0f0d3eb4d7f617f1c0ca24534bebecde",
   "name": "猫眼票房与影讯",
   "description": "查看实时票房、热映和待映影片；可填写活动名称、开售时间及猫眼购票链接，开启开售前提醒，并从通知直达官方页面。自动下单未接入；auto_ticket仅作默认关闭的状态标记，不会提交订单或支付。",
-  "author": "Minis",
+  "author": "zhiaon",
   "version": "v1.0.2",
   "category": "adblock",
-  "updatedAt": "2026-12-03T10:38:16Z"
+  "updatedAt": "2026-12-25T04:39:08Z"
  },
  "nodeseek-checkin": {
   "slug": "nodeseek-checkin",
