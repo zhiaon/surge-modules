@@ -1927,5 +1927,6 @@
 "network-radar": "tools",
 "dns-split-cn": "tools",
 "ipinfo-panel": "tools",
-"module-40": "adblock"
+"module-40": "adblock",
+"huya-splash-adblock": "clean"
 }

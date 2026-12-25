@@ -25075,5 +25075,18 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-25T02:01:56Z"
+ },
+ "huya-splash-adblock": {
+  "slug": "huya-splash-adblock",
+  "repo": "neeko8/Surge",
+  "branch": "main",
+  "path": "huya-splash-adblock.sgmodule",
+  "sha": "1fbe5ed1a5d4a0a6733e36d245b502339ab17e64",
+  "name": "虎牙开屏广告屏蔽",
+  "description": "基于 2026-12-25 虎牙(kiwi)启动抓包:拦截广点通(GDT/AMS)与穿山甲(Pangle)开屏广告的素材、配置与上报请求。REJECT 快速失败,避免开屏等超时。",
+  "author": "Muse",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-25T03:02:05Z"
  }
 }
