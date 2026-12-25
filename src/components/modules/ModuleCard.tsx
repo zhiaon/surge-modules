@@ -64,10 +64,9 @@ function ModuleCardImpl({ module, variant = 'default', className, hideTags, prio
    */
 
   const Icon = resolveCategoryIcon(module.category.icon);
-  const repoFullName = module.repositoryUrl
+  const repoOwner = module.repositoryUrl
     ?.replace(/^https?:\/\/github\.com\//i, '')
-    .replace(/\/+$/, '');
-  const repoOwner = repoFullName?.split('/')[0];
+    .split('/')[0];
   const [copied, setCopied] = useState(false);
 
   const installUrl = module.rawUrl;
@@ -237,10 +236,10 @@ function ModuleCardImpl({ module, variant = 'default', className, hideTags, prio
       )}
 
       <header className="flex items-start gap-3">
-        {/* Repository avatar as the card's lead image, with the repo name
-            underneath so the source is readable without hovering. Falls back
-            to the icon-only tile when there is no GitHub owner. */}
-        <div className="mt-0.5 flex w-20 shrink-0 flex-col items-center gap-1">
+        {/* Repository owner's GitHub avatar as the card's lead image, with the
+            GitHub name underneath so the source is readable without hovering.
+            Falls back to the icon-only tile when there is no GitHub owner. */}
+        <div className="mt-0.5 flex w-14 shrink-0 flex-col items-center gap-1">
           <span aria-hidden="true">
             {repoOwner ? (
               <GithubAvatar
@@ -261,13 +260,13 @@ function ModuleCardImpl({ module, variant = 'default', className, hideTags, prio
               </span>
             )}
           </span>
-          {/* Two lines, break-all so owner/repo stays readable in the narrow
-              lead column instead of clipping like "Hey-sayiwanna/…". */}
+          {/* Two lines, breaking at the hyphen: GitHub handles are long and a
+              single line would clip "Hey-sayiwanna" to "Hey-sayiw…". */}
           <span
-            className="line-clamp-2 w-full break-all text-center text-[9.5px] leading-[1.2] text-faint"
-            title={repoFullName || module.author}
+            className="line-clamp-2 w-full break-words text-center text-[9.5px] leading-[1.2] text-faint"
+            title={repoOwner || module.author}
           >
-            {repoFullName || authorLabel(module.author)}
+            {repoOwner || authorLabel(module.author)}
           </span>
         </div>
 
