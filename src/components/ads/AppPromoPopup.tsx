@@ -9,16 +9,15 @@ import { useModuleSheet } from '@/stores/moduleSheet';
  * Site-wide promo for the site owner's NodeSeek client.
  *
  * Centered modal over a dimmed backdrop, shown immediately on every route
- * (hidden while a module detail sheet is open). It closes automatically after
- * five seconds, or immediately via X, 不再提示, any CTA or the backdrop;
- * opening the page again shows it anew (no persistent opt-out).
+ * (hidden while a module detail sheet is open). It has no auto-close timer:
+ * the user dismisses it only via the X button or 不再提示; opening the page
+ * again shows it anew (no persistent opt-out).
  */
 export function AppPromoPopup() {
   const { t } = useI18n();
   const { pathname } = useLocation();
   const { slug: sheetSlug } = useModuleSheet();
   const [open, setOpen] = useState(false);
-  const [remaining, setRemaining] = useState(5);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -27,18 +26,6 @@ export function AppPromoPopup() {
   useEffect(() => {
     setOpen(!sheetSlug);
   }, [pathname, sheetSlug]);
-
-  useEffect(() => {
-    if (!open) return;
-    const deadline = Date.now() + 5000;
-    setRemaining(5);
-    const timer = window.setInterval(() => {
-      const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-      setRemaining(left);
-      if (left <= 0) close();
-    }, 200);
-    return () => window.clearInterval(timer);
-  }, [open, close]);
 
   useEffect(() => {
     if (!open) return;
@@ -58,11 +45,9 @@ export function AppPromoPopup() {
 
   return (
     <div className="fixed inset-0 z-[85] flex items-center justify-center px-4 py-6">
-      <button
-        type="button"
-        aria-label={t('关闭推广')}
-        onClick={close}
-        className="app-promo-backdrop absolute inset-0 cursor-default bg-black/55 backdrop-blur-[2px]"
+      <div
+        aria-hidden="true"
+        className="app-promo-backdrop absolute inset-0 bg-black/55 backdrop-blur-[2px]"
       />
       <section
         role="dialog"
@@ -117,7 +102,6 @@ export function AppPromoPopup() {
               href={disPromo.appStoreUrl}
               target="_blank"
               rel="sponsored noopener noreferrer"
-              onClick={close}
               aria-label={`${t(shot.alt)} — ${t('App Store 下载')}`}
               className="w-[96px] shrink-0 snap-start overflow-hidden rounded-[12px] border border-line bg-inset transition-transform duration-200 hover:-translate-y-0.5"
             >
@@ -138,7 +122,6 @@ export function AppPromoPopup() {
             href={disPromo.appStoreUrl}
             target="_blank"
             rel="sponsored noopener noreferrer"
-            onClick={close}
             className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-3 text-[12px] font-semibold text-[#0b0d12] shadow-[0_1px_0_0_rgba(255,255,255,0.6)_inset,0_4px_14px_-6px_rgba(0,0,0,0.5)] transition-colors hover:bg-white/90"
           >
             {t('App Store 下载')}
@@ -148,7 +131,6 @@ export function AppPromoPopup() {
             href={disPromo.telegramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={close}
             className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-line bg-inset px-3 text-[12px] font-medium text-fg transition-colors hover:border-line-strong hover:bg-raised"
           >
             <Send className="size-3.5" strokeWidth={1.8} aria-hidden="true" />
@@ -156,12 +138,11 @@ export function AppPromoPopup() {
           </a>
         </div>
 
-        <div className="relative mt-2.5 flex items-center justify-between gap-2 text-[10.5px] text-faint">
-          <span className="tabular-nums">{t('{n} 秒后自动关闭', { n: remaining })}</span>
+        <div className="relative mt-2.5 flex justify-end">
           <button
             type="button"
             onClick={close}
-            className="shrink-0 underline underline-offset-2 transition-colors hover:text-muted"
+            className="shrink-0 text-[10.5px] text-faint underline underline-offset-2 transition-colors hover:text-muted"
           >
             {t('不再提示')}
           </button>
