@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
 import { ArrowUpRight, Send, X } from 'lucide-react';
 import { disPromo } from '@/config/site';
 import { useI18n } from '@/i18n';
@@ -8,24 +7,21 @@ import { useModuleSheet } from '@/stores/moduleSheet';
 /**
  * Site-wide promo for the site owner's NodeSeek client.
  *
- * Centered modal over a dimmed backdrop, shown immediately on every route
- * (hidden while a module detail sheet is open). It has no auto-close timer:
- * the user dismisses it only via the X button or 不再提示; opening the page
- * again shows it anew (no persistent opt-out).
+ * Centered modal over a dimmed backdrop, shown once per page load (including
+ * direct links and refreshes), not on client-side tab/route switches; hidden
+ * while a module detail sheet is open. It has no auto-close timer: the user
+ * dismisses it only via the X button or 不再提示, and the next page load
+ * shows it anew (no persistent opt-out).
  */
 export function AppPromoPopup() {
   const { t } = useI18n();
-  const { pathname } = useLocation();
   const { slug: sheetSlug } = useModuleSheet();
-  const [open, setOpen] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const open = !dismissed && !sheetSlug;
 
   const close = useCallback(() => {
-    setOpen(false);
+    setDismissed(true);
   }, []);
-
-  useEffect(() => {
-    setOpen(!sheetSlug);
-  }, [pathname, sheetSlug]);
 
   useEffect(() => {
     if (!open) return;
