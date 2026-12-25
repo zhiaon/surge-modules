@@ -20245,13 +20245,13 @@
   "repo": "ConsHorGod/Surge",
   "branch": "main",
   "path": "Module/Twitter最高畫質.sgmodule",
-  "sha": "7f00a7b959e2baec2cd83f3203e5b422ca063ebc",
+  "sha": "20be8c4b996eae278b78257ffafdc29192bc3b66",
   "name": "Twitter最高畫質",
-  "description": "图片自动最高画质+视频播放优化+连接加速，适配推特社交策略组",
+  "description": "图片自动最高画质+视频播放优化+连接加速，适配國際互聯策略组",
   "author": "综合优化版 v1.0",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-19T06:42:00Z"
+  "updatedAt": "2026-12-25T16:01:50Z"
  },
  "wifi": {
   "slug": "wifi",
