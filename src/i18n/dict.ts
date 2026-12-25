@@ -391,6 +391,11 @@ export const EN: Record<string, DictValue> = {
   '不再提示': 'Don’t show again',
   'Dis 看帖 · NodeSeek 第三方客户端': 'Dis Reader · third-party NodeSeek client',
   'TG 群': 'Telegram group',
+  '全部论坛新帖按时间汇成一列': 'New threads from every forum in one chronological feed',
+  '列表、图文与大图样式随心切换': 'Switch between list, compact media and large-image feeds',
+  '原生排版查看帖子，代码块与引用清晰': 'Native post layout with clean code blocks and quotes',
+  '精致深色主题，夜间阅读更护眼': 'Polished dark theme for comfortable night reading',
+  '提醒、私信与订阅跨论坛集中查看': 'Replies, messages and subscriptions gathered across forums',
 
   // ---- help, privacy and feedback --------------------------------------
   '反馈此模块': 'Report an issue with this module',

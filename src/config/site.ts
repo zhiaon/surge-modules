@@ -40,6 +40,7 @@ export interface AppPromoConfig {
   appStoreUrl: string;
   telegramUrl: string;
   iconUrl: string;
+  screenshots: Array<{ src: string; alt: string }>;
 }
 
 export interface SiteConfig {
@@ -166,6 +167,13 @@ export const disPromo: AppPromoConfig = {
   appStoreUrl: 'https://apps.apple.com/cn/app/id6821816100',
   telegramUrl: 'https://t.me/disqun',
   iconUrl: '/promo/dis-app.png',
+  screenshots: [
+    { src: '/promo/dis-ui-1.webp', alt: '全部论坛新帖按时间汇成一列' },
+    { src: '/promo/dis-ui-2.webp', alt: '列表、图文与大图样式随心切换' },
+    { src: '/promo/dis-ui-3.webp', alt: '原生排版查看帖子，代码块与引用清晰' },
+    { src: '/promo/dis-ui-4.webp', alt: '精致深色主题，夜间阅读更护眼' },
+    { src: '/promo/dis-ui-6.webp', alt: '提醒、私信与订阅跨论坛集中查看' },
+  ],
 };
 
 /** Links that are allowed to render as anchors — everything else is text. */
