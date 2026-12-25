@@ -5,73 +5,49 @@ import { disPromo } from '@/config/site';
 import { useI18n } from '@/i18n';
 import { useModuleSheet } from '@/stores/moduleSheet';
 
-/** Delay lets the page paint before the promo appears, so it never blocks LCP. */
-const SHOW_DELAY = 2600;
-const SNOOZE_MS = 24 * 60 * 60 * 1000;
-const DISMISS_KEY = 'surge-modules:dis-promo:v1';
-
-function alreadyDismissed(): boolean {
-  try {
-    const value = window.localStorage.getItem(DISMISS_KEY);
-    if (!value) return false;
-    if (value === 'never') return true;
-    return Number(value) > Date.now();
-  } catch {
-    return false;
-  }
-}
-
-function rememberDismiss(forever: boolean): void {
-  try {
-    window.localStorage.setItem(
-      DISMISS_KEY,
-      forever ? 'never' : String(Date.now() + SNOOZE_MS),
-    );
-  } catch {
-    /* private mode / storage disabled: still close for this mount */
-  }
-}
+/** Short delay lets the page paint before the promo appears. */
+const SHOW_DELAY = 800;
 
 /**
- * Home-page promo for the site owner's NodeSeek client.
+ * Site-wide promo for the site owner's NodeSeek client.
  *
  * Deliberately a non-blocking corner card instead of a centre modal: no
- * backdrop, no scroll lock, only mounted on the home route, and hidden while
- * a module detail sheet is open. Closing snoozes it for a day; "不再提示"
- * remembers the choice permanently.
+ * backdrop, no scroll lock, shown on every route after a short paint delay,
+ * and hidden only while a module detail sheet is open. Closing X dismisses it
+ * only for the current page view; the next page open shows it again. A
+ * deliberate "不再提示" opt-out used to live here and was removed by request —
+ * the popup is meant to appear on every page open.
  */
 export function AppPromoPopup() {
   const { t } = useI18n();
   const { pathname } = useLocation();
   const { slug: sheetSlug } = useModuleSheet();
   const [open, setOpen] = useState(false);
-  const isHome = pathname === '/';
 
-  const close = useCallback((forever: boolean) => {
-    rememberDismiss(forever);
+  const close = useCallback(() => {
     setOpen(false);
   }, []);
 
   useEffect(() => {
-    if (!isHome || sheetSlug) {
+    if (sheetSlug) {
       setOpen(false);
       return;
     }
-    if (alreadyDismissed()) return;
+    setOpen(false);
     const timer = window.setTimeout(() => setOpen(true), SHOW_DELAY);
     return () => window.clearTimeout(timer);
-  }, [isHome, sheetSlug]);
+  }, [pathname, sheetSlug]);
 
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') close(false);
+      if (event.key === 'Escape') close();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, close]);
 
-  if (!isHome || sheetSlug || !open) return null;
+  if (sheetSlug || !open) return null;
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[70] flex justify-center px-3 pb-[calc(var(--tabbar-h)+10px+env(safe-area-inset-bottom))] md:inset-x-auto md:bottom-5 md:right-5 md:justify-end md:px-0 md:pb-0">
@@ -85,7 +61,7 @@ export function AppPromoPopup() {
         <span className="sponsor-breath" aria-hidden="true" />
         <button
           type="button"
-          onClick={() => close(false)}
+          onClick={close}
           aria-label={t('关闭推广')}
           className="absolute right-2.5 top-2.5 z-10 flex size-7 items-center justify-center rounded-full border border-line bg-inset text-muted transition-colors hover:text-fg"
         >
@@ -164,15 +140,6 @@ export function AppPromoPopup() {
           </a>
         </div>
 
-        <div className="relative mt-2 flex justify-end">
-          <button
-            type="button"
-            onClick={() => close(true)}
-            className="text-[10.5px] text-faint underline underline-offset-2 transition-colors hover:text-muted"
-          >
-            {t('不再提示')}
-          </button>
-        </div>
       </section>
     </div>
   );
