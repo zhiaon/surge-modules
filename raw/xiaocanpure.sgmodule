@@ -1,10 +1,10 @@
 #!name=Hey小蚕霸王餐！
-#!desc=v16：支持小蚕霸王餐 3.23.8。修复：点进「购物返利」再离开后，底栏图标消失。自定义：模块参数「去掉首页金刚区」「金刚区保留」。
+#!desc=v17：支持小蚕霸王餐 3.23.8。修复：收窄拦截范围，避免影响地铁乘车码等其他 App，补上 QuanX 漏拦的广告图。自定义：模块参数「去掉首页金刚区」「金刚区保留」。
 #!author=Hey-sayiwanna
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
 #!category=Surge去广告
 #!date=2026-12-26
-#!version=16
+#!version=17
 #!arguments=去掉首页金刚区:1,金刚区保留:美团红包/淘宝红包/京东红包
 #!arguments-desc=去掉首页金刚区：1=整块去掉（默认），0=按「金刚区保留」显示顶部图标\n金刚区保留：当「去掉首页金刚区」填 0 时生效，用 / 或 、 分隔想留下的图标名（按填写顺序排列），默认「美团红包/淘宝红包/京东红包」。可选：美团红包、淘宝红包（即闪购红包）、京东红包、抖音隐藏券、蚕豆挑战赛、天天红包雨、免费开红包、购物返现、大牌补贴、爆品好价、闪购叠红包、美团闪购、美团超市、猫超5折券、水果神券、水饮特惠、特价团购、零食特惠、全场1元起；也可填「自家」或「全部」\n注意：请将本模块放在「广告平台拦截器」下方（Surge 越靠下优先级越高）
 
@@ -38,7 +38,7 @@ DOMAIN,sensorsdata.xiaocanapp.com,DIRECT
 # 首页 / 搜索框右侧 / 免费开红包悬浮 / 我的页中部非标广告位
 DOMAIN-SUFFIX,baihemob.com,REJECT-NO-DROP,pre-matching
 DOMAIN-SUFFIX,shunchangzhixing.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,bwton.com,REJECT-NO-DROP,pre-matching
+DOMAIN,adimage.bwton.com,REJECT-NO-DROP,pre-matching
 IP-CIDR,119.3.254.92/32,REJECT-NO-DROP,no-resolve,pre-matching
 # 有子域名需走上方 DIRECT / Map Local / Script 的广告联盟父域名严禁加 pre-matching
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT-NO-DROP
@@ -85,8 +85,6 @@ DOMAIN,sd.zhltech.net,REJECT-NO-DROP,pre-matching
 DOMAIN,nexorax.datads.cn,REJECT-NO-DROP,pre-matching
 # 冷启动伴生广告配置、归因指纹与第三方埋点
 DOMAIN,webcast-open.douyin.com,REJECT-NO-DROP,pre-matching
-DOMAIN,lf-cdn-tos.bytescm.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,volccdn.com,REJECT-NO-DROP,pre-matching
 DOMAIN,apmplus.volces.com,REJECT-NO-DROP,pre-matching
 DOMAIN,dig.bdurl.net,REJECT-NO-DROP,pre-matching
 DOMAIN,zxid-m.mobileservice.cn,REJECT-NO-DROP,pre-matching
@@ -102,7 +100,7 @@ DOMAIN-SUFFIX,xiaocantech.com,DIRECT
 DOMAIN-SUFFIX,xinyifm.cn,DIRECT
 DOMAIN-SUFFIX,realtech-inc.com,DIRECT
 DOMAIN-SUFFIX,meituan.net,DIRECT
-DOMAIN-SUFFIX,elemecdn.com,DIRECT
+DOMAIN,cube.elemecdn.com,DIRECT
 DOMAIN,fp-it.fengkongcloud.com,DIRECT
 DOMAIN,lbs.map.qq.com,DIRECT
 DOMAIN,cgi.connect.qq.com,DIRECT
@@ -127,7 +125,7 @@ DOMAIN,acs4baichuan.m.taobao.com,DIRECT
 # 开屏收起时机：把「没有广告」压到用户信息返回后再回答（最多 1.2 秒），避免首页先按未登录画一遍
 XiaocanPure-Gate = type=http-request,pattern=^https?:\/\/(?:(?:tm\.sigmob\.cn|c\.tobidad\.cn|c\.etoolads\.cn)\/strategy\/|api-access\.pangolin-sdk-toutiao(?:-b|1)?\.com\/api\/ad\/union\/(?:mediation\/exchange|sdk\/get_ads)\/),requires-body=0,timeout=5,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.Gate.v13.js,script-update-interval=86400
 # 首页、我的、会员页广告位与弹窗。max-size=524288（512 KB）：实测会员页 BatchMatchPlacement 达 316 KB
-XiaocanPure-Core = type=http-response,pattern=^https?:\/\/gw\.xiaocantech\.com\/rpc(?:\?|$),requires-body=1,max-size=524288,timeout=8,engine=jsc,argument="kk={{{去掉首页金刚区}}}&jg={{{金刚区保留}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v16.js,script-update-interval=86400
+XiaocanPure-Core = type=http-response,pattern=^https?:\/\/gw\.xiaocantech\.com\/rpc(?:\?|$),requires-body=1,max-size=524288,timeout=8,engine=jsc,argument="kk={{{去掉首页金刚区}}}&jg={{{金刚区保留}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v17.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% gw.xiaocantech.com, web.xinyifm.cn, api-access.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao1.com, api-access.pangolin-sdk-toutiao-b.com, log-api.pangolin-sdk-toutiao.com, log-api.pangolin-sdk-toutiao-b.com, c.tobidad.cn, c.etoolads.cn, mi.gdt.qq.com, v2.gdt.qq.com, tm.sigmob.cn, adservice.sigmob.cn, dc.sigmob.cn, sdk-api.beizi.biz, sdk-report.beizi.biz, sdkconf.adbiding.com, bid.adbiding.com, sdkconf.buluken.com, bid.buluken.com, mssdk.volces.com, tnc3-alisc1.zijieapi.com, buryingapi.xiaocantech.com, sensorsdata.xiaocanapp.com
