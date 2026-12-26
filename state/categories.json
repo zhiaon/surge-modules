@@ -1649,7 +1649,6 @@
 "baiduwenku-remove-ads": "adblock",
 "baidu-input-method-remove-ads": "adblock",
 "beike-remove-ads": "adblock",
-"bilicomic-remove-ads": "adblock",
 "bilibili-10": "adblock",
 "bitqiupan-remove-ads": "adblock",
 "bixin-remove-ads": "adblock",
@@ -1928,6 +1927,5 @@
 "ipinfo-panel": "tools",
 "module-40": "adblock",
 "huya-splash-adblock": "clean",
-"dns-4": "tools",
-"bilibili-remove-ads-2": "adblock"
+"dns-4": "tools"
 }

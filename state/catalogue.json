@@ -21449,19 +21449,6 @@
   "category": "adblock",
   "updatedAt": "2026-12-19T06:59:32Z"
  },
- "bilicomic-remove-ads": {
-  "slug": "bilicomic-remove-ads",
-  "repo": "Servant9527/Surge",
-  "branch": "main",
-  "path": "BiliComic_remove_ads.sgmodule",
-  "sha": "732c586e5999398ccb441cdae8dd402a3148e20d",
-  "name": "哔哩哔哩漫画去广告",
-  "description": "移除开屏广告、应用内悬浮窗、各类横幅广告、你可能喜欢、小说推荐、首页弹窗，精简首页标签、底栏活动按钮和我的页面。（2026-12-16 09:48:23 更新）（2026-12-21 13:12 更新）",
-  "author": "Servant9527",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-21T13:04:26Z"
- },
  "bilibili-10": {
   "slug": "bilibili-10",
   "repo": "Servant9527/Surge",
@@ -25088,18 +25075,5 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-26T16:01:59Z"
- },
- "bilibili-remove-ads-2": {
-  "slug": "bilibili-remove-ads-2",
-  "repo": "Servant9527/Surge",
-  "branch": "main",
-  "path": "Bilibili_remove_ads.sgmodule",
-  "sha": "58692034c7b2b3c1c5c161e8a06872eaf626e495",
-  "name": "哔哩哔哩去广告",
-  "description": "过滤哔哩哔哩广告、移除青少年模式弹窗、移除无用功能和链接跟踪参数，增加空降助手以便跳过视频中插入的广告。此插件仅建议iOS 15以上设备使用，且必须启用MitM-over-HTTP/2功能。\\n\\n空降助手是第三方提供的功能，依赖于Android版空降助手的服务器数据运作，可能会存在不准确或者失效的问题，此功能与哔哩哔哩官方无关。",
-  "author": "Servant9527",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-12-26T16:02:07Z"
  }
 }
