@@ -192,7 +192,7 @@ export function DiscoverPage() {
     <>
       <Container size="wide" className="pt-8 sm:pt-12">
         <header className="max-w-2xl">
-          <span className="eyebrow">{t('发现')}</span>
+          <span className="eyebrow">{t('模块')}</span>
           <h1 className="mt-2.5 text-balance text-[1.9rem] font-semibold leading-[1.08] tracking-[-0.028em] sm:text-[2.4rem]">
             {t('模块目录')}
           </h1>
