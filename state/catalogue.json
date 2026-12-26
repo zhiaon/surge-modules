@@ -3678,19 +3678,6 @@
   "category": "adblock",
   "updatedAt": "2026-11-10T08:17:07Z"
  },
- "advertisingplus": {
-  "slug": "advertisingplus",
-  "repo": "blankmagic/Surge",
-  "branch": "main",
-  "path": "module/block/AdvertisingPlus.sgmodule",
-  "sha": "6e39d99533aa972fa655fc6bedc94055f5ae2d47",
-  "name": "Block Advertising Plus",
-  "description": "Block Advertising with scripts for Surge iOS",
-  "author": "blankmagic",
-  "version": "1.0.0",
-  "category": "adblock",
-  "updatedAt": "2026-11-10T08:17:08Z"
- },
  "tiktok": {
   "slug": "tiktok",
   "repo": "blankmagic/Surge",
@@ -20089,13 +20076,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Xiaocan/XiaocanPure.sgmodule",
-  "sha": "6c404eee495c646f24fbe60fea23d9d2859c3a18",
+  "sha": "c4d9558bd562c9fbf4929dff0b196ab251e26452",
   "name": "Hey小蚕霸王餐！",
-  "description": "v15：支持小蚕霸王餐 3.23.8。修复：撤掉 v14 的「跳过开屏等待」，它会让首页闪得更久。自定义：模块参数「去掉首页金刚区」「金刚区保留」。",
+  "description": "v16：支持小蚕霸王餐 3.23.8。修复：点进「购物返利」再离开后，底栏图标消失。自定义：模块参数「去掉首页金刚区」「金刚区保留」。",
   "author": "Hey-sayiwanna",
-  "version": "15",
+  "version": "16",
   "category": "adblock",
-  "updatedAt": "2026-12-26T07:01:45Z"
+  "updatedAt": "2026-12-26T08:01:54Z"
  },
  "weibo-4": {
   "slug": "weibo-4",
