@@ -132,7 +132,7 @@ export const EN: Record<string, DictValue> = {
   '了解导入计划': 'Read about the import plan',
   '展示的是索引内的全部内容，不含安装量或热度排序 —— 这些统计尚未接入。':
     'Everything indexed is listed here — install counts and popularity are not tracked yet.',
-  '进入发现页': 'Open the discover page',
+  '进入模块页': 'Open modules page',
   '关于平台': 'About',
   '独立索引': 'Independent index',
   '由维护者整理的 Surge 模块目录，与 Surge 官方无隶属关系。': 'A Surge module catalogue maintained independently, not affiliated with Surge.',

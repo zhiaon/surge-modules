@@ -76,7 +76,7 @@ export function LibraryPreview({ modules, total, loading, error, onRetry }: Libr
             {t('展示的是索引内的全部内容，不含安装量或热度排序 —— 这些统计尚未接入。')}
           </p>
           <ButtonLink to="/discover" variant="secondary" size="sm" className="shrink-0">
-            {t('进入发现页')}
+            {t('进入模块页')}
             <ArrowRight className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
           </ButtonLink>
         </div>
