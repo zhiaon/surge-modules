@@ -21454,13 +21454,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "Bilibili合集.sgmodule",
-  "sha": "b9fc49b803fb2e446088ddfed6d4df93c487e997",
+  "sha": "da973dc3b5a34e3e3da881e4799e95fc2ebcfedf",
   "name": "哔哩哔哩合集",
-  "description": "哔哩哔哩合集：1.Biliverse增强（自定义首页标签/顶栏/底栏、分区、我的页面）；2.去广告（开屏/信息流/青少年弹窗/空降助手跳广告）；3.屏蔽PCDN（封PCDN节点与HTTPDNS，只走官方节点改善直播缓冲）。三合一（2026-12-23 13:39 更新）",
+  "description": "哔哩哔哩合集：1.Biliverse增强（自定义首页标签/顶栏/底栏、分区、我的页面）；2.去广告（开屏/信息流/青少年弹窗，弹幕不拦截）；3.屏蔽PCDN（封PCDN节点与HTTPDNS，只走官方节点改善直播缓冲）。三合一",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-26T16:02:07Z"
+  "updatedAt": "2026-12-26T17:01:49Z"
  },
  "bitqiupan-remove-ads": {
   "slug": "bitqiupan-remove-ads",
@@ -25068,12 +25068,12 @@
   "repo": "ConsHorGod/Surge",
   "branch": "main",
   "path": "Module/DNS映射.sgmodule",
-  "sha": "9461e40baa54dfbdc423364e7ab3b60f1368627b",
+  "sha": "a3217615079373e46e00844c1269e6ffdb95a8ef",
   "name": "DNS映射分流",
   "description": "域名按所属DNS进行分流解析",
   "author": "ConsHorGod",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-26T16:01:59Z"
+  "updatedAt": "2026-12-26T17:01:41Z"
  }
 }
