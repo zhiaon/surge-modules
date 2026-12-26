@@ -12,19 +12,22 @@ const TABS = [
   { to: '/updates', label: '更新', icon: History, end: false },
 ] as const;
 
-/** How much wider the selected tab is than the compressed peers. */
-const ACTIVE_GROW = 1.65;
-const H_PAD = 6; // matches px-1.5 on the inner track
-const TRACK_EASE = 'cubic-bezier(0.3, 1.22, 0.5, 1)';
-const TRACK_MS = 460;
+const ISLAND_SIZE = 46;
+const ISLAND_CENTER_Y = -8;
+const NOTCH_RADIUS = 29;
+const TRACK_MS = 440;
+const TRACK_EASE = 'cubic-bezier(0.32, 1.18, 0.55, 1)';
+const NOTCH_MASK = `radial-gradient(circle ${NOTCH_RADIUS}px at 50% -8px, transparent 0 27px, #000 ${NOTCH_RADIUS}px)`;
 
 /**
  * iPhone-first floating glass bottom navigation.
  *
- * The selected tab becomes a compact accent "island": it expands to show the
- * icon + label while the other tabs compress to icons, and the island glides
- * between slots in the same 460ms spring curve as the tab-width handoff. All
- * four tabs stay present and tappable — nothing jumps under the finger.
+ * "Floating island yield" (浮岛让位): the active tab's icon lifts into a round
+ * accent island hovering above the bar, while the active label sits in its
+ * slot inside the bar. The bar's top edge carries a soft concave notch that
+ * follows the island; other tabs stay put at their normal in-bar positions.
+ * Island + notch share one spring transition, so switching tabs slides the
+ * circle and the carved-out cup together.
  *
  * iOS keyboard handling: Safari shrinks the *visual* viewport while leaving
  * the layout viewport alone, so we pin the bar to the visual bottom and fade
@@ -42,11 +45,12 @@ export function MobileTabBar() {
   const activeIndex = TABS.findIndex((tab) =>
     tab.end ? pathname === tab.to : pathname === tab.to || pathname.startsWith(`${tab.to}/`),
   );
-  const tabCount = TABS.length;
-  const activeWidth = trackWidth > 0 ? (trackWidth * ACTIVE_GROW) / (tabCount - 1 + ACTIVE_GROW) : 0;
-  const idleWidth = trackWidth > 0 ? trackWidth / (tabCount - 1 + ACTIVE_GROW) : 0;
-  const islandLeft = activeIndex > 0 ? activeIndex * idleWidth : 0;
-  const showIsland = activeIndex >= 0 && trackWidth > 0;
+  const slotWidth = trackWidth > 0 ? trackWidth / TABS.length : 0;
+  const islandX = activeIndex >= 0 ? (activeIndex + 0.5) * slotWidth : 0;
+  const hasIsland = activeIndex >= 0 && trackWidth > 0;
+  // The notch mask is a 3x-wide tile with the circular bite at its centre.
+  // Shifting mask-position lets the cut-out animate with the island.
+  const maskPositionX = islandX - trackWidth * 1.5;
 
   useEffect(() => {
     const ua = navigator.userAgent;
@@ -66,7 +70,7 @@ export function MobileTabBar() {
     const el = trackRef.current;
     if (!el) return;
     const measure = () => {
-      const next = Math.max(0, el.clientWidth - H_PAD * 2);
+      const next = el.clientWidth;
       setTrackWidth((prev) => (Math.abs(prev - next) < 0.5 ? prev : next));
     };
     measure();
@@ -84,24 +88,47 @@ export function MobileTabBar() {
       aria-label={t('底部导航')}
       className={cn(
         'fixed inset-x-2 z-40 h-[var(--tabbar-h)] md:hidden',
-        'rounded-[26px] border border-[var(--line-soft)]',
-        'bg-[var(--glass-bg)] backdrop-blur-[20px] backdrop-saturate-150',
-        'shadow-[0_1px_0_0_var(--glass-highlight)_inset,0_4px_16px_-6px_rgba(0,0,0,0.12)]',
         'transition-opacity duration-200',
         keyboardOpen ? 'pointer-events-none opacity-0' : 'opacity-100',
       )}
       style={{ bottom }}
     >
-      <div ref={trackRef} className="relative flex h-full w-full items-center px-1.5">
-        {/* The travelling accent island sits behind the tab content. */}
+      <div ref={trackRef} className="relative h-full w-full">
+        {/* Glass bar surface with a dynamic concave notch cut from its top. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+        >
+          <div
+            className="tabbar-surface absolute inset-0 rounded-[26px] border border-[var(--line-soft)] bg-[var(--glass-bg)] backdrop-blur-[20px] backdrop-saturate-150 shadow-[0_1px_0_0_var(--glass-highlight)_inset]"
+            style={
+              hasIsland
+                ? {
+                    WebkitMaskImage: NOTCH_MASK,
+                    maskImage: NOTCH_MASK,
+                    WebkitMaskRepeat: 'no-repeat',
+                    maskRepeat: 'no-repeat',
+                    WebkitMaskSize: '300% 100%',
+                    maskSize: '300% 100%',
+                    WebkitMaskPosition: `${maskPositionX}px 0px`,
+                    maskPosition: `${maskPositionX}px 0px`,
+                    transitionProperty: '-webkit-mask-position, mask-position',
+                    transitionDuration: `${TRACK_MS}ms`,
+                    transitionTimingFunction: TRACK_EASE,
+                  }
+                : undefined
+            }
+          />
+        </div>
+
+        {/* The travelling floating island — a true circle, not a stretched pill. */}
         <span
           aria-hidden="true"
-          className="tabbar-island pointer-events-none absolute inset-y-[5px] left-0 z-0 rounded-full"
+          className="tabbar-island pointer-events-none absolute left-0 top-0 z-[5] size-[46px] rounded-full"
           style={{
-            width: showIsland ? activeWidth : idleWidth,
-            transform: `translate3d(${H_PAD + islandLeft}px, 0, 0)`,
-            opacity: showIsland ? 1 : 0,
-            transitionProperty: 'transform, width, opacity',
+            transform: `translate3d(${islandX - ISLAND_SIZE / 2}px, ${ISLAND_CENTER_Y - ISLAND_SIZE / 2}px, 0)`,
+            opacity: hasIsland ? 1 : 0,
+            transitionProperty: 'transform, opacity',
             transitionDuration: `${TRACK_MS}ms`,
             transitionTimingFunction: TRACK_EASE,
           }}
@@ -112,49 +139,46 @@ export function MobileTabBar() {
             const Icon = tab.icon;
             const active = index === activeIndex;
             return (
-              <li
-                key={tab.to}
-                className="flex h-full min-w-0 shrink-0 items-center justify-center"
-                style={
-                  trackWidth > 0
-                    ? {
-                        width: active ? activeWidth : idleWidth,
-                        transitionProperty: 'width',
-                        transitionDuration: `${TRACK_MS}ms`,
-                        transitionTimingFunction: TRACK_EASE,
-                      }
-                    : { flex: '1 1 0%' }
-                }
-              >
+              <li key={tab.to} className="h-full min-w-0 flex-1">
                 <NavLink
                   to={tab.to}
                   end={tab.end}
+                  aria-label={t(tab.label)}
                   data-own-tap-feedback
                   className={cn(
-                    'flex h-full w-full items-center justify-center rounded-full',
-                    'transition-colors duration-200',
-                    active
-                      ? 'text-[var(--color-accent-fg)]'
-                      : 'text-faint hover:text-muted',
+                    'group relative flex h-full w-full items-center justify-center rounded-full',
+                    active ? 'text-[var(--color-accent-fg)]' : 'text-faint hover:text-muted',
                   )}
                 >
-                  <span className="inline-flex items-center justify-center">
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-1/2 transition-[top,color]"
+                    style={{
+                      top: active ? ISLAND_CENTER_Y : '50%',
+                      transform: 'translate(-50%, -50%)',
+                      transitionProperty: 'top, color',
+                      transitionDuration: `${Math.round(TRACK_MS * 0.82)}ms`,
+                      transitionTimingFunction: TRACK_EASE,
+                    }}
+                  >
                     <Icon
-                      className="size-[19px] shrink-0"
+                      className="size-[21px]"
                       strokeWidth={active ? 2 : 1.65}
-                      aria-hidden="true"
                     />
-                    <span
-                      className={cn(
-                        'overflow-hidden whitespace-nowrap text-[12px] font-semibold tracking-[0.01em]',
-                        'transition-[max-width,opacity,margin-left] duration-200 ease-out',
-                        active
-                          ? 'ml-1.5 max-w-[72px] opacity-100'
-                          : 'ml-0 max-w-0 opacity-0',
-                      )}
-                    >
-                      {t(tab.label)}
-                    </span>
+                  </span>
+                  <span
+                    aria-hidden={!active}
+                    className="absolute left-1/2 whitespace-nowrap text-[11px] font-medium leading-none text-[var(--color-accent-soft)]"
+                    style={{
+                      top: 30,
+                      transform: active ? 'translate(-50%, 0)' : 'translate(-50%, 4px)',
+                      opacity: active ? 1 : 0,
+                      transitionProperty: 'opacity, transform',
+                      transitionDuration: '200ms',
+                      transitionTimingFunction: 'ease-out',
+                    }}
+                  >
+                    {t(tab.label)}
                   </span>
                 </NavLink>
               </li>

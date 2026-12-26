@@ -579,9 +579,10 @@ html[data-theme-switching] [class*='backdrop-blur'] {
 .tabbar-island {
   background: var(--color-accent);
   box-shadow:
-    0 1px 0 0 rgb(255 255 255 / 0.28) inset,
-    0 6px 16px -8px var(--color-accent-strong);
-  will-change: transform, width;
+    inset 0 0 0 1px rgb(255 255 255 / 0.16),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.32),
+    0 8px 20px -8px var(--color-accent-strong);
+  will-change: transform, opacity;
 }
 
 /* -------------------------------------------------------------- motion off
