@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useKeyboardOpen } from '@/hooks/useKeyboardOpen';
-import { NavLink } from 'react-router-dom';
+import { useLocation, NavLink } from 'react-router-dom';
 import { Home, Compass, History, ListTree } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { useI18n } from '@/i18n';
@@ -12,110 +12,156 @@ const TABS = [
   { to: '/updates', label: '更新', icon: History, end: false },
 ] as const;
 
+/** How much wider the selected tab is than the compressed peers. */
+const ACTIVE_GROW = 1.65;
+const H_PAD = 6; // matches px-1.5 on the inner track
+const TRACK_EASE = 'cubic-bezier(0.3, 1.22, 0.5, 1)';
+const TRACK_MS = 460;
+
 /**
- * iPhone-first bottom navigation.
+ * iPhone-first floating glass bottom navigation.
  *
- * Floating navigation surface: insets 8px from the screen edges, rounds to 26px,
- * sits on a blurred translucent surface. The active item uses a short underline
- * that expands in place, matching the restrained mobile navigation pattern.
+ * The selected tab becomes a compact accent "island": it expands to show the
+ * icon + label while the other tabs compress to icons, and the island glides
+ * between slots in the same 460ms spring curve as the tab-width handoff. All
+ * four tabs stay present and tappable — nothing jumps under the finger.
  *
- * iOS keyboard handling: when the software keyboard opens, Safari shrinks the
- * *visual* viewport but leaves the *layout* viewport untouched — a fixed
- * element positioned against the layout viewport ends up underneath the
- * keyboard (the "tab bar disappeared" bug). We read `visualViewport` and pin
- * the bar to the visible bottom edge instead, and hide it while typing so it
- * never covers the suggestions bar.
+ * iOS keyboard handling: Safari shrinks the *visual* viewport while leaving
+ * the layout viewport alone, so we pin the bar to the visual bottom and fade
+ * it out while typing. The layout height stays unchanged (--tabbar-h), so the
+ * page's reserved bottom space does not move.
  */
 export function MobileTabBar() {
   const { t } = useI18n();
-  // Keyboard: Safari shrinks the *visual* viewport while leaving the layout
-  // viewport alone, so a bar pinned to the layout bottom ends up behind the
-  // keyboard. Track the visual viewport and pin the bar to its visible bottom
-  // edge instead — Egern behaves the same way (its bar never hides).
+  const { pathname } = useLocation();
   const keyboardOpen = useKeyboardOpen();
   const [bottom, setBottom] = useState('calc(-2px + env(safe-area-inset-bottom))');
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [trackWidth, setTrackWidth] = useState(0);
+
+  const activeIndex = TABS.findIndex((tab) =>
+    tab.end ? pathname === tab.to : pathname === tab.to || pathname.startsWith(`${tab.to}/`),
+  );
+  const tabCount = TABS.length;
+  const activeWidth = trackWidth > 0 ? (trackWidth * ACTIVE_GROW) / (tabCount - 1 + ACTIVE_GROW) : 0;
+  const idleWidth = trackWidth > 0 ? trackWidth / (tabCount - 1 + ACTIVE_GROW) : 0;
+  const islandLeft = activeIndex > 0 ? activeIndex * idleWidth : 0;
+  const showIsland = activeIndex >= 0 && trackWidth > 0;
 
   useEffect(() => {
     const ua = navigator.userAgent;
     const isIos = /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    // Standalone (added to Home Screen) has no browser chrome at all.
     const standalone =
       (navigator as unknown as { standalone?: boolean }).standalone === true ||
       window.matchMedia('(display-mode: standalone)').matches;
-    // Safari's floating address pill straddles the safe-area inset; a small
-    // lift clears it without leaving a visible gap under the bar.
     const chromeLift = isIos && !standalone ? 12 : 0;
     setBottom(`calc(-2px + env(safe-area-inset-bottom) + ${chromeLift}px)`);
-    // Keep the page's bottom padding in sync so the last card never hides
-    // behind the pill (46px = Safari address pill, 8px = the bar's own gap).
     document.documentElement.style.setProperty(
       '--content-bottom',
       `calc(var(--tabbar-h) + ${chromeLift + 30}px + env(safe-area-inset-bottom))`,
     );
   }, []);
 
-  // iOS Safari shrinks the *visual* viewport for the keyboard while the layout
-  // viewport stays put. Repositioning the bar against that offset put it in the
-  // middle of the screen, so instead the bar fades out while typing — the
-  // keyboard owns the bottom edge, and the bar returns the moment it closes.
-  // The scroll buttons read the same signal (see ScrollJumps).
+  useLayoutEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const measure = () => {
+      const next = Math.max(0, el.clientWidth - H_PAD * 2);
+      setTrackWidth((prev) => (Math.abs(prev - next) < 0.5 ? prev : next));
+    };
+    measure();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    ro?.observe(el);
+    window.addEventListener('resize', measure);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
 
   return (
     <nav
       aria-label={t('底部导航')}
       className={cn(
-        'fixed inset-x-2 z-40 md:hidden',
+        'fixed inset-x-2 z-40 h-[var(--tabbar-h)] md:hidden',
         'rounded-[26px] border border-[var(--line-soft)]',
         'bg-[var(--glass-bg)] backdrop-blur-[20px] backdrop-saturate-150',
         'shadow-[0_1px_0_0_var(--glass-highlight)_inset,0_4px_16px_-6px_rgba(0,0,0,0.12)]',
         'transition-opacity duration-200',
         keyboardOpen ? 'pointer-events-none opacity-0' : 'opacity-100',
-
       )}
       style={{ bottom }}
     >
-      <ul className="flex items-stretch justify-around px-1">
-        {TABS.map((tab) => {
-          const Icon = tab.icon;
-          return (
-            <li key={tab.to} className="flex-1">
-              <NavLink
-                to={tab.to}
-                end={tab.end}
-                data-own-tap-feedback
-                className={({ isActive }) =>
-                  cn(
-                    'relative flex h-[var(--tabbar-h)] flex-col items-center justify-center gap-1',
-                    'text-[10.5px] font-medium tracking-wide transition-colors duration-200',
-                    isActive ? 'text-accent' : 'text-faint hover:text-muted',
-                  )
+      <div ref={trackRef} className="relative flex h-full w-full items-center px-1.5">
+        {/* The travelling accent island sits behind the tab content. */}
+        <span
+          aria-hidden="true"
+          className="tabbar-island pointer-events-none absolute inset-y-[5px] left-0 z-0 rounded-full"
+          style={{
+            width: showIsland ? activeWidth : idleWidth,
+            transform: `translate3d(${H_PAD + islandLeft}px, 0, 0)`,
+            opacity: showIsland ? 1 : 0,
+            transitionProperty: 'transform, width, opacity',
+            transitionDuration: `${TRACK_MS}ms`,
+            transitionTimingFunction: TRACK_EASE,
+          }}
+        />
+
+        <ul className="relative z-10 flex h-full w-full items-center">
+          {TABS.map((tab, index) => {
+            const Icon = tab.icon;
+            const active = index === activeIndex;
+            return (
+              <li
+                key={tab.to}
+                className="flex h-full min-w-0 shrink-0 items-center justify-center"
+                style={
+                  trackWidth > 0
+                    ? {
+                        width: active ? activeWidth : idleWidth,
+                        transitionProperty: 'width',
+                        transitionDuration: `${TRACK_MS}ms`,
+                        transitionTimingFunction: TRACK_EASE,
+                      }
+                    : { flex: '1 1 0%' }
                 }
               >
-                {({ isActive }) => (
-                  <>
-                    <span className="relative z-10">
-                      <Icon
-                        className="size-[20px]"
-                        strokeWidth={isActive ? 1.9 : 1.6}
-                        aria-hidden="true"
-                      />
-                    </span>
-                    <span
-                      className={cn(
-                        'absolute bottom-[5px] left-1/2 h-[3px] -translate-x-1/2 rounded-full',
-                        'bg-accent transition-[width,opacity] duration-100 ease-out',
-                        isActive ? 'w-10 opacity-100' : 'w-6 opacity-0',
-                      )}
+                <NavLink
+                  to={tab.to}
+                  end={tab.end}
+                  data-own-tap-feedback
+                  className={cn(
+                    'flex h-full w-full items-center justify-center rounded-full',
+                    'transition-colors duration-200',
+                    active
+                      ? 'text-[var(--color-accent-fg)]'
+                      : 'text-faint hover:text-muted',
+                  )}
+                >
+                  <span className="inline-flex items-center justify-center">
+                    <Icon
+                      className="size-[19px] shrink-0"
+                      strokeWidth={active ? 2 : 1.65}
                       aria-hidden="true"
                     />
-                    <span className="relative z-10">{t(tab.label)}</span>
-                  </>
-                )}
-              </NavLink>
-            </li>
-          );
-        })}
-      </ul>
+                    <span
+                      className={cn(
+                        'overflow-hidden whitespace-nowrap text-[12px] font-semibold tracking-[0.01em]',
+                        'transition-[max-width,opacity,margin-left] duration-200 ease-out',
+                        active
+                          ? 'ml-1.5 max-w-[72px] opacity-100'
+                          : 'ml-0 max-w-0 opacity-0',
+                      )}
+                    >
+                      {t(tab.label)}
+                    </span>
+                  </span>
+                </NavLink>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </nav>
   );
 }

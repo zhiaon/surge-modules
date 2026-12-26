@@ -575,6 +575,15 @@ html[data-theme-switching] [class*='backdrop-blur'] {
   animation: notice-bell 5.5s ease-in-out infinite;
 }
 
+/* Active "island" of the mobile bottom navigation. */
+.tabbar-island {
+  background: var(--color-accent);
+  box-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.28) inset,
+    0 6px 16px -8px var(--color-accent-strong);
+  will-change: transform, width;
+}
+
 /* -------------------------------------------------------------- motion off
    When the document is hidden (so the compositor clock is paused) or the user
    prefers reduced motion, every animated state collapses to its final look.
