@@ -69,7 +69,7 @@ export function SiteFooter() {
                     to={item.to}
                     className="tap-target text-[13px] text-muted transition-colors hover:text-fg"
                   >
-                    {t(item.label)}
+                    {t(item.footerLabel ?? item.label)}
                   </Link>
                 </li>
               ))}

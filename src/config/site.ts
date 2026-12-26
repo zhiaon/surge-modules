@@ -8,6 +8,8 @@
 
 export interface NavItem {
   label: string;
+  /** Optional shorter label for the footer navigation. */
+  footerLabel?: string;
   to: string;
   /** show in the mobile bottom tab bar */
   primary?: boolean;
@@ -149,7 +151,7 @@ export const siteConfig: SiteConfig = {
   version: '2.0.0',
   nav: [
     { label: '首页', to: '/', primary: true },
-    { label: '发现模块', to: '/discover', primary: true },
+    { label: '发现模块', footerLabel: '模块', to: '/discover', primary: true },
     { label: '分类', to: '/discover#categories', inMenu: false },
     { label: '合集', to: '/collection', primary: true },
     { label: '规则集', to: '/rules', primary: true },

@@ -7,7 +7,7 @@ import { useI18n } from '@/i18n';
 
 const TABS = [
   { to: '/', label: '首页', icon: Home, end: true },
-  { to: '/discover', label: '发现', icon: Compass, end: false },
+  { to: '/discover', label: '模块', icon: Compass, end: false },
   { to: '/rules', label: '规则集', icon: ListTree, end: false },
   { to: '/updates', label: '更新', icon: History, end: false },
 ] as const;

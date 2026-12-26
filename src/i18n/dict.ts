@@ -18,6 +18,7 @@ export const EN: Record<string, DictValue> = {
   // ---- navigation / header ---------------------------------------------
   '首页': 'Home',
   '发现模块': 'Discover',
+  '模块': 'Modules',
   '发现': 'Discover',
   '分类': 'Categories',
   '合集': 'Collection',
