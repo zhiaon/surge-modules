@@ -1,0 +1,378 @@
+#!name=DNS映射分流
+#!desc=域名按所属DNS进行分流解析
+
+[General]
+# 通过代理请求使用本地DNS映射结果
+use-local-host-item-for-proxy = true
+
+# 加密DNS服务器，使加密DNS请求通过代理策略执行
+encrypted-dns-follow-outbound-mode = true
+
+[Host]
+# 本地網絡 / 局域網
+localhost = server:syslib
+*.localhost = server:syslib
+local = server:syslib
+*.local = server:syslib
+lan = server:syslib
+*.lan = server:syslib
+home = server:syslib
+*.home = server:syslib
+home.arpa = server:syslib
+*.home.arpa = server:syslib
+internal = server:syslib
+*.internal = server:syslib
+intranet = server:syslib
+*.intranet = server:syslib
+
+# ASUS 路由器
+router.asus.com = server:syslib
+www.asusrouter.com = server:syslib
+asuscomm.com = server:syslib
+*.asuscomm.com = server:syslib
+
+# 常見 NAS / 網絡設備
+nas = server:syslib
+*.nas = server:syslib
+synology.me = server:syslib
+*.synology.me = server:syslib
+myqnapcloud.com = server:syslib
+*.myqnapcloud.com = server:syslib
+
+# 本地設備及服務
+printer = server:syslib
+*.printer = server:syslib
+gateway = server:syslib
+*.gateway = server:syslib
+
+# Apple 苹果
+apple.com = server:syslib
+*.apple.com = server:syslib
+apple.com.cn = server:syslib
+*.apple.com.cn = server:syslib
+apple.cn = server:syslib
+*.apple.cn = server:syslib
+icloud.com = server:syslib
+*.icloud.com = server:syslib
+icloud.com.cn = server:syslib
+*.icloud.com.cn = server:syslib
+icloud-content.com = server:syslib
+*.icloud-content.com = server:syslib
+apple-cloudkit.com = server:syslib
+*.apple-cloudkit.com = server:syslib
+apple-dns.net = server:syslib
+*.apple-dns.net = server:syslib
+cdn-apple.com = server:syslib
+*.cdn-apple.com = server:syslib
+mzstatic.com = server:syslib
+*.mzstatic.com = server:syslib
+itunes.com = server:syslib
+*.itunes.com = server:syslib
+appstore.com = server:syslib
+*.appstore.com = server:syslib
+push.apple.com = server:syslib
+*.push.apple.com = server:syslib
+
+# Alibaba 阿里巴巴
+alibaba.com = server:https://dns.alidns.com/dns-query
+*.alibaba.com = server:https://dns.alidns.com/dns-query
+alibabacloud.com = server:https://dns.alidns.com/dns-query
+*.alibabacloud.com = server:https://dns.alidns.com/dns-query
+aliyun.com = server:https://dns.alidns.com/dns-query
+*.aliyun.com = server:https://dns.alidns.com/dns-query
+aliyuncs.com = server:https://dns.alidns.com/dns-query
+*.aliyuncs.com = server:https://dns.alidns.com/dns-query
+alicdn.com = server:https://dns.alidns.com/dns-query
+*.alicdn.com = server:https://dns.alidns.com/dns-query
+alipay.com = server:https://dns.alidns.com/dns-query
+*.alipay.com = server:https://dns.alidns.com/dns-query
+alipayobjects.com = server:https://dns.alidns.com/dns-query
+*.alipayobjects.com = server:https://dns.alidns.com/dns-query
+taobao.com = server:https://dns.alidns.com/dns-query
+*.taobao.com = server:https://dns.alidns.com/dns-query
+tmall.com = server:https://dns.alidns.com/dns-query
+*.tmall.com = server:https://dns.alidns.com/dns-query
+1688.com = server:https://dns.alidns.com/dns-query
+*.1688.com = server:https://dns.alidns.com/dns-query
+tb.cn = server:https://dns.alidns.com/dns-query
+*.tb.cn = server:https://dns.alidns.com/dns-query
+aliexpress.com = server:https://dns.alidns.com/dns-query
+*.aliexpress.com = server:https://dns.alidns.com/dns-query
+youku.com = server:https://dns.alidns.com/dns-query
+*.youku.com = server:https://dns.alidns.com/dns-query
+dingtalk.com = server:https://dns.alidns.com/dns-query
+*.dingtalk.com = server:https://dns.alidns.com/dns-query
+mmstat.com = server:https://dns.alidns.com/dns-query
+*.mmstat.com = server:https://dns.alidns.com/dns-query
+
+# Tencent 腾讯
+qq.com = server:https://doh.pub/dns-query
+*.qq.com = server:https://doh.pub/dns-query
+wechat.com = server:https://doh.pub/dns-query
+*.wechat.com = server:https://doh.pub/dns-query
+weixin.com = server:https://doh.pub/dns-query
+*.weixin.com = server:https://doh.pub/dns-query
+weixin.qq.com = server:https://doh.pub/dns-query
+*.weixin.qq.com = server:https://doh.pub/dns-query
+tenpay.com = server:https://doh.pub/dns-query
+*.tenpay.com = server:https://doh.pub/dns-query
+tencent.com = server:https://doh.pub/dns-query
+*.tencent.com = server:https://doh.pub/dns-query
+tencent-cloud.net = server:https://doh.pub/dns-query
+*.tencent-cloud.net = server:https://doh.pub/dns-query
+qcloud.com = server:https://doh.pub/dns-query
+*.qcloud.com = server:https://doh.pub/dns-query
+myqcloud.com = server:https://doh.pub/dns-query
+*.myqcloud.com = server:https://doh.pub/dns-query
+gtimg.com = server:https://doh.pub/dns-query
+*.gtimg.com = server:https://doh.pub/dns-query
+qpic.cn = server:https://doh.pub/dns-query
+*.qpic.cn = server:https://doh.pub/dns-query
+qlogo.cn = server:https://doh.pub/dns-query
+*.qlogo.cn = server:https://doh.pub/dns-query
+dnspod.cn = server:https://doh.pub/dns-query
+*.dnspod.cn = server:https://doh.pub/dns-query
+dnspod.com = server:https://doh.pub/dns-query
+*.dnspod.com = server:https://doh.pub/dns-query
+url.cn = server:https://doh.pub/dns-query
+*.url.cn = server:https://doh.pub/dns-query
+
+# ByteDance 字节跳动
+bytedance.com = server:180.184.1.1, 180.184.2.2
+*.bytedance.com = server:180.184.1.1, 180.184.2.2
+bytecdn.cn = server:180.184.1.1, 180.184.2.2
+*.bytecdn.cn = server:180.184.1.1, 180.184.2.2
+byteimg.com = server:180.184.1.1, 180.184.2.2
+*.byteimg.com = server:180.184.1.1, 180.184.2.2
+toutiao.com = server:180.184.1.1, 180.184.2.2
+*.toutiao.com = server:180.184.1.1, 180.184.2.2
+toutiaocdn.com = server:180.184.1.1, 180.184.2.2
+*.toutiaocdn.com = server:180.184.1.1, 180.184.2.2
+snssdk.com = server:180.184.1.1, 180.184.2.2
+*.snssdk.com = server:180.184.1.1, 180.184.2.2
+amemv.com = server:180.184.1.1, 180.184.2.2
+*.amemv.com = server:180.184.1.1, 180.184.2.2
+douyin.com = server:180.184.1.1, 180.184.2.2
+*.douyin.com = server:180.184.1.1, 180.184.2.2
+iesdouyin.com = server:180.184.1.1, 180.184.2.2
+*.iesdouyin.com = server:180.184.1.1, 180.184.2.2
+pstatp.com = server:180.184.1.1, 180.184.2.2
+*.pstatp.com = server:180.184.1.1, 180.184.2.2
+ixigua.com = server:180.184.1.1, 180.184.2.2
+*.ixigua.com = server:180.184.1.1, 180.184.2.2
+volces.com = server:180.184.1.1, 180.184.2.2
+*.volces.com = server:180.184.1.1, 180.184.2.2
+volcengine.com = server:180.184.1.1, 180.184.2.2
+*.volcengine.com = server:180.184.1.1, 180.184.2.2
+feishu.cn = server:180.184.1.1, 180.184.2.2
+*.feishu.cn = server:180.184.1.1, 180.184.2.2
+larksuite.com = server:180.184.1.1, 180.184.2.2
+*.larksuite.com = server:180.184.1.1, 180.184.2.2
+
+# 百度
+baidu.com = server:syslib
+*.baidu.com = server:syslib
+baidu.cn = server:syslib
+*.baidu.cn = server:syslib
+baidubce.com = server:syslib
+*.baidubce.com = server:syslib
+baidubcr.com = server:syslib
+*.baidubcr.com = server:syslib
+baidustatic.com = server:syslib
+*.baidustatic.com = server:syslib
+bdstatic.com = server:syslib
+*.bdstatic.com = server:syslib
+bdimg.com = server:syslib
+*.bdimg.com = server:syslib
+bdydns.com = server:syslib
+*.bdydns.com = server:syslib
+bcebos.com = server:syslib
+*.bcebos.com = server:syslib
+bce.baidu.com = server:syslib
+*.bce.baidu.com = server:syslib
+baiduboxapp.com = server:syslib
+*.baiduboxapp.com = server:syslib
+baidupan.com = server:syslib
+*.baidupan.com = server:syslib
+baiduyun.com = server:syslib
+*.baiduyun.com = server:syslib
+map.baidu.com = server:syslib
+*.map.baidu.com = server:syslib
+
+
+# 米家 / 小米智能家居
+mi.com = server:syslib
+*.mi.com = server:syslib
+mi.cn = server:syslib
+*.mi.cn = server:syslib
+xiaomi.com = server:syslib
+*.xiaomi.com = server:syslib
+xiaomi.cn = server:syslib
+*.xiaomi.cn = server:syslib
+xiaomi.net = server:syslib
+*.xiaomi.net = server:syslib
+miui.com = server:syslib
+*.miui.com = server:syslib
+miwifi.com = server:syslib
+*.miwifi.com = server:syslib
+mi-img.com = server:syslib
+*.mi-img.com = server:syslib
+mi-dun.com = server:syslib
+*.mi-dun.com = server:syslib
+miot-spec.org = server:syslib
+*.miot-spec.org = server:syslib
+
+# 塗鴉智能 / Tuya Smart / Smart Life
+tuya.com = server:syslib
+*.tuya.com = server:syslib
+tuyacn.com = server:syslib
+*.tuyacn.com = server:syslib
+tuyaus.com = server:syslib
+*.tuyaus.com = server:syslib
+tuyaeu.com = server:syslib
+*.tuyaeu.com = server:syslib
+tuyain.com = server:syslib
+*.tuyain.com = server:syslib
+iotbing.com = server:syslib
+*.iotbing.com = server:syslib
+iot-dns.com = server:syslib
+*.iot-dns.com = server:syslib
+
+# 美團 / 大眾點評
+meituan.com = server:syslib
+*.meituan.com = server:syslib
+meituan.net = server:syslib
+*.meituan.net = server:syslib
+meituan.net = server:syslib
+*.meituan.net = server:syslib
+dianping.com = server:syslib
+*.dianping.com = server:syslib
+dpfile.com = server:syslib
+*.dpfile.com = server:syslib
+dper.com = server:syslib
+*.dper.com = server:syslib
+sankuai.com = server:syslib
+*.sankuai.com = server:syslib
+
+# 京東
+jd.com = server:syslib
+*.jd.com = server:syslib
+jd.hk = server:syslib
+*.jd.hk = server:syslib
+360buy.com = server:syslib
+*.360buy.com = server:syslib
+360buyimg.com = server:syslib
+*.360buyimg.com = server:syslib
+jdcloud.com = server:syslib
+*.jdcloud.com = server:syslib
+jdcloudcs.com = server:syslib
+*.jdcloudcs.com = server:syslib
+jdpay.com = server:syslib
+*.jdpay.com = server:syslib
+
+# 拼多多
+pinduoduo.com = server:syslib
+*.pinduoduo.com = server:syslib
+yangkeduo.com = server:syslib
+*.yangkeduo.com = server:syslib
+# 中国人民银行
+pbc.gov.cn = server:syslib
+*.pbc.gov.cn = server:syslib
+
+# 国有大型商业银行
+icbc.com.cn = server:syslib
+*.icbc.com.cn = server:syslib
+abchina.com.cn = server:syslib
+*.abchina.com.cn = server:syslib
+ccb.com = server:syslib
+*.ccb.com = server:syslib
+ccb.cn = server:syslib
+*.ccb.cn = server:syslib
+boc.cn = server:syslib
+*.boc.cn = server:syslib
+bankcomm.com = server:syslib
+*.bankcomm.com = server:syslib
+psbc.com = server:syslib
+*.psbc.com = server:syslib
+
+# 主要股份制商业银行
+cmbchina.com = server:syslib
+*.cmbchina.com = server:syslib
+cmbchina.cn = server:syslib
+*.cmbchina.cn = server:syslib
+citicbank.com = server:syslib
+*.citicbank.com = server:syslib
+cmbc.com.cn = server:syslib
+*.cmbc.com.cn = server:syslib
+spdb.com.cn = server:syslib
+*.spdb.com.cn = server:syslib
+cib.com.cn = server:syslib
+*.cib.com.cn = server:syslib
+cebbank.com = server:syslib
+*.cebbank.com = server:syslib
+cgbchina.com.cn = server:syslib
+*.cgbchina.com.cn = server:syslib
+pingan.com = server:syslib
+*.pingan.com = server:syslib
+hxb.com.cn = server:syslib
+*.hxb.com.cn = server:syslib
+hfbank.com.cn = server:syslib
+*.hfbank.com.cn = server:syslib
+
+# 主要地方性银行
+bankofbeijing.com.cn = server:syslib
+*.bankofbeijing.com.cn = server:syslib
+bankofshanghai.com = server:syslib
+*.bankofshanghai.com = server:syslib
+njcb.com.cn = server:syslib
+*.njcb.com.cn = server:syslib
+hzbank.com.cn = server:syslib
+*.hzbank.com.cn = server:syslib
+srcb.com = server:syslib
+*.srcb.com = server:syslib
+shrcb.com = server:syslib
+*.shrcb.com = server:syslib
+
+# 支付宝
+alipay.com = server:https://dns.alidns.com/dns-query
+*.alipay.com = server:https://dns.alidns.com/dns-query
+alipayobjects.com = server:https://dns.alidns.com/dns-query
+*.alipayobjects.com = server:https://dns.alidns.com/dns-query
+
+# 微信支付 / 财付通
+wechatpay.cn = server:https://doh.pub/dns-query
+*.wechatpay.cn = server:https://doh.pub/dns-query
+tenpay.com = server:https://doh.pub/dns-query
+*.tenpay.com = server:https://doh.pub/dns-query
+pay.weixin.qq.com = server:https://doh.pub/dns-query
+*.weixin.qq.com = server:https://doh.pub/dns-query
+
+# 中国银联 / 云闪付
+unionpay.com = server:syslib
+*.unionpay.com = server:syslib
+unionpayintl.com = server:syslib
+*.unionpayintl.com = server:syslib
+95516.com = server:syslib
+*.95516.com = server:syslib
+chinapay.com = server:syslib
+*.chinapay.com = server:syslib
+
+# 其他主要第三方支付机构
+yeepay.com = server:syslib
+*.yeepay.com = server:syslib
+lakala.com = server:syslib
+*.lakala.com = server:syslib
+allinpay.com = server:syslib
+*.allinpay.com = server:syslib
+99bill.com = server:syslib
+*.99bill.com = server:syslib
+chinapnr.com = server:syslib
+*.chinapnr.com = server:syslib
+qiandai.com = server:syslib
+*.qiandai.com = server:syslib
+ums.com.cn = server:syslib
+*.ums.com.cn = server:syslib
+
+*.cn = server:syslib
+*._cn.* = server:syslib
+*.-cn.* = server:syslib

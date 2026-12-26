@@ -1927,5 +1927,7 @@
 "dns-split-cn": "tools",
 "ipinfo-panel": "tools",
 "module-40": "adblock",
-"huya-splash-adblock": "clean"
+"huya-splash-adblock": "clean",
+"dns-4": "tools",
+"bilibili-remove-ads-2": "adblock"
 }
