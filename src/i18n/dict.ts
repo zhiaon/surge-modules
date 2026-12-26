@@ -389,8 +389,6 @@ export const EN: Record<string, DictValue> = {
     'Bring NodeSeek, V2EX, Linux.do and five more communities into one app — browse new threads, updates and messages anytime.',
   'App Store 下载': 'Download on the App Store',
   '加入 TG 群': 'Join Telegram group',
-  '关闭推广': 'Close promotion',
-  '不再提示': 'Don’t show again',
   'Dis 看帖 · NodeSeek 第三方客户端': 'Dis Reader · third-party NodeSeek client',
   'TG 群': 'Telegram group',
   '放大查看图片': 'Enlarge image',

@@ -8,7 +8,6 @@ import { analyticsService } from '@/services/analyticsService';
 import { ScrollToTop } from './ScrollToTop';
 import { ScrollJumps } from './ScrollJumps';
 import { NoticeTicker } from './NoticeTicker';
-import { AppPromoPopup } from '@/components/ads/AppPromoPopup';
 import { useI18n } from '@/i18n';
 import { useScrollGlass } from '@/hooks/useScrollGlass';
 import { useRoutePrefetch } from '@/hooks/useRoutePrefetch';
@@ -99,7 +98,6 @@ export function RootLayout() {
       )}
 
       <ScrollToTop />
-      <AppPromoPopup />
     </div>
   );
 }
