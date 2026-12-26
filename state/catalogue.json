@@ -20089,13 +20089,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Xiaocan/XiaocanPure.sgmodule",
-  "sha": "d7e43daf9c023b12ccff94c28e49e6ec783cfb2a",
+  "sha": "6c404eee495c646f24fbe60fea23d9d2859c3a18",
   "name": "Hey小蚕霸王餐！",
-  "description": "v13：支持小蚕霸王餐 3.23.8。修复：打开时先闪一下「未登录」再恢复；精简启动脚本，打开更快。自定义：模块参数「去掉首页金刚区」「金刚区保留」。",
+  "description": "v15：支持小蚕霸王餐 3.23.8。修复：撤掉 v14 的「跳过开屏等待」，它会让首页闪得更久。自定义：模块参数「去掉首页金刚区」「金刚区保留」。",
   "author": "Hey-sayiwanna",
-  "version": "13",
+  "version": "15",
   "category": "adblock",
-  "updatedAt": "2026-12-25T17:02:01Z"
+  "updatedAt": "2026-12-26T07:01:45Z"
  },
  "weibo-4": {
   "slug": "weibo-4",
