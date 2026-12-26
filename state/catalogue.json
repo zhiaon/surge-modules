@@ -20193,13 +20193,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Xianyu/XianyuPure.sgmodule",
-  "sha": "46dcc0a6ed26c878179c09acbb6e1d85987146b4",
+  "sha": "7e83f5807dc8cb2b9e928d1e4b7ca500ec6442f7",
   "name": "Hey闲鱼！",
-  "description": "v8：支持闲鱼 7.29.60。修复：QuanX 打不开「去广告设置」，Loon 设置页可能空白。自定义：我的 → 去广告设置。",
+  "description": "v9：支持闲鱼 7.29.60。修复：「去广告设置」可能命中私有协议或 302 缓存导致跳 404 打不开。自定义：我的 → 去广告设置。",
   "author": "Hey-sayiwanna",
-  "version": "8",
+  "version": "9",
   "category": "adblock",
-  "updatedAt": "2026-12-25T17:02:00Z"
+  "updatedAt": "2026-12-26T02:02:00Z"
  },
  "mitm-2": {
   "slug": "mitm-2",
