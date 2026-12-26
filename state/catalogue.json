@@ -20128,13 +20128,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "Gongkaoleida/GongkaoleidaPure.sgmodule",
-  "sha": "d4a02def28128432a631cea82147471f84f07201",
+  "sha": "042aca9cf5ccaa50c9837c688d2ca18784098e35",
   "name": "Hey公考雷达！",
-  "description": "v5：支持公考雷达 6.8.0。主要功能：去除开屏、弹窗、右下角浮窗、我的页省考横条广告及底栏中间活动入口，去掉首页、国央企和我的页面图标角标，去除消息页底部推荐公告及新考试提醒红点；精选考试、首页推荐公告和我的页板块布局不动。",
+  "description": "v6：支持公考雷达 6.8.0.1。优化：修复无参数请求与接口小版本升级漏匹配，补充主域名直连提速，并清理超期旧脚本。",
   "author": "Hey-sayiwanna",
-  "version": "1.0.0",
+  "version": "6",
   "category": "adblock",
-  "updatedAt": "2026-12-17T10:01:34Z"
+  "updatedAt": "2026-12-26T14:02:12Z"
  },
  "siri-llm": {
   "slug": "siri-llm",
@@ -25055,13 +25055,13 @@
   "repo": "Masamisuki/Tool",
   "branch": "main",
   "path": "Sgmodule/自用去广告合集.sgmodule",
-  "sha": "bce3cd98dab79ef1139612d92c035c1a87423a12",
+  "sha": "b1498dc7bda063526e3bdb7ad8011e529d00ec46",
   "name": "自用去广告合集",
   "description": "去除开屏与信息流广告",
   "author": "#!category=去广告",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-25T02:01:56Z"
+  "updatedAt": "2026-12-26T14:02:14Z"
  },
  "huya-splash-adblock": {
   "slug": "huya-splash-adblock",
