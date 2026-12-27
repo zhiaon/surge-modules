@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useKeyboardOpen } from '@/hooks/useKeyboardOpen';
+import { useTheme } from '@/hooks/useTheme';
 import { useLocation, NavLink } from 'react-router-dom';
 import { Home, Compass, History, ListTree } from 'lucide-react';
 import { cn } from '@/lib/cn';
@@ -19,28 +20,35 @@ const TRACK_MS = 440;
 const TRACK_EASE = 'cubic-bezier(0.32, 1.18, 0.55, 1)';
 const NOTCH_MASK = `radial-gradient(circle ${NOTCH_RADIUS}px at 50% -8px, transparent 0 27px, #000 ${NOTCH_RADIUS}px)`;
 
+// Light-mode "double-island open/close" geometry (reference: style 09).
+const DUO_CIRCLE = 56;
+const DUO_GAP = 6;
+const DUO_ISLAND_H = 52;
+const DUO_CIRCLE_Y = -6;
+
 /**
- * iPhone-first floating glass bottom navigation.
+ * iPhone-first bottom navigation.
  *
- * "Floating island yield" (浮岛让位): the active tab's icon lifts into a round
- * accent island hovering above the bar, while the active label sits in its
- * slot inside the bar. The bar's top edge carries a soft concave notch that
- * follows the island; other tabs stay put at their normal in-bar positions.
- * Island + notch share one spring transition, so switching tabs slides the
- * circle and the carved-out cup together.
+ * Dark theme keeps the floating-island yield: a 46px gradient circle rises
+ * above the glass bar, a concave notch follows it, and the other tabs stay put.
  *
- * iOS keyboard handling: Safari shrinks the *visual* viewport while leaving
- * the layout viewport alone, so we pin the bar to the visual bottom and fade
- * it out while typing. The layout height stays unchanged (--tabbar-h), so the
- * page's reserved bottom space does not move.
+ * Light theme uses the reference's "双岛开合" (double-island open/close) style:
+ * the inactive tabs sit on white capsule islands, the active tab is a blue
+ * circle hovering between them, and the two white islands grow and shrink as
+ * the circle moves so its gap stays constant. No text labels in that variant.
+ *
+ * iOS keyboard handling pins the bar to the visual bottom and fades it while
+ * typing; layout height (--tabbar-h) stays unchanged in both themes.
  */
 export function MobileTabBar() {
   const { t } = useI18n();
   const { pathname } = useLocation();
+  const { resolved } = useTheme();
   const keyboardOpen = useKeyboardOpen();
   const [bottom, setBottom] = useState('calc(-2px + env(safe-area-inset-bottom))');
   const trackRef = useRef<HTMLDivElement>(null);
   const [trackWidth, setTrackWidth] = useState(0);
+  const isLight = resolved === 'light';
 
   const activeIndex = TABS.findIndex((tab) =>
     tab.end ? pathname === tab.to : pathname === tab.to || pathname.startsWith(`${tab.to}/`),
@@ -48,9 +56,21 @@ export function MobileTabBar() {
   const slotWidth = trackWidth > 0 ? trackWidth / TABS.length : 0;
   const islandX = activeIndex >= 0 ? (activeIndex + 0.5) * slotWidth : 0;
   const hasIsland = activeIndex >= 0 && trackWidth > 0;
-  // The notch mask is a 3x-wide tile with the circular bite at its centre.
-  // Shifting mask-position lets the cut-out animate with the island.
   const maskPositionX = islandX - trackWidth * 1.5;
+
+  const duoRadius = DUO_CIRCLE / 2;
+  const duoLeftWidth =
+    trackWidth > 0
+      ? activeIndex < 0
+        ? trackWidth
+        : activeIndex > 0
+          ? Math.max(0, islandX - DUO_GAP - duoRadius)
+          : 0
+      : 0;
+  const duoRightWidth =
+    trackWidth > 0 && activeIndex >= 0 && activeIndex < TABS.length - 1
+      ? Math.max(0, trackWidth - islandX - DUO_GAP - duoRadius)
+      : 0;
 
   useEffect(() => {
     const ua = navigator.userAgent;
@@ -81,7 +101,7 @@ export function MobileTabBar() {
       ro?.disconnect();
       window.removeEventListener('resize', measure);
     };
-  }, []);
+  }, [isLight]);
 
   return (
     <nav
@@ -93,99 +113,172 @@ export function MobileTabBar() {
       )}
       style={{ bottom }}
     >
-      <div ref={trackRef} className="relative h-full w-full">
-        {/* Glass bar surface with a dynamic concave notch cut from its top. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-        >
-          <div
-            className="tabbar-surface absolute inset-0 rounded-[26px] border border-[var(--line-soft)] bg-[var(--glass-bg)] backdrop-blur-[20px] backdrop-saturate-150 shadow-[0_1px_0_0_var(--glass-highlight)_inset]"
-            style={
-              hasIsland
-                ? {
-                    WebkitMaskImage: NOTCH_MASK,
-                    maskImage: NOTCH_MASK,
-                    WebkitMaskRepeat: 'no-repeat',
-                    maskRepeat: 'no-repeat',
-                    WebkitMaskSize: '300% 100%',
-                    maskSize: '300% 100%',
-                    WebkitMaskPosition: `${maskPositionX}px 0px`,
-                    maskPosition: `${maskPositionX}px 0px`,
-                    transitionProperty: '-webkit-mask-position, mask-position',
-                    transitionDuration: `${TRACK_MS}ms`,
-                    transitionTimingFunction: TRACK_EASE,
-                  }
-                : undefined
-            }
+      {isLight ? (
+        /* ---------------- Light: double-island open/close ---------------- */
+        <div ref={trackRef} className="relative h-full w-full">
+          {/* Left / right white capsule islands. Width animates with the active slot. */}
+          <span
+            aria-hidden="true"
+            className="tabbar-duo-island absolute left-0 top-[2px] h-[52px] rounded-full"
+            style={{
+              width: duoLeftWidth,
+              opacity: duoLeftWidth > 0 ? 1 : 0,
+              transitionProperty: 'width, opacity',
+              transitionDuration: `${TRACK_MS}ms`,
+              transitionTimingFunction: TRACK_EASE,
+            }}
           />
+          <span
+            aria-hidden="true"
+            className="tabbar-duo-island absolute right-0 top-[2px] h-[52px] rounded-full"
+            style={{
+              width: duoRightWidth,
+              opacity: duoRightWidth > 0 ? 1 : 0,
+              transitionProperty: 'width, opacity',
+              transitionDuration: `${TRACK_MS}ms`,
+              transitionTimingFunction: TRACK_EASE,
+            }}
+          />
+
+          {/* Blue active circle floating slightly above the islands. */}
+          <span
+            aria-hidden="true"
+            className="tabbar-duo-active pointer-events-none absolute left-0 z-[5] rounded-full"
+            style={{
+              width: DUO_CIRCLE,
+              height: DUO_CIRCLE,
+              top: DUO_CIRCLE_Y,
+              transform: `translate3d(${islandX - duoRadius}px, 0, 0)`,
+              opacity: hasIsland ? 1 : 0,
+              transitionProperty: 'transform, opacity',
+              transitionDuration: `${TRACK_MS}ms`,
+              transitionTimingFunction: TRACK_EASE,
+            }}
+          />
+
+          <ul className="relative z-10 flex h-full w-full items-center">
+            {TABS.map((tab, index) => {
+              const Icon = tab.icon;
+              const active = index === activeIndex;
+              return (
+                <li key={tab.to} className="h-full min-w-0 flex-1">
+                  <NavLink
+                    to={tab.to}
+                    end={tab.end}
+                    data-own-tap-feedback
+                    aria-label={t(tab.label)}
+                    className={cn(
+                      'group relative flex h-full w-full items-center justify-center rounded-full',
+                      active ? 'text-white' : 'text-[#172033]',
+                    )}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-1/2 transition-[top,color]"
+                      style={{
+                        top: active ? DUO_CIRCLE_Y + duoRadius : '50%',
+                        transform: 'translate(-50%, -50%)',
+                        transitionProperty: 'top, color',
+                        transitionDuration: `${Math.round(TRACK_MS * 0.82)}ms`,
+                        transitionTimingFunction: TRACK_EASE,
+                      }}
+                    >
+                      <Icon className="size-[21px]" strokeWidth={active ? 2.1 : 1.8} />
+                    </span>
+                  </NavLink>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-
-        {/* The travelling floating island — a true circle, not a stretched pill. */}
-        <span
-          aria-hidden="true"
-          className="tabbar-island pointer-events-none absolute left-0 top-0 z-[5] size-[46px] rounded-full"
-          style={{
-            transform: `translate3d(${islandX - ISLAND_SIZE / 2}px, ${ISLAND_CENTER_Y - ISLAND_SIZE / 2}px, 0)`,
-            opacity: hasIsland ? 1 : 0,
-            transitionProperty: 'transform, opacity',
-            transitionDuration: `${TRACK_MS}ms`,
-            transitionTimingFunction: TRACK_EASE,
-          }}
-        />
-
-        <ul className="relative z-10 flex h-full w-full items-center">
-          {TABS.map((tab, index) => {
-            const Icon = tab.icon;
-            const active = index === activeIndex;
-            return (
-              <li key={tab.to} className="h-full min-w-0 flex-1">
-                <NavLink
-                  to={tab.to}
-                  end={tab.end}
-                  aria-label={t(tab.label)}
-                  data-own-tap-feedback
-                  className={cn(
-                    'group relative flex h-full w-full items-center justify-center rounded-full',
-                    active ? 'text-[#101423]' : 'text-faint hover:text-muted',
-                  )}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-1/2 transition-[top,color]"
-                    style={{
-                      top: active ? ISLAND_CENTER_Y : '50%',
-                      transform: 'translate(-50%, -50%)',
-                      transitionProperty: 'top, color',
-                      transitionDuration: `${Math.round(TRACK_MS * 0.82)}ms`,
+      ) : (
+        /* ---------------- Dark: floating-island yield + notch ---------------- */
+        <div ref={trackRef} className="relative h-full w-full">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+            <div
+              className="tabbar-surface absolute inset-0 rounded-[26px] border border-[var(--line-soft)] bg-[var(--glass-bg)] backdrop-blur-[20px] backdrop-saturate-150 shadow-[0_1px_0_0_var(--glass-highlight)_inset]"
+              style={
+                hasIsland
+                  ? {
+                      WebkitMaskImage: NOTCH_MASK,
+                      maskImage: NOTCH_MASK,
+                      WebkitMaskRepeat: 'no-repeat',
+                      maskRepeat: 'no-repeat',
+                      WebkitMaskSize: '300% 100%',
+                      maskSize: '300% 100%',
+                      WebkitMaskPosition: `${maskPositionX}px 0px`,
+                      maskPosition: `${maskPositionX}px 0px`,
+                      transitionProperty: '-webkit-mask-position, mask-position',
+                      transitionDuration: `${TRACK_MS}ms`,
                       transitionTimingFunction: TRACK_EASE,
-                    }}
+                    }
+                  : undefined
+              }
+            />
+          </div>
+
+          <span
+            aria-hidden="true"
+            className="tabbar-island pointer-events-none absolute left-0 top-0 z-[5] size-[46px] rounded-full"
+            style={{
+              transform: `translate3d(${islandX - ISLAND_SIZE / 2}px, ${ISLAND_CENTER_Y - ISLAND_SIZE / 2}px, 0)`,
+              opacity: hasIsland ? 1 : 0,
+              transitionProperty: 'transform, opacity',
+              transitionDuration: `${TRACK_MS}ms`,
+              transitionTimingFunction: TRACK_EASE,
+            }}
+          />
+
+          <ul className="relative z-10 flex h-full w-full items-center">
+            {TABS.map((tab, index) => {
+              const Icon = tab.icon;
+              const active = index === activeIndex;
+              return (
+                <li key={tab.to} className="h-full min-w-0 flex-1">
+                  <NavLink
+                    to={tab.to}
+                    end={tab.end}
+                    aria-label={t(tab.label)}
+                    data-own-tap-feedback
+                    className={cn(
+                      'group relative flex h-full w-full items-center justify-center rounded-full',
+                      active ? 'text-[#101423]' : 'text-faint hover:text-muted',
+                    )}
                   >
-                    <Icon
-                      className="size-[21px]"
-                      strokeWidth={active ? 2 : 1.65}
-                    />
-                  </span>
-                  <span
-                    aria-hidden={!active}
-                    className="absolute left-1/2 whitespace-nowrap text-[11px] font-medium leading-none text-[var(--color-accent-soft)]"
-                    style={{
-                      top: 30,
-                      transform: active ? 'translate(-50%, 0)' : 'translate(-50%, 4px)',
-                      opacity: active ? 1 : 0,
-                      transitionProperty: 'opacity, transform',
-                      transitionDuration: '200ms',
-                      transitionTimingFunction: 'ease-out',
-                    }}
-                  >
-                    {t(tab.label)}
-                  </span>
-                </NavLink>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-1/2 transition-[top,color]"
+                      style={{
+                        top: active ? ISLAND_CENTER_Y : '50%',
+                        transform: 'translate(-50%, -50%)',
+                        transitionProperty: 'top, color',
+                        transitionDuration: `${Math.round(TRACK_MS * 0.82)}ms`,
+                        transitionTimingFunction: TRACK_EASE,
+                      }}
+                    >
+                      <Icon className="size-[21px]" strokeWidth={active ? 2 : 1.65} />
+                    </span>
+                    <span
+                      aria-hidden={!active}
+                      className="absolute left-1/2 whitespace-nowrap text-[11px] font-medium leading-none text-[var(--color-accent-soft)]"
+                      style={{
+                        top: 30,
+                        transform: active ? 'translate(-50%, 0)' : 'translate(-50%, 4px)',
+                        opacity: active ? 1 : 0,
+                        transitionProperty: 'opacity, transform',
+                        transitionDuration: '200ms',
+                        transitionTimingFunction: 'ease-out',
+                      }}
+                    >
+                      {t(tab.label)}
+                    </span>
+                  </NavLink>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
     </nav>
   );
 }
