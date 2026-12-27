@@ -4151,13 +4151,13 @@
   "repo": "fmz200/wool_scripts",
   "branch": "main",
   "path": "Surge/module/split/partG/AffiliateMarketing.sgmodule",
-  "sha": "753c9b46628b7bc71caa2ff5c025ce765cf92a35",
+  "sha": "e87e4e747e2038722769782aed70c0d0fe7e1e96",
   "name": "广告联盟",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-12T15:49:45Z"
+  "updatedAt": "2026-12-27T09:44:18Z"
  },
  "12123": {
   "slug": "12123",
@@ -5165,13 +5165,13 @@
   "repo": "fmz200/wool_scripts",
   "branch": "main",
   "path": "Surge/module/split/partL/LeKe.sgmodule",
-  "sha": "1f05421a1e09043f8e0943890eb207e23d290d40",
+  "sha": "6a753b493e6b36ac5672896a49329d5ebdb5df9c",
   "name": "乐刻",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-12T15:49:46Z"
+  "updatedAt": "2026-12-27T09:44:19Z"
  },
  "pantum": {
   "slug": "pantum",
@@ -5204,13 +5204,13 @@
   "repo": "fmz200/wool_scripts",
   "branch": "main",
   "path": "Surge/module/split/partZ/ZhangShangJingCai.sgmodule",
-  "sha": "01b8fab7a5cab81e486b7fd949c252b55c773298",
+  "sha": "ef3082043babca588b7f99e0c33d01a72723f89f",
   "name": "掌上京彩",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-12T15:49:49Z"
+  "updatedAt": "2026-12-27T09:44:23Z"
  },
  "baicizhan": {
   "slug": "baicizhan",
@@ -5320,14 +5320,14 @@
   "slug": "caixin",
   "repo": "fmz200/wool_scripts",
   "branch": "main",
-  "path": "Surge/module/split/partC/CaiXin.sgmodule",
+  "path": "Surge/module/split/partC/Caixin.sgmodule",
   "sha": "39dc4af5432d1e31b5f601375ec9d698a5a64a6b",
   "name": "财新网",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-11T01:17:01Z"
+  "updatedAt": "2026-12-27T09:44:17Z"
  },
  "caiyunweather": {
   "slug": "caiyunweather",
@@ -5502,14 +5502,14 @@
   "slug": "csdn",
   "repo": "fmz200/wool_scripts",
   "branch": "main",
-  "path": "Surge/module/split/partC/csdn.sgmodule",
+  "path": "Surge/module/split/partC/CSDN.sgmodule",
   "sha": "881af3dbbb0a80aba58262ca00b8fadde4bb778d",
   "name": "CSDN",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-11T01:17:01Z"
+  "updatedAt": "2026-12-27T09:44:16Z"
  },
  "allfootball": {
   "slug": "allfootball",
@@ -8701,13 +8701,13 @@
   "repo": "fmz200/wool_scripts",
   "branch": "main",
   "path": "Surge/module/split/partQ/QuanMinShengHuo.sgmodule",
-  "sha": "e1d0e65e3b467a1ecbd2ac8d56cd33a9918eb399",
+  "sha": "ba2ca43159ef5573b56da28af89d9dd8d32d6ae4",
   "name": "全民生活",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-12T15:49:48Z"
+  "updatedAt": "2026-12-27T09:44:21Z"
  },
  "abc": {
   "slug": "abc",
@@ -9195,13 +9195,13 @@
   "repo": "fmz200/wool_scripts",
   "branch": "main",
   "path": "Surge/module/split/partQ/51Job.sgmodule",
-  "sha": "fb4b39b9dff18a621cd0410023127b11a8437f64",
+  "sha": "b1cae3628b525a179570925fc414ac81c73d70f2",
   "name": "前程无忧 51Job",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-09T09:04:43Z"
+  "updatedAt": "2026-12-27T09:44:21Z"
  },
  "autohome": {
   "slug": "autohome",
@@ -9831,14 +9831,14 @@
   "slug": "shenzhentong",
   "repo": "fmz200/wool_scripts",
   "branch": "main",
-  "path": "Surge/module/split/partS/ShenzhenTong.sgmodule",
+  "path": "Surge/module/split/partS/ShenZhenTong.sgmodule",
   "sha": "7bd61b78d634175e78a0e8d00aac425ce42637d6",
   "name": "深圳通",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-11T01:16:29Z"
+  "updatedAt": "2026-12-27T09:44:22Z"
  },
  "shihuo": {
   "slug": "shihuo",
@@ -10365,13 +10365,13 @@
   "repo": "fmz200/wool_scripts",
   "branch": "main",
   "path": "Surge/module/split/partX/Thunder.sgmodule",
-  "sha": "321cbf06bb4c80fa92c9f6921d2a6fa6d895dc10",
+  "sha": "1b2ae05ac22c7e76a2dbea77b61f929697939071",
   "name": "迅雷",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-12T15:49:48Z"
+  "updatedAt": "2026-12-27T09:44:22Z"
  },
  "tianfubankminiprogram": {
   "slug": "tianfubankminiprogram",
@@ -10846,26 +10846,26 @@
   "repo": "fmz200/wool_scripts",
   "branch": "main",
   "path": "Surge/module/split/partB/BenLaiShengHuo.sgmodule",
-  "sha": "b262add9c97c55ea3885cc8df0a7251536f8d59a",
+  "sha": "0f7eb3e3ffb02eb1f8a90879d485b07cc0502e67",
   "name": "本来生活",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-12T15:49:45Z"
+  "updatedAt": "2026-12-27T09:44:16Z"
  },
  "gaodingdesign": {
   "slug": "gaodingdesign",
   "repo": "fmz200/wool_scripts",
   "branch": "main",
   "path": "Surge/module/split/partG/GaoDingDesign.sgmodule",
-  "sha": "887b9b3d58103939edc981f88a95f1847cccaf55",
+  "sha": "7c79516c26c0ca7775bb6510b7577e521dea6ea3",
   "name": "稿定设计",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-12T15:49:45Z"
+  "updatedAt": "2026-12-27T09:44:18Z"
  },
  "netease": {
   "slug": "netease",
@@ -11340,26 +11340,26 @@
   "repo": "fmz200/wool_scripts",
   "branch": "main",
   "path": "Surge/module/split/partM/MiDu.sgmodule",
-  "sha": "4e090bc9bf33c8bd48a23e3820f9c9e615c41279",
+  "sha": "b6c2b875a30a928bd8dc56140761acbc52127cf1",
   "name": "米读",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-12T15:49:47Z"
+  "updatedAt": "2026-12-27T09:44:20Z"
  },
  "miyoushe": {
   "slug": "miyoushe",
   "repo": "fmz200/wool_scripts",
   "branch": "main",
   "path": "Surge/module/split/partM/MiYouShe.sgmodule",
-  "sha": "b2de5131ffc145feab2d992e12cb5b3109b0b2db",
+  "sha": "95be976cea557ca26d65d0e1c56878a477b9e887",
   "name": "米游社",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-12T15:49:47Z"
+  "updatedAt": "2026-12-27T09:44:20Z"
  },
  "seewowhiteboard5": {
   "slug": "seewowhiteboard5",
@@ -11470,13 +11470,13 @@
   "repo": "fmz200/wool_scripts",
   "branch": "main",
   "path": "Surge/module/split/partX/XiaChuFang.sgmodule",
-  "sha": "917b33a5f07053241c5f1086e63f0d04edd03fe6",
+  "sha": "df0d033226aa490f53dd481ba8dcdedfd8547f69",
   "name": "下厨房",
   "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "author": "奶思",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-09T09:06:21Z"
+  "updatedAt": "2026-12-27T09:44:23Z"
  },
  "xiamenairlines": {
   "slug": "xiamenairlines",
