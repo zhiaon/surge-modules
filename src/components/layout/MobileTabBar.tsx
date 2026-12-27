@@ -147,7 +147,7 @@ export function MobileTabBar() {
                   data-own-tap-feedback
                   className={cn(
                     'group relative flex h-full w-full items-center justify-center rounded-full',
-                    active ? 'text-[var(--color-accent-fg)]' : 'text-faint hover:text-muted',
+                    active ? 'text-[#101423]' : 'text-faint hover:text-muted',
                   )}
                 >
                   <span
