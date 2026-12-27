@@ -175,14 +175,26 @@ export function MobileTabBar() {
                       aria-hidden="true"
                       className="absolute left-1/2 transition-[top,color]"
                       style={{
-                        top: active ? DUO_CIRCLE_Y + duoRadius : '50%',
+                        top: active ? DUO_CIRCLE_Y + duoRadius - 6 : '50%',
                         transform: 'translate(-50%, -50%)',
                         transitionProperty: 'top, color',
                         transitionDuration: `${Math.round(TRACK_MS * 0.82)}ms`,
                         transitionTimingFunction: TRACK_EASE,
                       }}
                     >
-                      <Icon className="size-[21px]" strokeWidth={active ? 2.1 : 1.8} />
+                      <Icon className="size-[20px]" strokeWidth={active ? 2.1 : 1.8} />
+                    </span>
+                    <span
+                      className={cn(
+                        'pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] leading-none',
+                        active ? 'font-semibold' : 'font-medium',
+                      )}
+                      style={{
+                        top: 35,
+                        color: active ? '#ffffff' : '#172033',
+                      }}
+                    >
+                      {t(tab.label)}
                     </span>
                   </NavLink>
                 </li>
