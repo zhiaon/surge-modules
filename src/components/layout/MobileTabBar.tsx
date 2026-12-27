@@ -23,7 +23,6 @@ const NOTCH_MASK = `radial-gradient(circle ${NOTCH_RADIUS}px at 50% -8px, transp
 // Light-mode "double-island open/close" geometry (reference: style 09).
 const DUO_CIRCLE = 56;
 const DUO_GAP = 6;
-const DUO_ISLAND_H = 52;
 const DUO_CIRCLE_Y = -6;
 
 /**
