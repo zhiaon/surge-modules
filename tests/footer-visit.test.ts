@@ -49,7 +49,7 @@ try {
 
   await test('centred copyright bar carries the reference wording', () => {
     const text = host.textContent ?? '';
-    assert.match(text, new RegExp(`版权所有 © ${year} Surge Modules All rights reserved\\.`));
+    assert.match(text, new RegExp(`版权所有 © ${year} Surge Hub All rights reserved\\.`));
     assert.match(text, /内容来源于互联网，如有侵权，请联系删除。/);
   });
 

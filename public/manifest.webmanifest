@@ -1,6 +1,6 @@
 {
-  "name": "Surge Modules",
-  "short_name": "Modules",
+  "name": "Surge Hub",
+  "short_name": "Hub",
   "description": "独立的 Surge 模块索引与管理平台",
   "start_url": "/",
   "scope": "/",

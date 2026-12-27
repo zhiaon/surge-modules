@@ -101,8 +101,8 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  name: 'Surge Modules',
-  shortName: 'Modules',
+  name: 'Surge Hub',
+  shortName: 'Hub',
   tagline: '让 Surge 模块发现更简单。',
   description:
     '一个独立的 Surge 模块索引平台：浏览、搜索、收藏与分发模块，查看版本记录与更新说明。',
@@ -110,7 +110,7 @@ export const siteConfig: SiteConfig = {
   locale: 'zh-CN',
   logo: {
     src: '/favicon.svg',
-    alt: 'Surge Modules',
+    alt: 'Surge Hub',
   },
   githubUrl: '',
   issuesUrl: 'https://github.com/zhiaon/surge-modules/issues',
@@ -140,7 +140,7 @@ export const siteConfig: SiteConfig = {
     contentLicense: '模块内容版权归原作者所有',
   },
   seo: {
-    titleTemplate: '%s · Surge Modules',
+    titleTemplate: '%s · Surge Hub',
     ogImage: 'https://son.zhiaon.top/og-share.png',
   },
   // Dark is the product default: a first-time visitor on a light-mode device
