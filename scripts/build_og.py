@@ -102,7 +102,7 @@ def make_cover(path, title, subtitle, lines=(), accent='#39445a'):
     d.text((96, 311), subtitle, font=small_font, fill='#9fb0c9')
 
 
-    d.text((W - 300, H - 86), 'Surge Modules', font=small_font, fill='#5b6779')
+    d.text((W - 300, H - 86), 'Surge Hub', font=small_font, fill='#5b6779')
     img.convert('P', palette=Image.ADAPTIVE, colors=64).save(path, optimize=True)
     return True
 
@@ -119,20 +119,20 @@ def build_page(mod, cover_rel):
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>{name} · Surge Modules</title>
+<title>{name} · Surge Hub</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Surge Modules">
-<meta property="og:title" content="{name} · Surge Modules">
+<meta property="og:site_name" content="Surge Hub">
+<meta property="og:title" content="{name} · Surge Hub">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{img}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{name} · Surge Modules">
+<meta name="twitter:title" content="{name} · Surge Hub">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{img}">
 
@@ -154,7 +154,7 @@ def build_page(mod, cover_rel):
     <div class="eyebrow">{cat}</div>
     <h1>{name}</h1>
     <p>{desc}</p>
-    <a href="/modules/{mod['slug']}">在 Surge Modules 中打开</a>
+    <a href="/modules/{mod['slug']}">在 Surge Hub 中打开</a>
     <p class="muted">@{author} · 正在跳转…</p>
   </div>
   <script>location.replace('/modules/{mod['slug']}');</script>
@@ -184,7 +184,7 @@ def patch_home_preview():
     modules, sources, rules = counts
     description = (f'收录 {modules:,} 个模块与 {rules:,} 份规则集，来自 {sources} 个来源仓库。'
                    '按 App、功能或作者搜索，查版本记录，一键复制安装链接。')
-    title = 'Surge 模块与规则集，一站搜索'
+    title = 'Surge Hub：模块与规则集，一站搜索'
     for key, value in [('og:title', title), ('og:description', description),
                        ('twitter:title', title), ('twitter:description', description)]:
         attr = 'name' if key.startswith('twitter:') else 'property'
