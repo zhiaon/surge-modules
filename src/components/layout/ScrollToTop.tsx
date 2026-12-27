@@ -18,15 +18,71 @@ export function ScrollToTop() {
   const keyRef = useRef(key);
   const stopRestoreRef = useRef<(() => void) | null>(null);
   const restoringRef = useRef(false);
+  const suppressRememberRef = useRef(false);
+  const suppressTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
       // A scrollTo(clamped) fires before lazy content exists; do not treat
       // that intermediate offset as where the reader left the page.
-      if (!restoringRef.current) rememberScroll(keyRef.current, window.scrollY);
+      if (!restoringRef.current && !suppressRememberRef.current) {
+        rememberScroll(keyRef.current, window.scrollY);
+      }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Move the viewport to the destination's remembered offset before React
+  // Router commits the next page. Without this, Safari can paint the first
+  // frame of the new page at the old page's scroll position, showing a
+  // one-frame ghost of whatever sits at that offset (e.g. the filter row on
+  // Discover), then jump to the top on the layout effect below.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      const target = event.target instanceof Element ? event.target.closest('a[href]') : null;
+      if (!(target instanceof HTMLAnchorElement)) return;
+      if (target.target && target.target !== '_self') return;
+      if (target.hasAttribute('download')) return;
+      const url = new URL(target.href, window.location.href);
+      if (url.origin !== window.location.origin || url.hash) return;
+      if (url.pathname === window.location.pathname && url.search === window.location.search) {
+        return;
+      }
+
+      const nextKey = scrollKey(url.pathname, url.search);
+      const nextTarget = readScroll(nextKey) ?? 0;
+      suppressRememberRef.current = true;
+      const root = document.documentElement;
+      const previous = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, nextTarget);
+      root.style.scrollBehavior = previous;
+
+      if (suppressTimerRef.current !== null) window.clearTimeout(suppressTimerRef.current);
+      suppressTimerRef.current = window.setTimeout(() => {
+        suppressRememberRef.current = false;
+        suppressTimerRef.current = null;
+      }, 400);
+    };
+    document.addEventListener('click', onClick, true);
+    return () => {
+      document.removeEventListener('click', onClick, true);
+      if (suppressTimerRef.current !== null) {
+        window.clearTimeout(suppressTimerRef.current);
+        suppressTimerRef.current = null;
+      }
+    };
   }, []);
 
   useLayoutEffect(() => {
