@@ -141,7 +141,7 @@ export const siteConfig: SiteConfig = {
   },
   seo: {
     titleTemplate: '%s · Surge Modules',
-    ogImage: 'https://son.zhiaon.top/og-cover.png',
+    ogImage: 'https://son.zhiaon.top/og-share.png',
   },
   // Dark is the product default: a first-time visitor on a light-mode device
   // still lands on the dark UI. All three modes exist ('system' included) and

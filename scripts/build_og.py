@@ -17,6 +17,7 @@ Run: python3 scripts/build_og.py
 import html
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -162,6 +163,46 @@ def build_page(mod, cover_rel):
 """
 
 
+def patch_home_preview():
+    """Fill the built home page's social snippet with this build's counts.
+
+    Crawlers read the static HTML, so editing these tags at runtime does not
+    refresh a link card. Keep the numbers out of source files (they would go
+    stale between builds); the cover image itself is a static, evergreen asset.
+    """
+    home_path = os.path.join(os.path.dirname(DATA), 'home.json')
+    index_path = os.path.join(DIST, 'index.html')
+    try:
+        home = json.load(open(home_path, encoding='utf-8'))
+        page = open(index_path, encoding='utf-8').read()
+    except (OSError, ValueError):
+        return False
+    stats, rulesets = home.get('stats') or {}, home.get('rulesets') or {}
+    counts = (stats.get('modules'), stats.get('authors'), rulesets.get('count'))
+    if not all(isinstance(n, int) and n > 0 for n in counts):
+        return False
+    modules, sources, rules = counts
+    description = (f'收录 {modules:,} 个模块与 {rules:,} 份规则集，来自 {sources} 个来源仓库。'
+                   '按 App、功能或作者搜索，查版本记录，一键复制安装链接。')
+    title = 'Surge 模块与规则集，一站搜索'
+    for key, value in [('og:title', title), ('og:description', description),
+                       ('twitter:title', title), ('twitter:description', description)]:
+        attr = 'name' if key.startswith('twitter:') else 'property'
+        # The HTML bundler may reorder attributes; replace content per matching tag.
+        def replace_tag(tag, key=key, attr=attr, value=value):
+            if not re.search(r'\b' + attr + r'\s*=\s*(["\'])' + re.escape(key) + r'\1',
+                             tag.group(0), re.I):
+                return tag.group(0)
+            return re.sub(
+                r'(\bcontent\s*=\s*)(["\'])(?:[^"\']*)\2',
+                lambda m: m.group(1) + m.group(2) + html.escape(value, quote=True) + m.group(2),
+                tag.group(0), count=1, flags=re.I)
+        page = re.sub(r'<meta\b[^>]*>', replace_tag, page, flags=re.I)
+    with open(index_path, 'w', encoding='utf-8') as f:
+        f.write(page)
+    return True
+
+
 def main():
     if not os.path.exists(DATA):
         print('! 缺少 modules.json，先跑 build_data.py', file=sys.stderr)
@@ -211,7 +252,9 @@ def main():
         if f.endswith('.png') and not f.startswith('cat-'):
             os.remove(os.path.join(OUT_OG, f))
 
-    print(f'预览页 {made} 个 · 封面 {covers} 张')
+    preview_patched = patch_home_preview()
+    print(f'预览页 {made} 个 · 封面 {covers} 张'
+          + (' · 首页分享摘要已更新' if preview_patched else ' · 首页分享摘要未更新'))
     return 0
 
 
