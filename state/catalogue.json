@@ -19699,13 +19699,13 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "nodeseek-checkin.sgmodule",
-  "sha": "d4e5457bc2d96d9825056a5a2865c4d2b70cc2d7",
+  "sha": "af1885493d3f063d6dd6f355c93f6fa81741a0db",
   "name": "NodeSeek签到",
   "description": "自动抓取或手动填写 Cookie，支持多账号、固定/随机签到、每日一至两次定时与补签、Cookie 到期提醒及 Telegram Bot 详细推送。",
   "author": "zhiaon",
-  "version": "v2.0.0",
+  "version": "v2.0.1",
   "category": "adblock",
-  "updatedAt": "2026-12-24T13:19:55Z"
+  "updatedAt": "2026-12-27T13:32:55Z"
  },
  "po0-firewall-offset": {
   "slug": "po0-firewall-offset",
@@ -25042,13 +25042,13 @@
   "repo": "Masamisuki/Tool",
   "branch": "main",
   "path": "Sgmodule/自用去广告合集.sgmodule",
-  "sha": "bce3cd98dab79ef1139612d92c035c1a87423a12",
+  "sha": "89a548e2a977434acae98d3051449f0fa9799da9",
   "name": "自用去广告合集",
   "description": "去除开屏与信息流广告",
   "author": "#!category=去广告",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-26T14:36:23Z"
+  "updatedAt": "2026-12-27T13:32:36Z"
  },
  "huya-splash-adblock": {
   "slug": "huya-splash-adblock",
