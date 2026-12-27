@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { disPromo, siteConfig } from '@/config/site';
 import { Container } from '@/components/common/Container';
 import { Logo } from '@/components/navigation/Logo';
-import { DonateButton } from '@/components/navigation/DonateButton';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { Divider } from '@/components/common/Divider';
 import { VisitCounter } from './VisitCounter';
@@ -52,9 +51,6 @@ export function SiteFooter() {
               >
                 {t('TG 群')}
               </a>
-            </div>
-            <div className="mt-3.5">
-              <DonateButton variant="footer" />
             </div>
           </div>
 

@@ -4,7 +4,6 @@ import { ButtonLink } from '@/components/common/Button';
 import { useEnter } from '@/hooks/useEnter';
 import { cn } from '@/lib/cn';
 import { openStatSheet, type StatSheetKind } from '@/stores/statSheet';
-import { DonateButton } from '@/components/navigation/DonateButton';
 import { AdSlot } from '@/components/ads/AdSlot';
 import type { ModuleStats, RuleSetStats } from '@/types';
 import { useI18n } from '@/i18n';
@@ -131,9 +130,6 @@ export function Hero({ stats, rulesets, topCategory }: HeroProps) {
               <ButtonLink to="/discover#categories" variant="secondary" size="lg" fullWidth className="sm:w-auto">
                 {t('浏览分类')}
               </ButtonLink>
-              {/* Support sits in the first screen: after this row the visitor is
-                  already scrolling into the catalogue. */}
-              <DonateButton variant="hero" />
             </div>
 
             <AdSlot placement="home" className="mt-6 w-full" />

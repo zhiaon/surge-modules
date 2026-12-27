@@ -7,7 +7,6 @@ import { ThemeToggle } from '@/components/common/ThemeToggle';
 import { LanguageToggle } from '@/components/common/LanguageToggle';
 import { cn } from '@/lib/cn';
 import { SurgeGlassLogo } from '@/components/layout/SurgeGlassLogo';
-import { DonateButton } from '@/components/navigation/DonateButton';
 import { useI18n } from '@/i18n';
 
 /**
@@ -102,11 +101,6 @@ export function SiteHeader() {
               >
                 <Search className="size-[18px]" strokeWidth={1.8} aria-hidden="true" />
               </Link>
-              {/* The hero and footer already carry the donate entry; on very
-                  narrow phones the header row is too tight for all five controls. */}
-              <span className="hidden min-[375px]:inline-flex">
-                <DonateButton />
-              </span>
               <LanguageToggle />
               <ThemeToggle />
 
