@@ -274,6 +274,15 @@ html[data-theme-switching] [class*='backdrop-blur'] {
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Windows: keep a stable scrollbar gutter so switching between short and
+     tall routes does not shift the centred layout. No effect on macOS overlay
+     scrollbars. */
+  @media (min-width: 1024px) and (pointer: fine) {
+    html {
+      scrollbar-gutter: stable;
+    }
+  }
+
   /* thin, quiet scrollbars on desktop */
   @media (pointer: fine) {
     * {

@@ -84,7 +84,7 @@ export function Hero({ stats, rulesets, topCategory }: HeroProps) {
 
       <Container size="wide" className="relative">
         {/* lg+: 12-col desktop spread; below lg this is a plain stacked block */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-center lg:gap-x-10 lg:py-16 xl:gap-x-16 xl:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-center lg:gap-x-10 lg:py-14 xl:gap-x-14 xl:py-16">
           {/* intro + actions */}
           <div className="flex flex-col items-center pb-14 pt-14 text-center sm:pb-16 sm:pt-20 lg:col-span-5 lg:items-start lg:pb-0 lg:pt-0 lg:text-left">
             <div className={cn(enter.cls(0), 'flex items-center gap-2.5')} style={enter.style(0)}>
@@ -146,7 +146,7 @@ export function Hero({ stats, rulesets, topCategory }: HeroProps) {
             <div
               className={cn(
                 enter.cls(0.28),
-                'grid grid-cols-2 gap-2.5 pb-12 sm:gap-3 md:grid-cols-4 lg:grid-cols-2 lg:content-center lg:gap-3 lg:pb-0 lg:pt-0 xl:gap-4 2xl:grid-cols-4',
+                'grid grid-cols-2 gap-2.5 pb-12 sm:gap-3 md:grid-cols-4 lg:grid-cols-2 lg:content-center lg:gap-3 lg:pb-0 lg:pt-0 xl:grid-cols-4 xl:gap-3 2xl:gap-4',
               )}
               style={enter.style(0.28)}
             >
@@ -165,7 +165,7 @@ export function Hero({ stats, rulesets, topCategory }: HeroProps) {
                       'hover:-translate-y-0.5 hover:border-[var(--line-accent-32)] hover:shadow-[var(--shadow-raised)]',
                       'active:scale-[0.98] active:translate-y-0',
                       'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]',
-                      'lg:p-5',
+                      'lg:p-5 xl:p-4 2xl:p-5',
                     )}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -176,7 +176,7 @@ export function Hero({ stats, rulesets, topCategory }: HeroProps) {
                         aria-hidden="true"
                       />
                     </div>
-                    <p className="mt-2.5 truncate font-mono text-[1.35rem] font-medium leading-none tabular-nums tracking-tight text-fg lg:text-[1.6rem]">
+                    <p className="mt-2.5 truncate font-mono text-[1.35rem] font-medium leading-none tabular-nums tracking-tight text-fg lg:text-[1.6rem] xl:text-[1.45rem] 2xl:text-[1.6rem]">
                       {card.value}
                     </p>
                     <p className="mt-1.5 truncate text-[10.5px] text-faint">{card.hint}</p>
