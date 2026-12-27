@@ -11,6 +11,7 @@ import { useI18n } from '@/i18n';
 import { Button, ButtonLink } from '@/components/common/Button';
 import { CategoryCard } from '@/components/modules/CategoryCard';
 import { AdSlot } from '@/components/ads/AdSlot';
+import { AppPromoPanel } from '@/components/ads/AppPromoPanel';
 import { useAsync } from '@/hooks/useAsync';
 import { moduleService } from '@/services/moduleService';
 import { categoryService } from '@/services/categoryService';
@@ -200,6 +201,8 @@ export function DiscoverPage() {
             {t('按分类、标签与关键词筛选。所有条件都会写进地址栏，可直接分享。')}
           </p>
         </header>
+
+        <AppPromoPanel />
 
         {/* search + sort */}
         <div className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:items-center lg:grid lg:grid-cols-[minmax(0,1fr)_max-content] lg:gap-4 xl:gap-6">
