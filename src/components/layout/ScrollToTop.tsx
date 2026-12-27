@@ -20,6 +20,7 @@ export function ScrollToTop() {
   const restoringRef = useRef(false);
   const suppressRememberRef = useRef(false);
   const suppressTimerRef = useRef<number | null>(null);
+  const pendingCleanupRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -62,9 +63,31 @@ export function ScrollToTop() {
 
       const nextKey = scrollKey(url.pathname, url.search);
       const nextTarget = readScroll(nextKey) ?? 0;
-      suppressRememberRef.current = true;
       const root = document.documentElement;
       const previous = root.style.scrollBehavior;
+
+      // React Router commits route changes inside a startTransition, so the
+      // old page stays on screen for a frame or two after the URL changes.
+      // Pre-scrolling to the new route's offset moves that old content to the
+      // top, which reads as a ghost flash of the previous page (e.g. the rule
+      // set list header before the home hero). Hide #main until the new route
+      // has committed; ScrollToTop's layout effect removes this immediately
+      // after commit, before the browser paints the new page.
+      if (url.pathname !== window.location.pathname) {
+        root.dataset.routePending = 'true';
+        pendingCleanupRef.current?.();
+        const clearPending = () => {
+          delete root.dataset.routePending;
+          pendingCleanupRef.current = null;
+        };
+        const timer = window.setTimeout(clearPending, 700);
+        pendingCleanupRef.current = () => {
+          window.clearTimeout(timer);
+          clearPending();
+        };
+      }
+
+      suppressRememberRef.current = true;
       root.style.scrollBehavior = 'auto';
       window.scrollTo(0, nextTarget);
       root.style.scrollBehavior = previous;
@@ -82,6 +105,7 @@ export function ScrollToTop() {
         window.clearTimeout(suppressTimerRef.current);
         suppressTimerRef.current = null;
       }
+      pendingCleanupRef.current?.();
     };
   }, []);
 
@@ -89,6 +113,9 @@ export function ScrollToTop() {
     keyRef.current = key;
     stopRestoreRef.current?.();
     stopRestoreRef.current = null;
+    // The new route is committed: reveal it (the click handler hid #main while
+    // React Router's transition still showed the previous page).
+    pendingCleanupRef.current?.();
 
     const root = document.documentElement;
 

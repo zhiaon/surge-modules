@@ -607,6 +607,13 @@ html[data-theme-switching] [class*='backdrop-blur'] {
   will-change: transform, opacity;
 }
 
+/* While React Router is committing a cross-page navigation, #main is hidden
+   so the previous page never flashes at the new route's scroll offset. The
+   hiding lasts one transition tick and is removed in a layout effect. */
+html[data-route-pending] #main {
+  visibility: hidden;
+}
+
 /* Active "island" of the mobile bottom navigation. */
 @keyframes island-color-breathe {
   0%,
