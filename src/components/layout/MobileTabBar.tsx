@@ -175,7 +175,7 @@ export function MobileTabBar() {
                       aria-hidden="true"
                       className="absolute left-1/2 transition-[top,color]"
                       style={{
-                        top: active ? DUO_CIRCLE_Y + duoRadius - 6 : '50%',
+                        top: active ? DUO_CIRCLE_Y + duoRadius - 6 : 24,
                         transform: 'translate(-50%, -50%)',
                         transitionProperty: 'top, color',
                         transitionDuration: `${Math.round(TRACK_MS * 0.82)}ms`,
@@ -190,7 +190,7 @@ export function MobileTabBar() {
                         active ? 'font-semibold' : 'font-medium',
                       )}
                       style={{
-                        top: 35,
+                        top: 37,
                         color: active ? '#ffffff' : '#172033',
                       }}
                     >
