@@ -1927,5 +1927,6 @@
 "ipinfo-panel": "tools",
 "module-40": "adblock",
 "huya-splash-adblock": "clean",
-"dns-4": "tools"
+"dns-4": "tools",
+"httpdns": "tools"
 }

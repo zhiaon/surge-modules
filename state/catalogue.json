@@ -25075,5 +25075,18 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-26T17:01:41Z"
+ },
+ "httpdns": {
+  "slug": "httpdns",
+  "repo": "Servant9527/Surge",
+  "branch": "main",
+  "path": "[顶部]HTTPDNS拦截器.sgmodule",
+  "sha": "a5f462e9fa4d7f6ce54fad2f15adeca644694e4e",
+  "name": "[顶部]HTTPDNS拦截器",
+  "description": "拦截常见HTTPDNS服务，逼App走系统DNS报域名连接，防纯IP漏分流。（2026-12-27 23:47 恢复）",
+  "author": "Servant9527",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-27T16:01:47Z"
  }
 }
