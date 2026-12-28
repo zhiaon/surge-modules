@@ -19738,13 +19738,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "JDPure.sgmodule",
-  "sha": "85b3a833c211b329a42632a2fc234e9eccb3dc44",
+  "sha": "118401eb5dd827b881a7533eb5e320131b0f4a77",
   "name": "Hey京东！",
-  "description": "v22：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（秒送页按钮和超级补贴的开关只在这里），或模块参数。",
+  "description": "v23：支持京东 16.2.0、京东外卖 16.1.83。优化：启动时不再干等一个不存在的地址；编辑参数全部去掉，开关统一放进 App。自定义：京东「我的 → 设置 → 去广告设置」。",
   "author": "Hey-sayiwanna",
-  "version": "22",
+  "version": "23",
   "category": "clean",
-  "updatedAt": "2026-12-17T03:01:30Z"
+  "updatedAt": "2026-12-28T18:01:53Z"
  },
  "pddpure": {
   "slug": "pddpure",
