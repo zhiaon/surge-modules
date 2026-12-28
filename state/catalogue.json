@@ -25068,13 +25068,13 @@
   "repo": "ConsHorGod/Surge",
   "branch": "main",
   "path": "Module/DNS映射.sgmodule",
-  "sha": "80c65af15b33b7c33dd139fcd07941b03d0d34dc",
+  "sha": "5ebd2aec8183bf2f1d4659458c6a90fe1e827eb6",
   "name": "DNS映射分流",
   "description": "域名按所属DNS进行分流解析",
   "author": "ConsHorGod",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-28T17:02:24Z"
+  "updatedAt": "2026-12-28T23:01:55Z"
  },
  "httpdns": {
   "slug": "httpdns",

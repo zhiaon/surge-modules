@@ -2,6 +2,10 @@
 #!desc=域名按所属DNS进行分流解析
 
 [General]
+# 𖦝𖦝𖦝𖦝️𖦝️𖦝️𖦝𖦝𖦝𖦝️加密DNS伺服器
+# encrypted-dns-server = https://dns.alidns.com/dns-query, https://doh.pub/dns-query
+encrypted-dns-server = https://dns.google/dns-query, https://cloudflare-dns.com/dns-query
+
 # 通过代理请求使用本地DNS映射结果
 use-local-host-item-for-proxy = true
 
