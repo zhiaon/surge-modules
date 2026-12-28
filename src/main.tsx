@@ -7,6 +7,7 @@ import { initLang } from './i18n';
 import { initMotionPolicy } from './lib/motionPolicy';
 import { installClickEffects } from './lib/clickEffects';
 import { loadAvatarMap } from './lib/avatars';
+import { recoverFromChunkFailure } from './lib/chunkRecovery';
 import './styles/index.css';
 import './styles/visual-fx.css';
 
@@ -20,6 +21,13 @@ initMotionPolicy();
 installClickEffects();
 // start resolving avatars before the first card renders
 void loadAvatarMap();
+
+// A lazy page chunk can fail when a tab outlives a deployment. Reload once to
+// pick up the new index.html and its matching hashed chunks.
+window.addEventListener('vite:preloadError', (event) => {
+  event.preventDefault();
+  recoverFromChunkFailure();
+});
 
 const container = document.getElementById('root');
 if (!container) throw new Error('#root not found');

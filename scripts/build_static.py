@@ -134,6 +134,11 @@ def main():
             'unicom-remove-ads', 'zhaoqianjinbao'}
     redirects = os.path.join(DIST, '_redirects')
     with open(redirects, 'w') as f:
+        # Missing hashed assets must not fall back to index.html: a module
+        # script that receives HTML fails with a confusing MIME-type error.
+        # A real 404 lets the client's chunk-recovery reload take over.
+        f.write('# Missing hashed assets — hard 404, never the SPA index\n')
+        f.write('/assets/*            /404.html 404\n')
         f.write('# Broken upstream stubs — hard 404, must precede the SPA fallback\n')
         for slug in sorted(SKIP):
             f.write(f'/m/{slug}.sgmodule      /404.html 404\n')

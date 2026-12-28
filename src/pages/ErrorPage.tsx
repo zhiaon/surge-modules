@@ -1,7 +1,9 @@
+import { useEffect } from 'react';
 import { isRouteErrorResponse, useRouteError, Link } from 'react-router-dom';
 import { AlertTriangle, RotateCcw } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 import { useI18n } from '@/i18n';
+import { isChunkLoadFailure, recoverFromChunkFailure } from '@/lib/chunkRecovery';
 
 /**
  * Route-level error boundary.
@@ -20,6 +22,12 @@ export function ErrorPage() {
     : error instanceof Error
       ? error.message
       : t('未知错误');
+
+  // Since chunk failures arrive wrapped by React Router, the boundary can be
+  // the first place we see them; reload once just as the preload listener does.
+  useEffect(() => {
+    if (!isRoute && isChunkLoadFailure(message)) recoverFromChunkFailure();
+  }, [isRoute, message]);
 
   return (
     <Container size="wide" className="py-20">
