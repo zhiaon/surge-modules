@@ -15721,13 +15721,13 @@
   "repo": "FoKit/Scripts",
   "branch": "main",
   "path": "rewrite/geocaching_helper.sgmodule",
-  "sha": "4274b27a695833dbc978c46c4e09a02c632c2cf3",
+  "sha": "38296895b0181624741ef58ecdce3374f2259ad3",
   "name": "Geocaching 助手",
   "description": "用于修正 Geocaching 的 GPS 坐标、翻译 log / describe",
   "author": "FoKit",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-14T01:46:42Z"
+  "updatedAt": "2026-12-28T14:01:59Z"
  },
  "get-10000-cookie": {
   "slug": "get-10000-cookie",
