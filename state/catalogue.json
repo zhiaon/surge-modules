@@ -17281,13 +17281,13 @@
   "repo": "NSRingo/WeatherKit",
   "branch": "release",
   "path": "https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.sgmodule",
-  "sha": "001df3e8c5a8a890d63bec76244fe312299e3b0ec47b02f7a812af1a694ba89e",
+  "sha": "26ebf337b7bee9d77213cf3ece3f948e46dde053e2848af97bd3171ca1e4f3a1",
   "name": " iRingo: 🌤 WeatherKit",
   "description": "iOS 18 & macOS 15 & watchOS 11\\n1.解锁全部天气功能\\n2.修改空气质量数据\\n3.修改下一小时降水数据\\n4.修改天气数据\\n5.修改天气预警数据",
   "author": "VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM",
-  "version": "3.3.2",
+  "version": "4.0.0",
   "category": "adblock",
-  "updatedAt": "2026-11-14T02:07:59Z"
+  "updatedAt": "2026-12-28T15:55:15Z"
  },
  "iringo-siri": {
   "slug": "iringo-siri",
