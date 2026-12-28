@@ -25042,13 +25042,13 @@
   "repo": "Masamisuki/Tool",
   "branch": "main",
   "path": "Sgmodule/自用去广告合集.sgmodule",
-  "sha": "897dbf47880f5a05bb43cbdd7a3c1526454eafff",
+  "sha": "ce19ee7ed4cdfacc4b9c84e7b5350090a2f9579e",
   "name": "自用去广告合集",
   "description": "去除开屏与信息流广告",
   "author": "#!category=去广告",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-28T08:01:55Z"
+  "updatedAt": "2026-12-28T09:01:57Z"
  },
  "huya-splash-adblock": {
   "slug": "huya-splash-adblock",
