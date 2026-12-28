@@ -1,0 +1,6 @@
+# Missing hashed assets must never fall back to index.html. A JS module that
+# receives HTML fails with a confusing MIME-type error; a real 404 lets the
+# client's stale-chunk recovery reload run instead.
+/assets/*    /404.html   404
+# Everything else stays a normal SPA route (direct links, refreshes).
+/*           /index.html 200
