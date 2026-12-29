@@ -24964,13 +24964,13 @@
   "repo": "blankmagic/Surge",
   "branch": "main",
   "path": "module/GitHub-Private.sgmodule",
-  "sha": "0b7ab1bbf72a80583b737026de52a6e8a13eefda",
+  "sha": "8d058dab7b3d85ce756ee5109603f58ffa2b17b1",
   "name": "GitHub Private",
-  "description": "为 raw/gist 请求添加 GitHub Token，引用私有仓库与 Gist 中的私有文件；启用时在参数中填写用户名和 Token。",
+  "description": "为 raw/gist 请求注入 GitHub Token，访问私有仓库与私有 Gist；启用时在参数中填写用户名与 Token。",
   "author": "blankmagic",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-29T12:02:24Z"
+  "updatedAt": "2026-12-29T15:02:20Z"
  },
  "quic-allow": {
   "slug": "quic-allow",
@@ -25062,5 +25062,18 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-29T12:02:25Z"
+ },
+ "streaming-check": {
+  "slug": "streaming-check",
+  "repo": "blankmagic/Surge",
+  "branch": "main",
+  "path": "module/Streaming-Check.sgmodule",
+  "sha": "260ada87623eb1c243dd9eab6ad0a0ae5d826626",
+  "name": "Streaming Check",
+  "description": "流媒体解锁面板：检测 Netflix、Disney+、YouTube 当前出口地区；启用时在参数中填写要检测的策略组。",
+  "author": "blankmagic",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-29T15:02:21Z"
  }
 }

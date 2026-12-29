@@ -1926,5 +1926,6 @@
 "verbose-log": "adblock",
 "dns-panel": "tools",
 "network-notify": "scripts",
-"sub-usage": "scripts"
+"sub-usage": "scripts",
+"streaming-check": "tools"
 }
