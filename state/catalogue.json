@@ -25088,5 +25088,18 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-27T16:01:47Z"
+ },
+ "iringo-tvkit-rewrite": {
+  "slug": "iringo-tvkit-rewrite",
+  "repo": "NSRingo/TVKit",
+  "branch": "main",
+  "path": "modules/iRingo.TVKit.Rewrite.sgmodule",
+  "sha": "5f931d64887638b6fac9874e398d6876d87afbb8",
+  "name": " iRingo: 📺 TVKit (Rewrite)",
+  "description": "全面自定义「TV app」功能",
+  "author": "VirgilClyne[https://github.com/VirgilClyne]",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-29T04:02:21Z"
  }
 }

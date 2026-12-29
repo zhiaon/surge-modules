@@ -1928,5 +1928,6 @@
 "module-40": "adblock",
 "huya-splash-adblock": "clean",
 "dns-4": "tools",
-"httpdns": "tools"
+"httpdns": "tools",
+"iringo-tvkit-rewrite": "apple"
 }
