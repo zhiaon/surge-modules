@@ -1923,5 +1923,8 @@
 "quic-allow": "adblock",
 "surge-mcp-lan": "adblock",
 "surge-mcp-local": "adblock",
-"verbose-log": "adblock"
+"verbose-log": "adblock",
+"dns-panel": "tools",
+"network-notify": "scripts",
+"sub-usage": "scripts"
 }

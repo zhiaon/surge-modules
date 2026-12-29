@@ -3579,13 +3579,13 @@
   "repo": "blankmagic/Surge",
   "branch": "main",
   "path": "module/Hide-VPN-Icon.sgmodule",
-  "sha": "ae8011c099bcd9afdb4d7d839150623c2f1bb715",
+  "sha": "02aaccff1e62fecbca7b4b326a86297ddd059499",
   "name": "Hide VPN Icon",
   "description": "隐藏状态栏中的 VPN 图标",
   "author": "blankmagic",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-29T11:01:54Z"
+  "updatedAt": "2026-12-29T12:02:24Z"
  },
  "ip-info": {
   "slug": "ip-info",
@@ -18737,13 +18737,13 @@
   "repo": "nuvora-f44c84/surge-modules",
   "branch": "main",
   "path": "modules/iRingo-WeatherKit-US.sgmodule",
-  "sha": "40bfead581ace846cbd51a5ab792377e6d829e4e",
+  "sha": "facab0827f2c24301fa25c1de2c543412a19480b",
   "name": "天气 · 美标 AQI（iRingo）",
-  "description": "0.1.1 测试版。使用官方 WeatherKit v3.3.2 脚本（由本仓库 raw 地址直供并每日自动巡检上游更新），默认美标 InstantCast AQI；保留上游天气、降水与预警设置。安装后停用其他 WeatherKit 模块及本地天气修复模块，避免重复匹配。",
+  "description": "0.1.1 测试版。使用官方 WeatherKit v4.0.0 脚本（由本仓库 raw 地址直供并每日自动巡检上游更新），默认美标 InstantCast AQI；保留上游天气、降水与预警设置。安装后停用其他 WeatherKit 模块及本地天气修复模块，避免重复匹配。",
   "author": "VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM",
   "version": "0.1.1",
   "category": "adblock",
-  "updatedAt": "2026-11-17T12:36:18Z"
+  "updatedAt": "2026-12-29T12:02:31Z"
  },
  "module-23": {
   "slug": "module-23",
@@ -20934,13 +20934,13 @@
   "repo": "Masamisuki/Tool",
   "branch": "main",
   "path": "Sgmodule/虎扑去广告.sgmodule",
-  "sha": "565c58aa254ebc4d4443428520577a4b8ca8c742",
-  "name": "虎扑去广告·纯净版",
+  "sha": "266a1327a275c06bc8a4a8077846ae53064f0048",
+  "name": "虎扑去广告",
   "description": "移除虎扑开屏/插屏广告、激励免广告弹窗、信息流广告位；清理「我的」页广告卡、推广九宫格与「评分插眼/播客订阅」入口；删除所有专区顶部运营横幅、新闻流「AI工坊」伪装帖、比赛详情页的「比赛预测/情报/指数/游戏」tab；首页赛程下方游戏运营位（球星卡/皮卡丘）与各频道游戏推广入口（电竞工坊/冠军经理/足球游戏/AI工坊/NBA游戏），并将「主队」调到「数据/积分榜」之前；以及搜索栏「大家都在搜」提示词、搜索页影视榜/游戏榜等榜单（保留「大家都在搜」热词与话题榜）、首页推荐流「AI工坊」游戏帖（如李赔光模拟器）。已剔除对界面无效的会员卡规则。",
   "author": "LHC",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-23T05:59:29Z"
+  "updatedAt": "2026-12-29T12:02:15Z"
  },
  "1-1-1-1": {
   "slug": "1-1-1-1",
@@ -24886,13 +24886,13 @@
   "repo": "Masamisuki/Tool",
   "branch": "main",
   "path": "Sgmodule/自用去广告合集.sgmodule",
-  "sha": "ce19ee7ed4cdfacc4b9c84e7b5350090a2f9579e",
+  "sha": "4a142c249645c22e8f841f968981343da8795237",
   "name": "自用去广告合集",
   "description": "去除开屏与信息流广告",
   "author": "#!category=去广告",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-28T09:01:57Z"
+  "updatedAt": "2026-12-29T12:02:15Z"
  },
  "huya-splash-adblock": {
   "slug": "huya-splash-adblock",
@@ -24951,26 +24951,26 @@
   "repo": "blankmagic/Surge",
   "branch": "main",
   "path": "module/Capture.sgmodule",
-  "sha": "74245b446d74159885bb13ea9870d23f86dfe9f0",
+  "sha": "0a22295c88a94ba04cb20a5d7c510c0fd4be38b8",
   "name": "Capture",
   "description": "指定域名 MITM 解密抓包，启用时在参数中填写要抓包的域名（多个用逗号分隔，如 *.example.com）；平时请关闭。",
   "author": "blankmagic",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-29T11:01:54Z"
+  "updatedAt": "2026-12-29T12:02:23Z"
  },
  "github-private": {
   "slug": "github-private",
   "repo": "blankmagic/Surge",
   "branch": "main",
-  "path": "module/Github-Private.sgmodule",
-  "sha": "88b4187a0c1e19637d48514ada3d799f88569097",
-  "name": "Github Private",
-  "description": "访问 GitHub 私有仓库（Access GitHub private repositories）",
+  "path": "module/GitHub-Private.sgmodule",
+  "sha": "0b7ab1bbf72a80583b737026de52a6e8a13eefda",
+  "name": "GitHub Private",
+  "description": "为 raw/gist 请求添加 GitHub Token，引用私有仓库与 Gist 中的私有文件；启用时在参数中填写用户名和 Token。",
   "author": "blankmagic",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-29T11:01:54Z"
+  "updatedAt": "2026-12-29T12:02:24Z"
  },
  "quic-allow": {
   "slug": "quic-allow",
@@ -24990,26 +24990,26 @@
   "repo": "blankmagic/Surge",
   "branch": "main",
   "path": "module/Surge-MCP-LAN.sgmodule",
-  "sha": "3c64c586e0bebc1a9b58c478da80a1ca227b3be1",
+  "sha": "45dddc7cd5ec3445de4918f939136c1ea32d3dfc",
   "name": "Surge MCP LAN",
   "description": "开启 Surge MCP 端点，监听局域网 0.0.0.0，供同一局域网的电脑上的 MCP 客户端连接 iPhone 的 Surge。启用时在参数中填写自己的密钥；不用时请关闭本模块。",
   "author": "blankmagic",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-29T11:01:55Z"
+  "updatedAt": "2026-12-29T12:02:25Z"
  },
  "surge-mcp-local": {
   "slug": "surge-mcp-local",
   "repo": "blankmagic/Surge",
   "branch": "main",
   "path": "module/Surge-MCP-Local.sgmodule",
-  "sha": "df2716a537be299cb8a36d1d74d65a50ba568f76",
+  "sha": "acdc035ffb724c7894e78b7ae19ce6e39b7fb46d",
   "name": "Surge MCP Local",
   "description": "开启 Surge MCP 端点，仅监听本机 127.0.0.1，供同一台 iPhone 上的 MCP 客户端（如 Minis、MextAI）连接。启用时在参数中填写自己的密钥。",
   "author": "blankmagic",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-29T11:01:55Z"
+  "updatedAt": "2026-12-29T12:02:25Z"
  },
  "verbose-log": {
   "slug": "verbose-log",
@@ -25023,5 +25023,44 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-29T11:01:55Z"
+ },
+ "dns-panel": {
+  "slug": "dns-panel",
+  "repo": "blankmagic/Surge",
+  "branch": "main",
+  "path": "module/DNS-Panel.sgmodule",
+  "sha": "7f7a1913cb0849a92de64599ea086055a117cd9f",
+  "name": "DNS Panel",
+  "description": "DNS 解析面板：对比阿里 DoH 与 Cloudflare DoH 解析结果，判断是否被污染；启用时在参数中填写要查询的域名。",
+  "author": "blankmagic",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-29T12:02:24Z"
+ },
+ "network-notify": {
+  "slug": "network-notify",
+  "repo": "blankmagic/Surge",
+  "branch": "main",
+  "path": "module/Network-Notify.sgmodule",
+  "sha": "00aa31cd8c43b3ded48547394877245bb60d4ee2",
+  "name": "Network Notify",
+  "description": "网络变化通知：连接 Wi-Fi 或切换蜂窝时弹通知，显示本地 IP 与 DNS。",
+  "author": "blankmagic",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-29T12:02:25Z"
+ },
+ "sub-usage": {
+  "slug": "sub-usage",
+  "repo": "blankmagic/Surge",
+  "branch": "main",
+  "path": "module/Sub-Usage.sgmodule",
+  "sha": "b4cf576081447842cac94c2b72a181f10aa44894",
+  "name": "Sub Usage",
+  "description": "订阅流量提醒：每天上午检查订阅剩余流量，低于阈值时弹通知；启用时在参数中填写订阅地址和阈值。",
+  "author": "blankmagic",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-29T12:02:25Z"
  }
 }
