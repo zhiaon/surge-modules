@@ -1,5 +1,6 @@
 #!name=Github Private
-#!desc=Access GitHub private repositories
+#!desc=访问 GitHub 私有仓库（Access GitHub private repositories）
+#!url=https://blankmagic.github.io/Surge/module/Github-Private.sgmodule
 
 [Script]
 Github Private = type=http-request,pattern=^https?:\/\/(raw|gist)\.githubusercontent.com,script-path=Scripts/github-private.js,requires-body=0
