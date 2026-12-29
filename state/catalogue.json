@@ -17320,13 +17320,13 @@
   "repo": "NSRingo/TVKit",
   "branch": "release",
   "path": "https://github.com/NSRingo/TVKit/releases/latest/download/iRingo.TVKit.sgmodule",
-  "sha": "946a9c6be52e8dd2910af5586dcc168c322021ecd87f899197e4ccc649de0740",
+  "sha": "8dfe2b0c14f5edfb16a36ddca9085c82eb3de4e158cf1ec7f1dd9b1d5d892f33",
   "name": " iRingo: 📺 TVKit",
   "description": "全面自定义「TV app」功能",
   "author": "VirgilClyne[https://github.com/VirgilClyne]",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "category": "adblock",
-  "updatedAt": "2026-12-12T11:24:43Z"
+  "updatedAt": "2026-12-29T03:02:19Z"
  },
  "iringo-news": {
   "slug": "iringo-news",
