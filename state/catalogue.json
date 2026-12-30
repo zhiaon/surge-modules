@@ -19946,13 +19946,13 @@
   "repo": "fmz200/wool_scripts",
   "branch": "main",
   "path": "Surge/module/split/partX/XWebAds.sgmodule",
-  "sha": "284bd4cf013d7a18747113a5eaffd34d5d63b9bf",
+  "sha": "9d4318dbad19fe16ffca3d61d1ebde3a1bfc1a43",
   "name": "X(Twitter)网页版去广告",
   "description": "移除网页版 X (Twitter) 广告。",
   "author": "奶思[https://github.com/fmz200]",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-12T15:49:49Z"
+  "updatedAt": "2026-12-30T10:02:06Z"
  },
  "amappure": {
   "slug": "amappure",
