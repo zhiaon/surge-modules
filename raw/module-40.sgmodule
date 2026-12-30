@@ -2,7 +2,7 @@
 #!desc=去除开屏与信息流广告
 #!author=
 #!category=去广告
-#!date=2026-12-29
+#!date=2026-12-30
 
 # ============================================================
 
@@ -39,8 +39,8 @@
 # # [汽车之家] 商城 feed 流活动卡片（「活动」角标）
 # [Body Rewrite 原样保留] http-response-jq ^https?://ahoh\.autohome\.com\.cn/api/gateway/carmall/configs\?type=carmall_feed_position '.result = []'
 # # ---------- IT之家 ----------
-# # [IT之家] 信息流广告帖、支付宝红包横幅、焦点图广告
-# [Body Rewrite 原样保留] http-response-jq ^https?://napi\.ithome\.com/api/news/indexv2/ '.data.list |= map(if .feedType == 10002 then .feedContent.focusNewsData |= map(select(.isAd != true)) else . end) | .data.list |= map(select(.feedType != 10004) | select(.feedType != 10000 or (any(.feedContent.smallTags[]?; .text == "广告") | not)))'
+# # [IT之家] 首页顶部焦点轮播图、信息流广告帖（「广告」标签）与支付宝红包横幅
+# [Body Rewrite 原样保留] http-response-jq ^https?://napi\.ithome\.com/api/news/indexv2/ '.data.list |= map(if .feedType == 10002 then .feedContent.focusNewsData = [] else . end) | .data.list |= map(select(.feedType != 10004) | select(.feedType != 10000 or (any(.feedContent.smallTags[]?; .text == "广告") | not)))'
 # # ============================================================
 [Rule]
 # ============================================================
