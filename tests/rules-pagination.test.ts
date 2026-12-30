@@ -88,6 +88,8 @@ async function search(host: HTMLElement, value: string) {
   await act(async () => {
     setValue.call(input, value);
     input.dispatchEvent(new dom.Event('input', { bubbles: true }) as any);
+    // DebouncedSearchInput commits after a short pause.
+    await new Promise((resolve) => setTimeout(resolve, 320));
   });
   assert.equal(input.value, value);
 }

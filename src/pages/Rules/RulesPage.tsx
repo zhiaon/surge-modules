@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Check, ChevronLeft, ChevronRight, Copy, ExternalLink, ListTree, SlidersHorizontal, Users, X } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 import { Badge } from '@/components/common/Badge';
-import { SearchInput } from '@/components/common/SearchInput';
+import { DebouncedSearchInput } from '@/components/common/DebouncedSearchInput';
 import { GithubAvatar } from '@/components/home/StatSheetShared';
 import { EmptyState } from '@/components/common/EmptyState';
 import { Skeleton } from '@/components/common/Skeleton';
@@ -182,7 +182,7 @@ export function RulesPage() {
       </header>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <SearchInput
+        <DebouncedSearchInput
           value={query}
           onChange={changeQuery}
           placeholder={t('搜索规则集名称或文件名')}
