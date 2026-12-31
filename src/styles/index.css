@@ -617,16 +617,16 @@ html[data-theme-switching] [class*='backdrop-blur'] {
   position: absolute;
   inset: 0;
   transform-origin: 50% 0;
-  animation: tabbar-spot-sway 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: tabbar-spot-tilt 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes tabbar-spot-sway {
-  0% { transform: translateX(0) rotate(0deg); }
-  22% { transform: translateX(-5px) rotate(-5.5deg); }
-  44% { transform: translateX(4px) rotate(4.5deg); }
-  64% { transform: translateX(-2.5px) rotate(-2.4deg); }
-  82% { transform: translateX(1.2px) rotate(1deg); }
-  100% { transform: translateX(0) rotate(0deg); }
+/* The lamp leans once as it slides toward the new tab, then straightens. */
+@keyframes tabbar-spot-tilt {
+  0% { transform: rotate(0deg); }
+  28% { transform: rotate(var(--spot-tilt, 0deg)); }
+  58% { transform: rotate(calc(var(--spot-tilt, 0deg) * 0.72)); }
+  78% { transform: rotate(calc(var(--spot-tilt, 0deg) * -0.16)); }
+  100% { transform: rotate(0deg); }
 }
 
 .tabbar-spot-beam {

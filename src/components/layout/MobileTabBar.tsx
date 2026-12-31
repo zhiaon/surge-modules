@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { useKeyboardOpen } from '@/hooks/useKeyboardOpen';
 import { useTheme } from '@/hooks/useTheme';
 import { useLocation, NavLink } from 'react-router-dom';
@@ -50,6 +50,16 @@ export function MobileTabBar() {
   const activeIndex = TABS.findIndex((tab) =>
     tab.end ? pathname === tab.to : pathname === tab.to || pathname.startsWith(`${tab.to}/`),
   );
+  // Direction of the last tab change: the spotlight leans while sliding and
+  // settles upright, like a lamp dragged to the new tab.
+  const prevIndexRef = useRef<number | null>(null);
+  let spotTilt = 0;
+  if (prevIndexRef.current !== null && prevIndexRef.current !== activeIndex) {
+    spotTilt = activeIndex > prevIndexRef.current ? 7 : -7;
+  }
+  useEffect(() => {
+    prevIndexRef.current = activeIndex;
+  }, [activeIndex]);
   const slotWidth = trackWidth > 0 ? trackWidth / TABS.length : 0;
   const islandX = activeIndex >= 0 ? (activeIndex + 0.5) * slotWidth : 0;
   const hasIsland = activeIndex >= 0 && trackWidth > 0;
@@ -208,8 +218,12 @@ export function MobileTabBar() {
               transitionTimingFunction: TRACK_EASE,
             }}
           >
-            {/* Remount per tab change so the light sways left/right once. */}
-            <span key={activeIndex} className="tabbar-spot-fx">
+            {/* Remount per tab change so the lamp leans once toward the move. */}
+            <span
+              key={activeIndex}
+              className="tabbar-spot-fx"
+              style={{ '--spot-tilt': `${spotTilt}deg` } as CSSProperties}
+            >
               <span className="tabbar-spot-beam" />
               <span className="tabbar-spot-halo" />
               <span className="tabbar-spot-line" />
