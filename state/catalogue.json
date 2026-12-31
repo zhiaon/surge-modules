@@ -19543,13 +19543,13 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "nodeseek-checkin.sgmodule",
-  "sha": "534d3310b74e1f04349c941cabe6a797113a185d",
+  "sha": "b04cb968795eed22fcc31b1ddc5f5a30420416ed",
   "name": "NodeSeek签到",
   "description": "自动抓取或手动填写 Cookie，支持多账号、固定/随机签到、每日一至两次定时与补签、Cookie 到期提醒及 Telegram Bot 详细推送。",
   "author": "zhiaon",
-  "version": "v2.0.3",
+  "version": "v2.0.4",
   "category": "adblock",
-  "updatedAt": "2026-12-31T05:46:42Z"
+  "updatedAt": "2026-12-31T06:08:29Z"
  },
  "po0-firewall-offset": {
   "slug": "po0-firewall-offset",
