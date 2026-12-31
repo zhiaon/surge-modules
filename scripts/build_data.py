@@ -147,7 +147,7 @@ def version_rows(slug, rec, history, notes=None):
             # A human sentence: the publisher's commit message, or a note the
             # site owner wrote for this exact version.
             'note': ((notes or {}).get(slug, {}).get(event.get('version') or '')
-                     or event.get('note') or ''),
+                     or event.get('note') or change.get('note') or ''),
             'changelog': '',
         })
     # A row with neither a version nor a diff only carries a timestamp; the
