@@ -1,6 +1,6 @@
 #!name=VPS流量监控
-#!desc=显示VPS本月上下行流量, 数据每2分钟更新, LA01主/CN01备, 更新: 2026-12-23 13:01（token改参数填入）
-#!date=2026-12-23 13:01
+#!desc=显示VPS本月上下行流量, 数据每2分钟更新, 已去除BJ, 更新: 2026-12-31 20:13
+#!date=2026-12-31 20:13
 #!category=面板
 #!arguments=TOKEN:填token
 #!arguments-desc=填流量接口 token

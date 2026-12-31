@@ -23742,13 +23742,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "VPS_Traffic.sgmodule",
-  "sha": "dcbf2b0683955101a7a41c95b2976ded200d5067",
+  "sha": "943512160f0641395387967f89647bba4a0e8314",
   "name": "VPS流量监控",
-  "description": "显示VPS本月上下行流量, 数据每2分钟更新, LA01主/CN01备, 更新: 2026-12-23 13:01（token改参数填入）",
+  "description": "显示VPS本月上下行流量, 数据每2分钟更新, 已去除BJ, 更新: 2026-12-31 20:13",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2026-12-23T05:59:34Z"
+  "updatedAt": "2026-12-31T12:14:03Z"
  },
  "vvebo-repair-2": {
   "slug": "vvebo-repair-2",
