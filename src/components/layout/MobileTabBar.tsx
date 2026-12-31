@@ -13,12 +13,9 @@ const TABS = [
   { to: '/updates', label: '更新', icon: History, end: false },
 ] as const;
 
-const ISLAND_SIZE = 46;
-const ISLAND_CENTER_Y = -8;
-const NOTCH_RADIUS = 29;
 const TRACK_MS = 440;
 const TRACK_EASE = 'cubic-bezier(0.32, 1.18, 0.55, 1)';
-const NOTCH_MASK = `radial-gradient(circle ${NOTCH_RADIUS}px at 50% -8px, transparent 0 27px, #000 ${NOTCH_RADIUS}px)`;
+const SPOTLIGHT_WIDTH = 78;
 
 // Light-mode "double-island open/close" geometry (reference: style 09).
 const DUO_CIRCLE = 56;
@@ -28,8 +25,9 @@ const DUO_CIRCLE_Y = -6;
 /**
  * iPhone-first bottom navigation.
  *
- * Dark theme keeps the floating-island yield: a 46px gradient circle rises
- * above the glass bar, a concave notch follows it, and the other tabs stay put.
+ * Dark theme uses the reference's "聚光追踪" (spotlight tracking) style: a
+ * glass bar with a soft spotlight cone and glowing top line that glides to
+ * the active tab; the active icon turns white and its label appears under it.
  *
  * Light theme uses the reference's "双岛开合" (double-island open/close) style:
  * the inactive tabs sit on white capsule islands, the active tab is a blue
@@ -55,7 +53,6 @@ export function MobileTabBar() {
   const slotWidth = trackWidth > 0 ? trackWidth / TABS.length : 0;
   const islandX = activeIndex >= 0 ? (activeIndex + 0.5) * slotWidth : 0;
   const hasIsland = activeIndex >= 0 && trackWidth > 0;
-  const maskPositionX = islandX - trackWidth * 1.5;
 
   const duoRadius = DUO_CIRCLE / 2;
   const duoLeftWidth =
@@ -191,42 +188,30 @@ export function MobileTabBar() {
           </ul>
         </div>
       ) : (
-        /* ---------------- Dark: floating-island yield + notch ---------------- */
+        /* ---------------- Dark: spotlight tracking ---------------- */
         <div ref={trackRef} className="relative h-full w-full">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-            <div
-              className="tabbar-surface absolute inset-0 rounded-[26px] border border-[var(--line-soft)] bg-[var(--glass-bg)] backdrop-blur-[20px] backdrop-saturate-150 shadow-[0_1px_0_0_var(--glass-highlight)_inset]"
-              style={
-                hasIsland
-                  ? {
-                      WebkitMaskImage: NOTCH_MASK,
-                      maskImage: NOTCH_MASK,
-                      WebkitMaskRepeat: 'no-repeat',
-                      maskRepeat: 'no-repeat',
-                      WebkitMaskSize: '300% 100%',
-                      maskSize: '300% 100%',
-                      WebkitMaskPosition: `${maskPositionX}px 0px`,
-                      maskPosition: `${maskPositionX}px 0px`,
-                      transitionProperty: '-webkit-mask-position, mask-position',
-                      transitionDuration: `${TRACK_MS}ms`,
-                      transitionTimingFunction: TRACK_EASE,
-                    }
-                  : undefined
-              }
-            />
+            <div className="tabbar-surface absolute inset-0 rounded-[26px] border border-[var(--line-soft)] bg-[var(--glass-bg)] backdrop-blur-[20px] backdrop-saturate-150 shadow-[0_1px_0_0_var(--glass-highlight)_inset]" />
           </div>
 
+          {/* The spotlight follows the active slot: cone, top light line and
+              a soft halo around the selected icon all move together. */}
           <span
             aria-hidden="true"
-            className="tabbar-island pointer-events-none absolute left-0 top-0 z-[5] size-[46px] rounded-full"
+            className="tabbar-spot pointer-events-none absolute left-0 top-0 z-[5] h-full"
             style={{
-              transform: `translate3d(${islandX - ISLAND_SIZE / 2}px, ${ISLAND_CENTER_Y - ISLAND_SIZE / 2}px, 0)`,
+              width: SPOTLIGHT_WIDTH,
+              transform: `translate3d(${islandX - SPOTLIGHT_WIDTH / 2}px, 0, 0)`,
               opacity: hasIsland ? 1 : 0,
               transitionProperty: 'transform, opacity',
               transitionDuration: `${TRACK_MS}ms`,
               transitionTimingFunction: TRACK_EASE,
             }}
-          />
+          >
+            <span className="tabbar-spot-beam" />
+            <span className="tabbar-spot-halo" />
+            <span className="tabbar-spot-line" />
+          </span>
 
           <ul className="relative z-10 flex h-full w-full items-center">
             {TABS.map((tab, index) => {
@@ -241,29 +226,31 @@ export function MobileTabBar() {
                     data-own-tap-feedback
                     className={cn(
                       'group relative flex h-full w-full items-center justify-center rounded-full',
-                      active ? 'text-[#101423]' : 'text-faint hover:text-muted',
+                      active ? 'text-white' : 'text-faint hover:text-muted',
                     )}
                   >
                     <span
                       aria-hidden="true"
-                      className="absolute left-1/2 transition-[top,color]"
+                      className="absolute left-1/2 transition-[top,color,filter]"
                       style={{
-                        top: active ? ISLAND_CENTER_Y : '50%',
+                        top: active ? 22 : '50%',
                         transform: 'translate(-50%, -50%)',
-                        transitionProperty: 'top, color',
+                        transitionProperty: 'top, color, filter',
                         transitionDuration: `${Math.round(TRACK_MS * 0.82)}ms`,
                         transitionTimingFunction: TRACK_EASE,
+                        filter: active ? 'drop-shadow(0 0 7px rgb(186 208 255 / 0.55))' : 'none',
                       }}
                     >
                       <Icon className="size-[21px]" strokeWidth={active ? 2 : 1.65} />
                     </span>
                     <span
                       aria-hidden={!active}
-                      className="absolute left-1/2 whitespace-nowrap text-[11px] font-medium leading-none text-[var(--color-accent-soft)]"
+                      className="absolute left-1/2 whitespace-nowrap text-[10.5px] font-medium leading-none text-white"
                       style={{
-                        top: 30,
+                        top: 36,
                         transform: active ? 'translate(-50%, 0)' : 'translate(-50%, 4px)',
                         opacity: active ? 1 : 0,
+                        textShadow: '0 0 10px rgb(180 205 255 / 0.65)',
                         transitionProperty: 'opacity, transform',
                         transitionDuration: '200ms',
                         transitionTimingFunction: 'ease-out',

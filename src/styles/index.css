@@ -607,6 +607,54 @@ html[data-theme-switching] [class*='backdrop-blur'] {
   will-change: transform, opacity;
 }
 
+/* Dark-theme "聚光追踪" bottom bar: a soft cone, halo and glowing top line
+   that travel together to the active tab. */
+.tabbar-spot {
+  will-change: transform, opacity;
+}
+
+.tabbar-spot-beam {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 78px;
+  height: 54px;
+  transform: translateX(-50%);
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+  background: linear-gradient(
+    180deg,
+    rgb(194 214 255 / 0.34) 0%,
+    rgb(160 184 255 / 0.15) 45%,
+    rgb(140 165 255 / 0) 100%
+  );
+  filter: blur(0.4px);
+}
+
+.tabbar-spot-halo {
+  position: absolute;
+  left: 50%;
+  top: 22px;
+  width: 46px;
+  height: 46px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: radial-gradient(circle, rgb(168 195 255 / 0.24) 0%, transparent 72%);
+}
+
+.tabbar-spot-line {
+  position: absolute;
+  left: 50%;
+  top: -1px;
+  width: 34px;
+  height: 3px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow:
+    0 0 8px 2px rgb(186 208 255 / 0.85),
+    0 0 22px 5px rgb(105 140 255 / 0.5);
+}
+
 /* While React Router is committing a cross-page navigation, #main is hidden
    so the previous page never flashes at the new route's scroll offset. The
    hiding lasts one transition tick and is removed in a layout effect. */
