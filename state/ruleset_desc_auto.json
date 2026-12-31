@@ -1,5 +1,17 @@
 {
- "vpsdance:runninghub-cn.list": "RunningHub (China)",
- "vpsdance:runninghub.list": "RunningHub",
- "vpsdance:updream.list": "Updream"
+ "vpsdance:ace-studio.list": "ACE Studio",
+ "vpsdance:akool.list": "Akool",
+ "vpsdance:arcads.list": "Arcads",
+ "vpsdance:boomy.list": "Boomy",
+ "vpsdance:creatify.list": "Creatify",
+ "vpsdance:d-id.list": "D-ID",
+ "vpsdance:figma-weave.list": "Figma Weave",
+ "vpsdance:flora.list": "Flora",
+ "vpsdance:hedra.list": "Hedra",
+ "vpsdance:kits-ai.list": "Kits AI",
+ "vpsdance:mirage.list": "Mirage / Captions",
+ "vpsdance:mubert.list": "Mubert",
+ "vpsdance:opusclip.list": "OpusClip",
+ "vpsdance:pollo-ai.list": "Pollo AI",
+ "vpsdance:submagic.list": "Submagic"
 }

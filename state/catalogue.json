@@ -17125,13 +17125,13 @@
   "repo": "NSRingo/WeatherKit",
   "branch": "release",
   "path": "https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.sgmodule",
-  "sha": "5f0db76a0eb7f1ea0efe0845d51cc165181bc3a9fd2cedd1f3b459acdf4593ee",
+  "sha": "b090f2e29d0b712e9890c7f5ecf7d0ec874ac47d53e31cd6083a88d847f642f9",
   "name": " iRingo: 🌤 WeatherKit",
   "description": "iOS 18 & macOS 15 & watchOS 11\\n1.解锁全部天气功能\\n2.修改空气质量数据\\n3.修改下一小时降水数据\\n4.修改天气数据\\n5.修改天气预警数据",
   "author": "VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM",
-  "version": "4.0.1",
+  "version": "4.1.1",
   "category": "adblock",
-  "updatedAt": "2026-12-30T11:39:56Z"
+  "updatedAt": "2026-12-31T05:46:44Z"
  },
  "iringo-siri": {
   "slug": "iringo-siri",
@@ -19543,13 +19543,13 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "nodeseek-checkin.sgmodule",
-  "sha": "af1885493d3f063d6dd6f355c93f6fa81741a0db",
+  "sha": "534d3310b74e1f04349c941cabe6a797113a185d",
   "name": "NodeSeek签到",
   "description": "自动抓取或手动填写 Cookie，支持多账号、固定/随机签到、每日一至两次定时与补签、Cookie 到期提醒及 Telegram Bot 详细推送。",
   "author": "zhiaon",
-  "version": "v2.0.1",
+  "version": "v2.0.3",
   "category": "adblock",
-  "updatedAt": "2026-12-27T13:32:55Z"
+  "updatedAt": "2026-12-31T05:46:42Z"
  },
  "po0-firewall-offset": {
   "slug": "po0-firewall-offset",
@@ -19582,13 +19582,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "JDPure.sgmodule",
-  "sha": "118401eb5dd827b881a7533eb5e320131b0f4a77",
+  "sha": "cb01c44916e9db13e2506b092784768ac9fbb9c2",
   "name": "Hey京东！",
-  "description": "v23：支持京东 16.2.0、京东外卖 16.1.83。优化：启动时不再干等一个不存在的地址；编辑参数全部去掉，开关统一放进 App。自定义：京东「我的 → 设置 → 去广告设置」。",
+  "description": "v30：支持京东 16.2.0、京东外卖 16.1.83。优化：「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。",
   "author": "Hey-sayiwanna",
-  "version": "23",
+  "version": "30",
   "category": "clean",
-  "updatedAt": "2026-12-28T18:01:53Z"
+  "updatedAt": "2026-12-31T05:46:11Z"
  },
  "pddpure": {
   "slug": "pddpure",
@@ -19647,13 +19647,13 @@
   "repo": "Hey-sayiwanna/Surge-Modules",
   "branch": "main",
   "path": "TaobaoFlash/TaobaoFlashPure.sgmodule",
-  "sha": "cca24daf37fd073bd950619d0c355a6357c9f7c4",
+  "sha": "c1d837a1f9f8b69f8f65aae43cdc2163bf8c58c6",
   "name": "Hey淘宝闪购！",
-  "description": "v29：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。",
+  "description": "v36：支持淘宝闪购（饿了么）12.12.8。修复：下单后灵动岛和锁屏进度不出来。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。",
   "author": "Hey-sayiwanna",
-  "version": "29",
+  "version": "36",
   "category": "adblock",
-  "updatedAt": "2026-12-17T11:01:44Z"
+  "updatedAt": "2026-12-31T05:46:12Z"
  },
  "kill-active-mcp-v10": {
   "slug": "kill-active-mcp-v10",
@@ -25075,5 +25075,18 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2026-12-29T15:02:21Z"
+ },
+ "tangxin-vlog": {
+  "slug": "tangxin-vlog",
+  "repo": "neeko8/Surge",
+  "branch": "main",
+  "path": "tangxin-vlog.sgmodule",
+  "sha": "1b5fd657fad9c1c1664a00f2cc339a1d274eeaf0",
+  "name": "🍬❤️",
+  "description": "",
+  "author": "neeko8",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2026-12-31T05:46:38Z"
  }
 }

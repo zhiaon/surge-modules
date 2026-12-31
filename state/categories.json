@@ -1927,5 +1927,6 @@
 "dns-panel": "tools",
 "network-notify": "scripts",
 "sub-usage": "scripts",
-"streaming-check": "tools"
+"streaming-check": "tools",
+"tangxin-vlog": "adblock"
 }
