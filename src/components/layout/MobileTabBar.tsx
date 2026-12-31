@@ -54,8 +54,9 @@ export function MobileTabBar() {
   // settles upright, like a lamp dragged to the new tab.
   const prevIndexRef = useRef<number | null>(null);
   let spotTilt = 0;
-  if (prevIndexRef.current !== null && prevIndexRef.current !== activeIndex) {
-    spotTilt = activeIndex > prevIndexRef.current ? 7 : -7;
+  const switchingTab = prevIndexRef.current !== null && prevIndexRef.current !== activeIndex;
+  if (switchingTab) {
+    spotTilt = activeIndex > prevIndexRef.current! ? 7 : -7;
   }
   useEffect(() => {
     prevIndexRef.current = activeIndex;
@@ -122,6 +123,7 @@ export function MobileTabBar() {
       {isLight ? (
         /* ---------------- Light: double-island open/close ---------------- */
         <div ref={trackRef} className="relative h-full w-full">
+          <div key={activeIndex} className={cn('relative h-full w-full', switchingTab && 'tabbar-pop-run')}>
           {/* Left / right white capsule islands. Width animates with the active slot. */}
           <span
             aria-hidden="true"
@@ -196,10 +198,12 @@ export function MobileTabBar() {
               );
             })}
           </ul>
+          </div>
         </div>
       ) : (
         /* ---------------- Dark: spotlight tracking ---------------- */
         <div ref={trackRef} className="relative h-full w-full">
+          <div key={activeIndex} className={cn('relative h-full w-full', switchingTab && 'tabbar-pop-run')}>
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <div className="tabbar-surface absolute inset-0 rounded-[26px] border border-[var(--line-soft)] bg-[var(--glass-bg)] backdrop-blur-[20px] backdrop-saturate-150 shadow-[0_1px_0_0_var(--glass-highlight)_inset]" />
           </div>
@@ -280,6 +284,7 @@ export function MobileTabBar() {
               );
             })}
           </ul>
+          </div>
         </div>
       )}
     </nav>
