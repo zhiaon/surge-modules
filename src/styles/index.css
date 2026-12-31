@@ -607,22 +607,6 @@ html[data-theme-switching] [class*='backdrop-blur'] {
   will-change: transform, opacity;
 }
 
-/* Whole bar pops up briefly with an elastic settle on every tab switch. */
-.tabbar-pop-run {
-  transform-origin: 50% 72%;
-  animation: tabbar-bar-pop 520ms cubic-bezier(0.22, 1.25, 0.36, 1);
-  will-change: transform;
-}
-
-@keyframes tabbar-bar-pop {
-  0% { transform: scale(1); }
-  22% { transform: scale(1.045); }
-  45% { transform: scale(0.992); }
-  64% { transform: scale(1.018); }
-  80% { transform: scale(0.997); }
-  100% { transform: scale(1); }
-}
-
 /* Dark-theme "聚光追踪" bottom bar: a soft cone, halo and glowing top line
    that travel together to the active tab. */
 .tabbar-spot {
