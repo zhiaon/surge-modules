@@ -613,6 +613,22 @@ html[data-theme-switching] [class*='backdrop-blur'] {
   will-change: transform, opacity;
 }
 
+.tabbar-spot-fx {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  animation: tabbar-spot-sway 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes tabbar-spot-sway {
+  0% { transform: translateX(0) rotate(0deg); }
+  22% { transform: translateX(-5px) rotate(-5.5deg); }
+  44% { transform: translateX(4px) rotate(4.5deg); }
+  64% { transform: translateX(-2.5px) rotate(-2.4deg); }
+  82% { transform: translateX(1.2px) rotate(1deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
 .tabbar-spot-beam {
   position: absolute;
   left: 50%;

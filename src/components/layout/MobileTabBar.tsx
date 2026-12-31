@@ -14,7 +14,7 @@ const TABS = [
 ] as const;
 
 const TRACK_MS = 440;
-const TRACK_EASE = 'cubic-bezier(0.32, 1.18, 0.55, 1)';
+const TRACK_EASE = 'cubic-bezier(0.3, 1.3, 0.52, 1)';
 const SPOTLIGHT_WIDTH = 78;
 
 // Light-mode "double-island open/close" geometry (reference: style 09).
@@ -208,9 +208,12 @@ export function MobileTabBar() {
               transitionTimingFunction: TRACK_EASE,
             }}
           >
-            <span className="tabbar-spot-beam" />
-            <span className="tabbar-spot-halo" />
-            <span className="tabbar-spot-line" />
+            {/* Remount per tab change so the light sways left/right once. */}
+            <span key={activeIndex} className="tabbar-spot-fx">
+              <span className="tabbar-spot-beam" />
+              <span className="tabbar-spot-halo" />
+              <span className="tabbar-spot-line" />
+            </span>
           </span>
 
           <ul className="relative z-10 flex h-full w-full items-center">
