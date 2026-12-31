@@ -432,3 +432,22 @@ EXTRA_CURATED.update({
     'wenjuanduan:Telegram.list': 'Telegram 代理',
     'wenjuanduan:Twitter.list': 'Twitter / X 代理',
 })
+
+# VPSDance AI video / audio tool rule sets synced on 2026-12-31.
+EXTRA_CURATED.update({
+    'vpsdance:ace-studio.list': 'ACE Studio AI 歌声合成',
+    'vpsdance:akool.list': 'Akool AI 数字人与换脸',
+    'vpsdance:arcads.list': 'Arcads AI 广告短视频生成',
+    'vpsdance:boomy.list': 'Boomy AI 歌曲生成',
+    'vpsdance:creatify.list': 'Creatify AI 营销短视频生成',
+    'vpsdance:d-id.list': 'D-ID AI 数字人视频',
+    'vpsdance:figma-weave.list': 'Figma Weave 节点式 AI 画布',
+    'vpsdance:flora.list': 'Flora 多模型 AI 创作画布',
+    'vpsdance:hedra.list': 'Hedra AI 角色视频生成',
+    'vpsdance:kits-ai.list': 'Kits AI 歌声合成与声音克隆',
+    'vpsdance:mirage.list': 'Mirage Studio / Captions AI 短视频',
+    'vpsdance:mubert.list': 'Mubert AI 音乐生成',
+    'vpsdance:opusclip.list': 'OpusClip AI 长视频剪辑',
+    'vpsdance:pollo-ai.list': 'Pollo AI 多模型视频生成',
+    'vpsdance:submagic.list': 'Submagic AI 短视频字幕',
+})
