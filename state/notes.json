@@ -8,5 +8,9 @@
   "fanqie": {
     "v1.27.2": "撤销 7 个 fqnovel MITM 主机修复章节加载；新增 fqnovelvod.com 广告素材拦截",
     "v1.27.0": "拦截章间视频广告素材域（lf26-cdn-tos.bytegecko.com / sjxydc.com）"
+  },
+  "nodeseek-checkin": {
+    "v2.0.4": "HTTP 200 的「已完成签到」按已签处理并复查确认；签到与状态接口失败时通知带上站点原文",
+    "v2.0.3": "签到接口 5xx/超时时读站点原文并有限重试（2s/15s/45s，重发前先复查今日记录）"
   }
 }
