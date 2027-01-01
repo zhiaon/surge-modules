@@ -19881,13 +19881,13 @@
   "repo": "zhiaon/Modules",
   "branch": "main",
   "path": "bili-checkin.sgmodule",
-  "sha": "8489a9c0f514143b1a852272a6bdaf5a1a767ca0",
+  "sha": "3c9c08936b247a2b98eade4357b67c380dbefcd7",
   "name": "B站签到",
   "description": "打开哔哩哔哩时自动弹出带二维码的通知，扫码即可保存登录态（仅存本机）；支持直播每日签到、每日任务状态，可选分享与投币，按设定时间自动执行并通知。",
   "author": "zhiaon",
-  "version": "v1.2.2",
+  "version": "v1.2.5",
   "category": "adblock",
-  "updatedAt": "2026-12-10T05:07:28Z"
+  "updatedAt": "2027-01-01T00:58:50Z"
  },
  "tg-client-jump": {
   "slug": "tg-client-jump",
