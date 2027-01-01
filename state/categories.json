@@ -1928,5 +1928,6 @@
 "network-notify": "scripts",
 "sub-usage": "scripts",
 "streaming-check": "tools",
-"tangxin-vlog": "adblock"
+"tangxin-vlog": "adblock",
+"tmwanba-seat-monitor": "tools"
 }
