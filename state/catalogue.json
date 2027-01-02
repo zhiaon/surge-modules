@@ -25068,13 +25068,13 @@
   "repo": "Hellow2026/Network",
   "branch": "main",
   "path": "Reloc/Surge-Reloc定位改写.sgmodule",
-  "sha": "a9793e323b580467daee54215c419a7f1b0c6059",
+  "sha": "1bb36277477a78b26769dbcfc586ad10987f4d43",
   "name": "Reloc定位改写",
   "description": "定位改写成功后开启Reloc防回弹",
   "author": "Hellow2026",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2027-01-02T04:01:46Z"
+  "updatedAt": "2027-01-02T05:02:18Z"
  },
  "surge-reloc-2": {
   "slug": "surge-reloc-2",
@@ -25088,5 +25088,18 @@
   "version": "1.0.0",
   "category": "adblock",
   "updatedAt": "2027-01-02T04:01:46Z"
+ },
+ "reloc-revived": {
+  "slug": "reloc-revived",
+  "repo": "Hellow2026/Network",
+  "branch": "main",
+  "path": "AndroidModules/UniversalForward/source/bin-src/reloc2/surge/reloc-revived.sgmodule",
+  "sha": "0fd6270e23222021d4c9899bbb37646ace54e9c6",
+  "name": "Reloc (SSL By Pass)",
+  "description": "将 Apple 网络定位的 5 个域名转发给 reloc-revived 处理，Surge 无需开启 MITM 或安装 CA。使用前请先在主配置 [Proxy] 中定义 RELOC-Revived 策略。",
+  "author": "reloc-revived",
+  "version": "1.0.0",
+  "category": "adblock",
+  "updatedAt": "2027-01-02T05:02:18Z"
  }
 }
