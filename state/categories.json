@@ -1590,8 +1590,6 @@
 "module-32": "scripts",
 "datareport-slim": "adblock",
 "s3plus-watch": "adblock",
-"surge-self-loopback": "tools",
-"surgeloopback": "adblock",
 "weibo-5": "scripts",
 "12306-2": "adblock",
 "bilibili-9": "adblock",
@@ -1898,7 +1896,6 @@
 "iringo-locationservice": "apple",
 "iringo-news-2": "apple",
 "module-38": "scripts",
-"surge-wgloopback": "tools",
 "guoquan": "scripts",
 "laoniangjiu": "scripts",
 "lbx": "scripts",
@@ -1929,5 +1926,7 @@
 "sub-usage": "scripts",
 "streaming-check": "tools",
 "tangxin-vlog": "adblock",
-"tmwanba-seat-monitor": "tools"
+"tmwanba-seat-monitor": "tools",
+"surge-reloc": "rules",
+"surge-reloc-2": "adblock"
 }
