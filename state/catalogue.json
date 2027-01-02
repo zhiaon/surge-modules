@@ -25068,13 +25068,13 @@
   "repo": "Hellow2026/Network",
   "branch": "main",
   "path": "Reloc/Surge-Reloc定位改写.sgmodule",
-  "sha": "1bb36277477a78b26769dbcfc586ad10987f4d43",
+  "sha": "e8c35a5aab10f15020aea4916380fe466f85dbbb",
   "name": "Reloc定位改写",
   "description": "定位改写成功后开启Reloc防回弹",
   "author": "Hellow2026",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2027-01-02T05:02:18Z"
+  "updatedAt": "2027-01-02T06:01:42Z"
  },
  "surge-reloc-2": {
   "slug": "surge-reloc-2",
