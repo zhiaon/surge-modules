@@ -23716,13 +23716,13 @@
   "repo": "Servant9527/Surge",
   "branch": "main",
   "path": "VPS_Traffic.sgmodule",
-  "sha": "228606fb398baaad18d4b58eb4188a1b02d732bb",
+  "sha": "7fcd47361e1375dccc06c69665a337a6757c03b8",
   "name": "VPS流量监控",
-  "description": "显示VPS本月上下行流量, 数据每2分钟更新, 已去除BJ, 更新: 2027-01-01 11:00",
+  "description": "显示VPS本月上下行流量, 数据每2分钟更新, 已去除BJ, 更新: 2027-01-02 18:30",
   "author": "Servant9527",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2027-01-01T03:37:55Z"
+  "updatedAt": "2027-01-02T11:01:55Z"
  },
  "vvebo-repair-2": {
   "slug": "vvebo-repair-2",
