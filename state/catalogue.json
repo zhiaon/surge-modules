@@ -25055,13 +25055,13 @@
   "repo": "neeko8/Surge",
   "branch": "main",
   "path": "tmwanba-seat-monitor.sgmodule",
-  "sha": "54e7487b4d5b2b884294b0c39e8620f6eebf7783",
+  "sha": "5ce57e4d6cb430e9ae41431f6dff8a57ef7f5806",
   "name": "空余座位监控",
-  "description": "监控 tmwanba 选座页的空余机位：Surge 面板显示各区域空位，监控范围内新增空位时通知，登录失效时提醒重新打开微信选座页。",
+  "description": "监控 tmwanba 选座页的空余机位：Surge 面板显示各区域空位并通知，可选自动订座，登录失效时提醒重新打开微信选座页。",
   "author": "neeko8",
   "version": "1.0.0",
   "category": "adblock",
-  "updatedAt": "2027-01-02T07:01:52Z"
+  "updatedAt": "2027-01-02T08:02:18Z"
  },
  "surge-reloc": {
   "slug": "surge-reloc",
